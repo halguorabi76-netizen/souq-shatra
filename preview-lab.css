@@ -799,3 +799,12 @@ html[data-theme="dark"] .directory-category {background:color-mix(in srgb,var(--
 .directory-name small {color:var(--az-secondary)}
 .directory-more {display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--az-link);font-size:var(--az-caption)}
 .directory-arrow {font-size:23px;line-height:1;color:var(--az-link)}
+
+@media (prefers-reduced-motion:no-preference) {
+ #view :is(.directory-page:has(.directory-categories) > .section-title,[data-category-results] > .section-title,.used-page > .used-kinds) {
+  animation:azure-enter 240ms ease-out both;
+ }
+ #view :is(.directory-categories > li,.azure-category-children > button,[data-category-results] > .mp-products,[data-category-results] > .empty,.used-page > #usedResults) {
+  animation:azure-enter 300ms ease-out calc(40ms + var(--category-delay,0ms)) both;
+ }
+}
