@@ -29,7 +29,8 @@ test('drafts, blocked, exhausted products and unavailable variants stay out',()=
 test('full-page material, store and combined home results retain seller links',()=>{
  const html=readFileSync('index.html','utf8'),start=html.indexOf('function publicMarketplace(){'),end=html.indexOf('function marketSection(',start),view={innerHTML:''};
  const c={window:context.window,D:{m:stores,p:products},tab:'catalog',cat:'all',q:'النور',dataReady:true,filt:{min:'',max:'',sort:'newest'},CATS:['طعام'],esc:s=>String(s??''),fmt:n=>String(n),thumb:()=>'',mname:id=>stores.find(m=>m.id===id).name,materialCategories:()=>'',bannerHtml:()=>'',catIcon:()=>'',document:{activeElement:null},$:s=>s==='#view'?view:null};
- vm.createContext(c);vm.runInContext(html.slice(start,end),c);
+ const groups=html.slice(html.indexOf('const PREVIEW_GROUPS='),html.indexOf('function categories(){'));
+ vm.createContext(c);vm.runInContext(groups+html.slice(start,end),c);
  c.market();assert.match(view.innerHTML,/أسواق النور/);assert.match(view.innerHTML,/أرز بسمتي/);assert.doesNotMatch(view.innerHTML,/تفاح أحمر|sw-public-header/);
  c.tab='stores';c.q='حليب';c.storesPage();assert.match(view.innerHTML,/أسواق النور/);assert.match(view.innerHTML,/حليب/);assert.doesNotMatch(view.innerHTML,/تفاح أحمر|أرز بسمتي/);
  c.tab='market';c.market();assert.match(view.innerHTML,/المتاجر المطابقة/);assert.match(view.innerHTML,/حليب/);

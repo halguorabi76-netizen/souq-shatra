@@ -1,3 +1,4 @@
+import {mountPreviewPromotion,loadPublishedPromotion} from "./preview-promotion.js?v=8";
 
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
@@ -5,7 +6,7 @@ import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=198";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=178";
-import {renderAdminWorkspace} from "./admin-workspace.js?v=192";
+import {renderAdminWorkspace} from "./admin-workspace.js?v=193";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=186";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
@@ -590,6 +591,19 @@ function admin(){
  $('#view').innerHTML=renderAdminWorkspace({usedReview:usedReview||[],usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',banners:bannersAdmin,bannerUrl:p=>p?db.storage.from('banners').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
  $('#waAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.waAdminSave()});
  $('#usedAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.usedAdminSave()});
+ if(adminTab==='banners'&&profile?.role==='admin'&&!profile.disabled){
+  const launch=document.querySelector('[data-live-promotion-editor]');
+  if(launch)launch.addEventListener('click',()=>{
+   if(!document.querySelector('.promo-editor'))mountPreviewPromotion({
+    products:()=>D.p.filter(p=>p.active&&!p.blocked),format:fmt,openProduct:()=>{},preview:false,
+    editor:{load:()=>loadPublishedPromotion(db),async save(slides){
+     const {error}=await db.from('azure_promotion_config').upsert({id:1,slides});
+     if(error)throw error;
+    }}
+   });
+   document.dispatchEvent(new Event('souq:open-promotion-editor'));
+  });
+ }
  $('#bannerForm')?.addEventListener('submit',e=>{e.preventDefault();A.bannerAdd()});
  $('#inviteForm')?.addEventListener('submit',e=>{e.preventDefault();A.inviteAdd()});$('#resetPhoneForm')?.addEventListener('submit',e=>{e.preventDefault();A.resetPhoneAdd()});
  $('#adminAccountSearch')?.addEventListener('submit',e=>{e.preventDefault();adminSearch=val('adminQuery');admin()});

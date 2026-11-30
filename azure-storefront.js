@@ -1,0 +1,268 @@
+// Shared marketplace presentation. Routing and data access remain with the host.
+export function mountAzureStorefront() {
+ const nav=document.querySelector('.app > .tabs'), view=document.getElementById('view');
+ if(!nav||!view)return;
+ const headerActions=document.querySelector('.figma-header-actions');
+ if(headerActions){
+  const favorite=document.createElement('button');
+  favorite.type='button';favorite.className='header-icon azure-favorites';
+  favorite.dataset.a='favorites';favorite.setAttribute('aria-label','المفضلة');
+  favorite.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+  headerActions.querySelector('.header-cart')?.before(favorite);
+ }
+ const search=document.getElementById('buyerSearch'), query=document.getElementById('q');
+ if(search&&query) {
+  const app=nav.parentElement, bar=document.createElement('div'), back=document.createElement('button');
+  bar.className='azure-search-actions';bar.hidden=true;
+  back.type='button';back.className='azure-search-back';
+  back.setAttribute('aria-label','العودة من البحث');
+  back.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6M4 12h12"/></svg>';
+  bar.append(back);
+  search.parentElement.before(bar);
+  function syncQuery(){
+   app.classList.toggle('azure-search-blank',!query.value.trim());
+  }
+  function setSearchMode(open){
+   app.classList.toggle('azure-search-mode',open);
+   bar.hidden=!open;
+   if(open) syncQuery();
+   else query.blur();
+  }
+  function openSearch(){
+   if(!nav.classList.contains('azure-nav')||app.classList.contains('azure-search-mode'))return;
+   history.pushState({...history.state,azureSearch:true},'');
+   setSearchMode(true);
+   window.scrollTo({top:0,behavior:'instant'});
+  }
+  function closeSearch(){
+   if(!app.classList.contains('azure-search-mode'))return;
+   if(history.state?.azureSearch)history.back();
+   else setSearchMode(false);
+  }
+  query.addEventListener('focus',openSearch);
+  query.addEventListener('click',openSearch);
+  query.addEventListener('input',syncQuery);
+  back.addEventListener('click',closeSearch);
+  window.addEventListener('popstate',event=>setSearchMode(!!event.state?.azureSearch));
+  search.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeSearch();}});
+  nav.addEventListener('click',event=>{
+   if(event.target.closest('button')&&app.classList.contains('azure-search-mode'))setSearchMode(false);
+  });
+ }
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ const recess=document.createElementNS(svg.namespaceURI,'path');
+ recess.classList.add('azure-nav-recess');
+ path.classList.add('azure-nav-surface');
+ const disc=document.createElementNS(svg.namespaceURI,'circle');
+ svg.classList.add('azure-nav-shape'); svg.setAttribute('aria-hidden','true');
+ disc.setAttribute('cy','23');disc.setAttribute('r','20');svg.append(recess,path,disc);
+ let center=null, frame=0, iconCenters=[], litIcon=null;
+ function paint(x,width,height,depth=1) {
+  const y=20, a=Math.min(35,width/10), b=23, d=(Number(disc.getAttribute('cy'))+24-y)*depth;
+  svg.setAttribute('viewBox',`0 0 ${width} ${height+18}`);
+  const curve=`C${x-b} ${y} ${x-b} ${y+d} ${x} ${y+d} S${x+b} ${y} ${x+a} ${y}`;
+  recess.setAttribute('d',`M${x-a} ${y} ${curve} Z`);
+  path.setAttribute('d',`M0 ${y} H${x-a} ${curve} H${width} V${height+18} H0 Z`);
+  disc.setAttribute('cx',x);
+  const lit=iconCenters.find(({at})=>Math.abs(at-x)<=10)?.icon;
+  if(lit!==litIcon){
+   litIcon?.removeAttribute('data-azure-disc-icon');
+   lit?.setAttribute('data-azure-disc-icon','');
+   litIcon=lit;
+  }
+  center=x;
+ }
+ function align() {
+  const bounds=nav.getBoundingClientRect(), button=nav.querySelector('[aria-current=page]');
+  const icon=button?.querySelector('.navicon')?.getBoundingClientRect();
+  cancelAnimationFrame(frame);
+  if(!nav.classList.contains('azure-nav')||!bounds.width)return;
+  if(svg.parentElement!==nav)nav.prepend(svg);
+  if(!icon){
+   svg.hidden=true;
+   litIcon?.removeAttribute('data-azure-disc-icon');litIcon=null;
+   return;
+  }
+  iconCenters=[...nav.querySelectorAll('button .navicon')].map(icon=>{
+   const rect=icon.getBoundingClientRect();
+   return {icon,at:rect.left+rect.width/2-bounds.left};
+  });
+  svg.hidden=false;
+  const next=icon.left+icon.width/2-bounds.left;
+  disc.setAttribute('cy',icon.top+icon.height/2-bounds.top+18);
+  const previous=center??next, start=performance.now();
+  const moving=previous!==next&&!reduce.matches;
+  if(!moving){paint(next,bounds.width,bounds.height);return;}
+  function tick(now) {
+   const t=Math.min(1,(now-start)/365), ease=1-Math.pow(1-t,3);
+   paint(previous+(next-previous)*ease,bounds.width,bounds.height,1-.13*Math.sin(Math.PI*t));
+   if(t<1)frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function decorateNavigation() {
+  const offer=nav.querySelector('.offers-tab,[data-a="offers"]');
+  nav.classList.toggle('azure-nav',!!offer);
+  if(!offer)return;
+  if(offer.dataset.a!=='offers'){
+   offer.classList.remove('cart-centre','media-placeholder','offers-tab');
+   offer.dataset.a='offers';offer.setAttribute('aria-label','العروض');
+   const icon=offer.querySelector('.navicon');
+   icon.textContent='٪';
+   offer.replaceChildren(icon,document.createTextNode('العروض'));
+   nav.append(nav.querySelector('[data-v="market"]'),nav.querySelector('[data-v="materials"]'),offer,nav.querySelector('[data-v="stores"]'),nav.querySelector('[data-v="profilePage"]'));
+  }
+  const offersPage=!!view.querySelector('.offers-page');
+  if(offersPage)offer.setAttribute('aria-current','page');else offer.removeAttribute('aria-current');
+  align();
+ }
+ const categoryTone=[['أجهزة','tech'],['إلكترونيات','tech'],['هواتف','tech'],['ملابس','fashion'],['سيارات','gold'],['منزل','mint'],['خضار','mint'],['عطور','rose'],['تجميل','rose'],['أثاث','violet'],['رياضة','sport'],['تمور','gold']];
+ categoryTone.unshift(
+  ['الأغذية والمشروبات','gold'],['الأزياء والإكسسوارات','fashion'],['المنزل والحديقة','mint'],
+  ['الجمال والعناية','rose'],['السيارات والأدوات','amber'],['الهوايات والمتنوعات','sport'],
+  ['حاسبات','indigo'],['حواسيب','indigo'],['تابلت','indigo'],['تلفزيونات','indigo'],
+  ['أجهزة كهربائية','mint'],['أحذية','amber'],['حقائب','amber'],['هدايا','floral'],['ورود','floral'],
+  ['أطفال','kids'],['كتب','paper'],['قرطاسية','paper'],['مواد غذائية','amber'],['مشروبات','kids']
+ );
+ const tone=name=>categoryTone.find(([key])=>name.includes(key))?.[1]||'violet';
+ let categoryScroll=0,categoryPageScroll=null,categoryRow=null,categoryResize=null;
+ view.addEventListener('click',event=>{
+  if(event.target.closest('.azure-categories .category-card,.azure-categories button[data-v="categories"]'))categoryPageScroll=window.scrollY;
+ },true);
+ function attachCategoryRail(section) {
+  const row=section?.querySelector('.category-cards');
+  if(row===categoryRow)return;
+  categoryResize?.disconnect();
+  categoryRow=row;
+  if(!row)return;
+  row.setAttribute('aria-label','أقسام سوق الشطرة');
+  row.tabIndex=0;
+  const progress=document.createElement('div');
+  progress.className='azure-category-progress';
+  progress.setAttribute('aria-hidden','true');
+  progress.innerHTML='<span></span>';
+  row.after(progress);
+  const updateProgress=()=>{
+   const max=row.scrollWidth-row.clientWidth;
+   progress.hidden=max<=1;
+   if(max<=1)return;
+   const thumb=Math.max(.2,row.clientWidth/row.scrollWidth);
+   const offset=Math.min(1,Math.abs(row.scrollLeft)/max)*(1-thumb);
+   progress.style.setProperty('--category-thumb',100*thumb+'%');
+   progress.style.setProperty('--category-offset',100*offset+'%');
+  };
+  row.addEventListener('scroll',()=>{categoryScroll=row.scrollLeft;updateProgress()},{passive:true});
+  categoryResize=new ResizeObserver(updateProgress);
+  categoryResize.observe(row);
+  row.scrollLeft=categoryScroll;
+  if(categoryPageScroll!==null){
+   const position=categoryPageScroll;
+   categoryPageScroll=null;
+   requestAnimationFrame(()=>{if(row.isConnected)window.scrollTo(0,position)});
+  }
+  updateProgress();
+ }
+ function decorateView() {
+  const isHome=!!view.querySelector('.figma-section')&&!!view.querySelector('.sq-used');
+  view.classList.toggle('azure-home',isHome);
+  attachCategoryRail(view.querySelector('.azure-categories'));
+  for(const button of view.querySelectorAll('.category-card[data-v]'))button.dataset.azureTone=tone(button.dataset.v);
+  const title=view.querySelector('.market-materials .section-title h1');
+  view.dataset.azureTone=title?tone(title.textContent):'';
+  if(isHome) {
+   view.querySelector('.sq-used .sq-hint')?.setAttribute('hidden','');
+   const intro=view.querySelector('.sq-used .sq-head p');
+   if(intro)intro.textContent='منتجات مستعملة من أهالي الشطرة';
+   const empty=view.querySelector('.sq-used .sq-empty');
+   if(empty)empty.textContent='لا توجد إعلانات مستعملة حالياً.';
+   const stores=view.querySelector(':scope > .market-stores');
+   const shortcuts=view.querySelector(':scope > .mp-switcher');
+   if(stores&&shortcuts)stores.after(shortcuts);
+   const heading=view.querySelector('.market-materials h2.sq-title');
+   if(heading)heading.textContent='منتجات جديدة';
+   for(const btn of view.querySelectorAll('.sq-more,.section-title button[data-a]'))btn.textContent='عرض الكل';
+  }
+  const categoryPage=view.querySelector('.azure-category-children');
+  const currentCategory=new URLSearchParams(location.search).get('category');
+  if(currentCategory&&currentCategory!=='all'&&title?.textContent===currentCategory)title.closest('.market-materials').classList.add('azure-category-page');
+  if(categoryPage){
+   categoryPage.querySelectorAll('button').forEach((button,index)=>button.style.setProperty('--category-delay',Math.min(index,8)*40+'ms'));
+  }
+  if(categoryPage) {
+   const empty=view.querySelector('.market-materials .empty');
+   if(empty?.textContent.trim()){
+    empty.textContent='لا توجد منتجات في هذه الفئة حالياً';
+    const detail=document.createElement('p');
+    detail.textContent='ستظهر المنتجات هنا فور إضافتها. يمكنك استكشاف الفئات الأخرى.';
+    empty.append(detail);
+   }
+  }
+  view.querySelectorAll('.category-card,.figma-product-card,.sq-store,.used-card,.sp-card').forEach((element,index)=>{
+   element.style.setProperty('--az-delay',Math.min(index,9)*40+'ms');
+  });
+ }
+ let pending=false;
+ const update=()=>{
+  if(pending)return;
+  pending=true;queueMicrotask(()=>{
+   pending=false;
+   navObserver.disconnect();viewObserver.disconnect();
+   decorateView();decorateNavigation();
+   navObserver.observe(nav,{childList:true});viewObserver.observe(view,{childList:true});
+  });
+ };
+ const navObserver=new MutationObserver(update),viewObserver=new MutationObserver(update);
+ new ResizeObserver(align).observe(nav);
+ update();
+ let pauseUntil=0, last=0;
+ for(const type of ['pointerdown','wheel','focusin'])view.addEventListener(type,event=>{
+  if(event.target.closest('.sq-stores'))pauseUntil=performance.now()+4000;
+ },{passive:true});
+ function advance(now) {
+  const row=view.querySelector('.azure-home .sq-stores');
+  if(row&&!reduce.matches&&!document.hidden&&now>pauseUntil&&!row.matches(':hover,:focus-within')&&row.scrollWidth>row.clientWidth+2) {
+   const first=row.firstElementChild, step=first?.getBoundingClientRect().width+(parseFloat(getComputedStyle(row).columnGap)||0);
+   if(last&&now-last<100&&step) {
+    row._azureOffset=(row._azureOffset??Math.abs(row.scrollLeft))+(now-last)*.024;
+    if(row._azureOffset>=step) { row.append(first);row._azureOffset-=step; }
+    row.scrollLeft=-row._azureOffset;
+   }
+  }else if(row)row._azureOffset=null;
+  last=now;
+  requestAnimationFrame(advance);
+ }
+ requestAnimationFrame(advance);
+}
+
+
+const favoritesHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.5-8.8 9.9-8.8 9.9S3.2 13.1 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg>';
+
+export function openAzureFavorites({sheet, activity, products, explore, cardOptions}) {
+ const root=()=>document.querySelector('#sheet .azure-favorites-page');
+ const header='<header class="azure-favorites-heading"><button type="button" data-a="back" aria-label="الرجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><h2>المفضلة '+favoritesHeart+'</h2></header>';
+ const empty='<div class="azure-favorites-empty"><div class="azure-favorites-art">'+favoritesHeart+'</div><h3>مفضلتك بانتظار اختياراتك</h3><p>احفظ المنتجات التي تعجبك لتعود إليها بسهولة في أي وقت.</p><button type="button" class="azure-favorites-explore" data-favorites-explore>استكشف المنتجات</button></div>';
+ sheet('<section class="azure-favorites-page">'+header+'<div class="azure-favorites-content" role="status"></div></section>');
+ const page=root(), content=page.querySelector('.azure-favorites-content');
+ const paint=()=>{
+  const favorites=activity.favorites(), list=products().filter(p=>p.active&&!p.blocked&&favorites.includes(p.id));
+  if(!list.length){content.innerHTML=empty;return;}
+  const count=list.length, label=count===1?'منتج واحد':count===2?'منتجان':count>=3&&count<=10?count+' منتجات':count+' منتجًا';
+  content.innerHTML='<div class="azure-favorites-info"><strong>المنتجات المحفوظة</strong><span>'+label+'</span></div>'+window.SouqMarketplace.productCards(list,{...cardOptions,favorites});
+  content.querySelectorAll('.mp-product').forEach((card,i)=>card.style.setProperty('--favorite-delay',Math.min(i,7)*40+'ms'));
+ };
+ async function load(){
+  content.innerHTML='<p class="azure-favorites-status">جارٍ تحميل المفضلة…</p>';
+  try{await activity.poll();if(page.isConnected)paint();}
+  catch{if(page.isConnected)content.innerHTML='<div class="azure-favorites-status"><p>تعذّر تحميل المفضلة.</p><button type="button" class="azure-favorites-explore" data-favorites-retry>إعادة المحاولة</button></div>';}
+ }
+ page.addEventListener('click',event=>{if(event.target.closest('[data-favorites-retry]'))load();
+  if(event.target.closest('[data-favorites-explore]'))explore();});
+ page.addEventListener('souq-favorite-removed',event=>{
+  const button=event.detail;
+  const animation=matchMedia('(prefers-reduced-motion: reduce)').matches?null:button.animate([{transform:'scale(1)'},{transform:'scale(.72)'}],{duration:120,easing:'ease-out'});
+  if(animation)animation.finished.then(paint,paint);else paint();
+ });
+ load();
+}
