@@ -79,7 +79,7 @@ export function previewPromotionMarkup(){return '<section class="preview-promoti
 
 export function mountPreviewPromotion({products,format,openProduct,preview=true,published,editor}) {
  let slides=preview||editor?read():defaults(),active=0,editorSlide=0,pickedSlot=-1,host,elapsed=0,last=0,timer=0,hover=false,pointer=null,suppressUntil=0;
- let loading=false,failed=false;
+ let loading=false,failed=false,dialog=null;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const catalog=()=>[...new Map([...products(),...(publicProducts||[])].map(p=>[p.id,p])).values()];
  const available=()=>slides.flatMap((s,i)=>s.enabled?[i]:[]);
@@ -115,7 +115,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
  function tick(time) {
   timer=0;
   if(!host?.isConnected||available().length<2)return;
-  if(last&&!document.hidden&&!hover&&!pointer&&!host.contains(document.activeElement)&&!dialog.open&&!reduced.matches){
+  if(last&&!document.hidden&&!hover&&!pointer&&!host.contains(document.activeElement)&&!dialog?.open&&!reduced.matches){
    elapsed+=time-last;
    if(elapsed>=DURATION){step(1);return}
   }
@@ -193,7 +193,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
   return;
  }
  const inlineEditor=preview&&new URLSearchParams(location.search).get('bannerEditor')==='embedded';
- const dialog=document.createElement('dialog');
+ dialog=document.createElement('dialog');
  dialog.className='promo-editor';
  dialog.setAttribute('aria-labelledby','promo-editor-label');
  dialog.innerHTML=`<header><div><h1 id="promo-editor-label">إدارة البنر الترويجي</h1><p>تُحفظ التعديلات محليًا في هذا المتصفح للمعاينة فقط.</p></div><button type="button" data-editor="close" aria-label="إغلاق المحرر">×</button></header>
