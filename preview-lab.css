@@ -240,7 +240,14 @@ html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has
  padding:0!important;border:0!important;border-radius:50%!important;
  background:var(--ta-ice)!important;color:var(--ta-primary)!important;box-shadow:none!important;
 }
-body:is(.preview-lab,.azure-live) .azure-favorites svg {width:22px;height:22px}
+html[data-tech-azure][data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites) {
+ position:relative!important;inset:auto!important;transform:none!important;
+ background:var(--az-tint,#EAF5FF)!important;color:var(--ta-primary,#0878E8)!important;
+}
+html[data-tech-azure][data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .top .figma-header-actions :is(.header-cart,.azure-favorites) > svg {
+ display:block!important;width:22px;height:22px;opacity:1;visibility:visible;
+ fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
 html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden])) #buyerSearch {
  direction:rtl;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;
  align-items:center;gap:4px!important;min-height:48px;padding:0 4px!important;
