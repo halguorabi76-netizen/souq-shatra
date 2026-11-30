@@ -689,7 +689,7 @@ body.starting{overflow:hidden}
 
 <script type="module">
 import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=1";
-import {mountPreviewPromotion,previewPromotionMarkup,loadPublishedPromotion} from "./preview-promotion.js?v=8";
+import {mountPreviewPromotion,previewPromotionMarkup,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 import {createPreviewClient} from "./preview-lab.js?v=20261222";
 
 import {signInProfessional,signInWithPhone} from "./professional-login.js?v=140";
@@ -1036,7 +1036,7 @@ function saveRoute(){if(!dataReady||!routeRestored)return;try{sessionStorage.set
 function restoreRoute(){
  if(routeRestored)return;routeRestored=true;
  try{const r=JSON.parse(sessionStorage.getItem('souq-route')||'null'),params=new URLSearchParams(location.search);
-  if(!r||Date.now()-r.at>6*3600e3||publicStoreId||params.has('view')||params.has('store')||params.has('wa'))return;
+  if(!r||Date.now()-r.at>6*3600e3||publicStoreId||catalogEntry||params.has('view')||params.has('store')||params.has('wa'))return;
   if(r.who!==(user?.id||'guest')+':'+viewMode||!ROUTE_TABS.includes(r.tab))return;
   tab=r.tab;if(r.dt)dt=r.dt;if(r.cat)cat=r.cat;render();setTimeout(()=>scrollTo(0,r.scroll||0),60);
  }catch{}
