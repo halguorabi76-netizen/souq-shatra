@@ -628,7 +628,7 @@ body.starting{overflow:hidden}
 <link rel="stylesheet" href="ui-polish.css?v=3">
 <link rel="stylesheet" href="laser-theme.css?v=2">
 <link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=7">
-<link rel="stylesheet" href="preview-lab.css?v=20261224"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
+<link rel="stylesheet" href="preview-lab.css?v=20261225"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
 <body>
 <div id="startupSplash" class="startup-splash" hidden role="status" aria-label="جارٍ فتح سوق الشطرة"><svg class="ss-logo" viewBox="0 0 573 779" xmlns="http://www.w3.org/2000/svg" aria-label="الشطرة"> <defs> <mask id="ssCut"> <path d="M200 0 L191 3 L186 9 L181 27 L181 41 L177 50 L153 72 L152 83 L161 102 L161 110 L158 117 L151 124 L135 129 L127 137 L124 145 L122 171 L131 187 L130 203 L133 210 L133 226 L142 244 L135 288 L125 301 L112 305 L69 306 L54 295 L45 292 L36 295 L32 299 L30 304 L32 328 L29 335 L21 343 L4 350 L0 355 L0 484 L4 489 L10 491 L22 488 L33 491 L42 502 L43 517 L47 526 L47 534 L44 541 L37 548 L22 553 L7 569 L5 574 L7 585 L12 590 L35 602 L42 609 L48 628 L66 649 L86 654 L104 668 L109 669 L122 666 L133 669 L141 677 L144 685 L158 698 L174 729 L179 734 L191 739 L199 747 L209 771 L213 775 L222 778 L231 775 L245 763 L276 756 L281 750 L285 732 L298 719 L300 714 L300 693 L302 689 L300 677 L296 673 L248 651 L241 644 L238 637 L238 629 L241 622 L248 615 L259 612 L314 623 L376 639 L402 648 L425 660 L437 661 L446 655 L451 642 L460 633 L462 628 L461 619 L452 609 L449 602 L450 591 L459 580 L470 577 L477 579 L484 577 L502 561 L513 558 L523 560 L542 571 L553 570 L560 564 L571 544 L572 529 L570 524 L551 505 L548 498 L549 484 L560 454 L559 444 L550 434 L546 424 L546 412 L550 402 L549 393 L544 387 L535 384 L520 388 L508 386 L489 370 L486 363 L486 354 L497 338 L498 329 L496 324 L475 306 L471 295 L464 288 L461 281 L461 272 L465 261 L474 252 L494 246 L501 240 L506 228 L514 219 L515 210 L513 205 L494 191 L487 190 L475 193 L466 191 L450 174 L441 171 L431 174 L415 190 L405 194 L393 194 L381 185 L373 166 L369 162 L360 159 L351 162 L337 179 L308 192 L291 209 L280 212 L269 209 L262 202 L259 195 L259 168 L251 151 L251 143 L254 136 L269 123 L271 112 L265 103 L256 99 L249 92 L243 82 L242 64 L229 46 L223 15 L209 3Z" fill="#fff"/> <path class="ss-river" d="M-75 188 C-48 223 -17 260 5 293 C27 326 40 358 55 383 C70 408 65 428 95 441 C125 454 188 456 235 464 C282 472 337 479 375 488 C413 497 442 508 465 518 C488 528 488 532 515 548 C542 564 588 591 625 613"/> </mask> </defs> <rect class="ss-city" width="573" height="779" mask="url(#ssCut)"/> <ellipse class="ss-shadow" cx="290" cy="430" rx="34" ry="10" fill="#101f48"/> <g transform="translate(290 432) scale(1.4)"> <g class="ss-pin"> <path d="M0 0 C-12 -28 -46 -52 -46 -92 A46 46 0 1 1 46 -92 C46 -52 12 -28 0 0Z" fill="#101f48"/> <circle cx="0" cy="-92" r="17" fill="#fdfbfc"/> </g> </g> </svg><div class="ss-name">الشطرة</div></div>
 <script>
@@ -1579,7 +1579,7 @@ function syncMarketSearch(){
  if(!panel)return;const {stores,products}=publicMarketplace(),items=window.SouqMarketplace.suggestions(products,stores,q,tab);
  panel.innerHTML=items.map(x=>'<button type="button" data-a="searchSuggestion" data-v="'+esc(x.label)+'">'+window.SouqMarketplace.icon(x.kind==='store'?'stores':'materials')+'<span><b>'+esc(x.label)+'</b><small>'+esc(x.kind==='store'?'متجر':x.seller)+'</small></span></button>').join('');panel.hidden=!items.length||document.activeElement!==input;
 }
-var profileEditing=false,homeUsedKind='all',matTab='new',storeSub='all',storeIdx=0,storeGroup='all';
+var profileEditing=false,homeUsedKind='all',matTab='used',storeSub='all',storeIdx=0,storeGroup='all';
 function bargainTile(){const n=(D.used||[]).filter(l=>usedLive(l)&&l.details?.bargain).length;return `<button type="button" class="sq-bargain" data-a="usedBargain"><span class="sq-bargain-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="sq-bargain-text"><b>لگطة</b><small>${n?n+' غرض بسعر لگطة':'أغراض مستعملة بسعر لگطة'}</small></span><span class="sq-bargain-go" aria-hidden="true">‹</span></button>`}
 function homeUsedBlock(){
  const live=(D.used||[]).filter(usedLive),list=live.slice(0,12);
@@ -1591,12 +1591,12 @@ function storePreviewSheet(){const m=D.m.find(x=>x.id===storePreviewId);if(!m)re
 globalThis.SouqStorePreview=id=>{storePreviewId=id;storeGroup='all';storePreviewSheet()};
 function storeCircles(stores){return `<div class="sq-stores">${stores.map(m=>`<button type="button" class="sq-store" data-a="storeFrom" data-v="${esc(m.id)}"><span class="sq-logo">${m.image_url?`<img src="${esc(m.image_url)}" width="68" height="68" alt="" loading="lazy">`:esc((m.name||'').trim().slice(0,1))}</span><b>${esc(m.name)}</b></button>`).join('')}</div>`}
 function materialsHome(){
- const tabs=`<div class="sq-tabs directory-tabs" role="group" aria-label="حالة المنتج"><button type="button" data-a="matTab" data-v="new" aria-pressed="${matTab==='new'}">جديد</button><button type="button" data-a="matTab" data-v="used" aria-pressed="${matTab==='used'}">مستعمل</button></div>`;
+ const tabs=`<div class="sq-tabs directory-tabs" role="group" aria-label="حالة المنتج"><button type="button" data-a="matTab" data-v="used" aria-pressed="${matTab==='used'}">مستعمل</button><button type="button" data-a="matTab" data-v="new" aria-pressed="${matTab==='new'}">جديد</button></div>`;
  const entries=matTab==='used'
   ?USED_KINDS.slice(1).map(([id,name,path],i)=>({id,name,art:usedSvg(path,30),tone:[6,1,3][i]}))
   :PREVIEW_GROUPS.map(([name],i)=>({id:name,name,art:previewGroupArt(i),tone:i,count:CATS.filter(c=>previewGroupFor(c)===PREVIEW_GROUPS[i]).length}));
  const action=matTab==='used'?'usedCategory':'newCategory';
- const rows=entries.map(({id,name,art,tone,count})=>`<li><button type="button" class="directory-category" data-tone="${tone}" data-a="${action}" data-v="${esc(id)}"><span class="directory-art" aria-hidden="true">${art}</span><span class="directory-name"><strong>${esc(name)}</strong>${count>1?`<small>الفئات الفرعية: ${count}</small>`:''}</span><span class="directory-more">عرض الكل<span class="directory-arrow" aria-hidden="true">‹</span></span></button></li>`).join('');
+ const rows=entries.map(({id,name,art,tone,count},i)=>`<li style="--category-delay:${Math.min(i,8)*40}ms"><button type="button" class="directory-category" data-tone="${tone}" data-a="${action}" data-v="${esc(id)}"><span class="directory-art" aria-hidden="true">${art}</span><span class="directory-name"><strong>${esc(name)}</strong>${count>1?`<small>الفئات الفرعية: ${count}</small>`:''}</span><span class="directory-more">عرض الكل<span class="directory-arrow" aria-hidden="true">‹</span></span></button></li>`).join('');
  return `<section class="sq-materials directory-page" data-sq-swipe aria-labelledby="directoryCategories"><div class="section-title"><h1 id="directoryCategories">الفئات</h1></div>${tabs}<ul class="directory-list directory-categories">${rows}</ul></section>`;
 }
 function storeHours(m){const t=v=>{const [h,mi]=String(v||'').split(':').map(Number);return Number.isFinite(h)?h*60+(mi||0):null},o=t(m.open_time),c=t(m.close_time);if(o==null||c==null||o===c)return '';const d=new Date(),now=d.getHours()*60+d.getMinutes(),open=o<=c?now>=o&&now<c:now>=o||now<c,f=v=>{const h=Math.floor(v/60),mm=String(v%60).padStart(2,'0');return (h%12||12)+':'+mm+(h<12?' ص':' م')};return `<span class="${open?'sp-open':'sp-closed'}">${open?'مفتوح الآن':'مغلق الآن'} · ${f(o)}–${f(c)}</span>`}
@@ -1630,7 +1630,7 @@ function market(){
   const materialResults=(grouped.length?ui.storeMatches(grouped,{esc,fmt,thumb,mname}):'')+(other.length?cards(other):'');
   const title=q?'نتائج البحث عن «'+q+'»':cat!=='all'?cat:filt.condition==='new'?'المواد الجديدة':filt.condition==='used'?'المستعمل من المتاجر':'المواد';
   const storeResults=tab==='market'&&q?ui.searchStores(stores,filtered,q):[];
-  $('#view').innerHTML=materialCategories()+'<section class="market-materials"><div class="section-title"><h1>'+esc(title)+'</h1><span class="note" role="status">'+l.length+' مادة</span></div>'+subcategories+(materialResults||'<div class="empty">'+(!dataReady?'':'لا توجد مواد مطابقة متوفرة حاليًا.')+'</div>')+'</section>'+(storeResults.length?'<section class="market-stores"><div class="section-title"><h2>المتاجر المطابقة</h2></div>'+ui.storeMatches(storeResults,{esc,fmt,thumb,mname})+'</section>':'');
+  $('#view').innerHTML=materialCategories()+'<section class="market-materials"'+(!q&&cat!=='all'?' data-category-results':'')+'><div class="section-title"><h1>'+esc(title)+'</h1><span class="note" role="status">'+l.length+' مادة</span></div>'+subcategories+(materialResults||'<div class="empty">'+(!dataReady?'':'لا توجد مواد مطابقة متوفرة حاليًا.')+'</div>')+'</section>'+(storeResults.length?'<section class="market-stores"><div class="section-title"><h2>المتاجر المطابقة</h2></div>'+ui.storeMatches(storeResults,{esc,fmt,thumb,mname})+'</section>':'');
   return;
  }
  const offers=products.filter(p=>p.compare_at_price>p.price),pick=(offers.length?offers:l).slice(0,12);
@@ -2228,6 +2228,12 @@ async function waSubmitJoin(d){
  toast(role==='seller'?'تم فتح متجرك، ابدأ بإضافة منتجاتك':'تم تفعيل حسابك كسائق توصيل');
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&waRequest){clearTimeout(waTimer);waTick()}});
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return;
+ for(const animation of $('#view')?.getAnimations?.({subtree:true})||[]){
+  if(animation.animationName==='azure-enter'){animation.currentTime=0;animation.play()}
+ }
+});
 window.addEventListener('pageshow',()=>{if(waRequest){clearTimeout(waTimer);waTick()}});
 setTimeout(()=>{try{waResume()}catch(e){error(e)}},400);
 function recoverySheet(){
@@ -2758,7 +2764,7 @@ refresh().catch(e=>{
 });
 setInterval(()=>{if(!document.hidden&&user&&dataReady&&((viewMode==='driver'&&['chats','account'].includes(tab))||(profile?.role==='admin'&&ADMIN_PORTAL)||(ownStore&&!ownStore.ok&&!ownStore.removed)))refresh().catch(()=>{})},60000);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=179',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=180',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {}));
 }
 </script>
 
