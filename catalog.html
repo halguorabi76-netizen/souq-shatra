@@ -628,7 +628,7 @@ body.starting{overflow:hidden}
 <link rel="stylesheet" href="ui-polish.css?v=3">
 <link rel="stylesheet" href="laser-theme.css?v=2">
 <link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=7">
-<link rel="stylesheet" href="preview-lab.css?v=20261223"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
+<link rel="stylesheet" href="preview-lab.css?v=20261224"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
 <body>
 <div id="startupSplash" class="startup-splash" hidden role="status" aria-label="جارٍ فتح سوق الشطرة"><svg class="ss-logo" viewBox="0 0 573 779" xmlns="http://www.w3.org/2000/svg" aria-label="الشطرة"> <defs> <mask id="ssCut"> <path d="M200 0 L191 3 L186 9 L181 27 L181 41 L177 50 L153 72 L152 83 L161 102 L161 110 L158 117 L151 124 L135 129 L127 137 L124 145 L122 171 L131 187 L130 203 L133 210 L133 226 L142 244 L135 288 L125 301 L112 305 L69 306 L54 295 L45 292 L36 295 L32 299 L30 304 L32 328 L29 335 L21 343 L4 350 L0 355 L0 484 L4 489 L10 491 L22 488 L33 491 L42 502 L43 517 L47 526 L47 534 L44 541 L37 548 L22 553 L7 569 L5 574 L7 585 L12 590 L35 602 L42 609 L48 628 L66 649 L86 654 L104 668 L109 669 L122 666 L133 669 L141 677 L144 685 L158 698 L174 729 L179 734 L191 739 L199 747 L209 771 L213 775 L222 778 L231 775 L245 763 L276 756 L281 750 L285 732 L298 719 L300 714 L300 693 L302 689 L300 677 L296 673 L248 651 L241 644 L238 637 L238 629 L241 622 L248 615 L259 612 L314 623 L376 639 L402 648 L425 660 L437 661 L446 655 L451 642 L460 633 L462 628 L461 619 L452 609 L449 602 L450 591 L459 580 L470 577 L477 579 L484 577 L502 561 L513 558 L523 560 L542 571 L553 570 L560 564 L571 544 L572 529 L570 524 L551 505 L548 498 L549 484 L560 454 L559 444 L550 434 L546 424 L546 412 L550 402 L549 393 L544 387 L535 384 L520 388 L508 386 L489 370 L486 363 L486 354 L497 338 L498 329 L496 324 L475 306 L471 295 L464 288 L461 281 L461 272 L465 261 L474 252 L494 246 L501 240 L506 228 L514 219 L515 210 L513 205 L494 191 L487 190 L475 193 L466 191 L450 174 L441 171 L431 174 L415 190 L405 194 L393 194 L381 185 L373 166 L369 162 L360 159 L351 162 L337 179 L308 192 L291 209 L280 212 L269 209 L262 202 L259 195 L259 168 L251 151 L251 143 L254 136 L269 123 L271 112 L265 103 L256 99 L249 92 L243 82 L242 64 L229 46 L223 15 L209 3Z" fill="#fff"/> <path class="ss-river" d="M-75 188 C-48 223 -17 260 5 293 C27 326 40 358 55 383 C70 408 65 428 95 441 C125 454 188 456 235 464 C282 472 337 479 375 488 C413 497 442 508 465 518 C488 528 488 532 515 548 C542 564 588 591 625 613"/> </mask> </defs> <rect class="ss-city" width="573" height="779" mask="url(#ssCut)"/> <ellipse class="ss-shadow" cx="290" cy="430" rx="34" ry="10" fill="#101f48"/> <g transform="translate(290 432) scale(1.4)"> <g class="ss-pin"> <path d="M0 0 C-12 -28 -46 -52 -46 -92 A46 46 0 1 1 46 -92 C46 -52 12 -28 0 0Z" fill="#101f48"/> <circle cx="0" cy="-92" r="17" fill="#fdfbfc"/> </g> </g> </svg><div class="ss-name">الشطرة</div></div>
 <script>
@@ -962,7 +962,7 @@ const catalogEntry=location.pathname.endsWith('/catalog.html');
 let tab=publicStoreId?'market':catalogParams.get('view')==='stores'?'stores':catalogParams.get('view')==='materials'||catalogEntry?'catalog':'market',cat=catalogEntry?(catalogParams.get('category')||'all').slice(0,80):'all',q=catalogEntry?(catalogParams.get('q')||'').slice(0,200):'',dt='p',cur=null,infoRole='seller',adminTab='overview',bannerIndex=0;
 const BANNERS=[['icons/shatra-river.jpeg','اكتشفوا سحر الشطرة'],['icons/shatra-square.jpeg','اكتشفوا أسواق الشطرة'],['icons/shatra-bridge.jpeg','الشطرة تجمعنا']];
 const filt={min:'',max:'',sort:'newest',condition:'all',saleMode:'all',location:''};
-if(catalogEntry){for(const k of ['min','max']){const v=catalogParams.get(k);if(v!==null&&v!==''&&Number.isFinite(+v)&&+v>=0)filt[k]=v}if(['newest','oldest','cheap','expensive'].includes(catalogParams.get('sort')))filt.sort=catalogParams.get('sort')}
+if(catalogEntry){if(catalogParams.get('condition')==='new')filt.condition='new';for(const k of ['min','max']){const v=catalogParams.get(k);if(v!==null&&v!==''&&Number.isFinite(+v)&&+v>=0)filt[k]=v}if(['newest','oldest','cheap','expensive'].includes(catalogParams.get('sort')))filt.sort=catalogParams.get('sort')}
 const PURCHASE_RETURN_KEY=KEY+'-purchase-return';
 function validPurchaseReturn(value){
  if(!value||!(/^[0-9a-f-]{36}$/i.test(value.pid||'')))return null;
@@ -1002,7 +1002,7 @@ function resumePurchaseAfterLogin(){
  if(p.has_variants&&!p.variants?.some(v=>v.id===cur.vid&&!v.archived))cur.vid=null;
  clearPurchaseReturn();psheet();return true;
 }
-function openCatalog(){const url=new URL('catalog.html',location.href);if(cat!=='all')url.searchParams.set('category',cat);if(q)url.searchParams.set('q',q);for(const k of ['min','max'])if(filt[k]!=='')url.searchParams.set(k,filt[k]);url.searchParams.set('sort',filt.sort);location.assign(url.href)}
+function openCatalog(){const url=new URL('catalog.html',location.href);if(cat!=='all')url.searchParams.set('category',cat);if(q)url.searchParams.set('q',q);for(const k of ['min','max'])if(filt[k]!=='')url.searchParams.set(k,filt[k]);url.searchParams.set('sort',filt.sort);if(filt.condition==='new')url.searchParams.set('condition','new');location.assign(url.href)}
 
 function toast(t,o={}){const e=$('#toast');if(!e)return;e.textContent=t;e.dataset.kind=o.kind||(/تعذّر|تعذر|فشل|خطأ|اكتب|اختر|يجب|أولاً|غير صالح|لا يمكن/.test(String(t))?'error':'ok');e.onclick=o.tap||null;e.classList.toggle('is-tap',!!o.tap);e.classList.remove('is-leaving');e.hidden=true;void e.offsetWidth;e.hidden=false;clearTimeout(toast.t);clearTimeout(toast.h);toast.t=setTimeout(()=>{e.classList.add('is-leaving');toast.h=setTimeout(()=>{e.hidden=true;e.classList.remove('is-leaving')},260)},o.ms||3000)}
 globalThis.SouqToast=toast;
@@ -1226,7 +1226,6 @@ function render(){
    $('.tabs').hidden=true;$('#view').innerHTML='<div class="empty" role="status">جارٍ فتح حسابك…</div>';return;
   }
   delete document.documentElement.dataset.accountBoot;
-  globalThis.document?.documentElement?.classList?.remove('sp-locked');globalThis.document?.getElementById?.('spFull')?.remove();
   trackPage();
   syncMarketSearch();
   if(document.documentElement){delete document.documentElement.dataset.sellerResume;delete document.documentElement.dataset.accountResume;}
@@ -1498,9 +1497,9 @@ const PREVIEW_GROUPS=[
  const previewGroupFor=name=>PREVIEW_GROUPS.find(([,members])=>members.includes(name))||PREVIEW_GROUPS.at(-1);
  const previewGroupArt=i=>'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
  const previewGroupCards=()=>PREVIEW_GROUPS.map(([name],i)=>'<button type="button" class="category-card" data-a="pickcat" data-v="'+esc(name)+'">'+previewGroupArt(i)+esc(name)+'</button>').join('');
- function categories(){
-  $('#view').innerHTML='<div class="section-title"><h2>الأقسام</h2></div><div class="category-cards sx-sections azure-general-categories">'+previewGroupCards()+'</div>';
- }
+function categories(){
+ $('#view').innerHTML=materialsHome();
+}
 function myMarket(){
   if(canSell()&&viewMode==='seller'){listings();return}
   $('#view').innerHTML='<div class="section-title"><h2>سوقي</h2></div><div class="market-section"><h2>تسوّقك</h2><button data-a="cart">'+flowIcon('cart')+' السلة · '+D.cart.reduce((s,c)=>s+c.q,0)+' منتج</button></div>';
@@ -1580,11 +1579,7 @@ function syncMarketSearch(){
  if(!panel)return;const {stores,products}=publicMarketplace(),items=window.SouqMarketplace.suggestions(products,stores,q,tab);
  panel.innerHTML=items.map(x=>'<button type="button" data-a="searchSuggestion" data-v="'+esc(x.label)+'">'+window.SouqMarketplace.icon(x.kind==='store'?'stores':'materials')+'<span><b>'+esc(x.label)+'</b><small>'+esc(x.kind==='store'?'متجر':x.seller)+'</small></span></button>').join('');panel.hidden=!items.length||document.activeElement!==input;
 }
-// «سوق الشطرة» layout (owner-approved design): the used market first on the home page, the
-// materials page as stacked rows under «مستعمل» / «جديد», and the stores page as one framed store
-// at a time with its neighbours peeking at the screen edges. Same data, nothing new in the database.
-var profileEditing=false,homeUsedKind='all',matTab='used',storeSub='all',storeIdx=0,storeView='sections',storeGroup='all';
-function sqSection(title,icon,items,more){return `<section class="sq-section"><div class="sq-sec-head"><h2><span class="sq-sec-icon" aria-hidden="true">${icon}</span>${esc(title)}</h2>${more?`<button type="button" class="sq-more" ${more}>الكل ‹</button>`:''}</div><div class="sq-line" aria-hidden="true"></div><div class="sq-row">${items}</div></section>`}
+var profileEditing=false,homeUsedKind='all',matTab='new',storeSub='all',storeIdx=0,storeGroup='all';
 function bargainTile(){const n=(D.used||[]).filter(l=>usedLive(l)&&l.details?.bargain).length;return `<button type="button" class="sq-bargain" data-a="usedBargain"><span class="sq-bargain-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="sq-bargain-text"><b>لگطة</b><small>${n?n+' غرض بسعر لگطة':'أغراض مستعملة بسعر لگطة'}</small></span><span class="sq-bargain-go" aria-hidden="true">‹</span></button>`}
 function homeUsedBlock(){
  const live=(D.used||[]).filter(usedLive),list=live.slice(0,12);
@@ -1595,12 +1590,14 @@ let storePreviewId=null;
 function storePreviewSheet(){const m=D.m.find(x=>x.id===storePreviewId);if(!m)return;const products=D.p.filter(p=>p.mid===m.id&&window.SouqMarketplace.forSale(p)),keep=storeIdx;storeIdx=0;const html=storePager([m],products);storeIdx=keep;sheet(head('هكذا يرى الزبائن متجرك')+'<div class="sp-preview">'+html+'</div>')}
 globalThis.SouqStorePreview=id=>{storePreviewId=id;storeGroup='all';storePreviewSheet()};
 function storeCircles(stores){return `<div class="sq-stores">${stores.map(m=>`<button type="button" class="sq-store" data-a="storeFrom" data-v="${esc(m.id)}"><span class="sq-logo">${m.image_url?`<img src="${esc(m.image_url)}" width="68" height="68" alt="" loading="lazy">`:esc((m.name||'').trim().slice(0,1))}</span><b>${esc(m.name)}</b></button>`).join('')}</div>`}
-function materialsHome(stores,products,cards){
- const tabs=`<div class="sq-tabs" role="tablist" aria-label="نوع المواد"><button type="button" role="tab" data-a="matTab" data-v="used" aria-selected="${matTab==='used'}">مستعمل</button><button type="button" role="tab" data-a="matTab" data-v="new" aria-selected="${matTab==='new'}">جديد</button></div><p class="sq-tab-hint">${matTab==='used'?'منتجات مستعملة من سكان الشطرة':'منتجات جديدة من متاجر الشطرة'}</p>`;
- let body='';
- if(matTab==='used'){const live=(D.used||[]).filter(usedLive);body=USED_KINDS.slice(1).map(([k,t,d])=>{const ads=live.filter(l=>usedKindOf(l)===k);return ads.length?sqSection(t,usedSvg(d,19),`<div class="used-v2 sq-cards">${ads.slice(0,16).map(usedCard).join('')}</div>`,'data-a="tab" data-v="usedPage"'):''}).join('')||`<p class="sq-empty">لا توجد إعلانات مستعملة بعد.</p>`;body+=`<div class="sq-sell"><span>عندك غرض ما تحتاجه؟ صوّره واكتب وصفه، ويظهر هنا لأهل الشطرة.</span><button type="button" class="buy" data-a="usedSell">بِع غرضك</button></div>`;}
- else body=CATS.map((c,i)=>{const ps=products.filter(p=>p.cat===c);return ps.length?sqSection(c,catIcon(i),cards(ps.slice(0,16)),`data-a="pickcat" data-v="${esc(c)}"`):''}).join('')||`<p class="sq-empty">${!dataReady?'':'تظهر هنا منتجات المحلات المعتمدة.'}</p>`;
- return `<div class="sq-materials" data-sq-swipe>${tabs}${body}</div>`;
+function materialsHome(){
+ const tabs=`<div class="sq-tabs directory-tabs" role="group" aria-label="حالة المنتج"><button type="button" data-a="matTab" data-v="new" aria-pressed="${matTab==='new'}">جديد</button><button type="button" data-a="matTab" data-v="used" aria-pressed="${matTab==='used'}">مستعمل</button></div>`;
+ const entries=matTab==='used'
+  ?USED_KINDS.slice(1).map(([id,name,path],i)=>({id,name,art:usedSvg(path,30),tone:[6,1,3][i]}))
+  :PREVIEW_GROUPS.map(([name],i)=>({id:name,name,art:previewGroupArt(i),tone:i,count:CATS.filter(c=>previewGroupFor(c)===PREVIEW_GROUPS[i]).length}));
+ const action=matTab==='used'?'usedCategory':'newCategory';
+ const rows=entries.map(({id,name,art,tone,count})=>`<li><button type="button" class="directory-category" data-tone="${tone}" data-a="${action}" data-v="${esc(id)}"><span class="directory-art" aria-hidden="true">${art}</span><span class="directory-name"><strong>${esc(name)}</strong>${count>1?`<small>الفئات الفرعية: ${count}</small>`:''}</span><span class="directory-more">عرض الكل<span class="directory-arrow" aria-hidden="true">‹</span></span></button></li>`).join('');
+ return `<section class="sq-materials directory-page" data-sq-swipe aria-labelledby="directoryCategories"><div class="section-title"><h1 id="directoryCategories">الفئات</h1></div>${tabs}<ul class="directory-list directory-categories">${rows}</ul></section>`;
 }
 function storeHours(m){const t=v=>{const [h,mi]=String(v||'').split(':').map(Number);return Number.isFinite(h)?h*60+(mi||0):null},o=t(m.open_time),c=t(m.close_time);if(o==null||c==null||o===c)return '';const d=new Date(),now=d.getHours()*60+d.getMinutes(),open=o<=c?now>=o&&now<c:now>=o||now<c,f=v=>{const h=Math.floor(v/60),mm=String(v%60).padStart(2,'0');return (h%12||12)+':'+mm+(h<12?' ص':' م')};return `<span class="${open?'sp-open':'sp-closed'}">${open?'مفتوح الآن':'مغلق الآن'} · ${f(o)}–${f(c)}</span>`}
 function storePager(list,products){
@@ -1627,7 +1624,7 @@ function market(){
  const subcategories=!q&&children.length?'<div class="azure-category-children" aria-label="الفئات الفرعية">'+[{id:'',name:'الكل'},...children].map(c=>'<button type="button" data-a="previewCategoryLeaf" data-v="'+esc(c.id)+'" aria-pressed="'+(c.id===(leaf?.id||''))+'">'+esc(c.name)+'</button>').join('')+'</div>':'';
  const l=ui.searchProducts(categoryProducts,stores,q),cards=items=>ui.productCards(items,{esc,fmt,thumb,mname,favorites:typeof activity==='undefined'?[]:activity.favorites()});
  const results=tab==='catalog'||cat!=='all'||!!q;
- if(tab==='catalog'&&cat==='all'&&!q){$('#view').innerHTML=materialsHome(stores,products,cards);return}
+ if(tab==='catalog'&&cat==='all'&&!q){$('#view').innerHTML=materialsHome();return}
  if(results){
   const matchedStores=q?stores.filter(m=>Number.isFinite(ui.searchRank(m.name,q))):[],grouped=matchedStores.map(store=>({store,products:l.filter(p=>p.mid===store.id)})).filter(x=>x.products.length),groupIds=new Set(grouped.map(x=>x.store.id)),other=l.filter(p=>!groupIds.has(p.mid));
   const materialResults=(grouped.length?ui.storeMatches(grouped,{esc,fmt,thumb,mname}):'')+(other.length?cards(other):'');
@@ -1645,19 +1642,19 @@ function market(){
  '<p class="sq-join">للانضمام كبائع أو سائق توصيل <button type="button" class="link" data-a="support">راسل الدعم</button></p>';
 }
 function storesPage(){
- const ui=window.SouqFigmaUI||window.SouqMarketplace,{stores:approved,products:published}=publicMarketplace(),categories=CATS.filter(c=>c!=='تمور'&&published.some(p=>p.cat===c)),products=window.SouqCatalog.select(published,{category:cat,...filt,saleMode:filt.condition==='new'?filt.saleMode:'all'}),eligible=approved.filter(m=>cat==='all'&&filt.condition==='all'&&filt.min===''&&filt.max===''||products.some(p=>p.mid===m.id)),rows=ui.searchStores(eligible,products,q);
- if(q){$('#view').innerHTML='<section class="market-stores"><div class="section-title"><h1>المتاجر</h1><span class="note" role="status">'+rows.length+' متجر</span></div>'+(rows.length?ui.storeMatches(rows,{esc,fmt,thumb,mname}):'<div class="empty">لا توجد متاجر مطابقة لهذا البحث.</div>')+'</section>';return}
- const secs=CATS.filter(c=>approved.some(m=>published.some(p=>p.mid===m.id&&p.cat===c))),parent=(D.catalog||[]).find(c=>!c.parent_id&&c.name===cat),subs=parent?(D.catalog||[]).filter(c=>c.active&&c.parent_id===parent.id):[];
- if(storeView!=='list'&&cat==='all'){$('#view').innerHTML='<section class="sp-page"><div class="section-title"><h1>أقسام المتاجر</h1><span class="note" role="status">'+approved.length+' متجر</span></div><div class="sp-sections">'+secs.map(c=>{const n=approved.filter(m=>published.some(p=>p.mid===m.id&&p.cat===c)).length;return '<button type="button" class="sp-section" data-a="storeSec" data-v="'+esc(c)+'"><span aria-hidden="true">'+catIcon(Math.max(0,CATS.indexOf(c)))+'</span><b>'+esc(c)+'</b><small>'+n+' متجر</small></button>'}).join('')+'</div>'+(dataReady&&!approved.length?'<div class="empty">تظهر هنا أقسام المتاجر المعتمدة.</div>':'')+'</section>';return}
- const list=rows.map(x=>x.store);
- globalThis.document?.documentElement?.classList?.add('sp-locked');
- const full='<section class="sp-page sp-full" role="dialog" aria-label="'+(cat==='all'?'كل المتاجر':esc(cat))+'"><div class="sp-top"><button type="button" class="sp-back" data-a="storeSections" aria-label="الرجوع إلى أقسام المتاجر">'+backIcon+'</button><h1>'+(cat==='all'?'كل المتاجر':esc(cat))+'</h1><span class="note">'+list.length+' متجر</span></div>'+(subs.length?'<div class="sq-chips sq-subs" role="group" aria-label="فئات القسم"><button type="button" data-a="storeSub" data-v="all" aria-pressed="'+(storeSub==='all')+'">الكل</button>'+subs.map(c=>'<button type="button" data-a="storeSub" data-v="'+esc(c.name)+'" aria-pressed="'+(storeSub===c.name)+'">'+esc(c.name)+'</button>').join('')+'</div>':'')+(list.length?storePager(list,published):'<div class="empty">'+(!dataReady?'':'لا توجد متاجر في هذا القسم بعد.')+'</div>')+'</section>';
- // Outside #view, so «fixed» covers the whole screen whatever the page containers do.
- const host=globalThis.document?.body?(document.getElementById('spFull')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'spFull'}))):null;
- if(host){host.innerHTML=full;$('#view').innerHTML='';}else $('#view').innerHTML=full;
+ const ui=window.SouqFigmaUI||window.SouqMarketplace,{stores,products:published}=publicMarketplace();
+ const products=window.SouqCatalog.select(published,{category:cat,...filt,saleMode:filt.condition==='new'?filt.saleMode:'all'});
+ const unfiltered=cat==='all'&&(filt.condition||'all')==='all'&&!filt.min&&!filt.max;
+ const eligible=unfiltered?stores:stores.filter(m=>products.some(p=>p.mid===m.id));
+ const rows=ui.searchStores(eligible,products,q).map(({store,products:matches})=>{
+  const detail=[store.address,q?matches[0]?.name:null].filter(Boolean).join(' · ');
+  const logo=store.image_url?`<img src="${esc(store.image_url)}" alt="" width="60" height="60" loading="lazy">`:esc((store.name||'').trim().slice(0,1));
+  return `<li><a class="directory-store" href="./?store=${encodeURIComponent(store.id)}" data-a="visitStore" data-v="${esc(store.id)}"><span class="directory-art" aria-hidden="true">${logo}</span><span class="directory-name"><strong>${esc(store.name)}</strong>${detail?`<small>${esc(detail)}</small>`:''}</span><span class="directory-arrow" aria-hidden="true">‹</span></a></li>`;
+ });
+ $('#view').innerHTML=`<section class="directory-page" aria-labelledby="directoryStores"><div class="section-title"><h1 id="directoryStores">المتاجر</h1></div>${rows.length?`<ul class="directory-list directory-stores">${rows.join('')}</ul>`:''}${q&&!rows.length&&dataReady?'<p class="empty">لا توجد متاجر مطابقة لهذا البحث.</p>':''}</section>`;
 }
 function marketSection(section){
- publicStoreId=null;cat='all';q='';filt.min='';filt.max='';filt.sort='newest';filt.condition='all';filt.saleMode='all';storeView='sections';tab=section==='stores'?'stores':section==='materials'?'catalog':'market';
+ publicStoreId=null;cat='all';q='';filt.min='';filt.max='';filt.sort='newest';filt.condition='all';filt.saleMode='all';tab=section==='stores'?'stores':section==='materials'?'catalog':'market';
  const url=new URL('./',location.href);if(tab==='stores')url.searchParams.set('view','stores');if(tab==='catalog')url.searchParams.set('view','materials');history.replaceState(history.state,'',url);render();scrollTo(0,0);
 }
 function chats(){
@@ -2259,11 +2256,10 @@ const A={
   profileSave:()=>act(async()=>{if(!user)return;const name=val('pfname'),phone=val('pfphone').replace(/\D/g,'');if(name.length<2||phone.length<10){toast('اكتب الاسم ورقم هاتف صحيح');return}check(await db.from('profiles').update({full_name:name,phone}).eq('id',user.id));profileEditing=false;await refresh();render();toast('تم حفظ بياناتك')}),
   homeUsedKind:v=>{homeUsedKind=v||'all';const box=$('#view .sq-used');if(box)box.outerHTML=homeUsedBlock();else render()},
   matTab:v=>{matTab=v==='new'?'new':'used';render();scrollTo(0,0)},
-  storeSec:v=>{cat=v||'all';storeSub='all';storeIdx=0;storeGroup='all';storeView='list';render();scrollTo(0,0)},
-  storeSections:()=>{cat='all';storeView='sections';storeSub='all';storeIdx=0;render();scrollTo(0,0)},
+  newCategory:v=>{cat=v;q='';filt.min='';filt.max='';filt.sort='newest';filt.condition='new';filt.saleMode='all';openCatalog()},
+  usedCategory:v=>{usedKind=v;usedQ='';usedZoneF='';q='';tab='usedPage';render();scrollTo(0,0)},
   storeGroup:v=>{storeGroup=v||'all';if($('#sheet .sp-preview')){storePreviewSheet();return}render()},
-  storeFrom:id=>{const {stores,products}=publicMarketplace(),sec=CATS.find(c=>products.some(p=>p.mid===id&&p.cat===c))||'all';cat=sec;q='';storeSub='all';storeGroup='all';storeView='list';tab='stores';const list=stores.filter(m=>sec==='all'||products.some(p=>p.mid===m.id&&p.cat===sec));storeIdx=Math.max(0,list.findIndex(m=>m.id===id));render();scrollTo(0,0)},
-  storeSub:v=>{storeSub=v||'all';storeIdx=0;render()},
+  storeFrom:id=>A.visitStore(id),
   storeGo:v=>{storeIdx=Math.max(0,Number(v)||0);storeGroup='all';render()},
   visitStore:id=>{if(!/^[0-9a-f-]{36}$/i.test(id||''))return;closeAccountMenu();A.close();publicStoreId=id;tab='market';const url=new URL(db.preview?'preview.html':'./',location.href);url.searchParams.set('store',id);history.replaceState(history.state,'',url);render();scrollTo(0,0)},
   chooseSellerLocation,
@@ -2761,7 +2757,7 @@ refresh().catch(e=>{
 });
 setInterval(()=>{if(!document.hidden&&user&&dataReady&&((viewMode==='driver'&&['chats','account'].includes(tab))||(profile?.role==='admin'&&ADMIN_PORTAL)||(ownStore&&!ownStore.ok&&!ownStore.removed)))refresh().catch(()=>{})},60000);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=178',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=179',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {}));
 }
 </script>
 
