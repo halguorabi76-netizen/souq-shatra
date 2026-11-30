@@ -12,10 +12,10 @@ const defaults=()=>DEFAULTS.map(([title,description],i)=>({
  slots:Array.from({length:4},()=>({id:'',visible:true}))
 }));
 const bounded=(v,f,min,max)=>Number.isFinite(v)?Math.max(min,Math.min(max,v)):f;
-function read() {
+function normalizeSlides(saved) {
  const slides=defaults();
  try {
-  const saved=JSON.parse(localStorage.getItem(KEY));
+
   return slides.map((base,i)=>{
    const s=saved?.[i];
    if(!s)return base;
@@ -25,6 +25,15 @@ function read() {
     slots:base.slots.map((slot,j)=>({id:String(s.slots?.[j]?.id||''),visible:s.slots?.[j]?.visible!==false}))};
   });
  }catch{return slides}
+}
+
+function read() {
+ try{return normalizeSlides(JSON.parse(localStorage.getItem(KEY)))}catch{return defaults()}
+}
+export async function loadPublishedPromotion(db) {
+ const {data,error}=await db.from('azure_promotion_config').select('slides').eq('id',1).maybeSingle();
+ if(error)throw error;
+ return data?.slides||null;
 }
 
 let publicProducts;
@@ -68,8 +77,8 @@ function stage(slide,products,editing=false) {
 
 export function previewPromotionMarkup(){return '<section class="preview-promotion" data-no-swipe aria-label="عروض سوق الشطرة"></section>'}
 
-export function mountPreviewPromotion({products,format,openProduct}) {
- let slides=read(),active=0,editorSlide=0,pickedSlot=-1,host,elapsed=0,last=0,timer=0,hover=false,pointer=null,suppressUntil=0;
+export function mountPreviewPromotion({products,format,openProduct,preview=true,published,editor}) {
+ let slides=preview||editor?read():defaults(),active=0,editorSlide=0,pickedSlot=-1,host,elapsed=0,last=0,timer=0,hover=false,pointer=null,suppressUntil=0;
  let loading=false,failed=false;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const catalog=()=>[...new Map([...products(),...(publicProducts||[])].map(p=>[p.id,p])).values()];
@@ -125,7 +134,7 @@ export function mountPreviewPromotion({products,format,openProduct}) {
   const next=document.querySelector('.preview-promotion');
   if(!next||next===host)return;
   host=next;hover=false;pointer=null;bannerOffset=0;draw();centerBanner();
-  if(slides.some(s=>s.slots.some(slot=>slot.id)))void loadCatalog();
+  if((preview||editor)&&slides.some(s=>s.slots.some(slot=>slot.id)))void loadCatalog();
   host.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
   host.addEventListener('pointerleave',()=>{hover=false});
   host.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)pointer={x:e.clientX,y:e.clientY,id:e.pointerId}});
@@ -177,7 +186,13 @@ export function mountPreviewPromotion({products,format,openProduct}) {
   bindHost();
  }).observe(view,{childList:true});
 
- const inlineEditor=new URLSearchParams(location.search).get('bannerEditor')==='embedded';
+ if(!preview&&!editor){
+  document.addEventListener('visibilitychange',()=>{last=0});
+  bindHost();
+  if(published)void published.then(value=>{if(value){slides=normalizeSlides(value);draw()}},()=>{});
+  return;
+ }
+ const inlineEditor=preview&&new URLSearchParams(location.search).get('bannerEditor')==='embedded';
  const dialog=document.createElement('dialog');
  dialog.className='promo-editor';
  dialog.setAttribute('aria-labelledby','promo-editor-label');
@@ -205,6 +220,7 @@ export function mountPreviewPromotion({products,format,openProduct}) {
   }).join('')}</div>`;
  }
  function persist() {
+  if(editor){draw();return;}
   try{localStorage.setItem(KEY,JSON.stringify(slides))}
   catch{dialog.querySelector('header p').textContent='تعذّر الحفظ في المتصفح. التعديلات متاحة في هذه الجلسة فقط.'}
   draw();
@@ -254,17 +270,37 @@ export function mountPreviewPromotion({products,format,openProduct}) {
   if(k==='enabled')dialog.querySelector('[data-editor-slide="'+editorSlide+'"]').textContent='الشريحة '+(editorSlide+1)+(el.checked?'':' · مخفية');
  });
  dialog.addEventListener('close',closePicker);
- function openEditor(){
+ async function openEditor(){
   if(dialog.open)return;
-  slides=read();drawEditor();if(inlineEditor)dialog.show();else dialog.showModal();void loadCatalog();
+  if(!editor)slides=read();
+  drawEditor();if(inlineEditor)dialog.show();else dialog.showModal();void loadCatalog();
+  if(editor){
+   const publish=dialog.querySelector('[data-editor="publish"]');
+   publish.disabled=true;
+   try{const saved=await editor.load();if(saved){slides=normalizeSlides(saved);drawEditor()}publish.disabled=false}
+   catch{dialog.querySelector('header p').textContent='تعذّر تحميل إعدادات النشر. تحقّق من تثبيت جدول البنر ثم أعد فتح المحرر.'}
+  }
+ }
+ if(editor){
+  const publish=document.createElement('button');
+  publish.type='button';publish.className='buy';publish.dataset.editor='publish';publish.textContent='نشر البنر في الموقع';
+  dialog.append(publish);
+  const status=dialog.querySelector('header p');
+  status.textContent='تظهر التعديلات للزوار بعد الضغط على نشر البنر.';
+  publish.addEventListener('click',async()=>{
+   publish.disabled=true;
+   try{await editor.save(slides);status.textContent='نُشر البنر في الموقع.'}
+   catch{status.textContent='تعذّر نشر البنر. راجع صلاحية الإدارة وتثبيت جدول البنر.'}
+   finally{publish.disabled=false}
+  });
  }
  document.addEventListener('souq:open-promotion-editor',openEditor);
  if(inlineEditor){document.documentElement.classList.add('promo-admin-embed');openEditor()}
  document.addEventListener('visibilitychange',()=>{last=0});
  window.addEventListener('storage',e=>{
-  if(e.key!==KEY)return;
+  if(editor||e.key!==KEY)return;
   slides=read();draw();if(dialog.open)drawEditor();
-  if(slides.some(s=>s.slots.some(slot=>slot.id)))void loadCatalog();
+  if((preview||editor)&&slides.some(s=>s.slots.some(slot=>slot.id)))void loadCatalog();
  });
  bindHost();
 }

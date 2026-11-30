@@ -100,26 +100,26 @@ html[data-tech-azure][data-theme=dark][lang][dir]:not(#_) {
   --az-picks: #542642;
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal) {
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal) {
   font-family: var(--az-font);
   font-size: var(--az-body-size);
   font-weight: var(--az-regular);
 }
 
 /* Older marketplace and admin styles assign fonts on individual elements. */
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(h1,h2,h3,h4,h5,h6,p,small,strong,b,span,a,button,label,input,select,textarea,summary,li,th,td,dt,dd):where(:not(.header-brand,.header-brand *,.admin-mark,.admin-mark *,.sw-brand,.sw-brand *,.sw-sitebrand,.sw-sitebrand *,.welcome-logo,.welcome-logo *,.header-brand-name,.gate-mark,.gate-mark *,.ss-name,.ss-name *)):not(#_):not(#_) {
   font-family: var(--az-font) !important;
 }
 
-html[data-tech-azure] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(h1,.flow-heading h2,.azure-favorites-heading h2,.admin-page-title h1):not(#_):not(#_) {
   font-size: var(--az-page-title) !important;
   font-weight: var(--az-bold) !important;
   color: var(--az-text) !important;
 }
 
-html[data-tech-azure] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(.section-title h2,.sq-title,.sq-head h2,.admin-panel h2,.sw-card h2,.dw-card h2):not(#_):not(#_) {
   font-size: var(--az-section-title) !important;
   font-weight: var(--az-bold) !important;
@@ -137,13 +137,13 @@ html[data-tech-azure] body :is(.mp-price strong,.used-price,.figma-price,.sm-pri
   font-weight: var(--az-bold) !important;
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(.flow-heading,.azure-favorites-heading,.mc-head,.buyer-cart-heading,.profile-heading,.sw-sitebar,.dw-header) {
   gap: var(--az-space-2);
   color: var(--az-text);
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(.mp-product,.figma-product-card,.used-card,.cart-line,.sw-ptile,.sw-product,.boutique-store-product,.sm-card,.sw-card,.dw-card,.admin-panel,.admin-record,.admin-queue-row,.profile-card,.buyer-checkout-card):not(#_):not(#_) {
   border: 1px solid var(--az-component-border,var(--az-border)) !important;
   background: var(--az-surface) !important;
@@ -153,7 +153,7 @@ html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
 }
 
 /* Store colors keep their existing source and remain separate from product surfaces. */
-html[data-tech-azure][lang][dir] body.preview-lab
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live)
   :is(.mp-store-card,.sp-card,.sx-card,.sm-store,.sm-head):not(#_):not(#_) {
   background: var(--az-store-card, color-mix(in srgb, var(--az-stores) 45%, var(--az-surface))) !important;
   border-color: var(--az-stores) !important;
@@ -162,24 +162,24 @@ html[data-tech-azure][lang][dir] body.preview-lab
   box-shadow: var(--az-shadow) !important;
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(button,input,select,textarea):not(.header-brand,.sw-brand,.gate-mark) {
   font-weight: var(--az-semibold);
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(.buy,.sw-primary,.auth-submit,.mc-checkout,.pd-add,.btn-primary):not(:disabled,.added,.danger,[data-danger]):not(#_):not(#_) {
   background: var(--az-action) !important;
   color: var(--az-on-action) !important;
   border-radius: var(--az-radius-control) !important;
   box-shadow: var(--az-shadow) !important;
 }
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(.buy,.sw-primary,.auth-submit,.mc-checkout,.pd-add,.btn-primary):not(:disabled,.added,.danger,[data-danger]):not(#_):not(#_):hover {
   background: var(--az-action-hover) !important;
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(button.alt,button.chip,.profile-action,.admin-back,.admin-tool-link,.sw-icon,.azure-search-back):not([aria-pressed=true],[aria-current=page],.active,.danger):not(#_):not(#_) {
   background: var(--az-tint) !important;
   color: var(--az-text) !important;
@@ -188,7 +188,7 @@ html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
   box-shadow: none !important;
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea):not(#q):not(#_):not(#_) {
   background: var(--az-subtle) !important;
   color: var(--az-text) !important;
@@ -202,7 +202,7 @@ html[data-tech-azure] body :is(input,select,textarea,button,a):focus-visible:not
   outline-offset: 2px;
 }
 
-html[data-tech-azure][lang][dir] body:is(.preview-lab,.admin-portal)
+html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
   :is(.sheet,.auth-sheet,.confirm-card,.account-popover,.sw-dialog,.promo-editor,.promo-picker,.admin-dialog,dialog):not(#_):not(#_) {
   background: var(--az-surface) !important;
   border-color: var(--az-border) !important;
@@ -279,3 +279,10 @@ html[data-tech-azure] [data-azure-tone="floral"] {--az-category-accent:#FFBAD8;-
 html[data-tech-azure] [data-azure-tone="kids"] {--az-category-accent:#83E9FD;--az-category-surface:#F0E9FF}
 html[data-tech-azure] [data-azure-tone="paper"] {--az-category-accent:#FFE381;--az-category-surface:#FFF2D8}
 html[data-tech-azure][data-theme="dark"] [data-azure-tone] {--az-category-surface:color-mix(in srgb,var(--az-category-accent,var(--az-link)) 18%,var(--az-surface))}
+
+html[data-tech-azure][lang][dir] body.admin-portal #adminTop :is(.admin-hub-tab,.admin-icon-btn):not(#_):not(#_) {
+ color:var(--az-text)!important;background:var(--az-tint)!important;border-color:var(--az-border)!important;
+}
+html[data-tech-azure][lang][dir] body.admin-portal #adminTop .admin-hub-tab[aria-current=page]:not(#_):not(#_) {
+ color:var(--az-on-action)!important;background:var(--az-action)!important;
+}
