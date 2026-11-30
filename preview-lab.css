@@ -108,11 +108,12 @@ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) :i
 }
 html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .figma-hero-copy h1 {color:inherit!important}
 html[data-shatra-ui][data-theme][lang][dir] .azure-home :is(.section-title h2,.sq-title) {width:fit-content}
-.azure-home :is(.section-title h2,.sq-title)::after {
+:is(.azure-home :is(.section-title h2,.sq-title),.directory-page > .section-title > h1)::after {
  content:"";display:block;height:5px;margin-top:5px;border-radius:100px;
  background:var(--az-gradient);
  background-size:200% 100%;animation:azure-gradient 5s linear infinite;
 }
+.directory-page > .section-title > h1::after {width:80px}
 @keyframes azure-gradient {to{background-position:-200% 0}}
 html[data-shatra-ui][data-theme][lang][dir] .azure-home :is(.sq-more,.section-title button) {color:#0878e8!important}
 html[data-shatra-ui][data-theme][lang][dir] .azure-home :is(.sq-used,.market-materials,.market-stores) {
@@ -190,7 +191,7 @@ html[data-shatra-ui][data-theme][lang][dir] body :is(.hb-wrap,.banner-wrap) {bor
 @keyframes azure-product-in {0%{scale:.24;opacity:0}72%{scale:1.035;opacity:1}100%{scale:1}}
 @keyframes azure-float {50%{translate:0 -4px}}
 @media(prefers-reduced-motion:reduce) {
- .azure-home :is(.section-title h2,.sq-title)::after,.azure-home .sq-store::after,#view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card,.section-title,.sp-head),.figma-product-hero>img {animation:none!important}
+ .directory-page > .section-title > h1::after,.azure-home :is(.section-title h2,.sq-title)::after,.azure-home .sq-store::after,#view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card,.section-title,.sp-head),.figma-product-hero>img {animation:none!important}
 }
 .azure-favorites{display:none}
 .azure-home .sq-hint[hidden] {display:none!important}
