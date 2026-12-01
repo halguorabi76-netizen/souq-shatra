@@ -582,6 +582,7 @@ async function loadUsedAdmin(){
 function admin(){
  if(!ADMIN_PORTAL){location.assign('admin.html');return}
  if(profile?profile.disabled||profile.role!=='admin':!(typeof adminHint==='function'&&adminHint()))return;
+ $('#view').setAttribute?.('data-bloom-route',JSON.stringify([adminTab,adminDetail?.id,adminDetail?.kind]));
  if(!waAdmin)loadWaAdmin();
  if(adminTab==='used'&&!usedAdmin)loadUsedAdmin();
  if(adminTab==='audit'){if(!auditAdmin)loadAuditAdmin();}else auditAdmin=null;
