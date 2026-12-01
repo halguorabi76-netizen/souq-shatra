@@ -750,7 +750,7 @@ html[data-tech-azure][data-theme="dark"][data-shatra-ui][lang][dir] body:is(.pre
  background:var(--card)!important;color:var(--ta-ink)!important;border-color:var(--ta-border)!important;
 }
 /* The SVG supplies the surface and recess; the legacy tab frame must not paint over it. */
-html[data-shatra-ui][data-tech-azure][data-theme="dark"][lang][dir] body .app > .tabs.azure-nav:not([hidden]) {
+html[data-shatra-ui][data-tech-azure][data-theme="dark"][lang][dir] body .app > .tabs.azure-nav:not([hidden]):not(#_):not(#_):not(#_) {
  border:0!important;
  box-shadow:none!important;
 }
