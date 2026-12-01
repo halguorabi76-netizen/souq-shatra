@@ -749,6 +749,14 @@ html[data-tech-azure][data-theme="dark"][data-shatra-ui][lang][dir] body:is(.pre
 html[data-tech-azure][data-theme="dark"][data-shatra-ui][lang][dir] body:is(.preview-lab,.azure-live) #previewToolbar nav :is(a,button:not([aria-pressed=true])) {
  background:var(--card)!important;color:var(--ta-ink)!important;border-color:var(--ta-border)!important;
 }
+/* The SVG supplies the surface and recess; the legacy tab frame must not paint over it. */
+html[data-shatra-ui][data-tech-azure][data-theme="dark"][lang][dir] body .app > .tabs.azure-nav:not([hidden]) {
+ border:0!important;
+ box-shadow:none!important;
+}
+html[data-tech-azure][data-theme="dark"] .azure-nav-shape :is(.azure-nav-surface,.azure-nav-recess) {
+ stroke:none;
+}
 html[data-tech-azure][data-theme="dark"] .azure-nav-shape circle {fill:#1688FF;filter:drop-shadow(0 0 6px #1688FF99)}
 html[data-tech-azure][data-theme="dark"] .azure-category-progress span {background:#24B5FF;box-shadow:0 0 8px #24B5FFB0}
 html[data-tech-azure][data-theme="dark"] .azure-home :is(.section-title h2,.sq-title)::after {
