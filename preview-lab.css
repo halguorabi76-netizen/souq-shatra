@@ -160,7 +160,7 @@ html[data-shatra-ui][data-theme][lang][dir] body .app>.tabs.azure-nav:not([hidde
 }
 .azure-nav-shape {width:100%;height:calc(100% + 18px);position:absolute;top:-18px;left:0;overflow:visible;pointer-events:none;z-index:-1}
 .azure-nav-shape[hidden]{display:none}
-.azure-nav-shape .azure-nav-surface {fill:var(--ta-nav,#FFFFFF)}
+.azure-nav-shape .azure-nav-surface {fill:var(--ta-nav,#FFFFFF);stroke:none}
 .azure-nav-shape .azure-nav-recess {fill:var(--ta-nav-recess,var(--az-nav-recess))}
 .azure-nav-shape circle {fill:#0878E8}
 html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button:not(#_):not(#_) {
@@ -752,6 +752,7 @@ html[data-tech-azure][data-theme="dark"][data-shatra-ui][lang][dir] body:is(.pre
 /* The SVG supplies the surface and recess; the legacy tab frame must not paint over it. */
 html[data-shatra-ui][data-tech-azure][data-theme="dark"][lang][dir] body .app > .tabs.azure-nav:not([hidden]):not(#_):not(#_):not(#_) {
  border:0!important;
+ outline:none!important;
  box-shadow:none!important;
 }
 html[data-tech-azure][data-theme="dark"] .azure-nav-shape :is(.azure-nav-surface,.azure-nav-recess) {
