@@ -165,18 +165,6 @@ export function mountAzureStorefront() {
   updateProgress();
  }
  function decorateView() {
-  const account=view.querySelector('.profile-page,.guest-auth');
-  if(account&&!account.querySelector('.profile-settings-link')){
-   const settings=document.createElement('button');
-   settings.type='button';
-   settings.className='profile-settings-link';
-   settings.dataset.a='tab';
-   settings.dataset.v='settings';
-   settings.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4"/></svg><span>الإعدادات</span>';
-   const identity=account.querySelector('.profile-id');
-   if(identity)identity.after(settings);
-   else account.append(settings);
-  }
   const isHome=!!view.querySelector('.figma-section')&&!!view.querySelector('.sq-used');
   view.classList.toggle('azure-home',isHome);
   attachCategoryRail(view.querySelector('.azure-categories'));
@@ -199,9 +187,6 @@ export function mountAzureStorefront() {
   const categoryPage=view.querySelector('.azure-category-children');
   const currentCategory=new URLSearchParams(location.search).get('category');
   if(currentCategory&&currentCategory!=='all'&&title?.textContent===currentCategory)title.closest('.market-materials').classList.add('azure-category-page');
-  if(categoryPage){
-   categoryPage.querySelectorAll('button').forEach((button,index)=>button.style.setProperty('--category-delay',Math.min(index,8)*40+'ms'));
-  }
   if(categoryPage) {
    const empty=view.querySelector('.market-materials .empty');
    if(empty?.textContent.trim()){

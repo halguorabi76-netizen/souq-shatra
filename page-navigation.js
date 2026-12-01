@@ -1,6 +1,6 @@
 /* Session-local navigation; no network requests or artificial delays. */
 (()=>{
- const routeKey=r=>JSON.stringify([r.tab,r.dt,r.publicStoreId]);
+ const routeKey=r=>JSON.stringify([r.tab,r.dt,r.publicStoreId,r.tab==='catalog'||r.tab==='explorer'?r.cat:null,r.tab==='catalog'?r.subcategory:null,r.storeDirectory]);
  function create(){
   let scope='',current=null,routes=[],sheetKey=null,sheets=[],sheetContext=null;
   return {
