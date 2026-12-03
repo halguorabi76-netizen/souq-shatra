@@ -888,3 +888,23 @@ html[data-tech-azure] #view .profile-page :is(.profile-link,.profile-edit,.profi
   background:var(--ta-nav)!important;
  }
 }
+
+
+/* The web-owned safe area reaches the viewport edge; Android may still draw
+   a separate gesture area outside this viewport. Do not shift the tab icons. */
+@media (max-width:767px) {
+ html[data-shatra-ui][data-tech-azure][data-theme="dark"]:not(:has(body.starting)) {
+  scrollbar-color:#465974 #050608;
+ }
+ html[data-shatra-ui][data-tech-azure][data-theme][lang][dir] body:is(.preview-lab,.azure-live)
+  .app > .tabs.azure-nav:not([hidden])::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset-inline:0;
+  bottom:0;
+  height:env(safe-area-inset-bottom,0px);
+  background:var(--ta-nav,#fff);
+  z-index:-1;
+ }
+}

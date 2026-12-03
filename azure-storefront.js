@@ -57,6 +57,7 @@ export function mountAzureStorefront() {
  path.classList.add('azure-nav-surface');
  const disc=document.createElementNS(svg.namespaceURI,'circle');
  svg.classList.add('azure-nav-shape'); svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('preserveAspectRatio','xMidYMax meet');
  disc.setAttribute('cy','23');disc.setAttribute('r','20');svg.append(recess,path,disc);
  let center=null, frame=0, iconCenters=[], litIcon=null;
  function paint(x,width,height,depth=1) {
