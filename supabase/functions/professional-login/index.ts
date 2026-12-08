@@ -1,5 +1,5 @@
 // Credentials are verified by Supabase Auth; lookup never exposes account emails.
-const origins = new Set(['https://halguorabi76-netizen.github.io', 'http://localhost', 'https://localhost', 'capacitor://localhost']);
+const origins = new Set(['https://halguorabi76-netizen.github.io', 'https://souq-shatra.halguorabi76.workers.dev', 'http://localhost', 'https://localhost', 'capacitor://localhost']);
 export function createHandler({ url, anonKey, serviceKey, fetcher = fetch, hash = async value => {
  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
