@@ -2259,15 +2259,14 @@ const WA_ZONES=[['shatra','الشطرة'],['nasr','مدينة النصر'],['daw
 // Al-Shatra first, then the nearby towns in the order the admin asked for.
 const WA_ZONE_ORDER=['shatra','nasr','gharraf','dawaya','seven_april','bidaa','alsada'];
 function waZones(){const live=(deliveryZones||[]).filter(z=>z.enabled).map(z=>[z.id,z.name]),rows=live.length?live:WA_ZONES,rank=id=>{const i=WA_ZONE_ORDER.indexOf(id);return i<0?99:i};return [...rows].sort((a,b)=>rank(a[0])-rank(b[0]))}
-function waCapture(){if(!$('#waAccountForm'))return;Object.assign(waDraft,{name:val('waName'),phone:val('waPhone').replace(/[^0-9]/g,''),password:$('#waPassword')?.value||'',password2:$('#waPassword2')?.value||'',zone:val('waZone'),addr:val('waAddr'),storeName:val('waStoreName'),storeKind:val('waStoreKind'),storeDesc:val('waStoreDesc'),vehicle:val('waVehicle')})}
+function waCapture(){if(!$('#waAccountForm'))return;Object.assign(waDraft,{name:val('waName'),phone:val('waPhone').replace(/[^0-9]/g,''),password:$('#waPassword')?.value||'',password2:$('#waPassword2')?.value||'',zone:val('waZone'),addr:'',storeName:val('waStoreName'),storeKind:val('waStoreKind'),storeDesc:val('waStoreDesc'),vehicle:val('waVehicle')});waDraft.addr=waDraft.point?((waZones().find(z=>z[0]===waDraft.zone)?.[1]||'')+' — حسب موقع GPS').replace(/^ — /,''):''}
 function waDraftProblem(d){
  if(!d||d.name.trim().length<3||d.name.trim().split(/\s+/).length<2)return ['waName','اكتب اسمك الكامل (الاسم واسم الأب على الأقل)'];
  if(!/^07[0-9]{9}$/.test(d.phone))return ['waPhone','اكتب رقم هاتف صحيح مثل 07xxxxxxxxx'];
  if((d.password||'').length<6)return ['waPassword','اختر كلمة سر من 6 أحرف أو أرقام على الأقل'];
  if(d.password!==d.password2)return ['waPassword2','كلمتا السر غير متطابقتين'];
  if(!d.zone)return ['waZone','اختر منطقتك'];
- if(d.addr.trim().length<3)return ['waAddr','اكتب عنوانك (المحلة، أقرب نقطة دالة)'];
- if(!d.point)return ['waMapButton','حدّد موقعك على الخريطة'];
+ if(!d.point)return ['waMapButton','اضغط «تحديد موقعي (GPS)» ليُحفظ عنوانك'];
  if(d.join==='seller'&&(d.storeName||'').trim().length<2)return ['waStoreName','اكتب اسم متجرك'];
  if(d.join==='seller'&&!d.storeKind)return ['waStoreKind','اختر نوع المتجر'];
  if(d.join==='driver'&&(d.vehicle||'').trim().length<2)return ['waVehicle','اكتب وسيلة التوصيل ووصفها'];
@@ -2283,9 +2282,8 @@ function waAccountSheet(mode=waMode){
 <label for="waPassword">كلمة السر <span class="auth-required">*</span></label><div class="pw-field"><input id="waPassword" type="password" autocomplete="new-password" minlength="6" placeholder="6 أحرف أو أرقام على الأقل" value="${esc(d.password||'')}"><button class="auth-eye" type="button" data-a="showPassword" data-v="waPassword" aria-label="إظهار كلمة المرور" aria-pressed="false">${authIcon('eyeOff')}</button></div>
 <label for="waPassword2">تأكيد كلمة السر <span class="auth-required">*</span></label><div class="pw-field"><input id="waPassword2" type="password" autocomplete="new-password" minlength="6" value="${esc(d.password2||'')}"><button class="auth-eye" type="button" data-a="showPassword" data-v="waPassword2" aria-label="إظهار كلمة المرور" aria-pressed="false">${authIcon('eyeOff')}</button></div>
 <label for="waZone">المنطقة <span class="auth-required">*</span></label><select id="waZone"><option value="">اختر منطقتك</option>${waZones().map(([id,n])=>`<option value="${esc(id)}" ${id===d.zone?'selected':''}>${esc(n)}</option>`).join('')}</select>
-<label for="waAddr">العنوان <span class="auth-required">*</span></label><input id="waAddr" maxlength="300" placeholder="المحلة، الشارع، أقرب نقطة دالة" value="${esc(d.addr)}">
-<label>موقعك على الخريطة <span class="auth-required">*</span></label><button id="waMapButton" class="alt wa-map" type="button" data-a="waMap">${flowIcon('pin')}${d.point?'تم تحديد الموقع — تعديل':'تحديد موقعي على الخريطة'}</button>${d.point?`<small class="wa-map-done" dir="ltr">${Number(d.point.lat).toFixed(5)}, ${Number(d.point.lon).toFixed(5)}</small>`:''}
-<p class="wa-note">يُحفظ موقعك وعنوانك لطلباتك القادمة.</p>
+<label>عنوانك <span class="auth-required">*</span></label><button id="waMapButton" class="alt wa-map" type="button" data-a="waMap">${flowIcon('pin')}${d.point?'تم تحديد الموقع — تعديل':'تحديد موقعي (GPS)'}</button>${d.point?`<small class="wa-map-done" dir="ltr">${Number(d.point.lat).toFixed(5)}, ${Number(d.point.lon).toFixed(5)}</small>`:''}
+<p class="wa-note">بضغطة واحدة يُحدَّد موقعك ويُحفظ عنوانًا لطلباتك القادمة، دون كتابة.</p>
 ${d.join==='seller'?`<div class="wa-join-fields"><label for="waStoreName">اسم المتجر <span class="auth-required">*</span></label><input id="waStoreName" maxlength="100" value="${esc(d.storeName||'')}"><label for="waStoreKind">نوع المتجر <span class="auth-required">*</span></label><select id="waStoreKind"><option value="">اختر</option>${STORE_KINDS.map(([k,t])=>`<option value="${k}" ${d.storeKind===k?'selected':''}>${t}</option>`).join('')}</select><label for="waStoreDesc">ماذا تبيع؟ <small>(اختياري)</small></label><input id="waStoreDesc" maxlength="300" value="${esc(d.storeDesc||'')}"></div>`:''}
 ${d.join==='driver'?`<div class="wa-join-fields"><label for="waVehicle">وسيلة التوصيل ووصفها <span class="auth-required">*</span></label><input id="waVehicle" maxlength="160" value="${esc(d.vehicle||'')}"></div>`:''}
 ${d.join&&d.join!=='buyer'?`<div class="wa-join-note"><p>${authIcon('lock')}<b>موافقة الإدارة أولًا:</b> تواصل مع الدعم ليوافق على رقمك ${d.join==='seller'?'كبائع':'كسائق توصيل'}، ثم أكمل بياناتك هنا وأكّد رقمك مرة واحدة فقط، فيُفتح حسابك ${d.join==='seller'?'كمتجر':'كسائق'} مباشرة.</p><button type="button" class="wa-support" data-a="joinRequest">${authIcon('support')}أرسل طلب الانضمام للإدارة</button><p id="waJoinNote" class="wa-msg" role="status" hidden></p></div>`:''}</form>`;
