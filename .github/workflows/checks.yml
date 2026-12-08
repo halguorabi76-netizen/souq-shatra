@@ -1,0 +1,54 @@
+# Runs on every pull request and on main: nothing is merged unless the site tests,
+# both app builds and the database checks pass.
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site:
+    name: site tests and app builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the store app and the admin app (fails if a page loads a missing file)
+        run: npm run build
+      - name: Generated pages are committed
+        run: git diff --exit-code -- preview.html catalog.html admin.html admin-hub.js
+      - name: Site tests
+        run: npm test
+  database:
+    name: database checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply every migration to a throwaway database and run the checks
+        run: bash tests/db/run.sh

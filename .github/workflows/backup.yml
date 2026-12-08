@@ -1,0 +1,59 @@
+# Weekly database backup, encrypted before it leaves the runner.
+# Needs two repository secrets, added by the owner in GitHub → Settings → Secrets and variables → Actions:
+#   SUPABASE_DB_URL     the «Session pooler» connection string from Supabase → Connect (includes the DB password)
+#   BACKUP_PASSPHRASE   a long passphrase only the owner knows; without it the backup cannot be opened
+# The backup is kept 90 days as a run artifact. Product and store images (Storage files) are not in it.
+name: backup
+on:
+  schedule:
+    - cron: '17 1 * * 5'   # every Friday 01:17 UTC (04:17 Baghdad)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check the secrets are set
+        id: ready
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          KEY: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$KEY" ]; then
+            echo "::warning::Backup skipped: add SUPABASE_DB_URL and BACKUP_PASSPHRASE in the repository secrets."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install pg_dump 17 (same major version as the database)
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+      - name: Dump and encrypt
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          KEY: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(date -u +%Y%m%d-%H%M)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" -Fc --no-owner --no-privileges \
+            --schema=public --schema=private --schema=auth --schema=storage -f db.dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 \
+            -o "souq-shatra-$stamp.dump.gpg" db.dump 3<<<"$KEY"
+          rm -f db.dump
+          ls -la souq-shatra-*.dump.gpg
+      - name: Keep the encrypted backup (90 days)
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: souq-shatra-db-backup
+          path: souq-shatra-*.dump.gpg
+          retention-days: 90
+          if-no-files-found: error
