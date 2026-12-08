@@ -1591,7 +1591,7 @@ const PREVIEW_GROUPS=[
   for(const p of publicMarketplace().products){const name=String(p.cat||'').trim();if(!name||known.has(name))continue;const entry=found.get(name)||{name,count:0,img:''};entry.count++;if(!entry.img&&p.img&&(p.img.startsWith('data:image/')||p.img.startsWith('https://')))entry.img=p.img;found.set(name,entry)}
   return [...found.values()].sort((a,b)=>b.count-a.count).slice(0,12);
  };
- const customSectionCards=()=>customSections().map(c=>'<button type="button" class="category-card custom-section" data-a="pickcat" data-v="'+esc(c.name)+'"><span aria-hidden="true" class="custom-section-art">'+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy" decoding="async">':'▦')+'</span>'+esc(c.name)+'</button>').join('');
+ const customSectionCards=()=>customSections().map(c=>'<button type="button" class="category-card custom-section" data-a="pickcat" data-v="'+esc(c.name)+'"><span aria-hidden="true" class="custom-section-art">'+(c.img?'<img alt="" loading="lazy" decoding="async" src=\x22'+esc(c.img)+'\x22>':'▦')+'</span>'+esc(c.name)+'</button>').join('');
  const previewGroupCards=()=>PREVIEW_GROUPS.map(([name],i)=>'<button type="button" class="category-card" data-a="pickcat" data-v="'+esc(name)+'">'+previewGroupArt(i)+esc(name)+'</button>').join('')+customSectionCards();
 function categories(){
  $('#view').innerHTML=materialsHome();
