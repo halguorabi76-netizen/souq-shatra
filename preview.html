@@ -646,7 +646,7 @@ html:has(body.starting){padding:0!important;background:#070c1f!important}
 html body.starting{margin:0!important;padding:0!important;background:#070c1f!important}
 body.starting{overflow:hidden}
 </style>
-<link rel="stylesheet" href="ui-polish.css?v=7">
+<link rel="stylesheet" href="ui-polish.css?v=8">
 <link rel="stylesheet" href="laser-theme.css?v=2">
 <link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=9">
 <link rel="stylesheet" href="preview-lab.css?v=20261241"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
@@ -1746,7 +1746,27 @@ function market(){
  homeUsedBlock()+ui.switcher('home')+
  '<section class="market-materials"><div class="section-title"><div><h2 class="sq-title">منتجات جديدة</h2><p>'+(offers.length?'عروض ومنتجات جديدة من متاجر الشطرة':'منتجات جديدة من متاجر الشطرة، توصيل للبيت')+'</p></div><button data-a="marketSection" data-v="materials">الكل ‹</button></div>'+(pick.length?cards(pick):'<div class="empty">'+(!dataReady?'':'تظهر هنا منتجات التجار المعتمدين.')+'</div>')+'</section>'+
  '<section class="market-stores"><div class="section-title"><div><h2>متاجر الشطرة</h2></div><button data-a="marketSection" data-v="stores">كل المتاجر ‹</button></div>'+(stores.length?storeCircles(stores.slice(0,16)):'<div class="empty">'+(!dataReady?'':'تظهر هنا المتاجر المعتمدة.')+'</div>')+'</section>'+
+ '<div class="home-feed" id="homeFeed"></div><div id="homeFeedEnd" class="home-feed-end" aria-hidden="true"></div>'+
  '<p class="sq-join">للانضمام كبائع أو سائق توصيل <button type="button" class="link" data-a="support">راسل الدعم</button></p>';
+ startHomeFeed(products,cards);
+}
+var homeFeedIO=null;
+function startHomeFeed(products,cards){
+ if(homeFeedIO){homeFeedIO.disconnect();homeFeedIO=null}
+ const host=$('#homeFeed'),end=$('#homeFeedEnd');if(!host||!end||!products.length||!('IntersectionObserver' in window))return;
+ const by={};products.forEach(p=>{const c=String(p.cat||'').trim();if(c)(by[c]=by[c]||[]).push(p)});
+ const offers=products.filter(p=>p.compare_at_price>p.price),newest=products.slice().reverse();
+ const plan=[['عروض لا تفوّت','أسعار أقل من المعتاد',offers],['وصل حديثًا','أحدث ما أضافه التجار',newest],...Object.entries(by).sort((x,y)=>y[1].length-x[1].length).map(([c,list])=>['من قسم '+c,'منتجات مشابهة في '+c,list]),['قد يعجبك','اختيارات متنوعة من الشطرة',products]].filter(x=>x[2].length);
+ let n=0;const size=8,max=120;
+ const add=()=>{
+  if(n>=max)return;
+  const [title,sub,list]=plan[n%plan.length],round=Math.floor(n/plan.length),start=(round*size)%list.length;
+  const items=Array.from({length:Math.min(size,list.length)},(_,k)=>list[(start+k)%list.length]);
+  host.insertAdjacentHTML('beforeend','<section class="market-materials home-feed-chunk"><div class="section-title"><div><h2 class="sq-title">'+esc(title)+'</h2><p>'+esc(sub)+'</p></div></div>'+cards(items)+'</section>');
+  n++;
+ };
+ homeFeedIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){add();if(n>=max){homeFeedIO.disconnect();homeFeedIO=null}else{homeFeedIO.unobserve(end);homeFeedIO.observe(end)}}},{rootMargin:'700px 0px'});
+ homeFeedIO.observe(end);
 }
 function storesPage(){
  const ui=window.SouqFigmaUI||window.SouqMarketplace,{stores,products:published}=publicMarketplace();
