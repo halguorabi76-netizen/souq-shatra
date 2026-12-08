@@ -86,3 +86,9 @@ html[lang][dir] body.admin-portal :is(p,small,label,dt,dd,li):not(#adminTop *):n
 /* «فتح الموقع» on the dark admin bar: white, underlined on focus and hover. */
 html[lang][dir] body.admin-portal #adminTop .admin-site-link:not(#_){color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700}
 html[lang][dir] body.admin-portal #adminTop .admin-site-link:is(:hover,:focus-visible):not(#_){text-decoration:underline}
+
+/* Site night mode (chosen inside the site): no white strips beside or under the bottom bar. */
+html[data-theme="dark"],html[data-theme="dark"] body{background:var(--bg,#121418)}
+html[data-shatra-ui][data-theme="dark"] body .app>.tabs:not(#_),html[data-shatra-ui][data-theme="dark"] body .tabs:not(#_){background:var(--card,#1d2026)!important;border-top:1px solid var(--line,#393036)!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme="dark"] body .app>.tabs button:not([aria-current="page"]):not(#_){color:var(--mut,#c3b8b8)!important}
+html[data-shatra-ui][data-theme="dark"] body .app>.tabs button[aria-current="page"]:not(#_){color:#7fb0ff!important}
