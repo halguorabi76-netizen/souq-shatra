@@ -8,10 +8,10 @@ for (const page of ['index.html', 'catalog.html']) {
  test(page + ': mobile palette ignores system changes and restores page chrome after splash', async () => {
   const html = await readFile(page, 'utf8');
   const marker = '<meta name="theme-color" content="#00126e">';
-  assert.ok(html.includes('<meta name="color-scheme" content="only light">'), 'the phone night mode must never darken the site');
+  assert.ok(html.includes('<meta name="color-scheme" content="light">'), 'the phone night mode must never darken the site');
   const start = html.indexOf('<script>', html.indexOf(marker)) + '<script>'.length;
   const source = html.slice(start, html.indexOf('</script>', start));
-  const root = {dataset: {}}, meta = {content: '#00126e'}, scheme = {content: 'only light', setAttribute(k, v) {this.content = v;}}, values = new Map();
+  const root = {dataset: {}}, meta = {content: '#00126e'}, scheme = {content: 'light', setAttribute(k, v) {this.content = v;}}, values = new Map();
   const events = {}, documentEvents = {};
   let starting = false, resize, systemColor = 'dark';
   const mobile = {matches: true, addEventListener: (name, fn) => {if (name === 'change') resize = fn;}};
@@ -36,7 +36,7 @@ for (const page of ['index.html', 'catalog.html']) {
   meta.content = '#001a8c';
   systemColor = 'light';
   window.SouqTheme.set('dark');
-  assert.equal(scheme.content, 'only dark');
+  assert.equal(scheme.content, 'dark');
   assert.equal(meta.content, '#001a8c');
   starting = false;
   window.SouqTheme.syncChrome();
