@@ -97,3 +97,7 @@ html[data-shatra-ui]:not([data-portal]) body :is(input,select,textarea):not([typ
 
 /* WhatsApp sign-in: clear "please wait" once the customer is back from WhatsApp. */
 .wa-status.wa-wait{font-weight:800;color:#0034cc}
+
+/* Sections added by sellers: round photo like the main sections. */
+.category-card.custom-section .custom-section-art{display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px}
+.category-card.custom-section .custom-section-art img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
