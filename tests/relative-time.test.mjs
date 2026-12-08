@@ -15,6 +15,6 @@ test('times read as minutes, hours, yesterday, then date and time',()=>{
 });
 test('settings are grouped with sign-out last',()=>{
  const f=html.slice(html.indexOf('function settings(){'));
- for(const t of ['st-profile','id="stAccount"','id="stLook"','id="stHelp"','st-danger'])assert.ok(f.includes(t),t);
+ for(const t of ['st-profile','id="stAccount"','id="stHelp"','st-danger'])assert.ok(f.includes(t),t);
  assert.ok(f.indexOf('st-danger')>f.indexOf('id="stHelp"'),'sign out comes after help');
 });

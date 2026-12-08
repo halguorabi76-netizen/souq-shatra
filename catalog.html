@@ -39,7 +39,7 @@
   if(meta.content!==color)meta.content=color;
  };
  const set=(mode,persist=true)=>{
-  mode=mode==='dark'?'dark':'light';document.documentElement.dataset.theme=mode;
+  mode='light';document.documentElement.dataset.theme=mode; // owner's decision: light only, no night mode
   // The phone's own night mode never darkens the site: only the site's own setting decides.
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content',mode==='dark'&&mobile.matches?'dark':'light');
   if(persist)try{localStorage.setItem(key,mode)}catch{}
@@ -1538,15 +1538,9 @@ function accountGroup(title,rows){
 function accountShopping(orders=''){
  return orders+settingRow('cart','السلة','','data-a="cart"')+settingRow('heart','المفضلة','','data-a="favorites"');
 }
-function accountTheme(){
- const theme=window.SouqTheme.get();
- return `<div class="az-theme-choice" role="group" aria-label="مظهر التطبيق" data-mode="${theme}">
-  <button type="button" data-a="theme" data-v="light" aria-pressed="${theme==='light'}">${flowIcon('sun')}نهاري</button>
-  <button type="button" data-a="theme" data-v="dark" aria-pressed="${theme==='dark'}">${flowIcon('moon')}ليلي</button>
- </div>`;
-}
+function accountTheme(){return ''}
 function accountSettings(rows=''){
- return accountGroup('الإعدادات',rows+`<div class="st-row st-static az-account-appearance">${settingIcon('sun')}<span class="st-text"><b>مظهر التطبيق</b></span>${accountTheme()}</div>`);
+ return accountGroup('الإعدادات',rows);
 }
 function accountHelp(){
  return accountGroup('المساعدة',settingRow('help','شرح التطبيق والأسئلة الشائعة','','data-a="info"')+settingRow('chat','تواصل مع الدعم','','data-a="support"'));
@@ -1571,7 +1565,7 @@ function settings(){
  ].join(''):'';
  $('#view').innerHTML=`<div class="st-page"><header class="st-title"><h1>الإعدادات</h1></header>${head}
  ${account?`<section class="st-group" aria-labelledby="stAccount"><h2 id="stAccount">الحساب</h2><div class="st-list">${account}</div></section>`:''}
- ${seller||driver?`<section class="st-group" aria-labelledby="stLook"><h2 id="stLook">المظهر</h2><div class="st-list"><div class="st-row st-static">${settingIcon('sun')}<span class="st-text"><b>مظهر التطبيق</b><small>${theme==='dark'?'الوضع الليلي مفعّل':'الوضع النهاري مفعّل'}</small></span></div><div class="st-segment" role="radiogroup" aria-label="مظهر التطبيق"><button type="button" role="radio" data-a="theme" data-v="light" aria-checked="${theme==='light'}">${flowIcon('sun')}نهاري</button><button type="button" role="radio" data-a="theme" data-v="dark" aria-checked="${theme==='dark'}">${flowIcon('moon')}ليلي</button></div></div></section>`:accountGroup('المظهر',settingRow('sun','مظهر التطبيق','','data-a="tab" data-v="profilePage"'))}
+ 
  <section class="st-group" aria-labelledby="stHelp"><h2 id="stHelp">المساعدة</h2><div class="st-list">${settingRow('help','شرح التطبيق والأسئلة الشائعة','كيف تشتري وتبيع وتتابع الطلب','data-a="info"')}${settingRow('chat','تواصل مع الدعم','واتساب وإنستغرام','data-a="support"')}</div></section>
  ${user?`<section class="st-group st-danger"><div class="st-list">${settingRow('out','تسجيل الخروج','يمكنك الدخول مرة ثانية متى شئت','data-a="changeaccount"')}</div></section>`:''}
  <p class="st-foot">سوق الشطرة · من الشطرة وإليها</p></div>`;
