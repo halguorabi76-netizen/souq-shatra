@@ -103,3 +103,7 @@ html[data-shatra-ui]:not([data-portal]) body :is(input,select,textarea):not([typ
 .category-card.custom-section .custom-section-art img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .home-feed-chunk{margin-top:18px}
 .home-feed-end{height:1px}
+#msgBtn{position:fixed;left:28px;bottom:166px;z-index:84;width:40px;height:40px;border-radius:50%;border:0;background:var(--nx-bar,linear-gradient(135deg,#0034cc,#0a52e6));color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #0034cc40;cursor:pointer}
+#msgBtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#msgBtn .msg-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#d7263d;color:#fff;font:700 11px/18px Tajawal,sans-serif;text-align:center;padding:0 4px}
+.chat-thread.is-unread b::after{content:"";display:inline-block;width:8px;height:8px;margin-inline-start:6px;border-radius:50%;background:#d7263d}

@@ -9,8 +9,9 @@ test('the used market leads the home page; «بِع غرضك» with its price is
  assert.match(html,/offers:offersPage,usedPage,/);
  assert.match(html,/\$\{usedMine\(\)\}\s*\$\{accountLegal\(deletion\)\}/);
 });
-test('the seller number is shown only after sign-in, and the monthly limit points to opening a store',()=>{
- assert.match(html,/usedContact:v=>\{const \[mode,id\]=String\(v\)\.split\(':'\);if\(!user\)\{[^}]*waAccountSheet\('new'\)/);
+test('used items have no call or WhatsApp button, only a direct request in the app chat, and the monthly limit points to opening a store',()=>{
+ assert.match(html,/usedDirect:v=>\{if\(!user\)\{[^}]*waAccountSheet\('new'\)/);
+ assert.doesNotMatch(html,/data-a="usedContact"/);
  assert.match(html,/وصلت حدك الشهري/);
  assert.match(sql,/if auth\.uid\(\) is null then raise exception 'login required'/);
  assert.match(sql,/used_monthly_limit integer not null default 3/);
