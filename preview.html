@@ -18,8 +18,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- Advertise both authored palettes (including to Samsung Internet).
       Only the storefront setting selects the palette used by the page. -->
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <style>
+:root{color-scheme:light}
 :root{color-scheme:only light!important}
 @media (max-width:767px){:root[data-theme="dark"]{color-scheme:only dark!important}}
 </style>
@@ -39,7 +41,7 @@
  const set=(mode,persist=true)=>{
   mode='light';document.documentElement.dataset.theme=mode;
   // The phone's own night mode never darkens the site: only the site's own setting decides.
-  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content',mode==='dark'&&mobile.matches?'only dark':'only light');
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content',mode==='dark'&&mobile.matches?'dark':'light');
   if(persist)try{localStorage.setItem(key,mode)}catch{}
   const toggle=document.getElementById('themeToggle');if(toggle){const label=mode==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الغامق';toggle.setAttribute('aria-label',label);toggle.title=label}
   syncChrome();
