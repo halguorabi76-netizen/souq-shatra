@@ -646,7 +646,7 @@ html:has(body.starting){padding:0!important;background:#070c1f!important}
 html body.starting{margin:0!important;padding:0!important;background:#070c1f!important}
 body.starting{overflow:hidden}
 </style>
-<link rel="stylesheet" href="ui-polish.css?v=8">
+<link rel="stylesheet" href="ui-polish.css?v=9">
 <link rel="stylesheet" href="laser-theme.css?v=2">
 <link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=9">
 <link rel="stylesheet" href="preview-lab.css?v=20261241"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
@@ -718,7 +718,7 @@ import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,
 import {createSellerWorkspace} from "./seller-workspace.js?v=200";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=178";
 import {renderAdminWorkspace} from "./admin-workspace.js?v=195";
-import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=188";
+import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=189";
 import {createAvatars} from "./avatars.js?v=1";
 import {createChat} from "./chat.js?v=6";
 import {createStoreExplorer} from "./store-explorer.js?v=2";
@@ -1460,7 +1460,7 @@ function usedOpenSheet(id){
  const own=user&&l.owner_id===user.id;
  const photos=usedPhotoList(l).map(usedImg),d=l.details||{},facts=USED_DETAILS.filter(([k])=>d[k]).map(([k,t])=>`<div><small>${t}</small><b>${esc(k==='km'?Number(d[k]).toLocaleString('en-US'):d[k])}</b></div>`).join('');
  const chips=[usedZone(l.zone_id),l.created_at?'نُشر '+usedAgo(l.created_at):'',usedLive(l)?'ينتهي بعد '+usedDaysLeft(l)+' يوم':''].filter(Boolean);
- sheet(head(esc(l.title))+`<div class="used-detail used-v2">${photos.length?`<div class="used-gallery-wrap"><div class="used-gallery" data-no-pull>${photos.map((u,i)=>`<img src="${esc(u)}" width="800" height="800" alt="${esc(l.title)} ${i+1}" loading="${i?'lazy':'eager'}" decoding="async">`).join('')}</div>${photos.length>1?`<span class="used-gallery-count">${photos.length} صور، اسحب للمزيد</span>`:''}</div>${photos.length>1?`<div class="used-thumbs" role="group" aria-label="صور الغرض">${photos.map((u,i)=>`<button type="button" data-used-shot="${i}" aria-label="الصورة ${i+1}" aria-pressed="${i===0}"><img src="${esc(u)}" width="120" height="120" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`:''}<div class="used-detail-top"><em class="used-tag">${usedTag(l)}</em><p class="used-detail-price">${esc(usedPriceText(l))}${l.details?.negotiable&&l.price?' <i class="used-nego">قابل للتفاوض</i>':''}</p><div class="used-meta">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>${facts?`<section class="used-facts"><h3>${d.vehicle==='motorcycle'?'تفاصيل الدراجة':'تفاصيل السيارة'}</h3><div>${facts}</div></section>`:''}${l.description?`<section class="used-about"><h3>الوصف</h3><p class="used-detail-desc">${esc(l.description)}</p></section>`:''}${own?`<p class="note">هذا غرضك. يمكنك إدارته من صفحة حسابي.</p>`:`<p class="used-safety">${usedSvg('M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',22)}<span>الاتفاق والدفع يتمّان بينك وبين صاحب الغرض مباشرة. قابل البائع في مكان عام، وعاين الغرض قبل الدفع.</span></p><div class="used-contact"><button class="buy" data-a="usedContact" data-v="call:${esc(l.id)}">${usedSvg('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1',20)} اتصل بالبائع</button><button class="used-wa" data-a="usedContact" data-v="wa:${esc(l.id)}">واتساب</button></div>${chatButton('used',l.id,user?.id,'راسل صاحب الغرض داخل التطبيق')}`}</div>`);
+ sheet(head(esc(l.title))+`<div class="used-detail used-v2">${photos.length?`<div class="used-gallery-wrap"><div class="used-gallery" data-no-pull>${photos.map((u,i)=>`<img src="${esc(u)}" width="800" height="800" alt="${esc(l.title)} ${i+1}" loading="${i?'lazy':'eager'}" decoding="async">`).join('')}</div>${photos.length>1?`<span class="used-gallery-count">${photos.length} صور، اسحب للمزيد</span>`:''}</div>${photos.length>1?`<div class="used-thumbs" role="group" aria-label="صور الغرض">${photos.map((u,i)=>`<button type="button" data-used-shot="${i}" aria-label="الصورة ${i+1}" aria-pressed="${i===0}"><img src="${esc(u)}" width="120" height="120" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`:''}<div class="used-detail-top"><em class="used-tag">${usedTag(l)}</em><p class="used-detail-price">${esc(usedPriceText(l))}${l.details?.negotiable&&l.price?' <i class="used-nego">قابل للتفاوض</i>':''}</p><div class="used-meta">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>${facts?`<section class="used-facts"><h3>${d.vehicle==='motorcycle'?'تفاصيل الدراجة':'تفاصيل السيارة'}</h3><div>${facts}</div></section>`:''}${l.description?`<section class="used-about"><h3>الوصف</h3><p class="used-detail-desc">${esc(l.description)}</p></section>`:''}${own?`<p class="note">هذا غرضك. يمكنك إدارته من صفحة حسابي.</p>`:`<p class="used-safety">${usedSvg('M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',22)}<span>الاتفاق والدفع يتمّان بينك وبين صاحب الغرض مباشرة. قابل البائع في مكان عام، وعاين الغرض قبل الدفع.</span></p><div class="used-contact"><button class="buy" data-a="usedDirect" data-v="${esc(l.id)}">${usedSvg('M5 12l5 5L20 7',20)} طلب مباشر</button></div>${chatButton('used',l.id,user?.id,'راسل صاحب الغرض داخل التطبيق')}`}</div>`);
 }
 var usedPhotos=[];
 function usedSellSheet(){
@@ -1882,7 +1882,7 @@ function ordCard(o,m){
   return `<div class="ord" data-order-id="${esc(o.id)}"><div class="r"><b>${sid(o)} · ${esc(m?o.cust.name:mname(o.mid))}</b><span class="pill s${o.st}">${ST[o.st]}</span></div>${m&&o.st>0&&o.st<4?'<p class="note">'+flowIcon('check')+'تم قبول الطلب من قبل البائع</p>':''}<small>${when(o.ts)}</small>${!m?orderProgress(o):''}${!m&&o.st<3?`<p class="delivery-queue-note">يصل اليوم · ${esc(STAGES[o.tracking?.stage]||ST[o.st])}${o.tracking?.queue_rank?' · ترتيب التوصيل: '+o.tracking.queue_rank:''}</p>`:''}${o.customer_action?.request_kind?'<p class="note">'+flowIcon('undo')+(o.customer_action.request_kind==='return'?'أُرسل طلب الإرجاع للبائع وسيتواصل معك لترتيبه':'أُرسل طلب إلغاء للمراجعة')+(o.customer_action.reason?' · '+esc(o.customer_action.reason):'')+'</p>':''}
   ${o.items.map(i=>`<div class="r"><span>${esc(i.name)} × ${i.q}</span><span>${fmt(i.price*i.q)}</span></div>`).join('')}
   <div class="r"><b>الإجمالي</b><b>${fmt(o.total)}</b></div>
-  ${m&&o.driver_id&&o.cust.phone?`<small>${flowIcon('phone')}<a href="tel:${esc(o.cust.phone)}">${esc(o.cust.phone)}</a> · ${flowIcon('pin')}${esc(o.cust.addr)}${o.cust.note?' · '+esc(o.cust.note):''}</small>`:''}
+  ${m&&o.driver_id&&o.cust.phone?`<small>${flowIcon('pin')}${esc(o.cust.addr)}${o.cust.note?' · '+esc(o.cust.note):''}</small>`:''}
   ${m?`<small>${flowIcon('pin')}${esc(o.cust.addr)}</small>${o.st===1&&!o.tracking?.ready_at?`<button class="alt" data-op="READY" data-id="${esc(o.id)}">الطلب جاهز للاستلام</button>`:''}`:''}${!m&&user?.id===o.buyer_id?customerOrderControls(o):''}${o.st<3&&m&&(o.st===0||!o.driver_id)?`<div class="acts">${m&&o.st===0?`<button class="go" data-a="st" data-v="${o.id}">قبول الطلب</button>`:''}${m?`<button data-a="cancel" data-v="${o.id}">إلغاء الطلب</button>`:''}</div>`:''}</div>`;
 }
 // The customer sees who is bringing the order: photo, name, vehicle and phone.
@@ -2570,7 +2570,7 @@ const A={
   reviewPayment:v=>{const [id,yes]=v.split('|');ask(yes==='true'?'تأكدت من وصول المبلغ إلى بطاقتك؟ سيتم خصمه من مستحقات العامل.':'رفض طلب التحويل؟','confirmPayment',v)},
   confirmPayment:v=>act(async()=>{const [id,yes]=v.split('|');check(await db.rpc('admin_review_delivery_payment',{p_payment:id,p_approved:yes==='true'}));A.close();await refresh();toast('تمت مراجعة التحويل')}),
   saveprofile:()=>act(async()=>{if(!user)return;const name=val('pfname'),phone=val('pfphone').replace(/\D/g,'');if(name.length<2||phone.length<10){toast('اكتب الاسم ورقم هاتف صحيح');return}if($('#pfusername')){const username=val('pfusername').replace(/^@/,'').toLowerCase();check(await db.rpc('set_professional_username',{p_username:username}))}check(await db.from('profiles').update({full_name:name,phone}).eq('id',user.id));await refresh();toast('تم حفظ الملف الشخصي')}),
-  chatOpen:v=>{const t=chat.parse(v);if(!t)return;if(!user||t.buyer==='guest'){chat.open({...t,buyer:user?.id||'guest'});return}chat.open(t)},
+  chatOpen:v=>{const t=chat.parse(v);if(!t)return;msgSeen(t);if(!user||t.buyer==='guest'){chat.open({...t,buyer:user?.id||'guest'});return}chat.open(t)},
   rateOrder:v=>rateSheet(v),
   usedOpen:v=>usedOpenSheet(v),
   resetWorkspace:v=>{if(canReset&&(v==='seller'||v==='driver'))resetWorkspace(v)},
@@ -2595,11 +2595,10 @@ const A={
       usedPhotos=[];await loadUsed();A.close();tab='usedPage';render();scrollTo(0,0);toast('أُرسل غرضك للمراجعة، ويظهر في السوق بعد موافقة الإدارة');
     }finally{if(button?.isConnected){button.disabled=false;button.textContent='انشر الغرض'}}
   }),
-  usedContact:v=>{const [mode,id]=String(v).split(':');if(!user){A.close();toast('سجّل الدخول لترى رقم صاحب الغرض');waAccountSheet('new');return}
-    act(async()=>{const r=await db.rpc('used_listing_contact',{p_id:id});if(r.error)throw r.error;const phone=r.data?.phone;if(!phone){toast('صاحب الغرض لم يضف رقم هاتفه بعد');return}
-      let n=phone.replace(/\D/g,'');if(n.startsWith('0'))n='964'+n.slice(1);
-      const l=(D.used||[]).find(x=>x.id===id);
-      location.href=mode==='wa'?'https://wa.me/'+n+'?text='+encodeURIComponent('مرحبًا، رأيت غرضك «'+(l?.title||'')+'» في سوق الشطرة. هل ما زال متوفرًا؟'):'tel:'+phone.replace(/[^0-9+]/g,'')})},
+  usedDirect:v=>{if(!user){A.close();toast('سجّل الدخول لإرسال طلب مباشر');waAccountSheet('new');return}
+    const l=(D.used||[]).find(x=>x.id===v);if(!l)return;if(l.user_id===user.id||l.owner_id===user.id){toast('هذا غرضك أنت');return}
+    act(async()=>{const t={kind:'used',ref:v,buyer:user.id};const r=await db.rpc('send_chat_message',{p_kind:'used',p_ref:v,p_buyer:user.id,p_body:'طلب مباشر: أريد شراء «'+(l.title||'الغرض')+'»'+(l.price?' بسعر '+fmt(l.price):'')+'. متى يمكنني الاستلام؟'});if(r.error)throw r.error;chat.open(t);msgSeen(t);toast('وصل طلبك إلى صاحب الغرض');})},
+  msgList:()=>openMsgList(),
   usedAct:v=>{const [action,id]=String(v).split(':');const run=()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:id,p_action:action}));await loadUsed();render();toast(action==='sold'?'مبروك! أُغلق إعلان الغرض':action==='renew'?'تم تجديد عرض الغرض':'تم حذف الغرض')});
     if(action==='delete')confirmBox('حذف الغرض','سيختفي الغرض من السوق. حذف الغرض لا يعيد لك فرصة من حدك الشهري.','احذف',run,true);else run()},
   changeaccount:()=>confirmBox('تسجيل الخروج','هل تريد تسجيل الخروج من حسابك؟ يمكنك العودة لاحقًا بتأكيد رقمك عبر واتساب.','موافق',()=>A.out('profilePage')),
@@ -2783,6 +2782,26 @@ function chatThread(t){
 }
 const chat=createChat({db,esc,when,toast,sheet,head,user:()=>user,login:()=>{toast('سجّل الدخول أولًا لبدء المحادثة');waAccountSheet('new')},thread:chatThread});
 const chatButton=(kind,ref,buyer,label)=>`<button type="button" class="chat-open" data-a="chatOpen" data-v="${esc(kind+':'+ref+':'+(buyer||'guest'))}">${authIcon('chat')}${label}</button>`;
+const msgKey=()=>'souq-msg-seen-'+(user?.id||'');
+function msgSeenMap(){try{return JSON.parse(localStorage.getItem(msgKey())||'{}')}catch{return {}}}
+function msgSeen(t){try{const m=msgSeenMap();m[t.kind+':'+t.ref+':'+t.buyer]=Date.now();localStorage.setItem(msgKey(),JSON.stringify(m))}catch{}setTimeout(syncMsgBtn,300)}
+function msgUnread(list){const m=msgSeenMap();return (list||[]).filter(t=>t.last&&t.last.sender_id!==user?.id&&new Date(t.last.created_at).getTime()>(m[t.kind+':'+t.ref+':'+t.buyer]||0))}
+const msgIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+async function syncMsgBtn(){
+ let b=document.getElementById('msgBtn');
+ if(!user||ADMIN_PORTAL||profile?.disabled){b?.remove();return}
+ if(!b){b=document.createElement('button');b.id='msgBtn';b.type='button';b.dataset.a='msgList';b.setAttribute('aria-label','المحادثات');b.innerHTML=msgIcon+'<span class="msg-count" hidden></span>';document.body.append(b)}
+ const list=await chat.threads().catch(()=>null);if(!list)return;const n=msgUnread(list).length,c=b.querySelector('.msg-count');if(c){c.hidden=!n;c.textContent=n>99?'99+':n}
+}
+async function openMsgList(){
+ if(!user){waAccountSheet('new');return}
+ sheet(head('المحادثات')+'<div class="msg-list" id="msgList"><p class="note">جارٍ التحميل…</p></div>');
+ const list=await chat.threads().catch(()=>null),box=$('#msgList');if(!box)return;
+ if(!list){box.innerHTML='<p class="note">تعذّر تحميل المحادثات.</p>';return}
+ const un=new Set(msgUnread(list).map(t=>t.kind+':'+t.ref+':'+t.buyer));
+ box.innerHTML=list.length?list.map(t=>{const info=chatThread(t),k=t.kind+':'+t.ref+':'+t.buyer;return '<button class="chat-thread'+(un.has(k)?' is-unread':'')+'" data-a="chatOpen" data-v="'+esc(k)+'"><b>'+esc(info.title)+'</b><small>'+esc((t.last.sender_id===user.id?'أنت: ':'')+t.last.body)+'</small><time>'+when(t.last.created_at)+'</time></button>'}).join(''):'<p class="note">لا توجد محادثات بعد. اضغط «طلب مباشر» على أي غرض مستعمل لتبدأ.</p>';
+}
+setInterval(()=>{syncMsgBtn().catch(()=>{})},20000);setTimeout(()=>syncMsgBtn().catch(()=>{}),4000);
 globalThis.SouqPaintInbox=()=>paintInbox();
 async function paintInbox(){
  const box=$('#chatInbox');if(!box||!user)return;const list=await chat.threads().catch(()=>null);if(!$('#chatInbox'))return;
