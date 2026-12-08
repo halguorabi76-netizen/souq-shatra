@@ -107,3 +107,12 @@ html[data-shatra-ui]:not([data-portal]) body :is(input,select,textarea):not([typ
 #msgBtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
 #msgBtn .msg-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#d7263d;color:#fff;font:700 11px/18px Tajawal,sans-serif;text-align:center;padding:0 4px}
 .chat-thread.is-unread b::after{content:"";display:inline-block;width:8px;height:8px;margin-inline-start:6px;border-radius:50%;background:#d7263d}
+/* Chat bubbles: always readable text */
+html body .chat-log .chat-msg{background:#fff;color:#0f1f4d;border:1px solid #cfd9f3}
+html body .chat-log .chat-msg p,html body .chat-log .chat-msg time,html body .chat-log .chat-msg small{color:inherit;opacity:1}
+html body .chat-log .chat-msg small{color:#0a52e6;opacity:.9}
+html body .chat-log .chat-msg.mine{background:#0a52e6;color:#fff;border-color:transparent}
+html body .chat-log .chat-msg.mine p,html body .chat-log .chat-msg.mine time{color:#fff}
+html body .chat-log .chat-msg.mine time{opacity:.85}
+html body .chat-log .chat-msg.mine .chat-ticks{color:#cfe0ff}
+html body .chat-log .chat-msg.mine .chat-ticks.is-read{color:#7cf0b0}
