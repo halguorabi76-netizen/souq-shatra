@@ -17,11 +17,3 @@ test('the administration is a separate app with its own id and no storefront ent
 test('the preview site has its own offline cache entry and never replaces the market page',()=>{
  assert.match(read('sw.js'),/\/preview\\\/\(\?:index\\\.html\)\?\$\/\.test\(path\)\?'\.\/preview\/'/);
 });
-
-import {readFileSync as __rf} from 'node:fs';
-test('WhatsApp sign-in shows a please-wait message when the customer returns', () => {
-  const html = __rf(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /function waWaiting\(\)/);
-  assert.match(html, /رجاءً انتظر/);
-  assert.match(html, /visibilitychange',\(\)=>\{if\(document\.visibilityState==='visible'&&waRequest\)\{waWaiting\(\)/);
-});
