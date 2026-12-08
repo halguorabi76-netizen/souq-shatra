@@ -6,3 +6,4 @@ artifacts/
 design-refs/
 apps/admin/www/
 apps/admin/node_modules/
+dist/

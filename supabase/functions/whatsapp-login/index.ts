@@ -1,7 +1,7 @@
 // Free WhatsApp sign-in. The customer sends a 6-digit code from their own WhatsApp to the
 // Souq Al-Shatra number; Meta forwards the incoming message here (receiving is free), and the
 // sender's number proves the phone. Only the browser holding the request secret gets the session.
-const origins = new Set(['https://halguorabi76-netizen.github.io', 'http://localhost', 'https://localhost', 'capacitor://localhost']);
+const origins = new Set(['https://halguorabi76-netizen.github.io', 'https://souq-shatra.halguorabi76.workers.dev', 'http://localhost', 'https://localhost', 'capacitor://localhost']);
 const hex = (bytes) => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 const sha256 = async (value) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
 const randomHex = () => hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
@@ -25,7 +25,7 @@ export const userIdEmail = async (id) => 'wau' + (await sha256(id)).slice(0, 32)
 export const customerEmail = (key) => 'wac' + key.replace(/@.*$/, '') + '@phone.souq-shatra.invalid';
 
 // The automatic reply after a code message; the link brings the customer back to finish signing in.
-const SITE = 'https://halguorabi76-netizen.github.io/souq-shatra/?wa=1';
+const SITE = 'https://souq-shatra.halguorabi76.workers.dev/?wa=1';
 export const replyText = linked => linked
  ? '✅ تم تأكيد رقمك في سوق الشطرة.\nارجع إلى الموقع ليكتمل دخولك تلقائيًا:\n' + SITE
  : 'لم نجد طلب دخول بهذا الرمز أو انتهت صلاحيته.\nاطلب رمزًا جديدًا من الموقع:\n' + SITE;
