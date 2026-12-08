@@ -96,3 +96,17 @@ await writeFile(`${ADMIN_WWW}/index.html`,'<!DOCTYPE html><html lang="ar" dir="r
 const adminPage=(await readFile(`${ADMIN_WWW}/admin.html`,'utf8')).replace(/<script src="demo-lab\.js\?v=\d+"><\/script>/,'');
 await writeFile(`${ADMIN_WWW}/admin.html`,adminPage);
 await checkBundle(ADMIN_WWW,['admin.html','admin-hub.js']);
+
+// The public website (Cloudflare / any static host) is exactly the files a browser needs, in dist/.
+// Source, tests, SQL, the phone-app projects and docs never go online.
+{
+ const {readdir}=await import('node:fs/promises');
+ await rm('dist',{recursive:true,force:true});
+ await mkdir('dist',{recursive:true});
+ const SKIP=new Set(['.git','.github','.claude','node_modules','www','dist','apps','supabase','tests','tests-browser','docs','scripts','db','design-refs','artifacts','android','ios','package.json','package-lock.json','capacitor.config.json','wrangler.jsonc','README.md','CLAUDE.md','skills-lock.json','.gitignore','.assetsignore']);
+ for(const entry of await readdir('.',{withFileTypes:true})){
+  if(SKIP.has(entry.name)||entry.name.startsWith('.'))continue;
+  await cp(entry.name,`dist/${entry.name}`,{recursive:true});
+ }
+ await checkBundle('dist',['index.html','admin.html','preview/index.html']);
+}
