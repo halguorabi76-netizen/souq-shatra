@@ -53,9 +53,9 @@ test('messages that carry only a WhatsApp user ID (usernames) still confirm the 
 });
 test('after a code message the store number replies inside the free window: confirmed, or ask for a new code',async()=>{
  const f=fixture({whatsapp_login_config:{number:'9647761076662',verify_token:'v',app_secret:'app-secret',access_token:'E'.repeat(60)},whatsapp_login_confirm:true});
- const payload=(body,extra={})=>({entry:[{changes:[{field:'messages',value:{metadata:{phone_number_id:'1398820353312150'},contacts:[{wa_id:'9647801234567'}],messages:[{from:'9647801234567',type:'text',text:{body},...extra}]}}]}]});
+ const payload=(body,extra={})=>({entry:[{changes:[{field:'messages',value:{metadata:{phone_number_id:'1398820353312150'},contacts:[{wa_id:'9647801234567'}],messages:[{id:'wamid.X1',from:'9647801234567',type:'text',text:{body},...extra}]}}]}]});
  await f.meta(payload('رمز الدخول إلى سوق الشطرة: 482913'));
- const graph=c=>c.url.startsWith('https://graph.facebook.com/'),waits=f.calls.filter(graph);assert.equal(waits.length,2);assert.match(waits[0].body.text.body,/رجاءً انتظر/);assert.ok(f.calls.indexOf(waits[0])<f.calls.findIndex(c=>c.url.includes('whatsapp_login_confirm')),'wait reply goes first');
+ const graph=c=>c.url.startsWith('https://graph.facebook.com/'),waits=f.calls.filter(graph);assert.equal(waits.length,2);assert.equal(waits[0].body.status,'read');assert.equal(waits[0].body.message_id,'wamid.X1');assert.deepEqual(waits[0].body.typing_indicator,{type:'text'});assert.equal(waits.some(c=>/رجاءً انتظر/.test(JSON.stringify(c.body))),false,'no separate wait message in the chat');
  const sent=waits[1];assert.equal(sent.url,'https://graph.facebook.com/v21.0/1398820353312150/messages');assert.equal(sent.headers.Authorization,'Bearer '+'E'.repeat(60));
  assert.equal(sent.body.to,'9647801234567');assert.match(sent.body.text.body,/تم تأكيد رقمك/);assert.match(sent.body.text.body,/\?wa=1/);
  const late=fixture({whatsapp_login_config:{number:'1',verify_token:'v',app_secret:'app-secret',access_token:'E'.repeat(60)},whatsapp_login_confirm:false});await late.meta(payload('482913'));
