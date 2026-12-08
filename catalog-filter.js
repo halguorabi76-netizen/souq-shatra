@@ -10,7 +10,7 @@ function productType(p){
 }
 function select(products,options={},sellerName=()=> ''){
  const chosen=options.category||'all',min=options.min,max=options.max;
- const list=products.filter(p=>{const type=productType(p);return (!options.condition||options.condition==='all'||type.condition===options.condition)&&(!options.saleMode||options.saleMode==='all'||type.saleMode===options.saleMode||type.saleMode==='both')&&(chosen==='all'||chosen==='الكل'||category(p.cat??p.category)===category(chosen))&&matches([p.name,p.desc,p.sku,p.variant,sellerName(p)].join(' '),options.query)&&(!(min!==''&&min!=null)||+p.price>=+min)&&(!(max!==''&&max!=null)||+p.price<=+max);});
+ const list=products.filter(p=>{const type=productType(p);return (!options.condition||options.condition==='all'||type.condition===options.condition)&&(!options.saleMode||options.saleMode==='all'||type.saleMode===options.saleMode||type.saleMode==='both')&&(chosen==='all'||chosen==='الكل'||category(p.cat??p.category)===category(chosen))&&matches([p.name,p.desc,p.sku,p.variant,p.cat??p.category,sellerName(p)].join(' '),options.query)&&(!(min!==''&&min!=null)||+p.price>=+min)&&(!(max!==''&&max!=null)||+p.price<=+max);});
  if(options.sort==='cheap')list.sort((a,b)=>a.price-b.price);else if(options.sort==='expensive')list.sort((a,b)=>b.price-a.price);else if(options.sort==='oldest')list.reverse();
  return list;
 }
