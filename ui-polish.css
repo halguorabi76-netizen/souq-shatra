@@ -94,3 +94,6 @@ html[data-shatra-ui][data-theme]:not([data-portal]) body :is(.profile-action,.pd
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Zoom is allowed again, so inputs stay at 16px to keep iOS from zooming in on focus. */
 html[data-shatra-ui]:not([data-portal]) body :is(input,select,textarea):not([type=checkbox]):not([type=radio]){font-size:max(16px,1em)}
+
+/* WhatsApp sign-in: clear "please wait" once the customer is back from WhatsApp. */
+.wa-status.wa-wait{font-weight:800;color:#0034cc}
