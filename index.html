@@ -1510,7 +1510,7 @@ function profilePage(){
   ${accountGroup('حسابي وتسوقي',shopping)}
   ${accountSettings(settingRow('person','تعديل معلومات الحساب','','data-a="profileInline"'))}
   ${accountHelp()}
-  ${driver?'':accountGroup('الأعمال والمتاجر',settingRow('store','طلب الانضمام كتاجر','','data-a="sellerRequest"'))}
+  ${driver?'':accountGroup('الأعمال والمتاجر',settingRow('store','طلب الانضمام كتاجر','','data-a="sellerRequest"')+settingRow('truck',driverAccount&&driverProfile?'الدخول كمندوب توصيل':'التسجيل كمندوب توصيل','','data-a="profileDriver"'))}
   <section id="chatInbox" class="profile-card chat-inbox"></section>${usedMine()}
   ${accountLegal(deletion)}
   <button type="button" class="az-account-out" data-a="changeaccount">تسجيل الخروج</button>
