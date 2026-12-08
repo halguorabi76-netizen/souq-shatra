@@ -7,7 +7,7 @@ import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,
 import {createSellerWorkspace} from "./seller-workspace.js?v=199";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=178";
 import {renderAdminWorkspace} from "./admin-workspace.js?v=194";
-import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=186";
+import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=187";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
   const abort=()=>controller.abort();
