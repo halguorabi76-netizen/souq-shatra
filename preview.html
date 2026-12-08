@@ -2315,6 +2315,11 @@ function waLoginSheet(r){
  const link=whatsappLink(r.number,r.code);
  sheet(head('الدخول عبر واتساب')+`<div id="waLogin" class="wa-login">${waMode==='new'&&waDraft?`<p class="wa-summary">حسابك: <b>${esc(waDraft.name)}</b> · <span dir="ltr">${esc(waDraft.phone)}</span> <button type="button" class="link" data-a="waLogin">تعديل</button></p>`:''}<p class="wa-step"><b>1</b> اضغط الزر لفتح واتساب، ستجد الرسالة جاهزة.</p><p class="wa-step"><b>2</b> اضغط <b>إرسال</b> داخل واتساب ثم ارجع هنا.</p><div class="wa-code" dir="ltr" aria-label="رمز الدخول">${esc(r.code)}</div><a class="buy wa-open" href="${esc(link)}" target="_blank" rel="noopener">${authIcon('whatsapp')}افتح واتساب وأرسل الرمز</a><p class="wa-status" role="status"><span class="wa-dot" aria-hidden="true"></span>بانتظار رسالتك…</p><p class="wa-note">الرسالة مجانية، ونستعمل رقمك فقط لتسجيل دخولك. ينتهي الرمز بعد 10 دقائق.</p></div>`);
 }
+// Shown the moment the customer returns from WhatsApp, until the confirmation arrives (it can take a second or two).
+function waWaiting(){
+ const st=$('#waLogin .wa-status');if(!st||!waRequest)return;
+ st.classList.add('wa-wait');st.innerHTML='<span class="wa-dot" aria-hidden="true"></span>رجاءً انتظر… جارٍ تأكيد رسالتك';
+}
 async function waPoll(){
  const r=waRequest;if(!r)return;
  // Keeps waiting even if the sheet was closed: the customer may still send the code.
@@ -2366,7 +2371,9 @@ async function waSubmitJoin(d){
  rememberMode(role);tab='account';A.close();await refresh();render();scrollTo(0,0);
  toast(role==='seller'?'تم فتح متجرك، ابدأ بإضافة منتجاتك':'تم تفعيل حسابك كسائق توصيل');
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&waRequest){clearTimeout(waTimer);waTick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&waRequest){waWaiting();clearTimeout(waTimer);waTick()}});
+window.addEventListener('focus',()=>{if(waRequest&&$('#waLogin .wa-open.wa-sent')){waWaiting();clearTimeout(waTimer);waTick()}});
+document.addEventListener('click',e=>{const a=e.target.closest?.('#waLogin .wa-open');if(a)a.classList.add('wa-sent')},true);
 window.addEventListener('pageshow',event=>{
  if(!event.persisted)return;
  for(const animation of $('#view')?.getAnimations?.({subtree:true})||[]){
