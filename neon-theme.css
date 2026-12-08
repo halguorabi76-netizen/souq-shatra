@@ -30,7 +30,14 @@ html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-site
 
 /* Admin top bar */
 html[lang][dir] body.admin-portal #adminTop:not(#_){background:var(--nx-bar)!important;border:0!important;color:#fff!important}
-html[lang][dir] body.admin-portal #adminTop :is(.admin-mark,.admin-mark *,.admin-role-chip):not(#_){color:#fff!important}
+html[lang][dir] body.admin-portal #adminTop :is(.admin-mark,.admin-mark *):not(#_){color:#fff!important}
+/* The «الإدارة» chip: white pill with blue text, readable on the dark bar. */
+html[lang][dir] body.admin-portal #adminTop .admin-role-chip:not(#_){background:#fff!important;color:#0034cc!important;-webkit-text-fill-color:#0034cc!important}
+/* Sign-in card: the wordmark on the blue bar, sized to fit any phone. */
+html[lang][dir] body.admin-portal .admin-gate-mark.admin-wordmark:not(#_){display:flex!important;align-items:baseline;justify-content:center;gap:6px;width:100%;max-width:100%;height:auto!important;min-height:0!important;padding:18px 12px!important;border-radius:18px;background:var(--nx-bar)!important;overflow:hidden;font-size:16px!important;line-height:1.1}
+html[lang][dir] body.admin-portal .admin-gate-mark.admin-wordmark :is(small,b):not(#_){font-family:"Aref Ruqaa",serif!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 0 14px #00b4f580}
+html[lang][dir] body.admin-portal .admin-gate-mark.admin-wordmark small:not(#_){font-size:18px!important}
+html[lang][dir] body.admin-portal .admin-gate-mark.admin-wordmark b:not(#_){font-size:clamp(30px,9vw,40px)!important}
 html[lang][dir] body.admin-portal #adminTop :is(button,a.admin-hub-tab):not([aria-current]):not(#_){color:#fff!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.25)!important}
 html[lang][dir] body.admin-portal #adminTop a.admin-hub-tab[aria-current]:not(#_){background:#fff!important;color:var(--nx-blue)!important}
 
@@ -76,3 +83,6 @@ html[data-shatra-ui] body :is(.app,.sheet,#sheet) :is(p,small,li,label,.empty,.s
 html[data-shatra-ui] body .app>.tabs button:not([aria-current="page"]):not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav button:not([aria-current="page"]):not(.sw-fab):not(#_){color:#1e2a45!important}
 html[data-shatra-ui] body ::placeholder{color:#3b4763!important}
 html[lang][dir] body.admin-portal :is(p,small,label,dt,dd,li):not(#adminTop *):not(#_){color:#1e2a45;opacity:1}
+/* «فتح الموقع» on the dark admin bar: white, underlined on focus and hover. */
+html[lang][dir] body.admin-portal #adminTop .admin-site-link:not(#_){color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700}
+html[lang][dir] body.admin-portal #adminTop .admin-site-link:is(:hover,:focus-visible):not(#_){text-decoration:underline}

@@ -908,3 +908,20 @@ html[data-tech-azure] #view .profile-page :is(.profile-link,.profile-edit,.profi
   z-index:-1;
  }
 }
+
+/* Laptop and iPad landscape: the navigation is a side rail. The morphing curve is drawn for a
+   bottom bar, so on the rail it stretched into a pill and its disc covered the label. Here the
+   current tab simply gets the blue disc behind its icon. */
+@media (min-width:768px) {
+ .azure-nav-shape {display:none!important}
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button[aria-current=page] .navicon:not(#_):not(#_) {
+  display:grid!important;place-items:center;width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;flex:none!important;margin-inline:auto;border-radius:50%!important;
+  background:#0878E8!important;color:#FFFFFF!important;box-shadow:0 4px 14px #0878E855!important;
+ }
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button .navicon:not(#_):not(#_) {
+  width:40px!important;height:40px!important;display:grid!important;place-items:center;margin-inline:auto;
+ }
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav:not([hidden]):not(#_):not(#_) {border-top:0!important}
+ /* Every rail icon sits on the same line, so the bottom-bar «lit icon» marker can land on the wrong tab. */
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button:not([aria-current=page]) .navicon[data-azure-disc-icon]:not(#_):not(#_):not(#_) {color:inherit!important}
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00126e">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة سوق الشطرة</title>
+<link rel="icon" href="../icons/shatra-map-192-v203.png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* The preview is its own small site: light only, no login, local test data. */
+:root{--ink:#020617;--soft:#1e2a45;--line:#dce3ee;--blue:#0034cc;--electric:#0a52e6;--cyan:#00b4f5;
+ --bar:radial-gradient(120% 140% at 100% 0%,#00b4f533,transparent 55%),linear-gradient(125deg,#00062a 0%,#00126e 40%,#0029b8 74%,#0042e0 100%);
+ color-scheme:only light}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+.pv-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bar);color:#fff;box-shadow:0 6px 20px #00126e33}
+.pv-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.pv-mark{display:flex;flex-direction:column;line-height:.9;font-family:"Aref Ruqaa",serif;text-shadow:0 0 14px #00b4f580}
+.pv-mark small{font-size:13px}.pv-mark b{font-size:26px}
+.pv-chip{font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:#ffffff;color:var(--blue)}
+.pv-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:#ffffff1f;border:1px solid #ffffff33}
+.pv-tabs a{font-size:14px;font-weight:700;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;min-height:40px;display:flex;align-items:center}
+.pv-tabs a[aria-current=page]{background:#fff;color:var(--blue)}
+.pv-tabs a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+#view{display:block}
+#pvFrame{display:block;width:100%;height:calc(100dvh - var(--pv-top,64px));border:0;background:#fff}
+body.pv-immersive .pv-top{display:none}
+body.pv-immersive #pvFrame{height:100dvh}
+@media (max-width:520px){.pv-top{padding-inline:12px}.pv-mark b{font-size:22px}.pv-tabs a{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="pv-top" id="pvTop">
+ <a class="pv-brand" href="./" aria-label="معاينة سوق الشطرة"><span class="pv-mark"><small>سوق</small><b>الشطرة</b></span><span class="pv-chip">المعاينة</span></a>
+ <nav class="pv-tabs" aria-label="نوع المعاينة"><a href="./" data-pv="one">واجهة واحدة</a><a href="./?role=all" data-pv="all">الواجهات معاً</a></nav>
+</header>
+<main id="view"></main>
+<script type="module">
+// The preview runs the site's real interfaces against a local test database (../preview.html):
+// no login, no production client, nothing reaches the live market.
+import {mountPreviewAll} from "../preview-all.js?v=3";
+const params=new URLSearchParams(location.search),all=params.get('role')==='all';
+const top=document.getElementById('pvTop'),view=document.getElementById('view');
+document.querySelector(`[data-pv="${all?'all':'one'}"]`).setAttribute('aria-current','page');
+const fit=()=>document.documentElement.style.setProperty('--pv-top',Math.ceil(top.getBoundingClientRect().height)+'px');
+fit();if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(top);
+const frameUrl=extra=>{const url=new URL('../preview.html',location.href);for(const [k,v] of Object.entries(extra))url.searchParams.set(k,v);return url.href;};
+if(all){
+ mountPreviewAll(view,{src:role=>frameUrl({role,embed:'all',viewrev:params.get('viewrev')||'20261222'})});
+}else{
+ const extra={};for(const [k,v] of params)if(k!=='section')extra[k]=v;
+ const frame=document.createElement('iframe');frame.id='pvFrame';frame.title='معاينة واجهات سوق الشطرة';
+ frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-modals');frame.src=frameUrl(extra);
+ // On phones a tap inside the preview hides this bar so the phone screen gets the whole height; Escape brings it back.
+ const immersive=on=>{document.body.classList.toggle('pv-immersive',on);const bar=frame.contentDocument?.getElementById('previewToolbar');if(bar)bar.hidden=on;};
+ frame.addEventListener('load',()=>{
+  const doc=frame.contentDocument;if(!doc)return;
+  doc.addEventListener('click',event=>{
+   if(innerWidth>767)return;
+   if(event.target.closest?.('#previewToolbar,.promo-editor,.preview-promotion,.tabs,[data-a="marketSection"],[data-a="pickcat"],[data-a="prod"],[data-a="visitStore"],[data-a="storeFrom"],[data-a="storeSec"],[data-a="exploreSection"]'))return;
+   requestAnimationFrame(()=>immersive(!document.body.classList.contains('pv-immersive')));
+  },true);
+  doc.addEventListener('keydown',event=>{if(event.key==='Escape')immersive(false);});
+ });
+ addEventListener('keydown',event=>{if(event.key==='Escape')immersive(false);});
+ view.replaceChildren(frame);
+}
+</script>
+</body>
+</html>

@@ -4,3 +4,5 @@ artifacts/
 
 # Downloaded design references (Pinterest etc.): inspiration only, not licensed for the product
 design-refs/
+apps/admin/www/
+apps/admin/node_modules/

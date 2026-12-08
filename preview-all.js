@@ -10,14 +10,12 @@ const PHONE={min:320,max:390,h:844,minH:560};
 const DATA_KEYS=['souq-shatra-interface-preview-v1','souq-preview-cart-v1'];
 const STYLE=`
 .pa-shell{--pa-ink:#0d1834;--pa-soft:#4e5d78;--pa-line:#dce3ee;--pa-card:#fff;--pa-indigo:#3547a5;display:flex;flex-direction:column;gap:12px;padding:14px 16px 20px;min-height:calc(100dvh - 90px);box-sizing:border-box;color:var(--pa-ink);font-family:'Cairo','Tajawal',system-ui,sans-serif;background:radial-gradient(110% 60% at 100% 0%,rgba(91,111,209,.14),transparent 62%),linear-gradient(180deg,#f2f4fd,#f8f9fe)}
-:root[data-theme=dark] .pa-shell{--pa-ink:#f3f6ff;--pa-soft:#b1bdd2;--pa-line:#26324a;--pa-card:#101827;--pa-indigo:#9cacfa;background:radial-gradient(110% 60% at 100% 0%,rgba(53,71,165,.3),transparent 60%),#080d1a}
 .pa-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .pa-bar p{margin:0;font-size:14px;line-height:1.7;color:var(--pa-soft);max-width:640px}
 .pa-bar p b{color:var(--pa-ink)}
 .pa-actions{display:flex;flex-wrap:wrap;gap:8px}
 .pa-actions button{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--pa-line);background:var(--pa-card);color:var(--pa-ink);cursor:pointer}
 .pa-actions button[aria-pressed=true]{background:var(--pa-indigo);border-color:var(--pa-indigo);color:#fff}
-:root[data-theme=dark] .pa-actions button[aria-pressed=true]{color:#0d1834}
 .pa-actions .pa-danger{color:#b4233c}
 .pa-stage{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex:1;min-height:0;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .pa-stage.is-scroll{justify-content:flex-start}
