@@ -1,0 +1,10 @@
+{
+  // The website on Cloudflare: static files only, built into dist/ by `npm run build`.
+  "name": "souq-shatra",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
