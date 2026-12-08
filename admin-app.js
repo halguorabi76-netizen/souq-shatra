@@ -4,9 +4,9 @@ const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
-import {createSellerWorkspace} from "./seller-workspace.js?v=198";
+import {createSellerWorkspace} from "./seller-workspace.js?v=199";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=178";
-import {renderAdminWorkspace} from "./admin-workspace.js?v=193";
+import {renderAdminWorkspace} from "./admin-workspace.js?v=194";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=186";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
@@ -518,16 +518,16 @@ function renderAdminPortal(){
  $('.tabs').hidden=true;
  if(!document.getElementById('adminTop')){
  const header=document.createElement('header');header.id='adminTop';
- header.innerHTML='<a href="index.html" class="admin-brand">سوق الشطرة <small>لوحة الإدارة</small></a><div><a href="admin.html?section=preview" class="admin-tool-link">⌕ المعاينة</a><a href="index.html">فتح الموقع</a><button data-a="toggleTheme">تغيير المظهر</button><button data-a="out">تسجيل الخروج</button></div>';
+ header.innerHTML='<a href="admin.html" class="admin-brand">سوق الشطرة <small>لوحة الإدارة</small></a><div><a href="https://halguorabi76-netizen.github.io/souq-shatra/" target="_blank" rel="noopener">فتح الموقع</a><button data-a="out">تسجيل الخروج</button></div>';
  $('#view').before(header);
  }
  $('#adminTop [data-a="out"]').hidden=!user;
  window.SouqTheme.set(window.SouqTheme.get(),false);
- if(adminLoadError){$('#view').innerHTML='<div class="admin-gate" data-admin-recovery role="alert"><h1>تعذّر فتح لوحة الإدارة</h1><p>لم يكتمل الاتصال للتحقق من الحساب أو تحميل بيانات الإدارة. هذا لا يعني أن حسابك بلا صلاحية.</p><small>الإصدار 154 — '+esc(typeof adminPhase==='string'?adminPhase:'التحقق من الحساب')+'</small><button class="buy" data-a="adminRetry">إعادة المحاولة</button>'+(user?'<button class="alt" data-a="out">تبديل الحساب</button>':'<button class="alt" data-a="login" data-v="m">تسجيل الدخول</button>')+'<a href="index.html">العودة إلى السوق</a></div>';return;}
+ if(adminLoadError){$('#view').innerHTML='<div class="admin-gate" data-admin-recovery role="alert"><h1>تعذّر فتح لوحة الإدارة</h1><p>لم يكتمل الاتصال للتحقق من الحساب أو تحميل بيانات الإدارة. هذا لا يعني أن حسابك بلا صلاحية.</p><small>الإصدار 154 — '+esc(typeof adminPhase==='string'?adminPhase:'التحقق من الحساب')+'</small><button class="buy" data-a="adminRetry">إعادة المحاولة</button>'+(user?'<button class="alt" data-a="out">تبديل الحساب</button>':'<button class="alt" data-a="login" data-v="m">تسجيل الدخول</button>')+'<a href="https://halguorabi76-netizen.github.io/souq-shatra/" target="_blank" rel="noopener">فتح موقع السوق</a></div>';return;}
  if((!adminAccessReady||(user&&!profile))&&typeof adminHint==='function'&&adminHint()&&!adminLoadError){D.loading=true;tab='admin';admin();return}
  if(!adminAccessReady||(user&&!profile)){ $('#view').innerHTML='<div class="admin-gate"><h1>لوحة إدارة سوق الشطرة</h1><p>جارٍ التحقق من حسابك…</p><small>الإصدار 154 — '+esc(typeof adminPhase==='string'?adminPhase:'قراءة جلسة الهاتف')+'</small></div>';return}
- if(!user){$('#view').innerHTML='<div class="admin-gate"><span class="admin-gate-mark">S</span><h1>لوحة إدارة سوق الشطرة</h1><p>الدخول مخصص لحساب المالك المعتمد. تسجيل الدخول بحساب آخر لا يمنحه صلاحية الإدارة.</p><button class="buy" data-a="login" data-v="m">تسجيل الدخول</button><a href="index.html">العودة إلى السوق</a></div>';return}
- if(profile?.role!=='admin'||profile?.disabled){$('#view').innerHTML='<div class="admin-gate"><h1>هذا الحساب لا يملك صلاحية الإدارة</h1><p>الحساب المسجّل حاليًا: <b dir="ltr>'+esc(user.email||'')+'</b></p><p>استخدم حساب المدير المعتمد.</p><button class="buy" data-a="out">تبديل الحساب</button><a href="index.html">العودة إلى السوق</a></div>';return}
+ if(!user){$('#view').innerHTML='<div class="admin-gate"><span class="admin-gate-mark admin-wordmark admin-mark" aria-hidden="true"><small>سوق</small><b>الشطرة</b></span><h1>لوحة إدارة سوق الشطرة</h1><p>الدخول مخصص لحساب المالك المعتمد. تسجيل الدخول بحساب آخر لا يمنحه صلاحية الإدارة.</p><button class="buy" data-a="login" data-v="m">تسجيل الدخول</button><a href="https://halguorabi76-netizen.github.io/souq-shatra/" target="_blank" rel="noopener">فتح موقع السوق</a></div>';return}
+ if(profile?.role!=='admin'||profile?.disabled){$('#view').innerHTML='<div class="admin-gate"><h1>هذا الحساب لا يملك صلاحية الإدارة</h1><p>الحساب المسجّل حاليًا: <b dir="ltr">'+esc(user.email||'')+'</b></p><p>استخدم حساب المدير المعتمد.</p><button class="buy" data-a="out">تبديل الحساب</button><a href="https://halguorabi76-netizen.github.io/souq-shatra/" target="_blank" rel="noopener">فتح موقع السوق</a></div>';return}
  tab='admin';admin();
 }
 

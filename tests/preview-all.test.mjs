@@ -27,9 +27,7 @@ test('a store that ignores writes keeps the in-memory data (single-window behavi
  assert.equal((await db.from('orders').select('*')).data.length,1);
 });
 
-test('admin header offers the side-by-side view and marks it current',()=>{
- const c=vm.createContext({});vm.runInContext(readFileSync(new URL('../admin-hub.js',import.meta.url),'utf8').replace(/export /g,''),c);
- const all=c.adminHubHeader(true,true);assert.match(all,/href="admin.html\?section=preview&amp;role=all" aria-current="page"/);assert.doesNotMatch(all,/href="admin.html\?section=preview" aria-current/);
- assert.match(c.adminHubHeader(true),/href="admin.html\?section=preview" aria-current="page"/);
+test('the preview site offers the side-by-side view',()=>{
+ const host=readFileSync(new URL('../preview/index.html',import.meta.url),'utf8');assert.match(host,/href="\.\/\?role=all"/);assert.match(host,/mountPreviewAll/);
  const view=readFileSync(new URL('../preview-all.js',import.meta.url),'utf8');for(const role of ['buyer','seller','driver'])assert.match(view,new RegExp(`'${role}'`));assert.match(view,/sandbox="allow-scripts allow-same-origin/);assert.doesNotMatch(view,/supabase|config\.js/i);
 });

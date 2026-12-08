@@ -2,14 +2,14 @@
   "id": "./admin.html",
   "name": "إدارة سوق الشطرة",
   "short_name": "الإدارة",
-  "description": "لوحة إدارة سوق الشطرة ومعاينة الواجهات",
+  "description": "لوحة إدارة سوق الشطرة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./admin.html",
-  "scope": "./",
+  "scope": "./admin.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "theme_color": "#00126e",
   "icons": [
     {
       "src": "icons/admin-192-v97.png",

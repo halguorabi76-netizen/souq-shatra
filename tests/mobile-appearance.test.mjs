@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 
-for (const page of ['index.html', 'catalog.html', 'preview.html']) {
+// preview.html is light only (see admin-hub.test.mjs).
+for (const page of ['index.html', 'catalog.html']) {
  test(page + ': mobile palette ignores system changes and restores page chrome after splash', async () => {
   const html = await readFile(page, 'utf8');
   const marker = '<meta name="theme-color" content="#00126e">';
