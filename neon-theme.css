@@ -74,12 +74,12 @@ html[data-shatra-ui] body :is(.sw-shell,.dw-shell,.profile-page,.used-page) :is(
 /* Clearer text on white: body copy near-black, secondary text a dark slate (not pale grey) */
 html[data-shatra-ui]:not(#_){--ink:#050a1c;--ink-soft:#39445f;--mut:#39445f;--u-ink:#050a1c;--u-soft:#39445f;--mono-quiet:#55617d;--ui-quiet:#343f59}
 html[data-shatra-ui] body :is(p,small,label,li,span,b,h1,h2,h3,h4,input,textarea,select):not(#_){-webkit-font-smoothing:auto}
-html[data-shatra-ui] body :is(.app,.sheet,#sheet) :is(small,.note,.sw-muted,.mp-deal-note,.sq-hint,.sq-head p,.section-title p):not(.app>.top *):not(.hb-copy *):not(.sq-bargain *):not(#_){color:#39445f!important;opacity:1!important}
+html[data-shatra-ui] body :is(.app,.sheet,#sheet) :is(small,.note,.sw-muted,.mp-deal-note,.sq-hint,.sq-head p,.section-title p):not(.app>.top *):not(.sq-bargain *):not(#_){color:#39445f!important;opacity:1!important}
 html[data-shatra-ui] body ::placeholder{color:#55617d!important;opacity:1!important}
 /* Darker and slightly heavier copy so it reads clearly on white */
 html[data-shatra-ui]:not(#_){--ink:#020617;--ink-soft:#1e2a45;--mut:#1e2a45;--u-ink:#020617;--u-soft:#1e2a45;--nx-ink:#020617;--nx-soft:#1e2a45}
 html[data-shatra-ui] body:not(#_){color:#020617;font-weight:500}
-html[data-shatra-ui] body :is(.app,.sheet,#sheet) :is(p,small,li,label,.empty,.sq-empty,.note,.sw-muted,.mp-deal-note,.sq-hint,.sq-head p,.section-title p,.dw-empty,.admin-empty):not(.app>.top *):not(.hb-copy *):not(.sq-bargain *):not(.figma-hero *):not(.banner *):not(.buy):not(.sw-primary):not(#_){color:#1e2a45!important;opacity:1!important;font-weight:500}
+html[data-shatra-ui] body :is(.app,.sheet,#sheet) :is(p,small,li,label,.empty,.sq-empty,.note,.sw-muted,.mp-deal-note,.sq-hint,.sq-head p,.section-title p,.dw-empty,.admin-empty):not(.app>.top *):not(.sq-bargain *):not(.figma-hero *):not(.banner *):not(.buy):not(.sw-primary):not(#_){color:#1e2a45!important;opacity:1!important;font-weight:500}
 html[data-shatra-ui] body .app>.tabs button:not([aria-current="page"]):not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav button:not([aria-current="page"]):not(.sw-fab):not(#_){color:#1e2a45!important}
 html[data-shatra-ui] body ::placeholder{color:#3b4763!important}
 html[lang][dir] body.admin-portal :is(p,small,label,dt,dd,li):not(#adminTop *):not(#_){color:#1e2a45;opacity:1}

@@ -117,3 +117,24 @@ select pg_temp.as_user(null);
 select pg_temp.ok((select user_id from public.push_subscriptions)='77a50000-0000-4000-8000-000000000000','a phone follows whoever signed in on it last');
 insert into public.account_notifications(recipient_id,event_key,event_kind,title) values('77a50000-0000-4000-8000-000000000000','test:push','order','x');
 select pg_temp.ok(exists(select 1 from public.account_notifications where event_key='test:push'),'a notification is saved even when the phone cannot be reached');
+
+-- Home banners managed from the admin panel: a product's own picture or an uploaded one, admin only.
+select pg_temp.as_user(null);
+insert into public.stores(id,owner_id,name,approved) values('00000000-0000-0000-0000-0000000077c1','77a00000-0000-4000-8000-000000000000','محل البنر',true) on conflict do nothing;
+insert into public.products(id,store_id,name,price,stock,active) values('00000000-0000-0000-0000-0000000077c2','00000000-0000-0000-0000-0000000077c1','منتج البنر',1000,3,true);
+update public.profiles set role='admin',disabled=false where id='77a00000-0000-4000-8000-000000000000';
+delete from public.home_banners;
+select pg_temp.as_user('77a00000-0000-4000-8000-000000000000');
+insert into public.home_banners(product_id,title,subtitle,cta,link,palette,position) values('00000000-0000-0000-0000-0000000077c2','عنوان','','تسوق الآن','product:00000000-0000-0000-0000-0000000077c2','orange',1);
+insert into public.home_banners(image_path,link,position,active) values('wide.jpg','offers',2,false);
+select pg_temp.fails($q$insert into public.home_banners(title) values('بلا صورة')$q$,'home_banners_picture_check');
+select pg_temp.fails($q$insert into public.home_banners(image_path,link) values('a.jpg','javascript:alert(1)')$q$,'home_banners_link_check');
+select pg_temp.fails($q$insert into public.home_banners(image_path,palette) values('a.jpg','red')$q$,'home_banners_palette_check');
+select pg_temp.as_user('77a50000-0000-4000-8000-000000000000');
+select pg_temp.ok((select count(*) from public.home_banners)=1,'a customer sees the shown banner and not the hidden one');
+select pg_temp.fails($q$insert into public.home_banners(image_path) values('a.jpg')$q$,'row-level security');
+update public.home_banners set active=false;delete from public.home_banners;
+select pg_temp.ok((select count(*) from public.home_banners)=1,'a customer cannot hide or delete a banner');
+select pg_temp.as_user(null);
+delete from public.products where id='00000000-0000-0000-0000-0000000077c2';
+select pg_temp.ok((select count(*) from public.home_banners where product_id is not null)=0,'a banner goes with its deleted product');

@@ -2,7 +2,7 @@
 export const PUBLIC_SITE='https://halguorabi76-netizen.github.io/souq-shatra/';
 export function adminHubHeader(){
  const out='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>';
- return `<a href="admin.html" class="admin-brand admin-wordmark" aria-label="سوق الشطرة، الإدارة"><span class="admin-mark"><small>سوق</small><b>الشطرة</b></span><span class="admin-role-chip">الإدارة</span></a><nav aria-label="الإدارة"><a class="admin-site-link" href="${PUBLIC_SITE}" target="_blank" rel="noopener">فتح الموقع ‹</a><button class="admin-icon-btn" data-a="out" hidden aria-label="تسجيل الخروج" title="تسجيل الخروج">${out}</button></nav>`;
+ return `<a href="admin.html" class="admin-brand admin-wordmark" aria-label="سوق الشطرة، الإدارة"><span class="admin-mark"><small>سوق</small><b>الشطرة</b></span><span class="admin-role-chip">الإدارة</span></a><nav aria-label="الإدارة"><a class="admin-site-link" href="${PUBLIC_SITE}" target="_blank" rel="noopener" aria-label="فتح الموقع" title="فتح الموقع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.5-5h-13zM5 10v9h14v-9M9 19v-5h6v5"/></svg></a><button class="admin-icon-btn" data-a="out" hidden aria-label="تسجيل الخروج" title="تسجيل الخروج">${out}</button></nav>`;
 }
 // The private door: the page shows only the logo and «منطقة خاصة». Three taps on the logo
 // (the agreed secret) open it, and this device remembers it. Real protection stays on the server:
@@ -41,11 +41,11 @@ export async function bootAdminHub(){
   window.SouqTheme?.set('light',false);
   root.setAttribute('data-tech-azure','');
   const stylesheet=document.createElement('link');
-  stylesheet.rel='stylesheet';stylesheet.href='tech-azure.css?v=4';
+  stylesheet.rel='stylesheet';stylesheet.href='tech-azure.css?v=5';
   const ready=new Promise(resolve=>{stylesheet.onload=resolve;stylesheet.onerror=resolve;});
   document.head.append(stylesheet);
-  const [{mountAzureBloom}]=await Promise.all([import('./azure-bloom.js?v=2'),ready]);
+  const [{mountAzureBloom}]=await Promise.all([import('./azure-bloom.js?v=4'),ready]);
   mountAzureBloom();
  }
- await import('./admin-app.js?v=221');
+ await import('./admin-app.js?v=222');
 }

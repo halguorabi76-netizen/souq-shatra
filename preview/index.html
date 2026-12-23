@@ -62,7 +62,7 @@ if(all){
   const doc=frame.contentDocument;if(!doc)return;
   doc.addEventListener('click',event=>{
    if(innerWidth>767)return;
-   if(event.target.closest?.('#previewToolbar,.promo-editor,.preview-promotion,.tabs,[data-a="marketSection"],[data-a="pickcat"],[data-a="prod"],[data-a="visitStore"],[data-a="storeFrom"],[data-a="storeSec"],[data-a="exploreSection"]'))return;
+   if(event.target.closest?.('#previewToolbar,.home-banner,.tabs,[data-a="marketSection"],[data-a="pickcat"],[data-a="prod"],[data-a="visitStore"],[data-a="storeFrom"],[data-a="storeSec"],[data-a="exploreSection"]'))return;
    requestAnimationFrame(()=>immersive(!document.body.classList.contains('pv-immersive')));
   },true);
   doc.addEventListener('keydown',event=>{if(event.key==='Escape')immersive(false);});
