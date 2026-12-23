@@ -337,6 +337,8 @@
 :is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store:not(.is-on),.directory-store)::after{content:none!important}
 :is(.figma-product-frame,.used-frame,.figma-add,#buyerSearch){transition:none!important}}
 
+#view.azure-home>.sq-join{margin:4px 0 16px!important;padding:0 24px!important;text-align:start!important}
+
 /* ---- Sections as rooms and tiles: they fill a page while it has few real items ---- */
 #view.azure-home>.rm-room{margin:0 8px 16px!important;padding:18px 0 20px!important;border-radius:var(--mf-r3)!important;background:var(--rm-floor,#DFF5F6)!important}
 #view.azure-home>.rm-room[data-floor="1"]{--rm-floor:#E1EDFF}
@@ -373,6 +375,15 @@
 #view .rm-empty h2{display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:var(--mf-ink)!important;font-size:18px!important;line-height:1.5!important;font-weight:800!important}
 #view .rm-empty p{margin:0!important;color:var(--mf-text)!important;font-size:14px!important;line-height:1.7!important}
 #view .rm-invite{min-height:46px!important;margin:14px 0 0!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;font-size:14.5px!important;font-weight:700!important}
+/* Help while adding a product: what was read from the photo, close sections, a refusal with its reason. */
+.ph-note{margin:12px 0 0!important;padding:12px 14px!important;border-radius:var(--mf-r2)!important;background:#EAF3FF!important;color:var(--mf-ink)!important;font-size:14px!important;line-height:1.7!important;text-align:start!important}
+.ph-note[data-kind="stop"]{background:#FFF1F2!important;color:#9F1239!important}
+.ph-hint{margin:8px 0 4px!important;color:var(--mf-text)!important;font-size:14px!important;line-height:1.7!important}
+.ph-hint p{margin:0 0 8px!important;color:inherit!important;font-size:14px!important;line-height:1.7!important}
+.ph-chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 10px!important}
+#view .ph-chips button{width:auto!important;min-height:44px!important;margin:0!important;padding:0 16px!important;border:1.5px solid var(--mf-link)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-link)!important;font-size:14px!important;font-weight:700!important}
+.ph-appeal{margin:0 0 16px!important;color:var(--mf-text)!important;font-size:14px!important;line-height:1.7!important}
+.ph-refused .confirm-actions :is(button,a){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;text-decoration:none!important}
 .driver-mode .dw-v2 .dw-chips button{padding-inline:12px!important}
 #view .rm-page>:is(.rm-tiles,.azure-category-children)+.rm-empty{margin-top:14px!important}
 @media(min-width:768px){.rm-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.rm-tiles.rm-small,#view:not(.azure-home) .rm-kinds{grid-template-columns:repeat(6,minmax(0,1fr))!important}#view .rm-tiles:not(.rm-small)>.rm-tile:last-child:nth-child(odd){grid-column:auto!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}}
