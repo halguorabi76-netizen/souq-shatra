@@ -197,8 +197,6 @@ export function mountAzureStorefront() {
    const stores=view.querySelector(':scope > .market-stores');
    const shortcuts=view.querySelector(':scope > .mp-switcher');
    if(stores&&shortcuts)stores.after(shortcuts);
-   const heading=view.querySelector('.market-materials h2.sq-title');
-   if(heading)heading.textContent='منتجات جديدة';
    for(const btn of view.querySelectorAll('.sq-more,.section-title button[data-a]'))btn.textContent='الكل',btn.setAttribute('aria-label','عرض الكل');
   }
   const categoryPage=view.querySelector('.azure-category-children');

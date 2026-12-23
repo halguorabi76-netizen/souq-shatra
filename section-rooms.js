@@ -1,5 +1,4 @@
-/* The market's sections as rooms and tiles. They fill a page while it has few real items, and an opened empty section says so plainly.
- * Only the sections of the catalogue are shown: no made-up products, stores or numbers. */
+/* An opened empty section, or an empty page, says so plainly under the section's own drawing. */
 (()=>{
  'use strict';
  const teddy='<circle cx="12" cy="13" r="7"/><circle cx="6" cy="6.5" r="2.5"/><circle cx="18" cy="6.5" r="2.5"/><path d="M9.5 12h.01M14.5 12h.01M10 16c1 1 3 1 4 0"/>';
@@ -52,22 +51,8 @@
  const svg=(path,size)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
  // A subsection without its own drawing wears its section's.
  const icon=(name,parent='',size=26)=>svg(symbols[name]||paths[name]||paths[parent]||box,size);
- const text=(value,esc)=>value?`<small>${esc(value)}</small>`:'';
- // entries: {name,label,parent,leaf,under}, or their own {art,action,value}
- const tile=(e,esc)=>`<button type="button" class="rm-tile" data-a="${e.action||'openSection'}" data-v="${esc(e.value||(e.parent?e.parent+'|'+e.leaf:e.name))}">${e.art?`<span class="rm-round" aria-hidden="true">${e.art}</span>`:`<span class="rm-icon">${icon(e.name,e.parent)}</span>`}<span class="rm-words"><b>${esc(e.label||e.name)}</b>${text((e.under||[]).slice(0,3).join('، '),esc)}</span></button>`;
- const tiles=(entries,esc,kind='')=>`<div class="rm-tiles${kind?' '+kind:''}">${entries.map(e=>tile(e,esc)).join('')}</div>`;
- // Pairs of tiles, one above the other, as tall as the product beside them.
- const fill=(entries,esc)=>entries.map((e,i)=>i%2?'':`<div class="rm-pair">${entries.slice(i,i+2).map(x=>tile(x,esc)).join('')}</div>`).join('');
- function room({name,art,entries,row,floor},esc){
-  return `<section class="rm-room${row?' market-materials':''}" data-floor="${floor}"><div class="section-title"><div><h2><span class="rm-art">${art}</span>${esc(name)}</h2></div><button data-a="openSection" data-v="${esc(name)}">الكل ‹</button></div>${row||tiles(entries,esc)}</section>`;
- }
- // Round pictures that lead to a page: the kinds of used items, and the stores by section.
- function kinds(entries,action,esc,label){
-  return `<div class="rm-kinds" role="group" aria-label="${esc(label)}">${entries.map(e=>`<button type="button" class="rm-kind" data-a="${action}" data-v="${esc(e.id)}"><span class="rm-round" aria-hidden="true">${e.art}</span><b>${esc(e.name)}</b></button>`).join('')}</div>`;
- }
  function empty({symbol,parent,title,note,button},esc){
   return `<div class="rm-empty" role="status"><span class="rm-icon">${icon(symbol,parent,34)}</span><h2>${esc(title)}</h2><p>${esc(note)}</p>${button?`<button type="button" class="rm-invite" data-a="${button.action}">${esc(button.label)}</button>`:''}</div>`;
  }
- const heading=(title,esc)=>`<h2 class="rm-title">${esc(title)}</h2>`;
- window.SouqRooms={icon,tiles,fill,room,kinds,empty,heading};
+ window.SouqRooms={icon,empty};
 })();
