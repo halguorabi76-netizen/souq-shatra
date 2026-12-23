@@ -50,6 +50,14 @@ html[data-shatra-ui]:not([data-portal]) body .used-v2 .used-card:not(#_){display
 .used-v2 .used-title{font:800 14px/1.35 Tajawal,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .used-v2 .used-price,.used-v2 .used-detail-price{font:800 15px/1.2 Tajawal,sans-serif;color:var(--used-accent)!important;font-variant-numeric:tabular-nums}
 .used-v2 .used-card small{font:500 12px/1.3 Tajawal,sans-serif;color:var(--ink-soft)}
+/* Card text: a light see-through strip for the name and price, a smaller one inside it for the price */
+.used-v2 .used-card .used-info{display:flex;flex:1;flex-direction:column;gap:8px;min-width:0;margin:2px 8px 8px;padding:9px 10px 10px;border:1px solid #0878e81c;border-radius:14px;background:linear-gradient(135deg,#0878e817,#00d8f512)}
+.used-v2 .used-card .used-cost{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto}
+.used-v2 .used-card .used-cost .used-price{padding:6px 10px;border-radius:10px;background:#0878e81f;white-space:nowrap}
+.used-v2 .used-card .used-cost .used-nego{margin:0}
+.used-v2 .used-card .used-place{display:flex;align-items:center;gap:5px;min-width:0;margin:0 12px 10px}
+.used-v2 .used-card .used-place svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor}
+.used-v2 .used-card .used-place span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* Sell button floats above the bottom bar on this page */
 .used-v2 .used-sell-fab{position:sticky;z-index:30;bottom:calc(var(--tabs-h,72px) + 18px + env(safe-area-inset-bottom,0px));align-self:flex-start;margin-top:-8px;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 20px;border-radius:18px;border:0;background:var(--warm-btn);color:#fff;font:800 16px Tajawal,sans-serif;box-shadow:var(--glow)}

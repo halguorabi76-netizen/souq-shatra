@@ -646,9 +646,9 @@ html:has(body.starting){padding:0!important;background:#070c1f!important}
 html body.starting{margin:0!important;padding:0!important;background:#070c1f!important}
 body.starting{overflow:hidden}
 </style>
-<link rel="stylesheet" href="ui-polish.css?v=12">
+<link rel="stylesheet" href="ui-polish.css?v=13">
 <link rel="stylesheet" href="laser-theme.css?v=2">
-<link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=9">
+<link rel="stylesheet" href="used-market.css?v=7"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=9">
 <link rel="stylesheet" href="preview-lab.css?v=20261242"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
 <body>
 <div id="startupSplash" class="startup-splash" hidden role="status" aria-label="جارٍ فتح سوق الشطرة"><svg class="ss-logo" viewBox="0 0 573 779" xmlns="http://www.w3.org/2000/svg" aria-label="الشطرة"> <defs> <mask id="ssCut"> <path d="M200 0 L191 3 L186 9 L181 27 L181 41 L177 50 L153 72 L152 83 L161 102 L161 110 L158 117 L151 124 L135 129 L127 137 L124 145 L122 171 L131 187 L130 203 L133 210 L133 226 L142 244 L135 288 L125 301 L112 305 L69 306 L54 295 L45 292 L36 295 L32 299 L30 304 L32 328 L29 335 L21 343 L4 350 L0 355 L0 484 L4 489 L10 491 L22 488 L33 491 L42 502 L43 517 L47 526 L47 534 L44 541 L37 548 L22 553 L7 569 L5 574 L7 585 L12 590 L35 602 L42 609 L48 628 L66 649 L86 654 L104 668 L109 669 L122 666 L133 669 L141 677 L144 685 L158 698 L174 729 L179 734 L191 739 L199 747 L209 771 L213 775 L222 778 L231 775 L245 763 L276 756 L281 750 L285 732 L298 719 L300 714 L300 693 L302 689 L300 677 L296 673 L248 651 L241 644 L238 637 L238 629 L241 622 L248 615 L259 612 L314 623 L376 639 L402 648 L425 660 L437 661 L446 655 L451 642 L460 633 L462 628 L461 619 L452 609 L449 602 L450 591 L459 580 L470 577 L477 579 L484 577 L502 561 L513 558 L523 560 L542 571 L553 570 L560 564 L571 544 L572 529 L570 524 L551 505 L548 498 L549 484 L560 454 L559 444 L550 434 L546 424 L546 412 L550 402 L549 393 L544 387 L535 384 L520 388 L508 386 L489 370 L486 363 L486 354 L497 338 L498 329 L496 324 L475 306 L471 295 L464 288 L461 281 L461 272 L465 261 L474 252 L494 246 L501 240 L506 228 L514 219 L515 210 L513 205 L494 191 L487 190 L475 193 L466 191 L450 174 L441 171 L431 174 L415 190 L405 194 L393 194 L381 185 L373 166 L369 162 L360 159 L351 162 L337 179 L308 192 L291 209 L280 212 L269 209 L262 202 L259 195 L259 168 L251 151 L251 143 L254 136 L269 123 L271 112 L265 103 L256 99 L249 92 L243 82 L242 64 L229 46 L223 15 L209 3Z" fill="#fff"/> <path class="ss-river" d="M-75 188 C-48 223 -17 260 5 293 C27 326 40 358 55 383 C70 408 65 428 95 441 C125 454 188 456 235 464 C282 472 337 479 375 488 C413 497 442 508 465 518 C488 528 488 532 515 548 C542 564 588 591 625 613"/> </mask> </defs> <rect class="ss-city" width="573" height="779" mask="url(#ssCut)"/> <ellipse class="ss-shadow" cx="290" cy="430" rx="34" ry="10" fill="#101f48"/> <g transform="translate(290 432) scale(1.4)"> <g class="ss-pin"> <path d="M0 0 C-12 -28 -46 -52 -46 -92 A46 46 0 1 1 46 -92 C46 -52 12 -28 0 0Z" fill="#101f48"/> <circle cx="0" cy="-92" r="17" fill="#fdfbfc"/> </g> </g> </svg><div class="ss-name">الشطرة</div></div>
@@ -708,7 +708,7 @@ body.starting{overflow:hidden}
 <script src="demo-lab.js?v=51"></script>
 <script src="vendor/supabase/supabase-2.117.3.js"></script>
 <script type="module">
-import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=4";
+import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=5";
 import {mountPreviewPromotion,previewPromotionMarkup,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
@@ -716,7 +716,7 @@ import {signInProfessional,signInWithPhone} from "./professional-login.js?v=140"
 import {startWhatsappLogin,claimWhatsappLogin,whatsappLink,deleteMyAccount} from "./whatsapp-login.js?v=3";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=201";
-import {createActivityCenter,bellIcon} from "./activity-center.js?v=179";
+import {createActivityCenter,bellIcon} from "./activity-center.js?v=180";
 import {renderAdminWorkspace} from "./admin-workspace.js?v=197";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {createAvatars} from "./avatars.js?v=1";
@@ -1426,10 +1426,14 @@ document.addEventListener('scroll',e=>{const g=e.target;if(!g?.classList?.contai
 const usedPhotoList=l=>(l.image_paths?.length?l.image_paths:[l.image_path]).filter(Boolean);
 const usedMeta=l=>[usedZone(l.zone_id),usedAgo(l.created_at)].filter(Boolean).join('، ');
 function usedDaysLeft(l){return Math.max(0,Math.ceil((new Date(l.expires_at)-Date.now())/864e5))}
+// Name and price share a light strip, the price in a smaller one inside it. The publish time is on the item's own page only.
+function usedCardInfo(l,place,icon){
+ return `<span class="used-info"><b class="used-title">${esc(l.title)}</b><span class="used-cost"><span class="used-price">${esc(usedPriceText(l))}</span>${l.details?.negotiable&&l.price?'<i class="used-nego">قابل للتفاوض</i>':''}</span></span>${place?`<small class="used-place">${flowIcon(icon)}<span>${esc(place)}</span></small>`:''}`;
+}
 function usedCard(l){
- if(l.store){const p=l.store;return `<button type="button" class="used-card" data-a="prod" data-v="${esc(p.id)}"><span class="used-thumb">${thumb(p)}<em class="used-tag">${usedTag(l)}</em></span><b class="used-title">${esc(l.title)}</b><span class="used-price">${esc(usedPriceText(l))}</span><small>${esc(['من متجر '+(mname(p.mid)||''),usedAgo(l.created_at)].filter(Boolean).join('، '))}</small></button>`}
+ if(l.store){const p=l.store;return `<button type="button" class="used-card" data-a="prod" data-v="${esc(p.id)}"><span class="used-thumb">${thumb(p)}<em class="used-tag">${usedTag(l)}</em></span>${usedCardInfo(l,mname(p.mid),'store')}</button>`}
  const img=usedImg(l.image_path),n=usedPhotoList(l).length;
- return `<button type="button" class="used-card" data-a="usedOpen" data-v="${esc(l.id)}"><span class="used-thumb">${img?`<img src="${esc(img)}" width="400" height="400" loading="lazy" decoding="async" alt="">`:`<span class="used-noimg">${flowIcon('camera')}</span>`}<em class="used-tag">${usedTag(l)}</em>${l.details?.bargain?'<em class="used-bargain">لگطة</em>':''}${n>1?`<span class="used-count">${n} صور</span>`:''}</span><b class="used-title">${esc(l.title)}</b><span class="used-price">${esc(usedPriceText(l))}${l.details?.negotiable&&l.price?'<i class="used-nego">قابل للتفاوض</i>':''}</span><small>${esc(usedMeta(l))}</small></button>`;
+ return `<button type="button" class="used-card" data-a="usedOpen" data-v="${esc(l.id)}"><span class="used-thumb">${img?`<img src="${esc(img)}" width="400" height="400" loading="lazy" decoding="async" alt="">`:`<span class="used-noimg">${flowIcon('camera')}</span>`}<em class="used-tag">${usedTag(l)}</em>${l.details?.bargain?'<em class="used-bargain">لگطة</em>':''}${n>1?`<span class="used-count">${n} صور</span>`:''}</span>${usedCardInfo(l,usedZone(l.zone_id)||'من أهالي الشطرة','user')}</button>`;
 }
 // A vehicle with its details leads the page: the three facts buyers ask first.
 function usedFeature(list){
@@ -1714,7 +1718,7 @@ var profileEditing=false,homeUsedKind='all',matTab='used',storeSub='all',storeId
 function bargainTile(){const n=(D.used||[]).filter(l=>usedLive(l)&&l.details?.bargain).length;return `<button type="button" class="sq-bargain" data-a="usedBargain"><span class="sq-bargain-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="sq-bargain-text"><b>لگطة</b><small>${n?n+' غرض بسعر لگطة':'أغراض مستعملة بسعر لگطة'}</small></span><span class="sq-bargain-go" aria-hidden="true">‹</span></button>`}
 function homeUsedBlock(){
  const live=usedAll(),list=live.slice(0,12);
- return `<section class="sq-used" aria-labelledby="sqUsedTitle"><div class="sq-head"><div><h2 id="sqUsedTitle" class="sq-title">سوق المستعمل</h2><p>غراض مستعملة من بيوت الشطرة ومتاجرها</p></div><button type="button" class="sq-more" data-a="tab" data-v="usedPage">الكل ‹</button></div><div class="sq-row used-v2">${list.length?list.map(usedCard).join(''):`<p class="sq-empty">${live.length?'لا توجد إعلانات الآن.':'لا توجد إعلانات بعد. كن أول من يعرض غرضًا من بيته.'}</p>`}</div><button type="button" class="sq-sell" data-a="usedSell">${flowIcon('plus')}<b>بِع غرضك</b><span>صوّره واكتب سعره، ويراه أهل الشطرة</span></button></section>`;
+ return `<section class="sq-used" aria-labelledby="sqUsedTitle"><div class="sq-head"><div><h2 id="sqUsedTitle" class="sq-title">سوق المستعمل</h2><p>غراض مستعملة من بيوت الشطرة ومتاجرها</p></div><button type="button" class="sq-more" data-a="tab" data-v="usedPage">الكل ‹</button></div><div class="sq-row used-v2">${list.length?list.map(usedCard).join(''):`<p class="sq-empty">${live.length?'لا توجد إعلانات الآن.':'لا توجد إعلانات بعد. كن أول من يعرض غرضًا من بيته.'}</p>`}</div><button type="button" class="sq-sell" data-a="usedSell">${flowIcon('plus')}<b>بِع غرضك</b><span>صوّره واكتب سعره</span></button></section>`;
 }
 // The seller's eye button: their store exactly as customers see it on the stores page.
 let storePreviewId=null;
@@ -2685,7 +2689,7 @@ const A={
   usedDirect:v=>{if(!user){A.close();toast('سجّل الدخول لإرسال طلب مباشر');waAccountSheet('new');return}
     const l=(D.used||[]).find(x=>x.id===v);if(!l)return;if(l.user_id===user.id||l.owner_id===user.id){toast('هذا غرضك أنت');return}
     act(async()=>{const t={kind:'used',ref:v,buyer:user.id};const r=await db.rpc('send_chat_message',{p_kind:'used',p_ref:v,p_buyer:user.id,p_body:'طلب مباشر: أريد شراء «'+(l.title||'الغرض')+'»'+(l.price?' بسعر '+fmt(l.price):'')+'. متى يمكنني الاستلام؟'});if(r.error)throw r.error;chat.open(t);msgSeen(t);toast('وصل طلبك إلى صاحب الغرض');})},
-  msgList:()=>openMsgList(),
+  msgList:()=>act(()=>activity.show('messages')),
   reportUsed:v=>reportSheet({p_kind:'used',p_chat_kind:null,p_ref:v,p_buyer:null},'إبلاغ عن إعلان'),
   pushToggle:()=>act(async()=>{const on=push.on(),r=on?await push.disable():await push.enable();if(r==='on')toast('ستصلك الرسائل والطلبات على هاتفك');else if(r==='off')toast('أُوقفت إشعارات الهاتف');else if(r==='blocked')toast('الإشعارات ممنوعة من إعدادات المتصفح؛ اسمح بها لسوق الشطرة ثم أعد المحاولة');else toast('تعذّر تفعيل الإشعارات الآن');if(tab==='profilePage'||tab==='settings')render()}),
   usedAct:v=>{const [action,id]=String(v).split(':');const run=()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:id,p_action:action}));await loadUsed();render();toast(action==='sold'?'مبروك! أُغلق إعلان الغرض':action==='renew'?'تم تجديد عرض الغرض':'تم حذف الغرض')});
@@ -2884,35 +2888,24 @@ function reportSheet(target,title){
 const chatButton=(kind,ref,buyer,label)=>`<button type="button" class="chat-open" data-a="chatOpen" data-v="${esc(kind+':'+ref+':'+(buyer||'guest'))}">${authIcon('chat')}${label}</button>`;
 const msgKey=()=>'souq-msg-seen-'+(user?.id||'');
 function msgSeenMap(){try{return JSON.parse(localStorage.getItem(msgKey())||'{}')}catch{return {}}}
-function msgSeen(t){try{const m=msgSeenMap();m[t.kind+':'+t.ref+':'+t.buyer]=Date.now();localStorage.setItem(msgKey(),JSON.stringify(m))}catch{}setTimeout(syncMsgBtn,300)}
+function msgSeen(t){try{const m=msgSeenMap();m[t.kind+':'+t.ref+':'+t.buyer]=Date.now();localStorage.setItem(msgKey(),JSON.stringify(m))}catch{}setTimeout(()=>activity.messages(),300)}
 function msgUnread(list){const m=msgSeenMap();return (list||[]).filter(t=>t.last&&t.last.sender_id!==user?.id&&new Date(t.last.created_at).getTime()>(m[t.kind+':'+t.ref+':'+t.buyer]||0))}
-const msgIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
-async function syncMsgBtn(){
- let b=document.getElementById('msgBtn');
- if(!user||ADMIN_PORTAL||profile?.disabled){b?.remove();return}
- if(!b){b=document.createElement('button');b.id='msgBtn';b.type='button';b.dataset.a='msgList';b.setAttribute('aria-label','المحادثات');b.innerHTML=msgIcon+'<span class="msg-count" hidden></span>';document.body.append(b)}
- const list=await chat.threads().catch(()=>null);if(!list)return;const n=msgUnread(list).length,c=b.querySelector('.msg-count');if(c){c.hidden=!n;c.textContent=n>99?'99+':n}
-}
-async function openMsgList(){
- if(!user){waAccountSheet('new');return}
- sheet(head('المحادثات')+'<div class="msg-list" id="msgList"><p class="note">جارٍ التحميل…</p></div>');
- const list=await chat.threads().catch(()=>null),box=$('#msgList');if(!box)return;
- if(!list){box.innerHTML='<p class="note">تعذّر تحميل المحادثات.</p>';return}
- const un=new Set(msgUnread(list).map(t=>t.kind+':'+t.ref+':'+t.buyer));
- box.innerHTML=list.length?list.map(t=>{const info=chatThread(t),k=t.kind+':'+t.ref+':'+t.buyer;return '<button class="chat-thread'+(un.has(k)?' is-unread':'')+'" data-a="chatOpen" data-v="'+esc(k)+'"><b>'+esc(info.title)+'</b><small>'+esc((t.last.sender_id===user.id?'أنت: ':'')+t.last.body)+'</small><time>'+when(t.last.created_at)+'</time></button>'}).join(''):'<p class="note">لا توجد محادثات بعد. اضغط «طلب مباشر» على أي غرض مستعمل لتبدأ.</p>';
-}
+// The conversations shown in the bell's panel, newest first.
+const messagesPanel={
+ list:async()=>{const list=await chat.threads();if(!list)return null;const unread=new Set(msgUnread(list).map(t=>t.kind+':'+t.ref+':'+t.buyer));return list.map(t=>{const value=t.kind+':'+t.ref+':'+t.buyer;return {value,title:chatThread(t).title,text:(t.last.sender_id===user?.id?'أنت: ':'')+t.last.body,at:t.last.created_at,unread:unread.has(value)}})},
+ open:value=>{const t=chat.parse(value);if(t){chat.open(t);msgSeen(t)}}
+};
 readNotice(location.href);
 navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data?.type==='open-notice')readNotice(e.data.url)});
 let pushFor='';
 setInterval(()=>{openNotice();if(!user||!dataReady||pushFor===user.id)return;pushFor=user.id;push.sync().catch(()=>{});setTimeout(()=>offerPush().catch(()=>{}),2500)},1000);
-setInterval(()=>{syncMsgBtn().catch(()=>{})},20000);setTimeout(()=>syncMsgBtn().catch(()=>{}),4000);
 globalThis.SouqPaintInbox=()=>paintInbox();
 async function paintInbox(){
  const box=$('#chatInbox');if(!box||!user)return;const list=await chat.threads().catch(()=>null);if(!$('#chatInbox'))return;
  if(!list){box.innerHTML='';return}
  box.innerHTML=`<h3>رسائلي</h3>${list.length?list.slice(0,12).map(t=>{const info=chatThread(t);return `<button class="chat-thread" data-a="chatOpen" data-v="${esc(t.kind+':'+t.ref+':'+t.buyer)}"><b>${esc(info.title)}</b><small>${esc((t.last.sender_id===user.id?'أنت: ':'')+t.last.body)}</small><time>${when(t.last.created_at)}</time></button>`}).join(''):'<p class="note">لا توجد محادثات بعد. راسل صاحب غرض مستعمل أو المتجر والسائق من صفحة طلباتك.</p>'}`;
 }
-const activity=createActivityCenter({chat:v=>chat.open(v),db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice});
+const activity=createActivityCenter({chat:v=>chat.open(v),messages:messagesPanel,db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice});
 const driverWorkspace=createDriverWorkspace({avatar:(id,name)=>avatars.html(id,name),db,esc,fmt,when,status:ST,bell:bellIcon,check,sheet,head,toast,refresh,run:act,noticeSync:()=>activity.sync(),tab:v=>{tab=v;render()},get:()=>({user,profile,driver:driverAccount,driverProfile,data:D,offers:deliveryOffers,payments:deliveryPayments,canReset})});
 const deliveryOps=createDeliveryOperations({db,esc,fmt,check,sheet,head,toast,refresh,error,reloadOrders:loadCustomerOrders,get:()=>({user,profile,store:ownStore,data:D})});
 let publishedPromotionReady=false;
@@ -3081,6 +3074,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 </script>
 
-<script src="interaction-motion.js?v=141"></script><script type="module">import {mountAzureBloom} from "./azure-bloom.js?v=3";mountAzureBloom();</script><script src="market-drawer.js?v=139"></script>
+<script src="interaction-motion.js?v=141"></script><script type="module">import {mountAzureBloom} from "./azure-bloom.js?v=4";mountAzureBloom();</script><script src="market-drawer.js?v=139"></script>
 </body>
 </html>

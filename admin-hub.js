@@ -44,7 +44,7 @@ export async function bootAdminHub(){
   stylesheet.rel='stylesheet';stylesheet.href='tech-azure.css?v=4';
   const ready=new Promise(resolve=>{stylesheet.onload=resolve;stylesheet.onerror=resolve;});
   document.head.append(stylesheet);
-  const [{mountAzureBloom}]=await Promise.all([import('./azure-bloom.js?v=3'),ready]);
+  const [{mountAzureBloom}]=await Promise.all([import('./azure-bloom.js?v=4'),ready]);
   mountAzureBloom();
  }
  await import('./admin-app.js?v=222');
