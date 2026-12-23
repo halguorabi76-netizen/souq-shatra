@@ -90,14 +90,15 @@ test('customer login offers WhatsApp first; professionals keep their username lo
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/\$\{professional\?'':`<button type="button" class="auth-provider whatsapp" data-a="waLogin">/);assert.match(html,/waLogin:\(\)=>waAccountSheet\(\)/);assert.match(html,/waStart:\(\)=>act\(/);assert.match(html,/waDraftProblem\(waDraft\)/);assert.match(html,/if\(waMode==='new'\)await waApplyDraft\(signedIn\?\.id\)/);assert.match(html,/claimWhatsappLogin\(db,r\.code,r\.secret\)/);
  assert.match(readFileSync(new URL('../supabase/config.toml',import.meta.url),'utf8'),/\[functions\.whatsapp-login\]\nverify_jwt = false/);
- assert.match(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),/whatsapp-login\.js\?v=2/);
+ assert.match(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),/whatsapp-login\.js\?v=3/);
 });
-function deletion({role='buyer',busy=[],signedIn=true}={}){
+function deletion({role='buyer',busy=[],signedIn=true,close=null}={}){
  const calls=[],id='11111111-2222-3333-4444-555555555555';
  const handler=createHandler({url:'https://db.invalid',anonKey:'public',serviceKey:'server-only',fetcher:async(url,options={})=>{
   calls.push({url,method:options.method||'GET',body:options.body&&JSON.parse(options.body),auth:options.headers?.Authorization});
   if(url.endsWith('/auth/v1/user'))return signedIn?Response.json({id}):new Response('{}',{status:401});
   if(url.includes('/auth/v1/admin/users/')&&!options.method)return Response.json({id,phone:'9647801234567',user_metadata:{full_name:'علي',contact_phone:'0780'},app_metadata:{provider:'email',login:'whatsapp',wa_user_id:'IQ.123'}});
+  if(url.endsWith('/rpc/close_professional_account'))return close?Response.json(close):new Response('{}',{status:500});
   if(url.includes('/rest/v1/profiles?select'))return Response.json([{role}]);
   if((options.method||'GET')==='GET'&&url.includes('/rest/v1/'))return Response.json(busy.some(t=>url.includes('/rest/v1/'+t+'?'))?[{x:1}]:[]);
   return new Response(null,{status:200});
@@ -121,8 +122,19 @@ test('a customer with past orders loses every personal detail and can never sign
  assert.match(lock.body.email,/@deleted\.souq-shatra\.invalid$/);assert.equal(lock.body.ban_duration,'876000h');assert.deepEqual(lock.body.user_metadata,{full_name:null,contact_phone:null});
  assert.equal(lock.body.app_metadata.wa_user_id,null);assert.equal(lock.body.app_metadata.deleted,true);assert.match(lock.body.phone,/^000[0-9]{12}$/);
 });
-test('sellers, drivers, admins and signed-out visitors cannot delete through the app',async()=>{
- for(const opts of [{busy:['stores']},{busy:['delivery_workers']},{role:'admin'}]){const {calls,send}=deletion(opts);assert.equal((await send()).status,409);assert.ok(!calls.some(c=>c.method!=='GET'))}
+test('a seller or driver closes the work first; an open order, unpaid money or an admin account stops the deletion',async()=>{
+ for(const table of ['stores','delivery_workers']){
+  const {calls,send,id}=deletion({busy:[table],close:'closed'});assert.equal((await send()).status,200);
+  assert.deepEqual(calls.find(c=>c.url.endsWith('/rpc/close_professional_account')).body,{p_user:id});
+  // The store keeps its order history, so the account is emptied and locked, never removed from under it.
+  assert.ok(!calls.some(c=>c.method==='DELETE'&&c.url.includes('/auth/v1/admin/users/')));
+  assert.ok(calls.some(c=>c.method==='PUT'&&c.url.endsWith('/admin/users/'+id)));
+ }
+ for(const [close,code] of [['open_orders','open_orders'],['dues','dues'],['admin','professional'],[null,'professional']]){
+  const {calls,send}=deletion({busy:['stores'],close}),r=await send();assert.equal(r.status,409);assert.equal((await r.json()).code,code);
+  assert.ok(!calls.some(c=>c.method!=='GET'&&!c.url.endsWith('/rpc/close_professional_account')));
+ }
+ {const {calls,send}=deletion({role:'admin',close:'admin'});assert.equal((await send()).status,409);assert.ok(!calls.some(c=>c.method!=='GET'&&!c.url.endsWith('/rpc/close_professional_account')))}
  const out=deletion({signedIn:false});assert.equal((await out.send()).status,401);assert.equal(out.calls.length,1);
  const anon=deletion();assert.equal((await anon.send('public')).status,401);assert.equal(anon.calls.length,0);
 });
@@ -132,7 +144,7 @@ test('customer profile offers logout back to «لدي حساب» and a confirmed
  assert.match(html,/الحذف نهائي ولا يمكن التراجع عنه/);
  assert.match(html,/«لدي حساب»/);
  assert.match(html,/changeaccount:\(\)=>confirmBox\('تسجيل الخروج'[^\n]*A\.out\('profilePage'\)/);
- assert.match(html,/deleteAccountAsk:\(\)=>confirmBox\([^\n]*await deleteMyAccount\(db\)[^\n]*A\.out\('profilePage'/);
+ assert.match(html,/deleteAccountAsk:\(\)=>confirmBox\([^\n]*act\(closeMyAccount\)/);
  assert.match(html,/غير موافق/);
 });
 test('a number that belongs to an approved seller or driver opens a separate customer account, never the professional one',async()=>{

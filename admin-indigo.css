@@ -244,3 +244,14 @@ html[lang][dir] body.admin-portal #toast[data-kind=error]:not(#_)::before{backgr
 @keyframes adToast{from{opacity:0;transform:translate(-50%,-130%)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){html[lang][dir] body.admin-portal #toast:not(#_){animation:none}}
 html[lang][dir] body.admin-portal .admin-queue-acts button{white-space:nowrap;font-size:14px}
+
+.admin-report{display:grid;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--ad-line);background:var(--ad-soft,rgba(10,82,230,.06))}
+.admin-report p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.admin-report-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-report-top small{margin-inline-start:auto;opacity:.7}
+.admin-report-note{padding:8px 10px;border-radius:10px;background:#fff}
+.admin-report-item{display:flex;gap:10px;align-items:center}
+.admin-report-item img{border-radius:10px;object-fit:cover}
+.admin-report-item span{display:grid;min-width:0}
+.admin-report details{font-size:14px}
+.admin-report-msg{padding:4px 0}

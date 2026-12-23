@@ -1,6 +1,6 @@
-const CACHE = 'souq-shatra-design-v352';
-const FIGMA_CORE=['./delivery-zones.js?v=165','./figma-ui.css?v=164','./monochrome.css?v=21','./ui-polish.css?v=10','./laser-theme.css?v=2','./used-market.css?v=6','./brand-unify.css?v=29','./checkout-review.css?v=2','./returns.css?v=1','./people.css?v=2','./settings.css?v=2','./seller-dashboard.css?v=5','./figma-ui.js?v=167','./icons/figma-shatra-logo-transparent-v146.png'];
-const CORE = ['./icons/used-category-car.webp','./icons/used-category-motorcycle.webp',new Request('./azure-storefront.js?v=3',{cache:'reload'}),'./azure-bloom.js?v=3','./tech-azure.css?v=4',new Request('./preview-lab.css?v=20261241',{cache:'reload'}),'./preview-promotion.css?v=13','./preview-promotion.js?v=9','./preview-promotion.js?v=8','./icons/preview-general-category-stories.webp','./neon-theme.css?v=9','./delivery-operations.js?v=172','./delivery-operations.css?v=172','./admin-session.js?v=154', './vendor/supabase/supabase-2.117.3.js', './visual-identity.css?v=142', './market-drawer.js?v=139', './icons/shatra-smile-display-v139.png', './professional-login.js?v=140', './whatsapp-login.js?v=2','./chat.js?v=6','./store-explorer.js?v=2','./store-explorer.css?v=1', './market-refinement.css?v=137', './interaction-motion.js?v=141', './product-editor.js?v=111', './vendor/supabase/supabase-2.57.0.js', './product-options.js?v=103', './account-access.js?v=89', './location-picker.js?v=164', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './seller-workspace.js?v=200', './activity-center.js?v=178', './page-navigation.js?v=81','./latin-digits.js?v=2','./avatars.js?v=1', './main-aurora.css?v=172', './main-loading.js?v=155', './aurora-theme.css?v=72', './icons/basket-mascot-v69.png', './', './index.html', './buyer-experience.css?v=87', './stable-viewport.css?v=65', './admin.html', './admin-hub.js?v=20261224', './admin-app.js?v=222', './catalog.html', './preview.html', './preview-lab.js?v=166', './preview-lab.css?v=65','./preview-all.js?v=3', './admin-portal.css?v=66', './admin-indigo.css?v=10', './admin-whatsapp.css?v=5', './admin-workspace.js?v=195', './catalog-filter.js?v=63', './marketplace.js?v=139', './marketplace.css?v=85', './activity-center.js?v=178', './delivery-workspace.js?v=189', './operations.css?v=170', './demo-lab.js?v=51', './config.js', './product-variants.js?v=111', './product-variants.css?v=110', './category-seeds.js?v=62', './seller-workspace.js?v=200', './seller-records.js?v=64', './seller-workspace.css?v=174', './site-palette.css?v=56', './manifest.webmanifest', './icons/shatra-map-192-v203.png', './icons/shatra-map-512-v203.png', './admin-manifest.webmanifest?v=121'];
+const CACHE = 'souq-shatra-design-v353';
+const FIGMA_CORE=['./delivery-zones.js?v=165','./figma-ui.css?v=164','./monochrome.css?v=21','./ui-polish.css?v=11','./laser-theme.css?v=2','./used-market.css?v=6','./brand-unify.css?v=29','./checkout-review.css?v=2','./returns.css?v=1','./people.css?v=2','./settings.css?v=3','./seller-dashboard.css?v=5','./figma-ui.js?v=167','./icons/figma-shatra-logo-transparent-v146.png'];
+const CORE = ['./icons/used-category-car.webp','./icons/used-category-motorcycle.webp',new Request('./azure-storefront.js?v=4',{cache:'reload'}),'./azure-bloom.js?v=3','./tech-azure.css?v=4',new Request('./preview-lab.css?v=20261241',{cache:'reload'}),'./preview-promotion.css?v=13','./preview-promotion.js?v=9','./icons/preview-general-category-stories.webp','./neon-theme.css?v=9','./delivery-operations.js?v=173','./delivery-operations.css?v=172','./admin-session.js?v=154', './vendor/supabase/supabase-2.117.3.js', './visual-identity.css?v=142', './market-drawer.js?v=139', './icons/shatra-smile-display-v139.png', './professional-login.js?v=140', './whatsapp-login.js?v=3','./chat.js?v=7','./push-client.js?v=1','./store-explorer.js?v=2','./store-explorer.css?v=1', './market-refinement.css?v=137', './interaction-motion.js?v=141', './product-editor.js?v=111', './vendor/supabase/supabase-2.57.0.js', './product-options.js?v=103', './account-access.js?v=89', './location-picker.js?v=164', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './seller-workspace.js?v=201', './activity-center.js?v=179', './page-navigation.js?v=81','./latin-digits.js?v=2','./avatars.js?v=1', './main-aurora.css?v=172', './main-loading.js?v=155', './aurora-theme.css?v=72', './icons/basket-mascot-v69.png', './', './index.html', './buyer-experience.css?v=87', './stable-viewport.css?v=65', './admin.html', './admin-hub.js?v=20261224', './admin-app.js?v=222', './catalog.html', './preview.html', './preview-lab.js?v=166', './preview-lab.css?v=65','./preview-all.js?v=3', './admin-portal.css?v=66', './admin-indigo.css?v=11', './admin-whatsapp.css?v=5', './admin-workspace.js?v=196', './catalog-filter.js?v=63', './marketplace.js?v=139', './marketplace.css?v=85', './activity-center.js?v=179', './delivery-workspace.js?v=190', './operations.css?v=170', './demo-lab.js?v=51', './config.js', './product-variants.js?v=111', './product-variants.css?v=110', './category-seeds.js?v=62', './seller-workspace.js?v=201', './seller-records.js?v=65', './seller-workspace.css?v=174', './site-palette.css?v=56', './manifest.webmanifest', './icons/shatra-map-192-v203.png', './icons/shatra-map-512-v203.png', './admin-manifest.webmanifest?v=121'];
 
 self.addEventListener('install', event => {
   const requests = CORE.concat(FIGMA_CORE).map(entry => new Request(entry, {cache:'reload'}));
@@ -71,3 +71,24 @@ self.addEventListener('fetch', event => {
 });
 
 
+
+// A notice from the shop, shown even when the site is closed. Tapping it opens the conversation it is about.
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data.json(); } catch {}
+  event.waitUntil(self.registration.showNotification(data.title || 'سوق الشطرة', {
+    body: data.body || '', tag: data.tag || 'souq-shatra', renotify: true, dir: 'rtl', lang: 'ar',
+    icon: './icons/shatra-map-192-v203.png', badge: './icons/shatra-map-192-v203.png', data: {url: data.url || './?notices=1'}
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || './', self.registration.scope);
+  if (url.origin !== self.location.origin) return;
+  event.waitUntil((async () => {
+    const pages = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    const page = pages.find(p => !/\/(?:admin|preview)/.test(new URL(p.url).pathname));
+    if (page) { page.postMessage({type: 'open-notice', url: url.href}); return page.focus(); }
+    return self.clients.openWindow(url.href);
+  })());
+});
