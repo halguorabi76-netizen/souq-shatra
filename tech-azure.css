@@ -203,7 +203,7 @@ html[data-tech-azure] body :is(input,select,textarea,button,a):focus-visible:not
 }
 
 html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
-  :is(.sheet,.auth-sheet,.confirm-card,.account-popover,.sw-dialog,.admin-dialog,dialog):not(#_):not(#_) {
+  :is(.sheet,.auth-sheet,.confirm-card,.account-popover,.sw-dialog,.promo-editor,.promo-picker,.admin-dialog,dialog):not(#_):not(#_) {
   background: var(--az-surface) !important;
   border-color: var(--az-border) !important;
   border-radius: var(--az-radius-panel);

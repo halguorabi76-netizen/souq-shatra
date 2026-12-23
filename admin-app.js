@@ -1,4 +1,4 @@
-import {createBannerAdmin} from "./admin-banners.js?v=1";
+import {mountPreviewPromotion,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
@@ -590,17 +590,29 @@ function admin(){
  if(!waAdmin)loadWaAdmin();
  if(adminTab==='used'&&!usedAdmin)loadUsedAdmin();
  if(adminTab==='audit'){if(!auditAdmin)loadAuditAdmin();}else auditAdmin=null;
- if(adminTab==='banners'&&!bannerAdmin.ready())bannerAdmin.load();
  if(adminTab==='overview'&&!usedReview)loadUsedReview();
  if(adminTab==='overview'&&!contentReports)loadContentReports();
  if(adminTab==='invites'&&!inviteAdmin)loadInvites();
- const next=renderAdminWorkspace({usedReview:usedReview||[],reports:contentReports||[],usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',banners:()=>bannerAdmin.html(),audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
+ const next=renderAdminWorkspace({usedReview:usedReview||[],reports:contentReports||[],usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
  // Data that arrives in the background and changes nothing on screen must not redraw the page under his finger.
  if(quiet&&next===adminDrawn&&$('#view .admin-layout'))return;
  adminDrawn=next;$('#view').innerHTML=next;
  adminBar();
  $('#waAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.waAdminSave()});
  $('#usedAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.usedAdminSave()});
+ if(adminTab==='banners'&&profile?.role==='admin'&&!profile.disabled){
+  const launch=document.querySelector('[data-live-promotion-editor]');
+  if(launch)launch.addEventListener('click',()=>{
+   if(!document.querySelector('.promo-editor'))mountPreviewPromotion({
+    products:()=>D.p.filter(p=>p.active&&!p.blocked),format:fmt,openProduct:()=>{},preview:false,
+    editor:{load:()=>loadPublishedPromotion(db),async save(slides){
+     const {error}=await db.from('azure_promotion_config').upsert({id:1,slides});
+     if(error)throw error;
+    }}
+   });
+   document.dispatchEvent(new Event('souq:open-promotion-editor'));
+  });
+ }
  $('#inviteForm')?.addEventListener('submit',e=>{e.preventDefault();A.inviteAdd()});$('#resetPhoneForm')?.addEventListener('submit',e=>{e.preventDefault();A.resetPhoneAdd()});
  $('#adminAccountSearch')?.addEventListener('submit',e=>{e.preventDefault();adminSearch=val('adminQuery');admin()});
 }
@@ -1100,8 +1112,6 @@ const A={
 const productEditor=createProductEditor({categories:()=>D.catalog||[],getProduct:prod,toast,base:()=>({price:Number(val('fpr'))||0,compare_at_price:$('#baseDiscount')?.checked?Number(val('fcompare')):null}),upload:async file=>{const blob=await prepareStoreImage(file),path=`${ownStore.id}/${uid()}.jpg`;check(await db.storage.from('products').upload(path,blob,{contentType:'image/jpeg'}));return path;}});
 const catalogManager=createCatalogAdmin({categories:()=>D.catalog||[],db,check,sheet,head,toast,refresh,render});
 const workspace=createSellerWorkspace({db,esc,fmt,when,thumb,status:ST,bell:bellIcon,editProduct:fsheet,inventoryVariants:p=>inventoryVariants(p,fmt),stockMovements:()=>D.stockMovements||[],driverContact:c=>driverContact(c,esc),check,sheet,head,toast,refresh,render,run:act,close:()=>A.close(),tab:v=>{tab=v;render();scrollTo(0,0)},buyerAccount:buyerAccountLogin,get:()=>({store:ownStore,data:D,dataReady,profile,mode:viewMode,canSell:canSell()}),publicStore:id=>{publicStoreId=id;tab=id?'market':viewMode==='seller'?'account':'stores';const url=new URL('./',location.href);if(id)url.searchParams.set('store',id);else if(tab==='stores')url.searchParams.set('view','stores');history.pushState(null,'',url);render();scrollTo(0,0)}});
-const bannerAdmin=createBannerAdmin({db,esc,fmt,sheet,head,close:()=>A.close(),toast,check,act,confirm:confirmBox,data:()=>D,render:()=>{if(tab==='admin'&&adminTab==='banners')admin()},siteUrl:'https://halguorabi76-netizen.github.io/souq-shatra/'});
-Object.assign(A,bannerAdmin.actions);
 const activity=createActivityCenter({contentReports:()=>{adminTab='overview';adminDetail=null;contentReports=null;admin();scrollTo(0,0)},joinRequests:()=>{adminTab='invites';adminDetail=null;inviteAdmin=null;admin();scrollTo(0,0)},db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice,canApproveProfessional:(role,id)=>profile?.role==='admin'&&!profile.disabled&&(role==='seller'?D.m.some(m=>m.owner_id===id&&!m.ok&&!m.removed):role==='driver'&&D.drivers.some(w=>w.user_id===id&&!w.approved)&&D.driverProfiles.some(p=>p.user_id===id)),approveProfessional:async(role,id)=>{if(profile?.role!=='admin'||profile.disabled)return;await refresh();if(role==='seller'){const store=D.m.find(m=>m.owner_id===id&&!m.ok&&!m.removed);if(!store)return;check(await db.rpc('approve_store',{p_store:store.id,p_approved:true}));}else if(role==='driver'){check(await db.rpc('admin_approve_driver',{p_driver:id,p_approved:true}));}else return;await refresh();toast('تم قبول الطلب');},professional:(role,id)=>{if(profile?.role!=='admin')return;const store=D.m.find(m=>m.owner_id===id);adminDetail={kind:role==='seller'&&store?'seller':role==='driver'&&D.driverProfiles.some(p=>p.user_id===id)?'driver':'customer',id:role==='seller'&&store?store.id:id};adminTab=role==='seller'?'sellers':'drivers';admin();}});
 const driverWorkspace=createDriverWorkspace({db,esc,fmt,when,status:ST,bell:bellIcon,check,sheet,head,toast,refresh,run:act,noticeSync:()=>activity.sync(),tab:v=>{tab=v;render()},get:()=>({user,profile,driver:driverAccount,driverProfile,data:D,offers:deliveryOffers,payments:deliveryPayments})});
 const deliveryOps=createDeliveryOperations({db,esc,fmt,check,sheet,head,toast,refresh,error,reloadOrders:refresh,get:()=>({user,profile,store:ownStore,data:D})});

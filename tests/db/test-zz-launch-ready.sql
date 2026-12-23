@@ -138,3 +138,13 @@ select pg_temp.ok((select count(*) from public.home_banners)=1,'a customer canno
 select pg_temp.as_user(null);
 delete from public.products where id='00000000-0000-0000-0000-0000000077c2';
 select pg_temp.ok((select count(*) from public.home_banners where product_id is not null)=0,'a banner goes with its deleted product');
+
+-- The shop's banner (three slides with wooden shelves): the admin saves it, everyone sees it, nobody else changes it.
+select pg_temp.as_user('77a00000-0000-4000-8000-000000000000');
+insert into public.azure_promotion_config(id,slides) values(1,'[{"title":"أول"}]') on conflict(id) do update set slides=excluded.slides;
+insert into public.azure_promotion_config(id,slides) values(1,'[{"title":"ثان"}]') on conflict(id) do update set slides=excluded.slides;
+select pg_temp.as_user('77a50000-0000-4000-8000-000000000000');
+select pg_temp.ok((select slides->0->>'title' from public.azure_promotion_config where id=1)='ثان','a customer sees the saved banner');
+update public.azure_promotion_config set slides='[{"title":"تخريب"}]';
+select pg_temp.ok((select slides->0->>'title' from public.azure_promotion_config where id=1)='ثان','a customer cannot change the banner');
+select pg_temp.as_user(null);

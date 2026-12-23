@@ -1,7 +1,6 @@
--- One home banner system, managed from the admin panel (home_banners).
--- Before this the form could not save: empty texts were sent as null, and links such as
--- «product:<id>» were refused by the link check. A banner can now also use a product's own
--- picture, so it follows the product and disappears with it.
+-- The table of uploaded picture banners accepts product links and a product's own picture.
+-- The shop's banner is the three slides with wooden shelves (azure_promotion_config); this table is
+-- only a spare and holds no rows. Kept here because it is already applied to the live database.
 begin;
 
 alter table public.home_banners add column if not exists product_id uuid references public.products(id) on delete cascade;

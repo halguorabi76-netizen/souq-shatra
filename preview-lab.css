@@ -183,7 +183,10 @@ html[data-shatra-ui][data-theme][lang][dir] body .app>.tabs.azure-nav:has(.azure
 #view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card) {animation-delay:var(--az-delay,0ms)}
 #view:not(.azure-home) :is(.section-title,.sp-head) {}
 @keyframes azure-enter {from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
-html[data-shatra-ui][data-theme][lang][dir] body .banner-wrap {border-radius:22px;overflow:hidden}
+html[data-shatra-ui][data-theme][lang][dir] body :is(.hb-wrap,.banner-wrap) {border-radius:22px;overflow:hidden}
+.hb-slide:nth-child(3n+1){background-color:#E9DEFF}
+.hb-slide:nth-child(3n+2){background-color:#D5F5E8}
+.hb-slide:nth-child(3n){background-color:#FFE5D1}
 .figma-product-hero>img {animation:azure-product-in .65s ease-out both,azure-float 5s .65s ease-in-out infinite}
 @keyframes azure-product-in {0%{scale:.24;opacity:0}72%{scale:1.035;opacity:1}100%{scale:1}}
 @keyframes azure-float {50%{translate:0 -4px}}
@@ -192,6 +195,14 @@ html[data-shatra-ui][data-theme][lang][dir] body .banner-wrap {border-radius:22p
 }
 .azure-favorites{display:none}
 .azure-home .sq-hint[hidden] {display:none!important}
+.hb-dots i.on {overflow:hidden}
+.hb-dots i.on::after {
+ content:"";display:block;width:100%;height:100%;background:#00D8F5;
+ transform-origin:right;animation:azure-banner-progress 5s linear both;
+}
+@keyframes azure-banner-progress {from{scale:0 1}to{scale:1 1}}
+@media(prefers-reduced-motion:reduce){.hb-dots i.on::after{animation:none}}
+
 /* Buyer preview header. Shared storefront, seller, and admin styles stay separate. */
 body:is(.preview-lab,.azure-live):has(.azure-nav:not([hidden])) #previewToolbar {
  border:0!important;box-shadow:none;

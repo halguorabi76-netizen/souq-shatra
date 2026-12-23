@@ -8,7 +8,7 @@ const bloom = {
 const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip';
 const groups = [
   '.section-title,.used-hero,.used-kinds,.sq-head,.sp-head,.flow-heading,.buyer-cart-heading,.mc-head,.dh',
-  '.header-brand,.header-logo,#buyerSearch,.figma-header-actions > button,.azure-search-back,.home-banner,[data-azure-header-action]',
+  '.header-brand,.header-logo,#buyerSearch,.figma-header-actions > button,.azure-search-back,.preview-promotion,[data-azure-header-action]',
   '.directory-category,.directory-store,.azure-category-children > button,.store-category-cards > button,.sm-cats > button',
   '.pd-media,.pd-head,.pd-owner-price,.pd-desc,.pd-specs,.pd-bar,.va-choice,.product-seller-card',
   '.sm-head,.sm-logo,.sm-info,.sm-facts,.sw-public-header,.boutique-store-hero,.boutique-store-section-title',
@@ -18,8 +18,9 @@ const groups = [
   '.az-account-hero,.az-account-out,.az-account .st-group h2,.az-account .st-row,.st-group:not(.az-account .st-group),.chat-thread,.used-mine-row,.profile-card,.profile-heading,.account-head,.account-shortcuts,.auth-top,.auth-field,.auth-submit,.auth-providers,.wa-login > label',
   '.sw-sitebar,.sw-header,.sw-card,.sw-toolbar,.sw-fold,.sw-dialog,.sw-drawer,.se-section,.dw-header,.dw-card,.dw-today,.dw-wallet',
   '.post-card,.post-actions,.pe-header,.filter-group,.filter-actions,.confirm-card,.confirm-actions',
+  '.promo-editor-tabs,.promo-editor-stage,.promo-editor-actions,.promo-settings,.promo-picker-head,.promo-results > button',
   '.pa-bar,.pa-phone,.admin-hub-tabs,.admin-brand,.admin-tool-link,.admin-page-title,.admin-panel,.admin-record,.admin-stat-link,.admin-queue-row,table',
-  '.pl-role-cards > button,#toast,dialog[open],details[open] > :not(summary)'
+  '.pl-role-cards > button,.promo-product,#toast,dialog[open],details[open] > :not(summary)'
 ].join(',');
 const candidates = cards + ',' + groups;
 
@@ -131,7 +132,7 @@ export function mountAzureBloom() {
     document.querySelectorAll(candidates).forEach(element => {
       if (element.closest('.tabs,.nav-glider,.co-page,.loading-overlay,[hidden],[aria-hidden="true"]')) return;
       if (element.parentElement.closest(cards)) return;
-      if (!element.matches('#toast,.confirm-card,dialog')) {
+      if (!element.matches('#toast,.promo-product,.confirm-card,dialog')) {
         const action = (element.matches('[data-v]') ? element : element.querySelector('[data-v]'))?.dataset.v;
         const label = element.matches('.section-title') ? '' : element.getAttribute('aria-label') || element.querySelector('h1,h2,h3,strong')?.textContent || (element.matches('button') ? element.textContent : '');
         const type = Array.from(element.classList).find(name => !['active','on','selected','added'].includes(name)) || element.tagName;

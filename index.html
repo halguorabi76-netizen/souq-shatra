@@ -648,8 +648,8 @@ body.starting{overflow:hidden}
 </style>
 <link rel="stylesheet" href="ui-polish.css?v=12">
 <link rel="stylesheet" href="laser-theme.css?v=2">
-<link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=30"><link rel="stylesheet" href="neon-theme.css?v=10">
-<link rel="stylesheet" href="preview-lab.css?v=20261243"><link rel="stylesheet" href="home-banner.css?v=14"><link rel="stylesheet" href="tech-azure.css?v=5"></head>
+<link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=9">
+<link rel="stylesheet" href="preview-lab.css?v=20261242"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
 <body>
 <div id="startupSplash" class="startup-splash" hidden role="status" aria-label="جارٍ فتح سوق الشطرة"><svg class="ss-logo" viewBox="0 0 573 779" xmlns="http://www.w3.org/2000/svg" aria-label="الشطرة"> <defs> <mask id="ssCut"> <path d="M200 0 L191 3 L186 9 L181 27 L181 41 L177 50 L153 72 L152 83 L161 102 L161 110 L158 117 L151 124 L135 129 L127 137 L124 145 L122 171 L131 187 L130 203 L133 210 L133 226 L142 244 L135 288 L125 301 L112 305 L69 306 L54 295 L45 292 L36 295 L32 299 L30 304 L32 328 L29 335 L21 343 L4 350 L0 355 L0 484 L4 489 L10 491 L22 488 L33 491 L42 502 L43 517 L47 526 L47 534 L44 541 L37 548 L22 553 L7 569 L5 574 L7 585 L12 590 L35 602 L42 609 L48 628 L66 649 L86 654 L104 668 L109 669 L122 666 L133 669 L141 677 L144 685 L158 698 L174 729 L179 734 L191 739 L199 747 L209 771 L213 775 L222 778 L231 775 L245 763 L276 756 L281 750 L285 732 L298 719 L300 714 L300 693 L302 689 L300 677 L296 673 L248 651 L241 644 L238 637 L238 629 L241 622 L248 615 L259 612 L314 623 L376 639 L402 648 L425 660 L437 661 L446 655 L451 642 L460 633 L462 628 L461 619 L452 609 L449 602 L450 591 L459 580 L470 577 L477 579 L484 577 L502 561 L513 558 L523 560 L542 571 L553 570 L560 564 L571 544 L572 529 L570 524 L551 505 L548 498 L549 484 L560 454 L559 444 L550 434 L546 424 L546 412 L550 402 L549 393 L544 387 L535 384 L520 388 L508 386 L489 370 L486 363 L486 354 L497 338 L498 329 L496 324 L475 306 L471 295 L464 288 L461 281 L461 272 L465 261 L474 252 L494 246 L501 240 L506 228 L514 219 L515 210 L513 205 L494 191 L487 190 L475 193 L466 191 L450 174 L441 171 L431 174 L415 190 L405 194 L393 194 L381 185 L373 166 L369 162 L360 159 L351 162 L337 179 L308 192 L291 209 L280 212 L269 209 L262 202 L259 195 L259 168 L251 151 L251 143 L254 136 L269 123 L271 112 L265 103 L256 99 L249 92 L243 82 L242 64 L229 46 L223 15 L209 3Z" fill="#fff"/> <path class="ss-river" d="M-75 188 C-48 223 -17 260 5 293 C27 326 40 358 55 383 C70 408 65 428 95 441 C125 454 188 456 235 464 C282 472 337 479 375 488 C413 497 442 508 465 518 C488 528 488 532 515 548 C542 564 588 591 625 613"/> </mask> </defs> <rect class="ss-city" width="573" height="779" mask="url(#ssCut)"/> <ellipse class="ss-shadow" cx="290" cy="430" rx="34" ry="10" fill="#101f48"/> <g transform="translate(290 432) scale(1.4)"> <g class="ss-pin"> <path d="M0 0 C-12 -28 -46 -52 -46 -92 A46 46 0 1 1 46 -92 C46 -52 12 -28 0 0Z" fill="#101f48"/> <circle cx="0" cy="-92" r="17" fill="#fdfbfc"/> </g> </g> </svg><div class="ss-name">الشطرة</div></div>
 <script>
@@ -709,7 +709,7 @@ body.starting{overflow:hidden}
 <script src="vendor/supabase/supabase-2.117.3.js"></script>
 <script type="module">
 import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=4";
-import {mountHomeBanner,homeBannerMarkup,bannerSlide,bannerLive} from "./home-banner.js?v=10";
+import {mountPreviewPromotion,previewPromotionMarkup,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {signInProfessional,signInWithPhone} from "./professional-login.js?v=140";
@@ -1331,16 +1331,18 @@ const usedTime=l=>new Date(l.created_at||0).getTime()||0;
 function usedAll(){return [...(D.used||[]).filter(usedLive),...usedFromStores()].sort((a,b)=>usedTime(b)-usedTime(a))}
 function usedZone(id){return (deliveryZones.find(z=>z.id===id)?.name)||''}
 function usedAgo(t){return relativeTime(t)||''}
-// The admin's banners (pictures of products or uploaded pictures), shown on top of the home page.
-let homeBanner=null;
+// Banners the admin uploads (adverts, offers): shown on top of the home page within their dates.
 async function loadBanners(){
- if(db.preview)return;
- try{const r=await db.from('home_banners').select('*').eq('active',true).order('position');if(r.error)return;D.banners=r.data||[];homeBanner?.refresh()}catch{}
+ try{const r=await db.from('home_banners').select('*').eq('active',true).order('position');if(r.error)return;const now=Date.now();
+  D.banners=(r.data||[]).filter(b=>b.image_path&&(!b.starts_at||new Date(b.starts_at).getTime()<=now)&&(!b.ends_at||new Date(b.ends_at).getTime()>now));
+  if(D.banners.length&&tab==='market'&&!publicStoreId)render();}catch{}
 }
-function bannerSlides(){
- const {products}=publicMarketplace(),url=p=>db.storage.from('banners').getPublicUrl(p).data.publicUrl;
- return (D.banners||[]).filter(b=>bannerLive(b)).map(b=>bannerSlide(b,{product:id=>products.find(p=>p.id===id),url})).filter(Boolean);
+function adminBannersHtml(){
+ const url=p=>db.storage.from('banners').getPublicUrl(p).data.publicUrl,list=D.banners;
+ return `<div class="hb-wrap"><div class="hb-track" id="hbTrack">${list.map((b,i)=>`<button type="button" class="hb-slide" data-a="bannerGo" data-v="${esc(b.link||'')}" aria-label="${esc(b.title||'إعلان')}"><img src="${esc(url(b.image_path))}" width="1200" height="600" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" draggable="false">${b.title||b.subtitle||b.cta?`<span class="hb-copy">${b.title?`<b>${esc(b.title)}</b>`:''}${b.subtitle?`<small>${esc(b.subtitle)}</small>`:''}${b.cta?`<em>${esc(b.cta)}</em>`:''}</span>`:''}</button>`).join('')}</div>${list.length>1?`<div class="hb-dots" aria-hidden="true">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`;
 }
+setInterval(()=>{const t=document.getElementById('hbTrack');if(!t||t.children.length<2||document.hidden||t.matches(':hover'))return;const w=t.clientWidth,i=Math.round(Math.abs(t.scrollLeft)/w),next=(i+1)%t.children.length;t.scrollTo({left:(getComputedStyle(t).direction==='rtl'?-1:1)*next*w,behavior:'smooth'})},5000);
+document.addEventListener('scroll',e=>{const t=e.target;if(t?.id!=='hbTrack')return;const i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);t.parentElement?.querySelectorAll('.hb-dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
 async function loadUsed(){
  if(db.preview||ADMIN_PORTAL&&!user)return;
  const [list,quota]=await Promise.all([db.from('used_listings').select('*').order('created_at',{ascending:false}).limit(300),user?db.rpc('used_listing_quota'):Promise.resolve({data:null})]).catch(()=>[{data:null},{data:null}]);
@@ -1605,7 +1607,7 @@ function settings(){
 }
 function supportSheet(){centerBox('تواصل مع الدعم',`<p class="cd-lead">مصمم ومبرمج تقني لتطبيق سوق الشطرة</p><div class="cd-social"><a class="cd-wa" href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2l-.5-.3Z"/></svg></a><a class="cd-ig" href="https://www.instagram.com/haider.alguorabi?stkn=Nzd2eTluem9oNnNr" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></div>`,'cd-support')}
 
-function bannerHtml(){return homeBannerMarkup()}
+function bannerHtml(){return !db.preview&&!publishedPromotionReady&&D.banners?.length?adminBannersHtml():previewPromotionMarkup()}
 const PREVIEW_GROUPS=[
  ['الأغذية والمشروبات',['مواد غذائية','خضار وفواكه','تمور','مشروبات']],
  ['الإلكترونيات',['أجهزة','حاسبات وتابلت','أجهزة كهربائية','تلفزيونات']],
@@ -1773,7 +1775,7 @@ function market(){
   $('#view').innerHTML=materialCategories()+'<section class="market-materials"'+(!q&&cat!=='all'?' data-category-results':'')+'><div class="section-title"><h1>'+esc(title)+'</h1><span class="note" role="status">'+l.length+' مادة</span></div>'+subcategories+(materialResults||'<div class="empty">'+(!dataReady?'':'لا توجد مواد مطابقة متوفرة حاليًا.')+'</div>')+'</section>'+(storeResults.length?'<section class="market-stores"><div class="section-title"><h2>المتاجر المطابقة</h2></div>'+ui.storeMatches(storeResults,{esc,fmt,thumb,mname})+'</section>':'');
   return;
  }
- const offers=products.filter(p=>p.compare_at_price>p.price),pick=[...offers,...l.filter(p=>!offers.includes(p))].slice(0,12);
+ const offers=products.filter(p=>p.compare_at_price>p.price),pick=(offers.length?offers:l).slice(0,12);
  $('#view').innerHTML=bannerHtml()+
  '<section class="figma-section azure-categories"><div class="section-title"><div><h2>الأقسام</h2></div><button data-a="tab" data-v="categories">عرض الكل</button></div>'+materialCategories()+'</section>'+
  homeUsedBlock()+ui.switcher('home')+
@@ -2662,7 +2664,7 @@ const A={
   usedSell:()=>usedSellSheet(),
   usedSort:v=>{usedSort=v;const box=$('#usedResults');if(box)box.innerHTML=usedGrid();else usedPage()},
   usedKind:v=>{usedKind=v||'all';usedPage()},
-  bannerGo:v=>{const [kind,...rest]=String(v||'').split(':'),id=rest.join(':');if(kind==='product'){if(D.p.some(p=>p.id===id))A.prod(id)}else if(kind==='store')A.storeFrom(id);else if(kind==='bargain')A.usedBargain();else if(kind==='offers')A.offers();else if(kind==='stores'||kind==='products')A.marketSection(kind==='stores'?'stores':'materials');else if(kind==='used'){tab='usedPage';render();scrollTo(0,0)}else if(/^https:\/\//.test(v))open(v,'_blank','noopener')},
+  bannerGo:v=>{const [kind,...rest]=String(v||'').split(':'),id=rest.join(':');if(kind==='product')A.prod(id);else if(kind==='store')A.storeFrom(id);else if(kind==='bargain')A.usedBargain();else if(kind==='used'){tab='usedPage';render();scrollTo(0,0)}else if(/^https:\/\//.test(v))open(v,'_blank','noopener')},
   usedBargain:()=>{usedKind='bargain';usedQ='';usedZoneF='';tab='usedPage';render();scrollTo(0,0)},
   usedZoneF:v=>{usedZoneF=v||'';usedPage()},
   usedMineSheet:()=>{if(!user){waAccountSheet('new');return}sheet(head('أغراضي')+usedMine())},
@@ -2913,9 +2915,17 @@ async function paintInbox(){
 const activity=createActivityCenter({chat:v=>chat.open(v),db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice});
 const driverWorkspace=createDriverWorkspace({avatar:(id,name)=>avatars.html(id,name),db,esc,fmt,when,status:ST,bell:bellIcon,check,sheet,head,toast,refresh,run:act,noticeSync:()=>activity.sync(),tab:v=>{tab=v;render()},get:()=>({user,profile,driver:driverAccount,driverProfile,data:D,offers:deliveryOffers,payments:deliveryPayments,canReset})});
 const deliveryOps=createDeliveryOperations({db,esc,fmt,check,sheet,head,toast,refresh,error,reloadOrders:loadCustomerOrders,get:()=>({user,profile,store:ownStore,data:D})});
+let publishedPromotionReady=false;
 document.body.classList.add('azure-live');
 if(typeof mountAzureStorefront==='function')mountAzureStorefront();
-if(typeof mountHomeBanner==='function')homeBanner=mountHomeBanner({slides:bannerSlides});
+if(typeof mountPreviewPromotion==='function'){
+ const published=db.preview?null:loadPublishedPromotion(db).then(slides=>{
+  publishedPromotionReady=!!slides;
+  if(slides&&D.banners?.length&&['market','welcome'].includes(tab)&&initialAccountResolved)render();
+  return slides;
+ }).catch(()=>null);
+ mountPreviewPromotion({products:()=>publicMarketplace().products,format:fmt,openProduct:id=>A.prod(id),preview:!!db.preview,published});
+}
 db.preview?.init({sheet,refresh:()=>{refresh().catch(()=>{});activity.poll?.()?.catch?.(()=>{});},close:()=>A.close(),role:role=>{refreshId++;dataReady=false;user=null;profile=null;ownStore=null;driverAccount=null;driverProfile=null;D.cart=[];D.o=[];activity.close();viewMode=role||'guest';rememberMode(viewMode);publicStoreId=null;tab=role==='buyer'?'market':'account';history.replaceState(null,'',new URL('preview.html',location.href));A.close();render();refresh().catch(error);},navigate:url=>{publicStoreId=url.searchParams.get('store');tab=publicStoreId?'market':url.searchParams.get('view')==='stores'?'stores':'market';cat=url.searchParams.get('category')||'all';q=url.searchParams.get('q')||'';const route=new URL('preview.html',location.href);route.search=url.search;history.pushState(null,'',route);A.close();render();scrollTo(0,0);}});
 async function showOrderNotice(id){
  const row=check(await orderRead().eq('id',id).single()),o={...fromOrder(row),buyer_id:row.buyer_id,driver_id:row.driver_id,platform_fee:row.platform_fee||0,delivery_fee:row.delivery_fee||0};
@@ -3071,6 +3081,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 </script>
 
-<script src="interaction-motion.js?v=141"></script><script type="module">import {mountAzureBloom} from "./azure-bloom.js?v=4";mountAzureBloom();</script><script src="market-drawer.js?v=139"></script>
+<script src="interaction-motion.js?v=141"></script><script type="module">import {mountAzureBloom} from "./azure-bloom.js?v=3";mountAzureBloom();</script><script src="market-drawer.js?v=139"></script>
 </body>
 </html>

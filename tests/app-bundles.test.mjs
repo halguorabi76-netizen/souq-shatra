@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('the store app keeps every storefront file it loads and the build checks it',()=>{
  const build=read('scripts/build.mjs'),excluded=build.match(/const APP_EXCLUDED=\[([^\]]*)\]/)[1];
- for(const file of ['azure-storefront.js','azure-bloom.js','tech-azure.css','preview-lab.css','home-banner.js','home-banner.css'])assert.doesNotMatch(excluded,new RegExp(file.replace('.','\\.')),file);
+ for(const file of ['azure-storefront.js','azure-bloom.js','tech-azure.css','preview-lab.css','preview-promotion.js','preview-promotion.css'])assert.doesNotMatch(excluded,new RegExp(file.replace('.','\\.')),file);
  assert.match(build,/await checkBundle\('www',\['index.html','catalog.html'\]\)/);
  assert.match(build,/for\(const page of \['index.html','catalog.html'\]\)/);
 });

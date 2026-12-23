@@ -115,18 +115,12 @@ test('the endless home feed has its own phrases for each kind of product and nev
  assert.doesNotMatch(html.slice(html.indexOf('function startHomeFeed('),html.indexOf('function storesPage(')),/n>=max/);
 });
 
-test('the shop has one banner system: the admin\'s banners, or the three built-in slides when none is shown',async()=>{
- const b=await import('../home-banner.js'),page=read('index.html'),admin=read('admin-app.js')+read('admin-workspace.js')+read('admin-banners.js');
- assert.doesNotMatch(page+admin,/azure_promotion_config|hbTrack|preview-promotion/);
- const row={active:true,product_id:'p1',image_path:null,title:'<b>عرض</b>',subtitle:'',cta:'تسوق',palette:'orange',link:''};
- const at={product:id=>id==='p1'?{id,img:'https://x/p.jpg'}:undefined,url:p=>'https://x/'+p};
- const html=b.bannerStage(b.bannerSlide(row,at));
- assert.match(html,/data-product/);assert.match(html,/https:\/\/x\/p\.jpg/);assert.match(html,/data-a="bannerGo" data-v="product:p1"/);assert.match(html,/&lt;b&gt;عرض/);assert.doesNotMatch(html,/<b>عرض/);
- assert.equal(b.bannerSlide({...row,product_id:'gone'},at),null,'a banner whose product is not on sale is skipped');
- const wide=b.bannerStage(b.bannerSlide({...row,product_id:null,image_path:'w.jpg',link:'offers'},at));assert.match(wide,/data-cover/);assert.match(wide,/data-v="offers"/);
- const now=Date.now(),day=864e5,t=d=>new Date(now+d*day).toISOString();
- assert.equal(b.bannerLive({active:true},now),true);assert.equal(b.bannerLive({active:false},now),false);
- assert.equal(b.bannerLive({active:true,starts_at:t(1)},now),false);assert.equal(b.bannerLive({active:true,ends_at:t(-1)},now),false);
+test('the banner is the owner\'s three slides with wooden shelves, edited from the admin panel and saved in its own table',()=>{
+ const page=read('index.html'),admin=read('admin-app.js'),panel=read('admin-workspace.js'),banner=read('preview-promotion.js'),sql=read('supabase/manual/20261130_azure_promotion_config.sql');
+ assert.match(panel,/data-live-promotion-editor>فتح محرر النشر/);assert.match(admin,/from\('azure_promotion_config'\)\.upsert\(\{id:1,slides\}\)/);
+ assert.match(page,/loadPublishedPromotion\(db\)/);assert.match(banner,/promo-wood/);assert.match(banner,/Array\.from\(\{length:4\}/);
+ assert.match(sql,/create table if not exists public\.azure_promotion_config/);
+ assert.doesNotMatch(page+admin+panel,/home-banner\.|admin-banners\.js/);
 });
 test('on a phone the admin has five tabs, and every other section is reachable from «المزيد»',()=>{
  const source=read('admin-workspace.js');
