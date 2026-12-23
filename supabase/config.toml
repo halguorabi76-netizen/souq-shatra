@@ -7,3 +7,8 @@ verify_jwt = false
 # Free WhatsApp sign-in: Meta calls the webhook without a Supabase token (signature-checked inside).
 [functions.whatsapp-login]
 verify_jwt = false
+
+# Phone notifications: the database trigger proves itself with a shared secret (checked inside);
+# browsers only read the public key.
+[functions.push]
+verify_jwt = false

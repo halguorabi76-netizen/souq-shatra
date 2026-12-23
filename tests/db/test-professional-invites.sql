@@ -7,6 +7,7 @@ begin if cond is not true then raise exception 'FAILED: %',msg; end if; raise no
 insert into auth.users(id,email,phone) values('00000000-0000-0000-0000-0000000000b1','inv-admin@test',null),('00000000-0000-0000-0000-0000000000b2','inv-seller@test','9647818880001'),('00000000-0000-0000-0000-0000000000b3','inv-driver@test',null),('00000000-0000-0000-0000-0000000000b4','inv-other@test','9647818880009') on conflict do nothing;
 insert into public.profiles(id,full_name,phone,role) values('00000000-0000-0000-0000-0000000000b1','مدير','07818880000','admin'),('00000000-0000-0000-0000-0000000000b2','صاحب محل','07818880001','buyer'),('00000000-0000-0000-0000-0000000000b3','سائق جديد','07818880002','buyer'),('00000000-0000-0000-0000-0000000000b4','شخص آخر','07818880001','buyer') on conflict(id) do update set role=excluded.role,phone=excluded.phone;
 
+update auth.users set raw_app_meta_data='{"login":"whatsapp"}' where id='00000000-0000-0000-0000-0000000000b3';
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000b2');
 do $$begin perform public.admin_add_professional_invite('07818880001','seller',''); raise exception 'customer invited'; exception when others then if sqlerrm<>'admin required' then raise; end if; end$$;
 do $$begin perform public.claim_professional_invite('seller','محل','physical','','الشطرة',31.4,46.1,null); raise exception 'claimed uninvited'; exception when others then if sqlerrm<>'not invited' then raise; end if; end$$;

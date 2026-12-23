@@ -58,7 +58,7 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
   const [profile] = await rest('GET', 'profiles?select=role&id=eq.' + id);
   return profile?.role === 'admin' || await busy('stores', 'owner_id', id + '&approved=is.true&removed=is.false') || await busy('delivery_workers', 'user_id', id + '&approved=is.true');
  };
- // Any seller or driver record at all (pending included): such accounts are deleted through support.
+ // Any seller or driver record at all (pending included): such accounts are closed step by step in the database.
  const anyProfessional = async (id) => {
   const [profile] = await rest('GET', 'profiles?select=role&id=eq.' + id);
   return profile?.role === 'admin' || await busy('stores', 'owner_id', id) || await busy('delivery_workers', 'user_id', id) || await busy('driver_profiles', 'user_id', id);
@@ -93,16 +93,22 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
   await seen('login');
   return { status: 'verified', access_token: tokens.access_token, refresh_token: tokens.refresh_token };
  }
- // Permanent account deletion requested by the signed-in customer. Accounts with order history keep
+ // Permanent account deletion requested by the signed-in person. Accounts with order history keep
  // the orders for the sellers but lose every personal detail and can never sign in again.
  async function deleteAccount(token) {
   const me = await fetcher(url + '/auth/v1/user', { headers: { apikey: anonKey, Authorization: 'Bearer ' + token } });
   if (!me.ok) return { code: 'login_required' };
   const id = (await me.json()).id;
   if (!/^[0-9a-f-]{36}$/.test(id || '')) return { code: 'login_required' };
-  if (await anyProfessional(id)) return { code: 'professional' };
-  let history = false;
-  for (const [table, col] of [['orders', 'buyer_id'], ['order_customer_actions', 'buyer_id'], ['delivery_batches', 'buyer_id'], ['delivery_events', 'buyer_id'], ['payment_requests', 'payer_id'], ['payment_intents', 'user_id']]) if (await busy(table, col, id)) { history = true; break; }
+  // A seller or driver first closes their work: refused while an order is open or money is not settled.
+  const worker = await anyProfessional(id);
+  if (worker) {
+   const state = await rpc('close_professional_account', { p_user: id }).catch(() => 'unavailable');
+   if (state !== 'closed') return { code: ['open_orders', 'dues'].includes(state) ? state : 'professional' };
+  }
+  await rest('DELETE', 'push_subscriptions?user_id=eq.' + id).catch(() => {});
+  let history = worker;
+  if (!history) for (const [table, col] of [['orders', 'buyer_id'], ['order_customer_actions', 'buyer_id'], ['delivery_batches', 'buyer_id'], ['delivery_events', 'buyer_id'], ['payment_requests', 'payer_id'], ['payment_intents', 'user_id']]) if (await busy(table, col, id)) { history = true; break; }
   for (const [table, col] of [['customer_addresses', 'user_id'], ['product_interactions', 'user_id'], ['account_notifications', 'recipient_id'], ['used_listings', 'owner_id']]) await rest('DELETE', table + '?' + col + '=eq.' + id);
   if (!history) {
    const gone = await fetcher(url + '/auth/v1/admin/users/' + id, { method: 'DELETE', headers: service });
@@ -186,7 +192,7 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
     const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
     if (!token || token === anonKey) return reply({ code: 'login_required' }, 401);
     const done = await deleteAccount(token);
-    return reply(done, done.status ? 200 : done.code === 'professional' ? 409 : 401);
+    return reply(done, done.status ? 200 : done.code === 'login_required' ? 401 : 409);
    }
    if (body.action === 'claim') {
     if (!/^[0-9]{6}$/.test(body.code || '') || !/^[0-9a-f]{64}$/.test(body.secret || '')) return reply({ code: 'invalid' }, 400);

@@ -1,6 +1,6 @@
 // Free WhatsApp sign-in: the customer sends a short code from their own WhatsApp; the
 // whatsapp-login edge function confirms the sender and hands this browser a session.
-const messages={rate_limited:'محاولات كثيرة؛ انتظر قليلًا ثم أعد المحاولة',not_configured:'الدخول عبر واتساب لم يُفعّل بعد من إدارة التطبيق',expired:'انتهت مهلة الرمز؛ اطلب رمزًا جديدًا',professional:'حسابات البائعين والتوصيل تُحذف عبر الدعم',login_required:'سجّل الدخول من جديد ثم أعد المحاولة'};
+const messages={rate_limited:'محاولات كثيرة؛ انتظر قليلًا ثم أعد المحاولة',not_configured:'الدخول عبر واتساب لم يُفعّل بعد من إدارة التطبيق',expired:'انتهت مهلة الرمز؛ اطلب رمزًا جديدًا',professional:'تعذّر حذف هذا الحساب من التطبيق؛ راسل الدعم لحذفه',open_orders:'لديك طلب لم يكتمل بعد؛ أكمله أو ألغه ثم احذف حسابك',dues:'لديك مبالغ لم تُسوَّ بعد مع الإدارة؛ سوِّها ثم احذف حسابك',login_required:'سجّل الدخول من جديد ثم أعد المحاولة'};
 const failure=code=>({data:null,error:{code,message:messages[code]||'تعذّر الاتصال بخدمة الدخول؛ أعد المحاولة'}});
 async function call(db,body){
  if(db.preview&&body.action==='delete_account')return {data:{status:'deleted'},error:null};
