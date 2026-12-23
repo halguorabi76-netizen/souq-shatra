@@ -649,7 +649,7 @@ body.starting{overflow:hidden}
 <link rel="stylesheet" href="ui-polish.css?v=14">
 <link rel="stylesheet" href="laser-theme.css?v=2">
 <link rel="stylesheet" href="used-market.css?v=7"><link rel="stylesheet" href="brand-unify.css?v=30"><link rel="stylesheet" href="neon-theme.css?v=10">
-<link rel="stylesheet" href="preview-lab.css?v=20261243"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=5"></head>
+<link rel="stylesheet" href="preview-lab.css?v=20261243"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=5"><link rel="stylesheet" href="market-frames.css?v=1"></head>
 <body>
 <div id="startupSplash" class="startup-splash" hidden role="status" aria-label="جارٍ فتح سوق الشطرة"><svg class="ss-logo" viewBox="0 0 573 779" xmlns="http://www.w3.org/2000/svg" aria-label="الشطرة"> <defs> <mask id="ssCut"> <path d="M200 0 L191 3 L186 9 L181 27 L181 41 L177 50 L153 72 L152 83 L161 102 L161 110 L158 117 L151 124 L135 129 L127 137 L124 145 L122 171 L131 187 L130 203 L133 210 L133 226 L142 244 L135 288 L125 301 L112 305 L69 306 L54 295 L45 292 L36 295 L32 299 L30 304 L32 328 L29 335 L21 343 L4 350 L0 355 L0 484 L4 489 L10 491 L22 488 L33 491 L42 502 L43 517 L47 526 L47 534 L44 541 L37 548 L22 553 L7 569 L5 574 L7 585 L12 590 L35 602 L42 609 L48 628 L66 649 L86 654 L104 668 L109 669 L122 666 L133 669 L141 677 L144 685 L158 698 L174 729 L179 734 L191 739 L199 747 L209 771 L213 775 L222 778 L231 775 L245 763 L276 756 L281 750 L285 732 L298 719 L300 714 L300 693 L302 689 L300 677 L296 673 L248 651 L241 644 L238 637 L238 629 L241 622 L248 615 L259 612 L314 623 L376 639 L402 648 L425 660 L437 661 L446 655 L451 642 L460 633 L462 628 L461 619 L452 609 L449 602 L450 591 L459 580 L470 577 L477 579 L484 577 L502 561 L513 558 L523 560 L542 571 L553 570 L560 564 L571 544 L572 529 L570 524 L551 505 L548 498 L549 484 L560 454 L559 444 L550 434 L546 424 L546 412 L550 402 L549 393 L544 387 L535 384 L520 388 L508 386 L489 370 L486 363 L486 354 L497 338 L498 329 L496 324 L475 306 L471 295 L464 288 L461 281 L461 272 L465 261 L474 252 L494 246 L501 240 L506 228 L514 219 L515 210 L513 205 L494 191 L487 190 L475 193 L466 191 L450 174 L441 171 L431 174 L415 190 L405 194 L393 194 L381 185 L373 166 L369 162 L360 159 L351 162 L337 179 L308 192 L291 209 L280 212 L269 209 L262 202 L259 195 L259 168 L251 151 L251 143 L254 136 L269 123 L271 112 L265 103 L256 99 L249 92 L243 82 L242 64 L229 46 L223 15 L209 3Z" fill="#fff"/> <path class="ss-river" d="M-75 188 C-48 223 -17 260 5 293 C27 326 40 358 55 383 C70 408 65 428 95 441 C125 454 188 456 235 464 C282 472 337 479 375 488 C413 497 442 508 465 518 C488 528 488 532 515 548 C542 564 588 591 625 613"/> </mask> </defs> <rect class="ss-city" width="573" height="779" mask="url(#ssCut)"/> <ellipse class="ss-shadow" cx="290" cy="430" rx="34" ry="10" fill="#101f48"/> <g transform="translate(290 432) scale(1.4)"> <g class="ss-pin"> <path d="M0 0 C-12 -28 -46 -52 -46 -92 A46 46 0 1 1 46 -92 C46 -52 12 -28 0 0Z" fill="#101f48"/> <circle cx="0" cy="-92" r="17" fill="#fdfbfc"/> </g> </g> </svg><div class="ss-name">الشطرة</div></div>
 <script>
@@ -704,11 +704,11 @@ body.starting{overflow:hidden}
 
 <script src="account-access.js?v=89"></script>
 <script src="catalog-filter.js?v=63"></script>
-<script src="delivery-zones.js?v=165"></script><script src="marketplace.js?v=139"></script><script src="figma-ui.js?v=167"></script>
+<script src="delivery-zones.js?v=165"></script><script src="marketplace.js?v=139"></script><script src="figma-ui.js?v=168"></script>
 
 
 <script type="module">
-import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=6";
+import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=7";
 import {mountPreviewPromotion,previewPromotionMarkup,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 import {createPreviewClient} from "./preview-lab.js?v=20261222";
 
@@ -716,7 +716,7 @@ import {signInProfessional,signInWithPhone} from "./professional-login.js?v=140"
 import {startWhatsappLogin,claimWhatsappLogin,whatsappLink,deleteMyAccount} from "./whatsapp-login.js?v=3";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=202";
-import {createActivityCenter,bellIcon} from "./activity-center.js?v=180";
+import {createActivityCenter,bellIcon} from "./activity-center.js?v=181";
 import {renderAdminWorkspace} from "./admin-workspace.js?v=197";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {createAvatars} from "./avatars.js?v=1";
@@ -768,7 +768,18 @@ let initialAccountResolved=false;
 // no remembered role, still waits for its own workspace.
 let customerFastOpen=false;
 const rememberMode=mode=>{viewMode=mode;try{if(user&&mode!=='guest')localStorage.setItem('souq-preview-mode-'+user.id,mode);else if(!user&&mode!=='guest')sessionStorage.setItem('souq-preview-pending-role',mode)}catch{}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cart:D.cart,cust:D.cust,deliveryChoice:D.deliveryChoice}))}catch{toast('تعذّر حفظ السلة على هذا الجهاز');return false}return true};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cart:D.cart,cust:D.cust,deliveryChoice:D.deliveryChoice}))}catch{toast('تعذّر حفظ السلة على هذا الجهاز');return false}globalThis.queueMicrotask?.(paintCounts);return true};
+// How much is in the basket and how much is saved: on the two buttons of the top bar, and on each product's own basket button.
+globalThis.SouqCartCount=id=>D.cart.reduce((n,c)=>n+(c.pid===id?c.q:0),0);
+function paintCounts(){
+ const set=(host,cls,n)=>{if(!host)return;let el=host.querySelector('.'+cls);if(!el){el=document.createElement('b');el.className=cls;host.append(el)}el.hidden=!n;const text=n>99?'99+':n?String(n):'';if(el.textContent!==text)el.textContent=text};
+ set(document.querySelector('.top .azure-favorites'),'top-count',typeof activity==='undefined'||!user?0:savedItems().length);
+ set(document.querySelector('.top .header-cart'),'top-count',D.cart.reduce((n,c)=>n+c.q,0));
+ for(const button of document.querySelectorAll?.('.figma-add')||[])set(button,'figma-add-count',SouqCartCount(button.dataset.v));
+}
+function savedText(){const n=user?savedItems().length:0;return n?(n===1?'محفوظ واحد':n===2?'محفوظان':n<11?n+' محفوظات':n+' محفوظًا'):'ما تحفظه بالقلب تجده هنا'}
+// Everything saved that can still be opened: products on sale and people's own used ads.
+function savedItems(){const ids=typeof activity==='undefined'?[]:activity.favorites();return [...D.p.filter(p=>p.active&&!p.blocked&&ids.includes(p.id)),...(D.used||[]).filter(l=>!l.store&&usedLive(l)&&ids.includes(l.id))]}
 const check=r=>{if(r.error)throw r.error;return r.data};
 function withTimeout(promise,ms=12000){
   let timer;
@@ -1025,7 +1036,14 @@ function resumePurchaseAfterLogin(){
 }
 function openCatalog(){const url=new URL('catalog.html',location.href);if(cat!=='all')url.searchParams.set('category',cat);if(q)url.searchParams.set('q',q);for(const k of ['min','max'])if(filt[k]!=='')url.searchParams.set(k,filt[k]);url.searchParams.set('sort',filt.sort);if(filt.condition==='new')url.searchParams.set('condition','new');db.preview.navigate(url)}
 
-function toast(t,o={}){const e=$('#toast');if(!e)return;e.textContent=t;e.dataset.kind=o.kind||(/تعذّر|تعذر|فشل|خطأ|اكتب|اختر|يجب|أولاً|غير صالح|لا يمكن/.test(String(t))?'error':'ok');e.onclick=o.tap||null;e.classList.toggle('is-tap',!!o.tap);e.classList.remove('is-leaving');e.hidden=true;void e.offsetWidth;e.hidden=false;clearTimeout(toast.t);clearTimeout(toast.h);toast.t=setTimeout(()=>{e.classList.add('is-leaving');toast.h=setTimeout(()=>{e.hidden=true;e.classList.remove('is-leaving')},260)},o.ms||3000)}
+function toast(t,o={}){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.toggle('has-action',!!o.action);if(o.icon)e.dataset.icon=o.icon;else delete e.dataset.icon;if(o.action){const b=document.createElement('button');b.type='button';b.textContent=o.action.label;b.onclick=x=>{x.stopPropagation();e.hidden=true;o.action.run()};e.append(b)}e.dataset.kind=o.kind||(/تعذّر|تعذر|فشل|خطأ|اكتب|اختر|يجب|أولاً|غير صالح|لا يمكن/.test(String(t))?'error':'ok');e.onclick=o.tap||null;e.classList.toggle('is-tap',!!o.tap);e.classList.remove('is-leaving');e.hidden=true;void e.offsetWidth;e.hidden=false;clearTimeout(toast.t);clearTimeout(toast.h);toast.t=setTimeout(()=>{e.classList.add('is-leaving');toast.h=setTimeout(()=>{e.hidden=true;e.classList.remove('is-leaving')},260)},o.ms||3000)}
+// After the heart is pressed: every card of the same item shows it, and a line says what happened. When something was saved, it offers to open the saved list.
+function favoriteDone(id,button){
+ const active=activity.favorites().includes(id),list=button.closest?.('.azure-favorites-page');
+ for(const b of [button,...document.querySelectorAll?.('[data-a="cardFavorite"],[data-a="usedFavorite"]')||[]])if(b===button||b.dataset.v===id){b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',active?'إزالة من المفضلة':'إضافة إلى المفضلة')}
+ if(active)window.SouqMotion?.pulse(button);else list?.dispatchEvent(new CustomEvent('souq-favorite-removed',{detail:button}));
+ toast(active?'أضيف إلى المفضلة':'أزيل من المفضلة',{kind:'ok',icon:'heart',ms:active?5000:2600,...(active&&!list?{action:{label:'عرضها',run:()=>A.favorites()}}:{})});
+}
 globalThis.SouqToast=toast;
 const pageNav=window.SouqPageNavigation?.create()||null;
 const backIcon='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7M16 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1263,7 +1281,7 @@ function render(){
   trackPage();
   syncMarketSearch();
   if(document.documentElement){delete document.documentElement.dataset.sellerResume;delete document.documentElement.dataset.accountResume;}
-  activity.sync();
+  activity.sync();globalThis.queueMicrotask?.(paintCounts);
   if(db.preview?.isHome()){db.preview.home();return;}
   if(ADMIN_PORTAL){renderAdminPortal();return}
   if(sellerEntryPending&&!db.preview&&!sellerAccount()){sellerResume();return}
@@ -1426,14 +1444,10 @@ document.addEventListener('scroll',e=>{const g=e.target;if(!g?.classList?.contai
 const usedPhotoList=l=>(l.image_paths?.length?l.image_paths:[l.image_path]).filter(Boolean);
 const usedMeta=l=>[usedZone(l.zone_id),usedAgo(l.created_at)].filter(Boolean).join('، ');
 function usedDaysLeft(l){return Math.max(0,Math.ceil((new Date(l.expires_at)-Date.now())/864e5))}
-// Name and price share a light strip, the price in a smaller one inside it. The publish time is on the item's own page only.
-function usedCardInfo(l,place,icon){
- return `<span class="used-info"><b class="used-title">${esc(l.title)}</b><span class="used-cost"><span class="used-price">${esc(usedPriceText(l))}</span>${l.details?.negotiable&&l.price?'<i class="used-nego">قابل للتفاوض</i>':''}</span></span>${place?`<small class="used-place">${flowIcon(icon)}<span>${esc(place)}</span></small>`:''}`;
-}
+// The same card as a product: framed photo with the heart on it, then who sells it, the name and the price. The publish time is on the item's own page only.
 function usedCard(l){
- if(l.store){const p=l.store;return `<button type="button" class="used-card" data-a="prod" data-v="${esc(p.id)}"><span class="used-thumb">${thumb(p)}<em class="used-tag">${usedTag(l)}</em></span>${usedCardInfo(l,mname(p.mid),'store')}</button>`}
- const img=usedImg(l.image_path),n=usedPhotoList(l).length;
- return `<button type="button" class="used-card" data-a="usedOpen" data-v="${esc(l.id)}"><span class="used-thumb">${img?`<img src="${esc(img)}" width="400" height="400" loading="lazy" decoding="async" alt="">`:`<span class="used-noimg">${flowIcon('camera')}</span>`}<em class="used-tag">${usedTag(l)}</em>${l.details?.bargain?'<em class="used-bargain">لگطة</em>':''}${n>1?`<span class="used-count">${n} صور</span>`:''}</span>${usedCardInfo(l,usedZone(l.zone_id)||'من أهالي الشطرة','user')}</button>`;
+ const p=l.store,img=p?'':usedImg(l.image_path),n=p?1:usedPhotoList(l).length,id=p?p.id:l.id,name=p?p.name:l.title,place=p?mname(p.mid):usedZone(l.zone_id)||'من أهالي الشطرة',saved=typeof activity!=='undefined'&&activity.favorites().includes(id);
+ return `<article class="used-card"><div class="used-frame"><button type="button" class="boutique-favorite" data-a="${p?'cardFavorite':'usedFavorite'}" data-v="${esc(id)}" aria-label="${saved?'إزالة من المفضلة':'إضافة إلى المفضلة'}" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></svg></button><button type="button" class="used-thumb" data-a="${p?'prod':'usedOpen'}" data-v="${esc(id)}" aria-label="عرض ${esc(name)}">${p?thumb(p):img?`<img src="${esc(img)}" width="400" height="500" loading="lazy" decoding="async" alt="">`:`<span class="used-noimg">${flowIcon('camera')}</span>`}<em class="used-tag">${usedTag(l)}</em>${l.details?.bargain?'<em class="used-bargain">لگطة</em>':''}${n>1?`<span class="used-count">${n} صور</span>`:''}</button></div><button type="button" class="used-info" data-a="${p?'prod':'usedOpen'}" data-v="${esc(id)}"><small class="used-place">${esc(place)}</small><b class="used-title">${esc(name)}</b><span class="used-cost"><span class="used-price">${esc(usedPriceText(l))}</span>${l.details?.negotiable&&l.price?'<i class="used-nego">قابل للتفاوض</i>':''}</span></button></article>`;
 }
 // A vehicle with its details leads the page: the three facts buyers ask first.
 function usedFeature(list){
@@ -1461,7 +1475,7 @@ function usedGrid(){
 // «مستعمل الشطرة»: its own name, then search, type and area, then a vehicle up front and the newest ads.
 function usedPage(){
  const zones=[...new Set((D.used||[]).filter(usedLive).map(l=>l.zone_id).filter(Boolean))].map(id=>[id,usedZone(id)]).filter(z=>z[1]);
- $('#view').innerHTML=`<section class="used-page used-v2"><header class="used-hero"><div><small>مستعمل</small><h1 translate="no">الشطرة</h1><p>اشترِ وبِع مع أهل مدينتك، بلا وسيط.</p></div><button type="button" class="used-mine-btn" data-a="usedMineSheet">إعلاناتي</button><svg class="used-river" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C 70 2, 130 30, 200 14 S 330 2, 390 12"/></svg></header><label class="used-search-wrap" for="usedSearch">${usedSvg('M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4',20)}<input id="usedSearch" type="search" aria-label="ابحث في المستعمل" value="${esc(usedQ)}" autocomplete="off"></label>${usedKind!=='bargain'&&typeof bargainTile==='function'?bargainTile():''}<div class="used-kinds" role="group" aria-label="نوع الغرض">${[...USED_KINDS.slice(0,1),['bargain','لگطة','M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z'],...USED_KINDS.slice(1),...USED_EXTRA_SECTIONS.map(([id,name],i)=>[id,name,USED_KINDS[i%3+1][2]])].map(([k,t,ic])=>`<button type="button" data-a="usedKind" data-v="${k}" aria-pressed="${usedKind===k}">${usedCategoryPhotos[k]?`<img class="used-filter-photo" src="${usedCategoryPhotos[k]}" alt="" width="30" height="24">`:usedSvg(ic)}${t}</button>`).join('')}</div>${zones.length>1?`<div class="used-zones" role="group" aria-label="المنطقة"><button type="button" data-a="usedZoneF" data-v="" aria-pressed="${!usedZoneF}">كل المناطق</button>${zones.map(([id,n])=>`<button type="button" data-a="usedZoneF" data-v="${esc(id)}" aria-pressed="${usedZoneF===id}">${esc(n)}</button>`).join('')}</div>`:''}<div id="usedResults">${usedGrid()}</div><button type="button" class="used-sell-fab" data-a="usedSell">${flowIcon('plus')}<span>بِع غرضك</span></button></section>`;
+ $('#view').innerHTML=`<section class="used-page used-v2"><header class="used-hero"><div><small>مستعمل</small><h1 translate="no">الشطرة</h1><p>اشترِ وبِع مع أهل مدينتك، بلا وسيط.</p></div><button type="button" class="used-mine-btn" data-a="usedMineSheet">إعلاناتي</button><svg class="used-river" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C 70 2, 130 30, 200 14 S 330 2, 390 12"/></svg></header><label class="used-search-wrap" for="usedSearch">${usedSvg('M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4',20)}<input id="usedSearch" type="search" aria-label="ابحث في المستعمل" placeholder="ابحث في المستعمل" value="${esc(usedQ)}" autocomplete="off"></label>${usedKind!=='bargain'&&typeof bargainTile==='function'?bargainTile():''}<div class="used-kinds" role="group" aria-label="نوع الغرض">${[...USED_KINDS.slice(0,1),['bargain','لگطة','M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z'],...USED_KINDS.slice(1),...USED_EXTRA_SECTIONS.map(([id,name],i)=>[id,name,USED_KINDS[i%3+1][2]])].map(([k,t,ic])=>`<button type="button" data-a="usedKind" data-v="${k}" aria-pressed="${usedKind===k}">${usedCategoryPhotos[k]?`<img class="used-filter-photo" src="${usedCategoryPhotos[k]}" alt="" width="30" height="24">`:usedSvg(ic)}${t}</button>`).join('')}</div>${zones.length>1?`<div class="used-zones" role="group" aria-label="المنطقة"><button type="button" data-a="usedZoneF" data-v="" aria-pressed="${!usedZoneF}">كل المناطق</button>${zones.map(([id,n])=>`<button type="button" data-a="usedZoneF" data-v="${esc(id)}" aria-pressed="${usedZoneF===id}">${esc(n)}</button>`).join('')}</div>`:''}<div id="usedResults">${usedGrid()}</div><button type="button" class="used-sell-fab" data-a="usedSell">${flowIcon('plus')}<span>بِع غرضك</span></button></section>`;
  $('#usedSearch')?.addEventListener('input',e=>{usedQ=e.target.value;const box=$('#usedResults');if(box)box.innerHTML=usedGrid()});
 }
 function usedMine(){
@@ -1553,7 +1567,7 @@ function accountGroup(title,rows){
  return rows?`<section class="st-group"><h2>${title}</h2><div class="st-list">${rows}</div></section>`:'';
 }
 function accountShopping(orders=''){
- return orders+settingRow('cart','السلة','','data-a="cart"')+settingRow('heart','المفضلة','','data-a="favorites"');
+ return orders+settingRow('cart','السلة','','data-a="cart"')+settingRow('heart','المفضلة',savedText(),'data-a="favorites"');
 }
 function accountTheme(){return ''}
 function accountSettings(rows=''){
@@ -1592,7 +1606,7 @@ function settings(){
  const name=user?(seller?ownStore.name:profile?.full_name||user.user_metadata?.full_name||'مستخدم سوق الشطرة'):'';
  const contact=user?(profile?.phone||(profile?.username?'@'+profile.username:'')):'';
  const role=seller?'حساب تاجر':driver?'حساب سائق توصيل':'حساب زبون';
- const mine=user?D.o.filter(o=>o.buyer_id===user.id):[],active=mine.filter(o=>o.st<3).length,favs=typeof activity==='undefined'?0:activity.favorites().length;
+ const mine=user?D.o.filter(o=>o.buyer_id===user.id):[],active=mine.filter(o=>o.st<3).length;
  const head=user?`<button type="button" class="st-profile" data-a="tab" data-v="profilePage">${avatars.html(user.id,name,'st-avatar')}<span class="st-text"><b>${esc(name)}</b>${contact?`<small dir="auto">${esc(contact)}</small>`:''}<em>${role}</em></span><i class="st-chevron" aria-hidden="true">‹</i></button>`
   :`<section class="st-profile st-guest">${settingIcon('person')}<span class="st-text"><b>أهلاً بك في سوق الشطرة</b><small>سجّل الدخول لتشتري وتتابع طلباتك</small></span><button type="button" class="buy" data-a="authStart" data-v="new">تسجيل الدخول</button></section>`;
  const account=user?[
@@ -1600,7 +1614,7 @@ function settings(){
   settingRow('person','ملفي الشخصي','الاسم والصورة ورقم الهاتف','data-a="tab" data-v="profilePage"'),
   seller?settingRow('box','منتجاتي','إضافة المنتجات وتعديلها','data-a="tab" data-v="listings"'):'',
   viewMode==='driver'?'':settingRow('bag','طلباتي',active?`${active} ${active===1?'طلب جارٍ':'طلبات جارية'} الآن`:'متابعة طلباتك السابقة','data-a="tab" data-v="orders"'),
-  seller||driver?'':settingRow('heart','المفضلة',favs?`${favs} ${favs===1?'منتج محفوظ':'منتجات محفوظة'}`:'المنتجات التي حفظتها','data-a="favorites"')
+  seller||driver?'':settingRow('heart','المفضلة',savedText(),'data-a="favorites"')
  ].join(''):'';
  $('#view').innerHTML=`<div class="st-page"><header class="st-title"><h1>الإعدادات</h1></header>${head}
  ${account?`<section class="st-group" aria-labelledby="stAccount"><h2 id="stAccount">الحساب</h2><div class="st-list">${account}</div></section>`:''}
@@ -2751,11 +2765,12 @@ const A={
   react:v=>act(async()=>{const [id,kind]=v.split('|');if(await activity.react(id,kind))psheet()}),
   // «العروض»: every discounted item on sale now, using the same discount rule as the card badges.
   offers:()=>{closeAccountMenu();captureCheckout();A.close();publicStoreId=null;tab='offers';render();scrollTo(0,0)},
-  favorites:()=>act(async()=>{if(!user){A.enter('buyer');return}openAzureFavorites({sheet,activity,products:()=>D.p,explore:()=>{A.close();A.tab('market')},cardOptions:{esc,fmt,thumb,mname}});}),
+  favorites:()=>act(async()=>{if(!user){A.enter('buyer');return}openAzureFavorites({sheet,activity,products:()=>D.p,used:()=>savedItems().filter(x=>!D.p.includes(x)).map(usedCard),explore:()=>{A.close();A.tab('market')},cardOptions:{esc,fmt,thumb,mname}});}),
   addentry:()=>{if(!canSell()){sellerRequest();return}if(!user){A.enter('seller');return}if(profile?.disabled){toast('هذا الحساب معطّل');return}if(viewMode!=='seller'&&profile?.role!=='admin'){toast('انتقل إلى وضع البائع من حسابي أولًا');return}if(!ownStore){lsheet('store');return}if(ownStore.removed){toast('أزالت الإدارة هذا البائع من السوق');return}fsheet('')},
   close:closePage,
   back:goBack,
-  cardFavorite:(v,button)=>act(async()=>{if(await activity.react(v,'favorite')){const active=activity.favorites().includes(v);button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'إزالة من المفضلة':'إضافة إلى المفضلة');if(active)window.SouqMotion?.pulse(button);else button.closest('.azure-favorites-page')?.dispatchEvent(new CustomEvent('souq-favorite-removed',{detail:button}));}}),
+  cardFavorite:(v,button)=>act(async()=>{if(await activity.react(v,'favorite'))favoriteDone(v,button)}),
+  usedFavorite:(v,button)=>act(async()=>{if(await activity.react(v,'favorite',true))favoriteDone(v,button)}),
   quickAdd:v=>{A.prod(v);if(!cur?.p)return;if(sellerAccount()){return}if(!user||viewMode==='guest'){requirePurchaseLogin();closeAccountMenu();lsheet('m');toast('سجّل الدخول لمتابعة شراء المادة');return}cur.quickAdd=true;if(!cur.p.has_variants)A.add();else toast('اختر اللون والنوع لإضافة النسخة إلى السلة')},
   prod:v=>{const p=prod(v);if(!p)return;if(sellerAccount()&&p.mid!==ownStore?.id)return;cur={p,n:1,vid:null,options:{},added:false};psheet()},
   chooseVariantOption:(_,button)=>{if(!cur?.p||button.disabled)return;const choice=chooseVariant(cur.p.variants,cur.options||{},button.dataset.axis,button.dataset.option);cur.options=choice.options;cur.vid=choice.vid;cur.photo=null;cur.n=1;cur.added=false;updateProductDetail();if(cur.quickAdd&&cur.vid)A.add()},
@@ -2906,7 +2921,7 @@ async function paintInbox(){
  if(!list){box.innerHTML='';return}
  box.innerHTML=`<h3>رسائلي</h3>${list.length?list.slice(0,12).map(t=>{const info=chatThread(t);return `<button class="chat-thread" data-a="chatOpen" data-v="${esc(t.kind+':'+t.ref+':'+t.buyer)}"><b>${esc(info.title)}</b><small>${esc((t.last.sender_id===user.id?'أنت: ':'')+t.last.body)}</small><time>${when(t.last.created_at)}</time></button>`}).join(''):'<p class="note">لا توجد محادثات بعد. راسل صاحب غرض مستعمل أو المتجر والسائق من صفحة طلباتك.</p>'}`;
 }
-const activity=createActivityCenter({chat:v=>chat.open(v),messages:messagesPanel,db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice});
+const activity=createActivityCenter({chat:v=>chat.open(v),messages:messagesPanel,db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),painted:()=>paintCounts(),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice});
 const driverWorkspace=createDriverWorkspace({avatar:(id,name)=>avatars.html(id,name),db,esc,fmt,when,status:ST,bell:bellIcon,check,sheet,head,toast,refresh,run:act,noticeSync:()=>activity.sync(),tab:v=>{tab=v;render()},get:()=>({user,profile,driver:driverAccount,driverProfile,data:D,offers:deliveryOffers,payments:deliveryPayments,canReset})});
 const deliveryOps=createDeliveryOperations({db,esc,fmt,check,sheet,head,toast,refresh,error,reloadOrders:loadCustomerOrders,get:()=>({user,profile,store:ownStore,data:D})});
 let publishedPromotionReady=false;

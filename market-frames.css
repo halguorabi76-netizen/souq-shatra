@@ -1,0 +1,201 @@
+/* The storefront's shared frame language, chosen by the owner on 23 Dec 2026:
+ * section headings in a framed capsule, arch frames for the sections, large framed photos for products
+ * and used items, long pills for the stores.
+ * Two line weights only: --mf-line (the gradient, for what matters) and --mf-quiet (one soft hairline for the rest).
+ * One frame per element, never a frame inside a frame. Corners step with size: 16, 28, 36.
+ * Everything sits in one cascade layer: an !important rule in a layer wins over the older sheets without longer selectors. */
+@layer market-frames {
+:root{
+ --mf-grad:linear-gradient(135deg,#0A93EC,#0878E8 42%,#4F46E5);--mf-line:2.5px;--mf-quiet:1.5px;--mf-soft:#C6D9EE;
+ --mf-ink:#132F4F;--mf-text:#52677F;--mf-link:#0660BD;--mf-r1:16px;--mf-r2:28px;--mf-r3:36px;
+ --mf-frame:linear-gradient(#fff,#fff) padding-box,var(--mf-grad) border-box;
+ --i-cat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='2'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='2'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='2'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='2'/%3E%3C/svg%3E");
+ --i-used:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4'/%3E%3C/svg%3E");
+ --i-new:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.3 5.9L20 11l-5.7 2.1L12 19l-2.3-5.9L4 11l5.7-2.1Z'/%3E%3C/svg%3E");
+ --i-shop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v9h16v-9M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z'/%3E%3C/svg%3E");
+ --i-more:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6'/%3E%3C/svg%3E");
+}
+
+/* ---- Top bar and search ---- */
+.app:has(>.azure-nav:not([hidden]))>.top{box-shadow:none!important}
+.top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell):not([hidden]){border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important;overflow:visible!important}
+.top-count{position:absolute!important;top:-5px!important;right:-5px!important;min-width:22px!important;height:22px!important;padding:0 5px!important;border-radius:11px!important;box-shadow:0 0 0 2px #fff!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 12.5px/22px Cairo,system-ui,sans-serif!important;text-align:center!important}
+.azure-favorites .top-count{background:#E11D48!important}.header-cart .top-count{background:#4F46E5!important}
+.top-count[hidden],.figma-add-count[hidden]{display:none!important}
+.topline .header-page-back{border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:50%!important;background:#fff!important;color:var(--mf-link)!important}
+.topline .header-page-back svg{color:var(--mf-link)!important;stroke:currentColor!important}
+.app:has(>.azure-nav:not([hidden])) #buyerSearch{min-height:52px!important;border:var(--mf-line) solid transparent!important;border-radius:26px!important;background:var(--mf-frame)!important;box-shadow:none!important;transition:box-shadow .25s ease!important}
+.app:has(>.azure-nav:not([hidden])) #buyerSearch:has(#q:focus){border-color:transparent!important;box-shadow:0 0 0 5px #0878E826,0 8px 24px -8px #4F46E566!important}
+
+/* ---- Home: sections and their headings ---- */
+#view.azure-home{padding-inline:0!important}
+#view.azure-home>:is(.figma-section,.sq-used,.market-materials,.market-stores),#view.azure-home .home-feed-chunk{margin:0 8px 16px!important;padding:18px 0 24px!important;border:0!important;border-radius:var(--mf-r3)!important;box-shadow:none!important;overflow:hidden!important}
+#view.azure-home>:is(.azure-categories,.market-stores){padding-block:8px!important;background:none!important;border-radius:0!important;margin-inline:0!important}
+#view.azure-home>.sq-used{background:#FBEDDC!important}
+#view.azure-home>.market-materials{background:#E1EDFF!important}
+#view.azure-home .home-feed-chunk:nth-child(4n+1){background:#DFF5F6!important}
+#view.azure-home .home-feed-chunk:nth-child(4n+2){background:#EDE7FF!important}
+#view.azure-home .home-feed-chunk:nth-child(4n+3){background:#E1EDFF!important}
+#view.azure-home .home-feed-chunk:nth-child(4n){background:#FBEDDC!important}
+#view.azure-home :is(.section-title,.sq-head){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 16px!important;padding:0 16px!important;border:0!important;background:none!important}
+#view.azure-home>:is(.azure-categories,.market-stores) .section-title{padding-inline:24px!important}
+#view.azure-home :is(.section-title,.sq-head)>div{min-width:0!important;flex:0 1 auto!important}
+#view.azure-home :is(.section-title,.sq-head) p{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+#view.azure-home :is(.section-title h2,.sq-title){display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:100%!important;height:46px!important;margin:0!important;padding:0 16px!important;border:var(--mf-line) solid transparent!important;border-radius:999px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.3!important;white-space:nowrap!important}
+#view.azure-home :is(.section-title h2,.sq-title)::before{content:""!important;flex:none!important;width:22px!important;height:22px!important;background:#0878E8!important;-webkit-mask:var(--mf-icon,var(--i-new)) center/contain no-repeat!important;mask:var(--mf-icon,var(--i-new)) center/contain no-repeat!important}
+#view.azure-home :is(.section-title h2,.sq-title)::after{content:none!important}
+.azure-categories{--mf-icon:var(--i-cat)}.sq-used{--mf-icon:var(--i-used)}.market-stores{--mf-icon:var(--i-shop)}
+#view.azure-home :is(.sq-more,.section-title button){display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:none!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0 14px!important;border:var(--mf-quiet) solid #fff!important;border-radius:999px!important;background:#ffffff8c!important;color:var(--mf-link)!important;box-shadow:none!important;font-size:14px!important;font-weight:700!important}
+#view.azure-home>:is(.azure-categories,.market-stores) .section-title button{border-color:var(--mf-soft)!important;background:#fff!important}
+#view.azure-home :is(.sq-more,.section-title button)::after{content:""!important;width:17px!important;height:17px!important;background:currentColor!important;-webkit-mask:var(--i-more) center/contain no-repeat!important;mask:var(--i-more) center/contain no-repeat!important}
+
+/* ---- Sections: arch frames ---- */
+#view .azure-categories .category-cards{display:flex!important;gap:12px!important;margin:0!important;padding:4px 24px!important;overflow-x:auto!important;scroll-padding-inline:24px!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important}
+#view .azure-categories .category-card{flex:0 0 86px!important;width:86px!important;min-width:86px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;scroll-snap-align:start!important;color:var(--mf-ink)!important;font-size:13.5px!important;line-height:1.45!important;font-weight:700!important;text-align:center!important}
+#view .azure-categories .category-card>span[aria-hidden="true"]{position:relative!important;display:block!important;flex:none!important;width:86px!important;height:112px!important;padding:3px!important;overflow:hidden!important;border:var(--mf-line) solid transparent!important;border-radius:43px 43px 20px 20px!important;background:var(--mf-frame)!important;box-shadow:none!important}
+#view .azure-categories .category-card>span[aria-hidden="true"] :is(.azure-category-story,img){position:absolute!important;inset:3px!important;width:auto!important;height:auto!important;border-radius:38px 38px 15px 15px!important}
+#view .azure-categories .category-card>span[aria-hidden="true"] img{width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;object-fit:cover!important}
+#view .azure-categories .azure-category-story{background-size:auto 200%!important;background-position:calc(var(--story-x) * .921 - 13px) var(--story-y)!important}
+#view .azure-category-progress{margin-top:12px!important}
+.directory-art{width:58px!important;height:72px!important;border:var(--mf-line) solid transparent!important;border-radius:29px 29px 15px 15px!important;background:var(--mf-frame)!important}
+.directory-art .azure-category-story{inset:3px!important;border-radius:24px 24px 10px 10px!important;background-size:auto 200%!important;background-position:calc(var(--story-x) * .929 - 7px) var(--story-y)!important}
+.directory-art img{border-radius:24px 24px 10px 10px!important}
+
+/* ---- Product and used-item cards ---- */
+:is(#view,#sheet) :is(.figma-product-card,.used-card){position:relative!important;display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;text-align:start!important}
+:is(.figma-product-frame,.used-frame){position:relative!important;flex:none!important;width:100%!important;aspect-ratio:4/5!important;transition:scale .18s cubic-bezier(.3,.7,.3,1)!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb){position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:var(--mf-line) solid transparent!important;border-radius:var(--mf-r2)!important;background:var(--mf-frame)!important;box-shadow:none!important;transition:border-width .15s!important}
+:is(#view,#sheet) :is(.figma-product-card,.used-card):active :is(.figma-product-frame,.used-frame){scale:.975!important}
+:is(#view,#sheet) :is(.figma-product-card,.used-card):active :is(.figma-product-media,.used-thumb){border-width:4px!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)>img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:25px!important;object-fit:cover!important;background:none!important;transform:none!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)>:not(img,em,.mp-discount,.used-count){display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border:0!important;border-radius:25px!important;background:#EAF3FF!important;color:#5B7FA8!important}
+/* The label of the card: discount, or the kind of a used item */
+:is(#view,#sheet) :is(.figma-product-card .mp-discount,.used-card .used-tag){position:absolute!important;inset:10px 10px auto auto!important;z-index:2!important;display:block!important;width:auto!important;max-width:calc(100% - 66px)!important;height:28px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:#4F46E5!important;box-shadow:none!important;color:#fff!important;font:700 12.5px/28px Cairo,system-ui,sans-serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+:is(#view,#sheet) .used-card .used-tag{background:#fff!important;color:#7A4A12!important}
+:is(#view,#sheet) .used-card .used-bargain{inset:44px 10px auto auto!important;background:#0B4FA3!important;box-shadow:none!important;color:#fff!important;font:700 12.5px/28px Cairo,system-ui,sans-serif!important;padding:0 12px!important}
+:is(#view,#sheet) .used-card .used-count{inset:auto 10px 10px auto!important;padding:0 10px!important;border-radius:999px!important;background:#10294Ad9!important;color:#fff!important;font:700 12px/26px Cairo,system-ui,sans-serif!important}
+/* Heart: on the picture, always at the same corner */
+:is(#view,#sheet) :is(.figma-product-frame,.used-frame) .boutique-favorite{position:absolute!important;inset:8px auto auto 8px!important;z-index:3!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#fffffff2!important;color:var(--mf-ink)!important;box-shadow:0 2px 8px #132f4f1f!important;transform:none!important}
+:is(#view,#sheet) :is(.figma-product-frame,.used-frame) .boutique-favorite svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+:is(#view,#sheet) :is(.figma-product-frame,.used-frame) .boutique-favorite[aria-pressed="true"]{color:#E11D48!important}
+:is(#view,#sheet) :is(.figma-product-frame,.used-frame) .boutique-favorite[aria-pressed="true"] svg{fill:#E11D48!important;stroke:#E11D48!important}
+/* Basket: a basket with a plus, and how many of this product are in it */
+:is(#view,#sheet) .figma-product-frame .figma-add{position:absolute!important;inset:auto auto 8px 8px!important;z-index:3!important;display:grid!important;place-items:center!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;margin:0!important;padding:0!important;border:0!important;border-radius:var(--mf-r1)!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;box-shadow:none!important;transform:none!important;overflow:visible!important;transition:scale .15s,border-radius .25s!important}
+:is(#view,#sheet) .figma-product-frame .figma-add:active{scale:.9!important;border-radius:24px!important}
+:is(#view,#sheet) .figma-product-frame .figma-add:disabled{background:#8FA3BA!important}
+:is(#view,#sheet) .figma-product-frame .figma-add svg{width:25px!important;height:25px!important;stroke:#fff!important;fill:none!important}
+.figma-add .figma-add-count{position:absolute!important;top:-6px!important;right:-6px!important;min-width:22px!important;height:22px!important;padding:0 5px!important;border-radius:11px!important;background:#fff!important;color:#4338CA!important;-webkit-text-fill-color:#4338CA!important;box-shadow:0 0 0 2px #4F46E5!important;font:800 12.5px/22px Cairo,system-ui,sans-serif!important;text-align:center!important}
+/* Words: straight on the page, no box */
+:is(#view,#sheet) :is(.figma-product-info,.used-card .used-info){display:flex!important;flex:1!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:12px 4px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:start!important}
+:is(#view,#sheet) :is(.figma-product-info .figma-store-link,.used-card .used-place){display:block!important;width:auto!important;max-width:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:var(--mf-link)!important;font-size:13px!important;line-height:1.5!important;font-weight:600!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-decoration:none!important}
+:is(#view,#sheet) :is(.figma-product-info .figma-product-name,.used-card .used-title){display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:var(--mf-ink)!important;font-size:15px!important;line-height:1.55!important;font-weight:600!important;text-align:start!important;white-space:normal!important;overflow-wrap:anywhere!important}
+:is(#view,#sheet) :is(.figma-product-info .figma-product-row,.used-card .used-cost){display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:0 8px!important;min-height:0!important;margin:auto 0 0!important;padding:4px 0 0!important;border:0!important;background:none!important}
+:is(#view,#sheet) .figma-product-info .mp-price{display:flex!important;width:auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:0 8px!important;margin:0!important;padding:0!important;background:none!important}
+:is(#view,#sheet) :is(.figma-product-info .mp-price strong,.used-card .used-price){padding:0!important;border-radius:0!important;background:none!important;color:var(--mf-ink)!important;font-size:20px!important;line-height:1.4!important;font-weight:800!important;white-space:nowrap!important}
+:is(#view,#sheet) .figma-product-info .mp-price del{color:var(--mf-text)!important;font-size:13px!important;opacity:1!important}
+:is(#view,#sheet) .used-card .used-nego{margin-inline:0!important;padding:0 8px!important;border-radius:999px!important;background:#fff!important;color:var(--mf-link)!important;font-size:12px!important;line-height:20px!important;align-self:center!important;margin-block:-3px!important}
+
+/* Rows on the home page, two across everywhere else */
+#view.azure-home :is(.market-materials>.figma-product-grid,.sq-row){display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:12px!important;margin:0!important;padding:4px 16px!important;overflow-x:auto!important;scroll-padding-inline:16px!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important}
+#view.azure-home :is(.market-materials>.figma-product-grid,.sq-row)>*{flex:0 0 212px!important;width:212px!important;min-width:0!important;max-width:none!important;scroll-snap-align:start!important}
+#view.azure-home .sq-row>.sq-empty{flex:1 1 auto!important;width:auto!important}
+#view:not(.azure-home) :is(.market-materials,.offers-page,.mp-search-store,.sx-body) .figma-product-grid,.used-page .used-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 12px!important}
+#view:not(.azure-home) :is(.figma-product-info .mp-price strong,.used-page .used-price){font-size:18px!important}
+/* Where cards stand two across, prices start on one line: the old price or «قابل للتفاوض» may take the line below */
+:is(#view:not(.azure-home),#sheet) :is(.figma-product-info .figma-product-row,.used-card .used-cost){min-height:50px!important;align-content:flex-start!important}
+:is(#view:not(.azure-home),#sheet) .used-card .used-nego{margin-block:0!important;background:#EAF3FF!important}
+@media(min-width:768px){#view:not(.azure-home) :is(.market-materials,.offers-page,.mp-search-store,.sx-body) .figma-product-grid,.used-page .used-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 18px!important}}
+@media(min-width:1100px){#view:not(.azure-home) :is(.market-materials,.offers-page,.mp-search-store,.sx-body) .figma-product-grid,.used-page .used-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+/* Sell strip: framed like the search, with its soft colour and its passing shine */
+.sq-used .sq-sell{width:calc(100% - 32px)!important;min-height:56px!important;margin:20px 16px 0!important;padding:0 14px!important;border:var(--mf-line) solid transparent!important;border-radius:var(--mf-r1)!important;background:linear-gradient(100deg,#DCEBFF,#E3FAFE 55%,#E8E6FF) padding-box,var(--mf-grad) border-box!important;color:#0B3F86!important}
+
+/* ---- Stores: long pills ---- */
+#view.azure-home .sq-stores{display:flex!important;gap:12px!important;margin:0!important;padding:4px 24px!important;overflow-x:auto!important;scrollbar-width:none!important}
+#view.azure-home .sq-store{flex:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;width:auto!important;min-width:0!important;max-width:280px!important;height:76px!important;min-height:76px!important;margin:0!important;padding:0 11px 0 20px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important;color:var(--mf-ink)!important}
+#view.azure-home .sq-store:is(::before,::after){content:none!important}
+#view.azure-home .sq-store .sq-logo{display:grid!important;place-items:center!important;flex:none!important;width:54px!important;height:54px!important;margin:0!important;padding:0!important;border:0!important;border-radius:var(--mf-r1)!important;background:linear-gradient(135deg,#0878E8,#0B5CC4)!important;box-shadow:none!important;color:#fff!important;font-size:24px!important;font-weight:800!important;overflow:hidden!important}
+#view.azure-home .sq-store:nth-child(even) .sq-logo{background:linear-gradient(135deg,#5B54EA,#4338CA)!important}
+#view.azure-home .sq-store .sq-logo img{width:100%!important;height:100%!important;border-radius:0!important;object-fit:cover!important}
+#view.azure-home .sq-store b{color:var(--mf-ink)!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* ---- Pages: titles, tabs and filters ---- */
+.app>.azure-nav:has(.azure-nav-shape[hidden]){border-top:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important}
+#view .directory-page{padding-inline:0!important}
+#view .directory-page>.section-title{margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
+#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2{display:flex!important;align-items:center!important;width:fit-content!important;max-width:100%!important;min-height:46px!important;margin:0!important;padding:4px 18px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.4!important}
+#view :is(.directory-page,.az-account)>.section-title>h1::after{content:none!important}
+#view .directory-tabs{gap:4px!important;padding:4px!important;border:0!important;border-radius:var(--mf-r2)!important;background:#EAF3FF!important}
+#view .directory-tabs button{min-height:46px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:none!important;color:var(--mf-ink)!important;box-shadow:none!important}
+#view .directory-tabs button[aria-pressed="true"]{background:var(--mf-frame)!important;color:var(--mf-link)!important}
+#view .directory-category{min-height:96px!important;padding:12px 14px!important;border:0!important;border-radius:var(--mf-r2)!important}
+#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title{padding:0!important;border:0!important;background:none!important;margin:0 0 14px!important}
+#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2){display:flex!important;align-items:center!important;width:fit-content!important;max-width:100%!important;min-height:46px!important;margin:0!important;padding:4px 18px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.4!important}
+#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2)::after{content:none!important}
+#view .azure-category-children button{min-height:44px!important;padding:0 16px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-ink)!important}
+#view .azure-category-children button[aria-pressed="true"]{border:var(--mf-line) solid transparent!important;background:var(--mf-frame)!important;color:var(--mf-link)!important}
+.used-page.used-v2{padding-inline:0!important}
+.used-page .used-hero{margin:0!important;padding:18px 20px 34px!important;border:0!important;border-radius:var(--mf-r2)!important;background:#FBEDDC!important}
+.used-page .used-hero :is(h1,small,p){text-shadow:none!important}
+.used-page .used-mine-btn{border:var(--mf-quiet) solid #fff!important;border-radius:999px!important;background:#ffffff8c!important;color:var(--mf-link)!important}
+.used-page .used-search-wrap input{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.used-page .used-sell-fab{border-radius:var(--mf-r1)!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;box-shadow:0 10px 22px -10px #4F46E5b3!important}
+.used-page .used-search-wrap{min-height:52px!important;border:var(--mf-line) solid transparent!important;border-radius:26px!important;background:var(--mf-frame)!important;box-shadow:none!important}
+.used-page .used-search-wrap:focus-within{box-shadow:0 0 0 5px #0878E826,0 8px 24px -8px #4F46E566!important}
+.used-page :is(.used-kinds,.used-zones,.used-sort) button{min-height:44px!important;padding:0 16px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-ink)!important;box-shadow:none!important}
+.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"]{border:var(--mf-line) solid transparent!important;background:var(--mf-frame)!important;color:var(--mf-link)!important}
+.used-page .used-sort button{padding:0 12px!important}
+.used-page .used-list-head{margin-bottom:12px!important}
+.used-page .used-feature{border:var(--mf-line) solid transparent!important;border-radius:var(--mf-r2)!important;background:var(--mf-frame)!important;box-shadow:none!important}
+
+#view .mp-search-store .section-title .figma-store-link{display:block!important;color:var(--mf-link)!important}
+#view .mp-search-store{margin:0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+
+/* ---- A store's own page and the product page ---- */
+#view .sm,#view .sm>:is(.sm-info,.sm-search,.sm-cats,.sm-grid,.sm-stores,.sm-head){margin-inline:0!important;width:auto!important}
+#view .sm{padding-inline:0!important}
+#view .sm>.sm-grid,#view .sm>.sm-cats{padding-inline:0!important}
+#view .sm-head{margin-block:0 10px!important;display:flex!important;justify-content:flex-start!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#view .sm:not(.sm-preview) .sm-head .sm-back{display:none!important}
+#view .sm-head h1{display:flex!important;align-items:center!important;min-height:46px!important;margin:0!important;padding:4px 18px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.4!important}
+#view .sm-stores{gap:12px!important;padding:4px 0!important}
+#view .sm-store{display:grid!important;grid-template-columns:54px auto!important;grid-auto-rows:auto!important;align-content:center!important;align-items:center!important;gap:0 10px!important;flex:none!important;width:auto!important;min-width:0!important;height:76px!important;min-height:76px!important;padding:0 11px 0 20px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important;text-align:start!important;scale:1!important}
+#view .sm-store.is-on{border:var(--mf-line) solid transparent!important;background:var(--mf-frame)!important}
+#view .sm-store .sm-logo{grid-row:1 / 3!important;width:54px!important;height:54px!important;margin:0!important;padding:0!important;border:0!important;border-radius:var(--mf-r1)!important;background:#EAF3FF!important;box-shadow:none!important;overflow:hidden!important}
+#view .sm-store b{align-self:end!important;font-size:15px!important;font-weight:700!important;color:var(--mf-ink)!important;white-space:nowrap!important}
+#view .sm-store>:is(small,span:not(.sm-logo)):not(:nth-child(3)){display:none!important}
+#view .sm-store>:nth-child(3){align-self:start!important;justify-self:start!important;color:var(--mf-link)!important;font-size:12.5px!important;line-height:1.5!important}
+#view .sm-info p>:first-child:not(.sm-open){color:var(--mf-link)!important}
+#view .sm-info{border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important}
+#view .sm-info .sm-logo{border:0!important;border-radius:var(--mf-r1)!important;background:#EAF3FF!important;box-shadow:none!important;overflow:hidden!important}
+#view .sm :is(.sm-logo,.mp-store-avatar) .mp-store-avatar,#view .sm-logo .mp-store-avatar{width:100%!important;height:100%!important;margin:0!important;border:0!important;border-radius:inherit!important;background:none!important;box-shadow:none!important}
+#view .sm-facts :is(span,button){border:0!important;border-radius:999px!important;background:#EAF3FF!important;color:var(--mf-ink)!important}
+#view .sm-search{min-height:52px!important;padding:0 6px 0 4px!important;gap:4px!important;border:var(--mf-line) solid transparent!important;border-radius:26px!important;background:var(--mf-frame)!important}
+#view .sm-search:focus-within{box-shadow:0 0 0 5px #0878E826,0 8px 24px -8px #4F46E566!important}
+#view .sm-search input{border:0!important;background:none!important;box-shadow:none!important}
+#view .sm-search button{width:44px!important;height:44px!important;border:0!important;border-radius:50%!important;background:none!important;color:var(--mf-ink)!important;box-shadow:none!important}
+#view .sm-cats button{min-height:44px!important;padding:0 16px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-ink)!important;box-shadow:none!important}
+#view .sm-cats button[aria-pressed="true"]{border:var(--mf-line) solid transparent!important;background:var(--mf-frame)!important;color:var(--mf-link)!important}
+#view .sm-grid:has(>.figma-product-grid){display:block!important}
+#view .sm-grid .figma-product-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 12px!important}
+#view .sm-grid .figma-store-link{display:none!important}
+@media(min-width:768px){#view .sm-grid .figma-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 18px!important}}
+@media(min-width:1100px){#view .sm-grid .figma-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+/* ---- Saved list and the line shown after saving ---- */
+#sheet .azure-favorites-page .mp-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 12px!important}
+@media(min-width:720px){#sheet .azure-favorites-page .mp-products{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+#sheet .azure-favorites-heading h2 svg{color:#E11D48!important;fill:#E11D48!important}
+#sheet .azure-favorites-heading button{width:44px!important;height:44px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important}
+#sheet .azure-favorites-page :is(.figma-product-info .mp-price strong,.used-price){font-size:18px!important}
+#toast[data-icon="heart"]{top:auto!important;bottom:calc(var(--tabs-h,72px) + 18px + env(safe-area-inset-bottom,0px))!important;width:calc(100% - 24px)!important;max-width:460px!important;min-height:60px!important;gap:10px!important;padding:8px 18px 8px 8px!important;border:0!important;border-radius:20px!important;background:#10294A!important;color:#fff!important;font:700 15px/1.4 Cairo,system-ui,sans-serif!important;text-align:start!important}
+#toast[data-icon="heart"]::before{width:24px!important;height:24px!important;background:#FF6B8A!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+#toast button{min-height:44px!important;margin-inline-start:auto!important;padding:0 18px!important;border:0!important;border-radius:14px!important;background:#fff!important;color:#0B4FA3!important;font:800 15px/1 Cairo,system-ui,sans-serif!important}
+@media(prefers-reduced-motion:reduce){:is(.figma-product-frame,.used-frame,.figma-add,.figma-product-media,.used-thumb,#buyerSearch){transition:none!important}}
+}
+@media(prefers-reduced-motion:no-preference){
+ .boutique-favorite[aria-pressed="true"] svg{animation:mf-heart .42s cubic-bezier(.3,1.6,.5,1)}
+ #toast[data-icon="heart"]:not(#_):not(#_){animation:mf-up .32s cubic-bezier(.2,.9,.3,1.1)}
+ @keyframes mf-heart{0%{scale:.5}60%{scale:1.22}100%{scale:1}}
+ @keyframes mf-up{from{translate:0 24px;opacity:0}}
+}

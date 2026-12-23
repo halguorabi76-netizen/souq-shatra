@@ -33,8 +33,9 @@ function movingDisc(nav) {
   cancelAnimationFrame(frame);
   if(!nav.classList.contains('azure-nav')||!bounds.width)return;
   if(svg.parentElement!==nav)nav.prepend(svg);
+  // An SVG element has no hidden property of its own, only the attribute.
+  svg.toggleAttribute('hidden',!icon);
   if(!icon){
-   svg.hidden=true;
    litIcon?.removeAttribute('data-azure-disc-icon');litIcon=null;
    return;
   }
@@ -42,7 +43,6 @@ function movingDisc(nav) {
    const rect=icon.getBoundingClientRect();
    return {icon,at:rect.left+rect.width/2-bounds.left};
   });
-  svg.hidden=false;
   const next=icon.left+icon.width/2-bounds.left;
   disc.setAttribute('cy',icon.top+icon.height/2-bounds.top+18);
   const previous=center??next, start=performance.now();
@@ -199,7 +199,7 @@ export function mountAzureStorefront() {
    if(stores&&shortcuts)stores.after(shortcuts);
    const heading=view.querySelector('.market-materials h2.sq-title');
    if(heading)heading.textContent='منتجات جديدة';
-   for(const btn of view.querySelectorAll('.sq-more,.section-title button[data-a]'))btn.textContent='عرض الكل';
+   for(const btn of view.querySelectorAll('.sq-more,.section-title button[data-a]'))btn.textContent='الكل',btn.setAttribute('aria-label','عرض الكل');
   }
   const categoryPage=view.querySelector('.azure-category-children');
   const currentCategory=new URLSearchParams(location.search).get('category');
@@ -267,18 +267,19 @@ export function mountAzureStorefront() {
 
 const favoritesHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.5-8.8 9.9-8.8 9.9S3.2 13.1 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg>';
 
-export function openAzureFavorites({sheet, activity, products, explore, cardOptions}) {
+export function openAzureFavorites({sheet, activity, products, used=()=>[], explore, cardOptions}) {
  const root=()=>document.querySelector('#sheet .azure-favorites-page');
  const header='<header class="azure-favorites-heading"><button type="button" data-a="back" aria-label="الرجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><h2>المفضلة '+favoritesHeart+'</h2></header>';
  const empty='<div class="azure-favorites-empty"><div class="azure-favorites-art">'+favoritesHeart+'</div><h3>مفضلتك بانتظار اختياراتك</h3><p>احفظ المنتجات التي تعجبك لتعود إليها بسهولة في أي وقت.</p><button type="button" class="azure-favorites-explore" data-favorites-explore>استكشف المنتجات</button></div>';
  sheet('<section class="azure-favorites-page">'+header+'<div class="azure-favorites-content" role="status"></div></section>');
  const page=root(), content=page.querySelector('.azure-favorites-content');
  const paint=()=>{
-  const favorites=activity.favorites(), list=products().filter(p=>p.active&&!p.blocked&&favorites.includes(p.id));
-  if(!list.length){content.innerHTML=empty;return;}
-  const count=list.length, label=count===1?'منتج واحد':count===2?'منتجان':count>=3&&count<=10?count+' منتجات':count+' منتجًا';
-  content.innerHTML='<div class="azure-favorites-info"><strong>المنتجات المحفوظة</strong><span>'+label+'</span></div>'+window.SouqMarketplace.productCards(list,{...cardOptions,favorites});
-  content.querySelectorAll('.mp-product').forEach((card,i)=>card.style.setProperty('--favorite-delay',Math.min(i,7)*40+'ms'));
+  const favorites=activity.favorites(), list=products().filter(p=>p.active&&!p.blocked&&favorites.includes(p.id)), usedCards=used();
+  if(!list.length&&!usedCards.length){content.innerHTML=empty;return;}
+  const count=list.length+usedCards.length, label=count===1?'منتج واحد':count===2?'منتجان':count>=3&&count<=10?count+' منتجات':count+' منتجًا';
+  content.innerHTML='<div class="azure-favorites-info"><strong>المنتجات المحفوظة</strong><span>'+label+'</span></div>'+(window.SouqFigmaUI||window.SouqMarketplace).productCards(list,{...cardOptions,favorites});
+  content.querySelector('.mp-products').insertAdjacentHTML('beforeend',usedCards.join(''));
+  content.querySelectorAll('.mp-product,.used-card').forEach((card,i)=>card.style.setProperty('--favorite-delay',Math.min(i,7)*40+'ms'));
  };
  async function load(){
   content.innerHTML='<p class="azure-favorites-status">جارٍ تحميل المفضلة…</p>';
