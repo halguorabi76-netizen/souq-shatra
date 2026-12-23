@@ -16,6 +16,7 @@
   cart:'<path d="M3 4h2l2 11h11l2-7H7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
   arrow:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  basketAdd:'<path d="M2.5 4h2.2l2.2 10.6a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L20.5 8.2"/><circle cx="9.4" cy="19.6" r="1.3"/><circle cx="16.6" cy="19.6" r="1.3"/><path d="M13.6 3.2v7.2M10 6.8h7.2"/>',
   orders:'<path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
@@ -41,8 +42,10 @@
   send:'<path d="M21 3 3 10l7 3 3 7z"/><path d="m10 13 4-4"/>'
  };
  const icon=name=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name==='stores'?'store':name]||paths.grid}</svg>`;
+ // How many of this product are already in the basket, shown on its own basket button.
+ const inCart=id=>{const n=window.SouqCartCount?.(id)||0;return `<b class="figma-add-count"${n?'':' hidden'}>${n||''}</b>`;};
  function productCards(products,{esc,fmt,thumb,mname,favorites=[]}){
-  return `<div class="grid mp-products figma-product-grid">${products.map(p=>`<article class="mp-product figma-product-card">${base.favoriteButton(p,esc,favorites)}<button class="figma-product-media" data-a="prod" data-v="${esc(p.id)}" aria-label="عرض ${esc(p.name)}">${thumb(p)}${base.badge(p)}</button><div class="figma-product-info"><a class="figma-store-link" href="./?store=${encodeURIComponent(p.mid)}" data-a="visitStore" data-v="${esc(p.mid)}">${esc(mname(p.mid))}</a><button class="figma-product-name" data-a="prod" data-v="${esc(p.id)}">${esc(p.name)}</button><div class="figma-product-row">${base.price(p,fmt)}<button class="figma-add" data-a="quickAdd" data-v="${esc(p.id)}" aria-label="إضافة ${esc(p.name)} إلى السلة" ${base.forSale(p)?'':'disabled'}>${icon('plus')}</button></div></div></article>`).join('')}</div>`;
+  return `<div class="grid mp-products figma-product-grid">${products.map(p=>`<article class="mp-product figma-product-card"><div class="figma-product-frame">${base.favoriteButton(p,esc,favorites)}<button class="figma-product-media" data-a="prod" data-v="${esc(p.id)}" aria-label="عرض ${esc(p.name)}">${thumb(p)}${base.badge(p)}</button><button class="figma-add" data-a="quickAdd" data-v="${esc(p.id)}" aria-label="إضافة ${esc(p.name)} إلى السلة" ${base.forSale(p)?'':'disabled'}>${icon('basketAdd')}${inCart(p.id)}</button></div><div class="figma-product-info"><a class="figma-store-link" href="./?store=${encodeURIComponent(p.mid)}" data-a="visitStore" data-v="${esc(p.mid)}">${esc(mname(p.mid))}</a><button class="figma-product-name" data-a="prod" data-v="${esc(p.id)}">${esc(p.name)}</button><div class="figma-product-row">${base.price(p,fmt)}</div></div></article>`).join('')}</div>`;
  }
  function storeCards(stores,products,{esc}){
   return `<div class="mp-stores figma-store-grid">${stores.map(m=>{const count=products.filter(p=>p.mid===m.id&&p.active&&!p.blocked).length;return `<a class="mp-store-card figma-store-card" href="./?store=${encodeURIComponent(m.id)}" data-a="visitStore" data-v="${esc(m.id)}">${base.avatar(m,esc)}<div><h3>${esc(m.name)}</h3>${m.username?`<small dir="ltr">@${esc(m.username)}</small>`:''}<p>${esc(m.description||m.address||'متجر في سوق الشطرة')}</p><small>${count} منتج${m.verified?' · '+icon('check')+'موثّق':''}</small></div>${icon('arrow')}</a>`;}).join('')}</div>`;

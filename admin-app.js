@@ -4,9 +4,9 @@ const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
-import {createSellerWorkspace} from "./seller-workspace.js?v=201";
+import {createSellerWorkspace} from "./seller-workspace.js?v=202";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=179";
-import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=197";
+import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=198";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
@@ -103,7 +103,7 @@ async function refreshAdmin(id,nextUser){
  const sellerOnly=false,approvedStore=null;
   D.m=(sellerOnly?[approvedStore]:stores).map(m=>({id:m.id,prep_time_min:m.prep_time_min,open_time:m.open_time,close_time:m.close_time,name:m.name,phone:m.phone,address:m.address,store_kind:m.store_kind,pickup_address:(D.pickups||[]).find(x=>x.store_id===m.id)?.pickup_address,pickup_latitude:(D.pickups||[]).find(x=>x.store_id===m.id)?.latitude,pickup_longitude:(D.pickups||[]).find(x=>x.store_id===m.id)?.longitude,username:m.username,verified:m.verified,ok:m.approved,removed:m.removed,owner_id:m.owner_id,created_at:m.created_at,description:m.description,image_path:m.image_path||null,image_url:m.image_path?db.storage.from('products').getPublicUrl(m.image_path).data.publicUrl:'',appearance:m.storefront_settings||{}}));
   const variantsByProduct=new Map();for(const v of D.variants||[]){let rows=variantsByProduct.get(v.product_id);if(!rows)variantsByProduct.set(v.product_id,rows=[]);rows.push({...v,img:v.image_path?db.storage.from('products').getPublicUrl(v.image_path).data.publicUrl:''});}
-  D.p=products.map(p=>({review_status:p.review_status||'approved',pending_changes:p.pending_changes||null,review_hold:!!p.review_hold,id:p.id,mid:p.store_id,name:p.name,desc:p.description,cat:p.category,price:p.price,compare_at_price:p.compare_at_price??null,stock:p.stock,img:p.image_path?db.storage.from('products').getPublicUrl(p.image_path).data.publicUrl:'',image_path:p.image_path,active:p.active,blocked:p.blocked,sku:p.sku||'',variant:p.variant||'',threshold:p.low_stock_threshold??5,created_at:p.created_at,store_category:p.store_category||'',catalog_category_id:p.catalog_category_id,attributes:p.attributes||{},has_variants:!!p.has_variants,legacy_stock_reserve:p.legacy_stock_reserve||0,variants:variantsByProduct.get(p.id)||[]}));
+  D.p=products.map(p=>({review_status:p.review_status||'approved',pending_changes:p.pending_changes||null,review_hold:!!p.review_hold,check_id:p.check_id||null,section_request_id:p.section_request_id||null,id:p.id,mid:p.store_id,name:p.name,desc:p.description,cat:p.category,price:p.price,compare_at_price:p.compare_at_price??null,stock:p.stock,img:p.image_path?db.storage.from('products').getPublicUrl(p.image_path).data.publicUrl:'',image_path:p.image_path,active:p.active,blocked:p.blocked,sku:p.sku||'',variant:p.variant||'',threshold:p.low_stock_threshold??5,created_at:p.created_at,store_category:p.store_category||'',catalog_category_id:p.catalog_category_id,attributes:p.attributes||{},has_variants:!!p.has_variants,legacy_stock_reserve:p.legacy_stock_reserve||0,variants:variantsByProduct.get(p.id)||[]}));
  D.o=orders.map(o=>({...fromOrder(o),buyer_id:o.buyer_id,driver_id:o.driver_id,platform_fee:o.platform_fee||0,delivery_fee:o.delivery_fee||0}));D.people=people;
  ownStore=D.m.find(m=>m.owner_id===user.id)||null;D.loading=false;dataReady=true;
  render();window.SouqLoading?.recovered?.();
@@ -184,7 +184,7 @@ async function refresh(){
   D.publicCategories=check(cs);
   D.m=(sellerOnly?[approvedStore]:stores).map(m=>({id:m.id,prep_time_min:m.prep_time_min,open_time:m.open_time,close_time:m.close_time,name:m.name,phone:m.phone,address:m.address,store_kind:m.store_kind,pickup_address:(D.pickups||[]).find(x=>x.store_id===m.id)?.pickup_address,pickup_latitude:(D.pickups||[]).find(x=>x.store_id===m.id)?.latitude,pickup_longitude:(D.pickups||[]).find(x=>x.store_id===m.id)?.longitude,username:m.username,verified:m.verified,ok:m.approved,removed:m.removed,owner_id:m.owner_id,created_at:m.created_at,description:m.description,image_path:m.image_path||null,image_url:m.image_path?db.storage.from('products').getPublicUrl(m.image_path).data.publicUrl:'',appearance:m.storefront_settings||{}}));
   const variantsByProduct=new Map();for(const v of D.variants||[]){let rows=variantsByProduct.get(v.product_id);if(!rows)variantsByProduct.set(v.product_id,rows=[]);rows.push({...v,img:v.image_path?db.storage.from('products').getPublicUrl(v.image_path).data.publicUrl:''});}
-  D.p=products.map(p=>({review_status:p.review_status||'approved',pending_changes:p.pending_changes||null,review_hold:!!p.review_hold,id:p.id,mid:p.store_id,name:p.name,desc:p.description,cat:p.category,price:p.price,compare_at_price:p.compare_at_price??null,stock:p.stock,img:p.image_path?db.storage.from('products').getPublicUrl(p.image_path).data.publicUrl:'',image_path:p.image_path,active:p.active,blocked:p.blocked,sku:p.sku||'',variant:p.variant||'',threshold:p.low_stock_threshold??5,created_at:p.created_at,store_category:p.store_category||'',catalog_category_id:p.catalog_category_id,attributes:p.attributes||{},has_variants:!!p.has_variants,legacy_stock_reserve:p.legacy_stock_reserve||0,variants:variantsByProduct.get(p.id)||[]}));
+  D.p=products.map(p=>({review_status:p.review_status||'approved',pending_changes:p.pending_changes||null,review_hold:!!p.review_hold,check_id:p.check_id||null,section_request_id:p.section_request_id||null,id:p.id,mid:p.store_id,name:p.name,desc:p.description,cat:p.category,price:p.price,compare_at_price:p.compare_at_price??null,stock:p.stock,img:p.image_path?db.storage.from('products').getPublicUrl(p.image_path).data.publicUrl:'',image_path:p.image_path,active:p.active,blocked:p.blocked,sku:p.sku||'',variant:p.variant||'',threshold:p.low_stock_threshold??5,created_at:p.created_at,store_category:p.store_category||'',catalog_category_id:p.catalog_category_id,attributes:p.attributes||{},has_variants:!!p.has_variants,legacy_stock_reserve:p.legacy_stock_reserve||0,variants:variantsByProduct.get(p.id)||[]}));
   ownStore=user?D.m.find(m=>m.owner_id===user.id):null;
   let workspaceRow=null;
   if(ownStore&&canSell()){workspaceRow=check(await withTimeout(db.from('seller_workspace_settings').select('settings').eq('store_id',ownStore.id).maybeSingle()));}
@@ -553,6 +553,13 @@ async function loadContentReports(){
  try{const r=await db.rpc('admin_reports');contentReports=r.error?[]:(r.data||[])}catch{contentReports=[]}finally{contentReportsLoading=false}
  if(tab==='admin'&&adminTab==='overview')admin(true);
 }
+// The check before publishing: its state, the list of what is not allowed, typed sections and what was said about waiting items.
+let checksAdmin=null,checksLoading=false;
+async function loadChecks(){
+ if(checksLoading)return;checksLoading=true;
+ try{const r=await db.rpc('admin_check_overview');checksAdmin=r.error?{error:'تعذّر التحميل. إذا كانت هذه أول مرة، تأكد من تحديث قاعدة البيانات.'}:r.data}catch{checksAdmin={error:'تعذّر التحميل.'}}finally{checksLoading=false}
+ if(tab==='admin'&&['overview','checks'].includes(adminTab))admin(true);
+}
 let usedReview=null,usedReviewLoading=false;
 async function loadUsedReview(){
  if(usedReviewLoading)return;usedReviewLoading=true;
@@ -576,7 +583,7 @@ async function loadUsedAdmin(){
 let adminDrawn='';
 // The bottom bar stays in place while the sections change under it.
 function adminBar(){
- let bar=document.getElementById('adminBar');const pending=D.loading?0:D.m.filter(m=>!m.ok&&!m.removed).length+D.p.filter(p=>p.review_status==='pending'||p.pending_changes).length+(usedReview||[]).length+(contentReports||[]).length;
+ let bar=document.getElementById('adminBar');const pending=D.loading?0:D.m.filter(m=>!m.ok&&!m.removed).length+D.p.filter(p=>p.review_status==='pending'||p.pending_changes).length+(usedReview||[]).length+(contentReports||[]).length+(checksAdmin?.sections||[]).length;
  if(!bar){bar=document.createElement('nav');bar.id='adminBar';bar.setAttribute('aria-label','أقسام الإدارة');bar.innerHTML=ADMIN_TABS.map(([k,t])=>`<button data-a="adminTab" data-v="${k}"><span class="admin-bar-icon" aria-hidden="true">${adminIcon(k)}</span>${t}${k==='overview'?'<i hidden></i>':''}</button>`).join('');document.body.append(bar);}
  const current=ADMIN_TABS.some(([k])=>k===adminTab)?adminTab:'more';
  bar.querySelectorAll('button').forEach(b=>{if(b.dataset.v===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -592,14 +599,16 @@ function admin(){
  if(adminTab==='audit'){if(!auditAdmin)loadAuditAdmin();}else auditAdmin=null;
  if(adminTab==='overview'&&!usedReview)loadUsedReview();
  if(adminTab==='overview'&&!contentReports)loadContentReports();
+ if(['overview','checks'].includes(adminTab)&&!checksAdmin)loadChecks();
  if(adminTab==='invites'&&!inviteAdmin)loadInvites();
- const next=renderAdminWorkspace({usedReview:usedReview||[],reports:contentReports||[],usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
+ const next=renderAdminWorkspace({usedReview:usedReview||[],reports:contentReports||[],checks:checksAdmin,productImg:p=>p?db.storage.from('products').getPublicUrl(p).data.publicUrl:'',usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
  // Data that arrives in the background and changes nothing on screen must not redraw the page under his finger.
  if(quiet&&next===adminDrawn&&$('#view .admin-layout'))return;
  adminDrawn=next;$('#view').innerHTML=next;
  adminBar();
  $('#waAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.waAdminSave()});
  $('#usedAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.usedAdminSave()});
+ $('#checkKeyForm')?.addEventListener('submit',e=>{e.preventDefault();A.checkKeySave()});
  if(adminTab==='banners'&&profile?.role==='admin'&&!profile.disabled){
   const launch=document.querySelector('[data-live-promotion-editor]');
   if(launch)launch.addEventListener('click',()=>{
@@ -996,8 +1005,24 @@ const A={
    else if(decision==='hold')check(await db.rpc('set_review_hold',{p_kind:kind,p_id:id,p_on:true}));
    else if(kind==='store'){if(decision==='approve')check(await db.rpc('approve_store',{p_store:id,p_approved:true}));else{A.storeRemoveAsk(id);return}}
    else if(kind==='driver'){if(decision==='approve'){A.adminDriverAsk(id);return}A.driverReject(id);return}
-   await refresh();if(!usedReview)await loadUsedReview();
+   await refresh();if(!usedReview)await loadUsedReview();checksAdmin=null;await loadChecks();
    toast(decision==='approve'?'تمت الموافقة':decision==='hold'?'وُضع قيد الانتظار':'تم الرفض',decision==='approve'?'ok':decision==='hold'?'warn':'error')}),
+  checksReload:()=>{checksAdmin=null;loadChecks()},
+  checksToggle:v=>{const run=()=>act(async()=>{check(await db.rpc('admin_save_check_settings',{p_enabled:v==='1',p_key:null}));checksAdmin=null;await loadChecks();toast(v==='1'?'شُغّل الفحص':'أُوقف الفحص')});if(v==='1')run();else confirmBox('إيقاف الفحص؟','ستُنشر منتجات المتاجر الموثوقة دون أن تُفحص صورها وكلامها.','أوقفه',run,true)},
+  checkKeySave:()=>act(async()=>{const key=val('checkKey').trim();if(!/^[A-Za-z0-9_.-]{20,300}$/.test(key)){toast('المفتاح غير مكتمل؛ انسخه كاملا ثم الصقه');return}check(await db.rpc('admin_save_check_settings',{p_enabled:null,p_key:key}));checksAdmin=null;await loadChecks();toast('حُفظ المفتاح')}),
+  ruleOpen:v=>{const r=(checksAdmin?.rules||[]).find(x=>x.id===v)||{id:'',label:'',details:'',action:'block',active:true};
+   sheet(head(r.id?'تعديل الممنوع':'إضافة شيء ممنوع')+`<form id="ruleForm" class="admin-wa-form" data-id="${esc(r.id)}"><label for="ruleLabel">الاسم</label><input id="ruleLabel" maxlength="80" value="${esc(r.label)}"><label for="ruleDetails">توضيح يساعد الفحص <small>(اختياري)</small></label><textarea id="ruleDetails" rows="3" maxlength="300">${esc(r.details)}</textarea><label for="ruleAction">عند العثور عليه</label><select id="ruleAction"><option value="block" ${r.action==='block'?'selected':''}>يُرفض ويُخبر البائع بالسبب</option><option value="review" ${r.action==='review'?'selected':''}>ينتظر قرارك</option></select><label class="va-check"><input id="ruleActive" type="checkbox" ${r.active?'checked':''}>مفعّل</label><button class="buy" type="submit">حفظ</button></form>`);
+   $('#ruleForm').addEventListener('submit',e=>{e.preventDefault();A.ruleSave()})},
+  ruleSave:()=>act(async()=>{const id=$('#ruleForm')?.dataset.id||null,label=val('ruleLabel').trim();if(label.length<2){toast('اكتب الاسم');return}check(await db.rpc('admin_save_rule',{p_id:id,p_label:label,p_details:val('ruleDetails'),p_action:val('ruleAction'),p_active:$('#ruleActive').checked}));checksAdmin=null;await loadChecks();A.close();toast('حُفظت القائمة')}),
+  sectionOpen:v=>{const q=(checksAdmin?.sections||[]).find(x=>x.id===v);if(!q)return;const roots=(D.catalog||[]).filter(c=>c.active&&!c.parent_id),name=c=>{const p=(D.catalog||[]).find(x=>x.id===c.parent_id);return (p?p.name+' / ':'')+c.name};
+   sheet(head('قسم جديد: '+esc(q.name))+`<div class="admin-section-form"><p class="note">كتبه ${esc(q.store||'تاجر')}. منتجه معروض الآن تحت «${esc(q.parent||'أخرى')}»، وينتقل وحده بعد قرارك.</p>
+    <section class="admin-panel"><h2>أضفه قسما جديدا</h2><div class="admin-wa-form"><label for="secName">اسم القسم كما يراه الزبائن</label><input id="secName" maxlength="80" value="${esc(q.name)}"><label for="secParent">مكانه</label><select id="secParent"><option value="">قسم رئيسي</option>${roots.map(c=>`<option value="${esc(c.id)}" ${c.id===q.parent_id?'selected':''}>داخل ${esc(c.name)}</option>`).join('')}</select><button type="button" class="buy" data-a="sectionApprove" data-v="${esc(q.id)}">أضف القسم</button></div></section>
+    <section class="admin-panel"><h2>أو ضع المنتج في قسم موجود</h2><div class="admin-wa-form"><label for="secTarget">القسم</label><select id="secTarget"><option value="">اختر القسم</option>${roots.flatMap(c=>[c,...D.catalog.filter(x=>x.active&&x.parent_id===c.id)]).map(c=>`<option value="${esc(c.id)}">${esc(name(c))}</option>`).join('')}</select><button type="button" data-a="sectionMerge" data-v="${esc(q.id)}">انقل المنتج إليه</button></div></section>
+    <button type="button" class="danger" data-a="sectionReject" data-v="${esc(q.id)}">رفض القسم وإبقاء المنتج تحت «${esc(q.parent||'أخرى')}»</button></div>`)},
+  sectionDecide:(id,decision,args={})=>act(async()=>{const r=check(await db.rpc('review_section',{p_id:id,p_decision:decision,p_name:args.name||null,p_parent:args.parent||null,p_target:args.target||null}));A.close();checksAdmin=null;await refresh();await loadChecks();toast(decision==='reject'?'رُفض القسم، وبقي المنتج مكانه':(decision==='merge'?'نُقل المنتج إلى قسمه':'أُضيف القسم إلى السوق')+(r?.moved>1?' ومعه '+r.moved+' منتجات':''),'ok')}),
+  sectionApprove:v=>{const name=val('secName').trim();if(name.length<2){toast('اكتب اسم القسم');return}A.sectionDecide(v,'approve',{name,parent:val('secParent')})},
+  sectionMerge:v=>{const target=val('secTarget');if(!target){toast('اختر القسم');return}A.sectionDecide(v,'merge',{target})},
+  sectionReject:v=>confirmBox('رفض القسم؟','لن يُضاف القسم، ويبقى المنتج معروضا مكانه.','ارفضه',()=>A.sectionDecide(v,'reject'),true),
   reportClose:v=>{const [id,action]=String(v).split('|'),run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account')await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?'أُزيل الإعلان':action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
    if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
   reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;const url=p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,photos=(l.image_paths?.length?l.image_paths:[l.image_path]).filter(Boolean);sheet(head(esc(l.title))+`<div class="admin-used-detail">${photos.map(p=>`<img src="${esc(url(p))}" alt="" loading="lazy">`).join('')}<p class="admin-used-price">${l.price==null?'السعر عند التواصل':l.price===0?'مجاناً':fmt(l.price)}${l.details?.negotiable?' · قابل للتفاوض':''}</p><p>${esc(l.description||'')}</p></div>`)},

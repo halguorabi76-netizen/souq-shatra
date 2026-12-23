@@ -23,11 +23,6 @@ html[data-shatra-ui] body .app>.top svg:not(#_){stroke:currentColor}
 html[data-shatra-ui] body .app>.top img:not(#_){filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(0,180,245,.6))}
 html[data-shatra-ui] body .app>.top input:not(#_){background:#fff!important;color:var(--nx-ink)!important;border-color:transparent!important}
 
-/* Seller top bar */
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-sitebar:not(#_){background:var(--nx-bar)!important;border:0!important;border-radius:0 0 22px 22px!important;box-shadow:0 10px 24px -18px rgba(0,18,110,.9)!important}
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-sitebar .sw-icon:not(#_){background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-sitebar img:not(#_){filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(0,180,245,.6))}
-
 /* Admin top bar */
 html[lang][dir] body.admin-portal #adminTop:not(#_){background:var(--nx-bar)!important;border:0!important;color:#fff!important}
 html[lang][dir] body.admin-portal #adminTop :is(.admin-mark,.admin-mark *):not(#_){color:#fff!important}
@@ -42,10 +37,10 @@ html[lang][dir] body.admin-portal #adminTop :is(button,a.admin-hub-tab):not([ari
 html[lang][dir] body.admin-portal #adminTop a.admin-hub-tab[aria-current]:not(#_){background:#fff!important;color:var(--nx-blue)!important}
 
 /* Bottom bars: white, the active tab blue, the centre button a glowing blue disc */
-html[data-shatra-ui] body .app>.tabs:not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav:not(#_){background:#fff!important;border-top:1px solid var(--nx-line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-shatra-ui] body .app>.tabs button:not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav button:not(#_){color:var(--nx-soft)!important}
-html[data-shatra-ui] body .app>.tabs button[aria-current="page"]:not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav button[aria-current="page"]:not(#_){color:var(--nx-blue)!important}
-html[data-shatra-ui] body .app>.tabs .cart-centre .navicon:not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav .sw-fab:not(#_){background:radial-gradient(circle at 30% 25%,#1a5cf0,#0032c8 55%,#00106a)!important;color:#fff!important;box-shadow:0 10px 22px -8px rgba(0,52,204,.9),0 0 0 4px #fff!important}
+html[data-shatra-ui] body .app>.tabs:not(#_){background:#fff!important;border-top:1px solid var(--nx-line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-shatra-ui] body .app>.tabs button:not(#_){color:var(--nx-soft)!important}
+html[data-shatra-ui] body .app>.tabs button[aria-current="page"]:not(#_){color:var(--nx-blue)!important}
+html[data-shatra-ui] body .app>.tabs .cart-centre .navicon:not(#_){background:radial-gradient(circle at 30% 25%,#1a5cf0,#0032c8 55%,#00106a)!important;color:#fff!important;box-shadow:0 10px 22px -8px rgba(0,52,204,.9),0 0 0 4px #fff!important}
 
 /* Main buttons: the same blue in a gradient */
 html[data-shatra-ui] body :is(.buy,.sw-primary,.cd-wide:not(.cancel-go),.figma-button,.dw-actions .buy):not(:disabled):not(#_){background:var(--nx-btn)!important;color:#fff!important;border:0!important;box-shadow:var(--nx-glow)!important}
@@ -61,7 +56,7 @@ html[data-shatra-ui] body :is(.banner.figma-hero,.figma-hero):not(#_){background
 #adminGate:not(#_){background:var(--nx-bar)!important}
 /* The wordmark and the remaining night switch inside the top bars */
 [data-a="theme"]{display:none!important}
-html[data-shatra-ui] body :is(.app>.top,.sw-sitebar,#adminTop) :is(.header-brand,.header-brand-name,.header-brand-name *,.sw-brand,.sw-brand *,.admin-wordmark,.admin-wordmark *):not(#_){color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:0 0 16px rgba(0,180,245,.75)!important}
+html[data-shatra-ui] body :is(.app>.top,#adminTop) :is(.header-brand,.header-brand-name,.header-brand-name *,.admin-wordmark,.admin-wordmark *):not(#_){color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:0 0 16px rgba(0,180,245,.75)!important}
 html[data-shatra-ui] body :is(.app>.top,.sw-sitebar) .header-brand:not(#_){border:0!important;box-shadow:none!important}
 html[data-shatra-ui] body #themeToggle#themeToggle:not(#_),html[data-shatra-ui] body :is([data-a="toggleTheme"],[data-a="theme"],[data-s="toggleMode"],.theme-toggle).theme-toggle:not(#_),html[data-shatra-ui] body :is([data-a="toggleTheme"],[data-a="theme"],[data-s="toggleMode"]):not(#_){display:none!important}
 
@@ -80,7 +75,7 @@ html[data-shatra-ui] body ::placeholder{color:#55617d!important;opacity:1!import
 html[data-shatra-ui]:not(#_){--ink:#020617;--ink-soft:#1e2a45;--mut:#1e2a45;--u-ink:#020617;--u-soft:#1e2a45;--nx-ink:#020617;--nx-soft:#1e2a45}
 html[data-shatra-ui] body:not(#_){color:#020617;font-weight:500}
 html[data-shatra-ui] body :is(.app,.sheet,#sheet) :is(p,small,li,label,.empty,.sq-empty,.note,.sw-muted,.mp-deal-note,.sq-hint,.sq-head p,.section-title p,.dw-empty,.admin-empty):not(.app>.top *):not(.hb-copy *):not(.sq-bargain *):not(.figma-hero *):not(.banner *):not(.buy):not(.sw-primary):not(#_){color:#1e2a45!important;opacity:1!important;font-weight:500}
-html[data-shatra-ui] body .app>.tabs button:not([aria-current="page"]):not(#_),html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav button:not([aria-current="page"]):not(.sw-fab):not(#_){color:#1e2a45!important}
+html[data-shatra-ui] body .app>.tabs button:not([aria-current="page"]):not(#_){color:#1e2a45!important}
 html[data-shatra-ui] body ::placeholder{color:#3b4763!important}
 html[lang][dir] body.admin-portal :is(p,small,label,dt,dd,li):not(#adminTop *):not(#_){color:#1e2a45;opacity:1}
 /* «فتح الموقع» on the dark admin bar: white, underlined on focus and hover. */

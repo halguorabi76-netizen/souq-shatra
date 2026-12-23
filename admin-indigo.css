@@ -309,3 +309,17 @@ html[data-tech-azure][lang][dir] body.admin-portal .admin-more button+button:not
 
 html[data-tech-azure][lang][dir] body.admin-portal .admin-soft{display:grid;place-items:center;min-height:46px;border-radius:14px;border:1px solid #D6EAFB;background:#fff;color:#0667CA!important;font-weight:700;text-decoration:none}
 
+/* Check before publishing: the reason beside a waiting item, typed sections, the list of what is not allowed. */
+.admin-queue-kind.is-section{background:rgba(79,70,229,.14);color:#4338ca}
+.admin-queue-row:has(.admin-check){flex-wrap:wrap}
+.admin-queue-row .admin-check{order:1;width:100%;margin:0;padding:8px 12px;border-radius:12px;background:#FEF3C7;color:#7C4A03;font-size:13.5px;line-height:1.6;font-weight:600}
+.admin-queue-row .admin-check~.admin-queue-acts{order:2;width:100%}.admin-queue-row .admin-check~.admin-queue-acts button{flex:1}
+.admin-queue-row .admin-check.is-clean{background:#DCFCE7;color:#14532D}.admin-queue-row .admin-check.is-none{background:#EEF2F7;color:#334155}
+.admin-check-state{display:flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:1.7}
+.admin-rules{display:grid;gap:8px;margin:0 0 12px}
+.admin-rule{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--ad-line);border-radius:16px;background:var(--ad-soft,rgba(10,82,230,.06));color:inherit;text-align:start}
+.admin-rule span{display:grid;min-width:0}.admin-rule small{opacity:.75;line-height:1.6}
+.admin-rule em{flex:none;font-style:normal;font-size:13px;font-weight:800;color:#be123c}
+.admin-rule.is-off{opacity:.6}.admin-rule.is-off em{color:inherit}
+.admin-section-form{display:grid;gap:14px}.admin-section-form>.danger{min-height:46px}
+.admin-section-form .admin-wa-form button:not(.buy){min-height:46px;border:1.5px solid #0a52e6;border-radius:14px;color:#0a52e6;font-weight:700}

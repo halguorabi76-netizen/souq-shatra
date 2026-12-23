@@ -1,4 +1,64 @@
 // Shared marketplace presentation. Routing and data access remain with the host.
+// The bottom bar's moving disc and recess. The customer's, driver's and seller's bars all use it.
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function movingDisc(nav) {
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ const recess=document.createElementNS(svg.namespaceURI,'path');
+ recess.classList.add('azure-nav-recess');
+ path.classList.add('azure-nav-surface');
+ const disc=document.createElementNS(svg.namespaceURI,'circle');
+ svg.classList.add('azure-nav-shape'); svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('preserveAspectRatio','xMidYMax meet');
+ disc.setAttribute('cy','23');disc.setAttribute('r','20');svg.append(recess,path,disc);
+ let center=null, frame=0, iconCenters=[], litIcon=null;
+ function paint(x,width,height,depth=1) {
+  const y=20, a=Math.min(35,width/10), b=23, d=(Number(disc.getAttribute('cy'))+24-y)*depth;
+  svg.setAttribute('viewBox',`0 0 ${width} ${height+18}`);
+  const curve=`C${x-b} ${y} ${x-b} ${y+d} ${x} ${y+d} S${x+b} ${y} ${x+a} ${y}`;
+  recess.setAttribute('d',`M${x-a} ${y} ${curve} Z`);
+  path.setAttribute('d',`M0 ${y} H${x-a} ${curve} H${width} V${height+18} H0 Z`);
+  disc.setAttribute('cx',x);
+  const lit=iconCenters.find(({at})=>Math.abs(at-x)<=10)?.icon;
+  if(lit!==litIcon){
+   litIcon?.removeAttribute('data-azure-disc-icon');
+   lit?.setAttribute('data-azure-disc-icon','');
+   litIcon=lit;
+  }
+  center=x;
+ }
+ function align() {
+  const bounds=nav.getBoundingClientRect(), button=nav.querySelector('[aria-current=page]');
+  const icon=button?.querySelector('.navicon')?.getBoundingClientRect();
+  cancelAnimationFrame(frame);
+  if(!nav.classList.contains('azure-nav')||!bounds.width)return;
+  if(svg.parentElement!==nav)nav.prepend(svg);
+  // An SVG element has no hidden property of its own, only the attribute.
+  svg.toggleAttribute('hidden',!icon);
+  if(!icon){
+   litIcon?.removeAttribute('data-azure-disc-icon');litIcon=null;
+   return;
+  }
+  iconCenters=[...nav.querySelectorAll('button .navicon')].map(icon=>{
+   const rect=icon.getBoundingClientRect();
+   return {icon,at:rect.left+rect.width/2-bounds.left};
+  });
+  const next=icon.left+icon.width/2-bounds.left;
+  disc.setAttribute('cy',icon.top+icon.height/2-bounds.top+18);
+  const previous=center??next, start=performance.now();
+  const moving=previous!==next&&!reduce.matches;
+  if(!moving){paint(next,bounds.width,bounds.height);return;}
+  function tick(now) {
+   const t=Math.min(1,(now-start)/365), ease=1-Math.pow(1-t,3);
+   paint(previous+(next-previous)*ease,bounds.width,bounds.height,1-.13*Math.sin(Math.PI*t));
+   if(t<1)frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ new ResizeObserver(align).observe(nav);
+ return align;
+}
+
 export function mountAzureStorefront() {
  const nav=document.querySelector('.app > .tabs'), view=document.getElementById('view');
  if(!nav||!view)return;
@@ -9,10 +69,10 @@ export function mountAzureStorefront() {
   favorite.dataset.a='favorites';favorite.setAttribute('aria-label','المفضلة');
   favorite.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
   headerActions.querySelector('.header-cart')?.before(favorite);
-  // Notices: shown by the activity centre once the customer is signed in.
+  // Notices and messages: always in this place; a visitor who taps it is led to sign in.
   const bell=document.createElement('button');
-  bell.type='button';bell.className='header-icon azure-bell';bell.hidden=true;
-  bell.dataset.a='notifications';bell.setAttribute('aria-label','الإشعارات');
+  bell.type='button';bell.className='header-icon azure-bell';
+  bell.dataset.a='notifications';bell.setAttribute('aria-label','الإشعارات والرسائل');
   bell.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span data-notice-count hidden></span>';
   favorite.before(bell);
  }
@@ -55,64 +115,15 @@ export function mountAzureStorefront() {
    if(event.target.closest('button')&&app.classList.contains('azure-search-mode'))setSearchMode(false);
   });
  }
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- const path=document.createElementNS(svg.namespaceURI,'path');
- const recess=document.createElementNS(svg.namespaceURI,'path');
- recess.classList.add('azure-nav-recess');
- path.classList.add('azure-nav-surface');
- const disc=document.createElementNS(svg.namespaceURI,'circle');
- svg.classList.add('azure-nav-shape'); svg.setAttribute('aria-hidden','true');
- svg.setAttribute('preserveAspectRatio','xMidYMax meet');
- disc.setAttribute('cy','23');disc.setAttribute('r','20');svg.append(recess,path,disc);
- let center=null, frame=0, iconCenters=[], litIcon=null;
- function paint(x,width,height,depth=1) {
-  const y=20, a=Math.min(35,width/10), b=23, d=(Number(disc.getAttribute('cy'))+24-y)*depth;
-  svg.setAttribute('viewBox',`0 0 ${width} ${height+18}`);
-  const curve=`C${x-b} ${y} ${x-b} ${y+d} ${x} ${y+d} S${x+b} ${y} ${x+a} ${y}`;
-  recess.setAttribute('d',`M${x-a} ${y} ${curve} Z`);
-  path.setAttribute('d',`M0 ${y} H${x-a} ${curve} H${width} V${height+18} H0 Z`);
-  disc.setAttribute('cx',x);
-  const lit=iconCenters.find(({at})=>Math.abs(at-x)<=10)?.icon;
-  if(lit!==litIcon){
-   litIcon?.removeAttribute('data-azure-disc-icon');
-   lit?.setAttribute('data-azure-disc-icon','');
-   litIcon=lit;
-  }
-  center=x;
- }
- function align() {
-  const bounds=nav.getBoundingClientRect(), button=nav.querySelector('[aria-current=page]');
-  const icon=button?.querySelector('.navicon')?.getBoundingClientRect();
-  cancelAnimationFrame(frame);
-  if(!nav.classList.contains('azure-nav')||!bounds.width)return;
-  if(svg.parentElement!==nav)nav.prepend(svg);
-  if(!icon){
-   svg.hidden=true;
-   litIcon?.removeAttribute('data-azure-disc-icon');litIcon=null;
-   return;
-  }
-  iconCenters=[...nav.querySelectorAll('button .navicon')].map(icon=>{
-   const rect=icon.getBoundingClientRect();
-   return {icon,at:rect.left+rect.width/2-bounds.left};
-  });
-  svg.hidden=false;
-  const next=icon.left+icon.width/2-bounds.left;
-  disc.setAttribute('cy',icon.top+icon.height/2-bounds.top+18);
-  const previous=center??next, start=performance.now();
-  const moving=previous!==next&&!reduce.matches;
-  if(!moving){paint(next,bounds.width,bounds.height);return;}
-  function tick(now) {
-   const t=Math.min(1,(now-start)/365), ease=1-Math.pow(1-t,3);
-   paint(previous+(next-previous)*ease,bounds.width,bounds.height,1-.13*Math.sin(Math.PI*t));
-   if(t<1)frame=requestAnimationFrame(tick);
-  }
-  frame=requestAnimationFrame(tick);
- }
+ const align=movingDisc(nav);
  function decorateNavigation() {
   const offer=nav.querySelector('.offers-tab,[data-a="offers"]');
-  nav.classList.toggle('azure-nav',!!offer);
-  if(!offer)return;
+  const driver=!offer&&!!nav.querySelector('[data-v="trips"]');
+  nav.classList.toggle('azure-nav',!!offer||driver);
+  if(!offer){
+   if(driver)nav.append(...['account','trips','wallet','profilePage'].map(tab=>nav.querySelector(`[data-v="${tab}"]`)));
+   align();return;
+  }
   if(offer.dataset.a!=='offers'){
    offer.classList.remove('cart-centre','media-placeholder','offers-tab');
    offer.dataset.a='offers';offer.setAttribute('aria-label','العروض');
@@ -188,7 +199,7 @@ export function mountAzureStorefront() {
    if(stores&&shortcuts)stores.after(shortcuts);
    const heading=view.querySelector('.market-materials h2.sq-title');
    if(heading)heading.textContent='منتجات جديدة';
-   for(const btn of view.querySelectorAll('.sq-more,.section-title button[data-a]'))btn.textContent='عرض الكل';
+   for(const btn of view.querySelectorAll('.sq-more,.section-title button[data-a]'))btn.textContent='الكل',btn.setAttribute('aria-label','عرض الكل');
   }
   const categoryPage=view.querySelector('.azure-category-children');
   const currentCategory=new URLSearchParams(location.search).get('category');
@@ -217,8 +228,22 @@ export function mountAzureStorefront() {
   });
  };
  const navObserver=new MutationObserver(update),viewObserver=new MutationObserver(update);
- new ResizeObserver(align).observe(nav);
  update();
+ // The seller's bar is added when the store opens and rewritten on every page.
+ let sellerNav=null, sellerAlign=null;
+ const sellerObserver=new MutationObserver(()=>decorateSeller());
+ function decorateSeller() {
+  const found=document.getElementById('sellerNav');
+  if(found!==sellerNav){sellerNav=found;sellerAlign=found&&movingDisc(found);}
+  sellerObserver.disconnect();
+  if(sellerNav){
+   sellerNav.classList.add('azure-nav');
+   sellerAlign();
+   sellerObserver.observe(sellerNav,{childList:true});
+  }
+  sellerObserver.observe(nav.parentElement,{childList:true});
+ }
+ decorateSeller();
  let pauseUntil=0, last=0;
  for(const type of ['pointerdown','wheel','focusin'])view.addEventListener(type,event=>{
   if(event.target.closest('.sq-stores'))pauseUntil=performance.now()+4000;
@@ -242,18 +267,19 @@ export function mountAzureStorefront() {
 
 const favoritesHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.5-8.8 9.9-8.8 9.9S3.2 13.1 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg>';
 
-export function openAzureFavorites({sheet, activity, products, explore, cardOptions}) {
+export function openAzureFavorites({sheet, activity, products, used=()=>[], explore, cardOptions}) {
  const root=()=>document.querySelector('#sheet .azure-favorites-page');
  const header='<header class="azure-favorites-heading"><button type="button" data-a="back" aria-label="الرجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><h2>المفضلة '+favoritesHeart+'</h2></header>';
  const empty='<div class="azure-favorites-empty"><div class="azure-favorites-art">'+favoritesHeart+'</div><h3>مفضلتك بانتظار اختياراتك</h3><p>احفظ المنتجات التي تعجبك لتعود إليها بسهولة في أي وقت.</p><button type="button" class="azure-favorites-explore" data-favorites-explore>استكشف المنتجات</button></div>';
  sheet('<section class="azure-favorites-page">'+header+'<div class="azure-favorites-content" role="status"></div></section>');
  const page=root(), content=page.querySelector('.azure-favorites-content');
  const paint=()=>{
-  const favorites=activity.favorites(), list=products().filter(p=>p.active&&!p.blocked&&favorites.includes(p.id));
-  if(!list.length){content.innerHTML=empty;return;}
-  const count=list.length, label=count===1?'منتج واحد':count===2?'منتجان':count>=3&&count<=10?count+' منتجات':count+' منتجًا';
-  content.innerHTML='<div class="azure-favorites-info"><strong>المنتجات المحفوظة</strong><span>'+label+'</span></div>'+window.SouqMarketplace.productCards(list,{...cardOptions,favorites});
-  content.querySelectorAll('.mp-product').forEach((card,i)=>card.style.setProperty('--favorite-delay',Math.min(i,7)*40+'ms'));
+  const favorites=activity.favorites(), list=products().filter(p=>p.active&&!p.blocked&&favorites.includes(p.id)), usedCards=used();
+  if(!list.length&&!usedCards.length){content.innerHTML=empty;return;}
+  const count=list.length+usedCards.length, label=count===1?'منتج واحد':count===2?'منتجان':count>=3&&count<=10?count+' منتجات':count+' منتجًا';
+  content.innerHTML='<div class="azure-favorites-info"><strong>المنتجات المحفوظة</strong><span>'+label+'</span></div>'+(window.SouqFigmaUI||window.SouqMarketplace).productCards(list,{...cardOptions,favorites});
+  content.querySelector('.mp-products').insertAdjacentHTML('beforeend',usedCards.join(''));
+  content.querySelectorAll('.mp-product,.used-card').forEach((card,i)=>card.style.setProperty('--favorite-delay',Math.min(i,7)*40+'ms'));
  };
  async function load(){
   content.innerHTML='<p class="azure-favorites-status">جارٍ تحميل المفضلة…</p>';

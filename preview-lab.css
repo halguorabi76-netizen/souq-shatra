@@ -107,21 +107,26 @@ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) :i
  font-family:var(--az-font)!important;font-weight:var(--az-bold)!important;color:var(--az-heading);
 }
 html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .figma-hero-copy h1 {color:inherit!important}
-html[data-shatra-ui][data-theme][lang][dir] .azure-home :is(.section-title h2,.sq-title) {width:fit-content}
-:is(.azure-home :is(.section-title h2,.sq-title),:is(.directory-page,.az-account) > .section-title > h1)::after {
+html[data-shatra-ui][data-theme][lang][dir] :is(.azure-home :is(.section-title h2,.sq-title),:is(.se-section,.sw-cat-head,.dw-trips-head) h2,.sw-header h1,.dw-title) {width:fit-content}
+:is(.azure-home :is(.section-title h2,.sq-title),:is(.directory-page,.az-account) > .section-title > h1,:is(.se-section,.sw-cat-head,.dw-trips-head) h2,.sw-header:not(.sw-store-card) h1,.pe-header h1,.dw-title)::after {
  content:"";display:block;height:5px;margin-top:5px;border-radius:100px;
  background:var(--az-gradient);
  background-size:200% 100%;animation:azure-gradient 5s linear infinite;
 }
 :is(.directory-page,.az-account) > .section-title > h1::after {width:80px}
+:is(:is(.se-section,.sw-cat-head,.dw-trips-head) h2,.dw-title)::after {height:3.5px;margin-block-start:4px;inline-size:65%}
+.pe-header h1::after {width:80px;margin-inline:auto}
+.dw-title {flex-wrap:wrap;row-gap:0!important}
+.dw-title::after {flex:0 0 65%;margin-block-start:0}
 @keyframes azure-gradient {to{background-position:-200% 0}}
 html[data-shatra-ui][data-theme][lang][dir] .azure-home :is(.sq-more,.section-title button) {color:#0878e8!important}
-html[data-shatra-ui][data-theme][lang][dir] .azure-home :is(.sq-used,.market-materials,.market-stores) {
+html[data-shatra-ui][data-theme][lang][dir] :is(.azure-home :is(.sq-used,.market-materials,.market-stores),.seller-workspace .sw-cat) {
  border:1px solid var(--az-section);border-radius:22px;background:color-mix(in srgb,var(--az-section) 43%,var(--card))!important;padding:clamp(12px,2vw,22px);
 }
 .azure-home .sq-used,.used-page {--az-section:var(--az-used)}
 .azure-home .market-materials {--az-section:var(--az-new)}
 .azure-home .market-stores {--az-section:var(--az-stores)}
+html[data-shatra-ui][data-theme][lang][dir] body.seller-workspace .sw-cat {--az-section:var(--az-new)}
 html[data-shatra-ui][data-theme][lang][dir] body .used-page .used-hero {background:color-mix(in srgb,var(--az-used) 85%,var(--card))!important;color:var(--ta-ink)!important}
 html[data-shatra-ui][data-theme][lang][dir] body :is(.azure-home .sq-used,.used-page) .used-card {background:var(--card)!important;border-color:var(--az-used)!important}
 html[data-shatra-ui][data-theme][lang][dir] .azure-home .market-materials .figma-product-card {background:var(--card)!important;border-color:var(--az-new)!important}
@@ -153,7 +158,7 @@ html[data-shatra-ui][data-theme][lang][dir] body .azure-home .sq-stores {
 .azure-home .sq-store::before {content:"";position:absolute;top:-35px;inset-inline-start:-25px;width:115px;height:100px;border-radius:35px;background:#fff7;transform:rotate(-26deg);z-index:-1}
 .azure-home .sq-store::after {content:"";pointer-events:none;position:absolute;inset:-45%;background:linear-gradient(135deg,transparent 43%,#ffffff55 50%,transparent 57%);transform:translate(-70%,-65%);animation:azure-shine 8s ease-in-out infinite;animation-delay:calc(var(--az-delay,0ms)*9)}
 @keyframes azure-shine {16%,100%{transform:translate(70%,65%)}}
-html[data-shatra-ui][data-theme][lang][dir] body .app>.tabs.azure-nav:not([hidden]) {
+html[data-shatra-ui][data-theme][lang][dir] body .app>:is(.tabs,.sw-nav).azure-nav:not([hidden]) {
  direction:rtl!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow:visible!important;
  gap:0!important;padding-inline:0!important;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))!important;
  background:transparent!important;border-color:transparent!important;box-shadow:none!important;isolation:isolate;
@@ -163,23 +168,27 @@ html[data-shatra-ui][data-theme][lang][dir] body .app>.tabs.azure-nav:not([hidde
 .azure-nav-shape .azure-nav-surface {fill:var(--ta-nav,#FFFFFF);stroke:none}
 .azure-nav-shape .azure-nav-recess {fill:var(--ta-nav-recess,var(--az-nav-recess))}
 .azure-nav-shape circle {fill:#0878E8}
-html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button:not(#_):not(#_) {
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button:not(.sw-fab):not(#_):not(#_) {
  position:relative;width:100%!important;min-height:52px!important;height:52px!important;margin:0!important;
  background:transparent!important;box-shadow:none!important;border:0!important;transform:none!important;
  justify-self:stretch;grid-row:1;overflow:visible!important;color:var(--ta-ink)!important;
  font-family:var(--az-font)!important;font-weight:600!important;gap:2px!important;
 }
-html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button[aria-current=page]:not(#_):not(#_) {color:var(--ta-primary)!important}
-html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button .navicon[data-azure-disc-icon]:not(#_):not(#_) {color:#FFFFFF!important}
-html[data-shatra-ui][data-theme][lang][dir] body .app>.tabs.azure-nav>button .navicon svg:not(#_) {
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button[aria-current=page]:not(#_):not(#_) {color:var(--ta-primary)!important}
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button .navicon[data-azure-disc-icon]:not(#_):not(#_) {color:#FFFFFF!important}
+html[data-shatra-ui][data-theme][lang][dir] body .app>:is(.tabs,.sw-nav).azure-nav>button .navicon svg:not(#_) {
  color:inherit!important;stroke:currentColor!important;width:22px!important;height:22px!important;
 }
-html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button .navicon:not(#_):not(#_) {
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button .navicon:not(#_):not(#_) {
  position:static!important;width:24px!important;height:24px!important;margin:0 0 3px!important;
  color:var(--ta-ink)!important;background:none!important;box-shadow:none!important;transform:none!important;
  font:600 22px/1 var(--az-font)!important;
 }
-html[data-shatra-ui][data-theme][lang][dir] body .app>.tabs.azure-nav:has(.azure-nav-shape[hidden]) {background:var(--ta-nav,#FFFFFF)!important}
+html[data-shatra-ui][data-theme][lang][dir] body .app>:is(.tabs,.sw-nav).azure-nav:has(.azure-nav-shape[hidden]) {background:var(--ta-nav,#FFFFFF)!important}
+/* A seller page that has no tab of its own (messages): nothing is lit. */
+.sw-nav.azure-nav:not(:has([aria-current=page])) .azure-nav-shape {display:none}
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.sw-nav.azure-nav:not(:has([aria-current=page])):not(#_):not(#_):not(#_) {background:var(--ta-nav,#FFFFFF)!important;border-top:1px solid var(--az-border)!important}
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.sw-nav.azure-nav:not(:has([aria-current=page]))>button .navicon:not(#_):not(#_):not(#_) {color:inherit!important}
 #view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card) {animation-delay:var(--az-delay,0ms)}
 #view:not(.azure-home) :is(.section-title,.sp-head) {}
 @keyframes azure-enter {from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
@@ -191,7 +200,7 @@ html[data-shatra-ui][data-theme][lang][dir] body :is(.hb-wrap,.banner-wrap) {bor
 @keyframes azure-product-in {0%{scale:.24;opacity:0}72%{scale:1.035;opacity:1}100%{scale:1}}
 @keyframes azure-float {50%{translate:0 -4px}}
 @media(prefers-reduced-motion:reduce) {
- :is(.directory-page,.az-account) > .section-title > h1::after,.azure-home :is(.section-title h2,.sq-title)::after,.azure-home .sq-store::after,#view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card,.section-title,.sp-head),.figma-product-hero>img {animation:none!important}
+ :is(.directory-page,.az-account) > .section-title > h1::after,:is(:is(.se-section,.sw-cat-head,.dw-trips-head) h2,.sw-header:not(.sw-store-card) h1,.pe-header h1,.dw-title)::after,.azure-home :is(.section-title h2,.sq-title)::after,.azure-home .sq-store::after,#view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card,.section-title,.sp-head),.figma-product-hero>img {animation:none!important}
 }
 .azure-favorites{display:none}
 .azure-home .sq-hint[hidden] {display:none!important}
@@ -226,7 +235,10 @@ html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has
 }
 html[data-shatra-ui] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden]))>.top .header-brand-name,
 html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden]))>.top .header-brand-name::before,
-html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden]))>.top .header-brand-name::after {
+html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden]))>.top .header-brand-name::after,
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .sw-sitebar .header-brand-name,
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .sw-sitebar .header-brand-name::before,
+html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .sw-sitebar .header-brand-name::after {
  color:var(--ta-primary)!important;-webkit-text-fill-color:var(--ta-primary)!important;text-shadow:none!important;
 }
 body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden]))>.top .figma-header-actions {
@@ -237,7 +249,9 @@ html[data-shatra-ui] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not(
 }
 /* Override the legacy white icon colors and hidden cart in both themes. */
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
- .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell:not([hidden])):not(#_):not(#_) {
+ .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell:not([hidden])):not(.driver-mode *):not(#_):not(#_),
+html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
+ :is(.sw-sitebar .sw-icon:not([data-s=toggleMode]),.topline #activityBell,.driver-mode .topline .header-page-back):not(#_):not(#_) {
  display:grid!important;place-items:center;visibility:visible;flex:0 0 44px;
  position:relative!important;inset:auto!important;transform:none!important;
  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
@@ -245,7 +259,7 @@ html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-li
  background:var(--az-tint)!important;color:var(--az-link)!important;box-shadow:none!important;
 }
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
- .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell) > svg:not(#_) {
+ :is(.top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell),.sw-sitebar .sw-icon,.topline #activityBell,.driver-mode .topline .header-page-back) > svg:not(#_) {
  display:block!important;width:22px;height:22px;opacity:1;visibility:visible;
  fill:none;stroke:var(--az-link)!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
@@ -279,7 +293,7 @@ html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has
 #previewToolbar[hidden] {display:none!important}
 
 /* The buyer header scrolls with the storefront. Search keeps the same form and results. */
-html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not([hidden]))>.top {
+html[data-shatra-ui][data-theme][dir] body:is(.preview-lab,.azure-live):not(.driver-mode) .app:has(>.azure-nav:not([hidden]))>.top {
  position:relative!important;top:auto!important;
 }
 body:is(.preview-lab,.azure-live) .app.azure-search-mode>.top .topline {display:none!important}
@@ -750,7 +764,7 @@ html[data-tech-azure][data-theme="dark"][data-shatra-ui][lang][dir] body:is(.pre
  background:var(--card)!important;color:var(--ta-ink)!important;border-color:var(--ta-border)!important;
 }
 /* The SVG supplies the surface and recess; the legacy tab frame must not paint over it. */
-html[data-shatra-ui][data-tech-azure][data-theme="dark"][lang][dir] body .app > .tabs.azure-nav:not([hidden]):not(#_):not(#_):not(#_) {
+html[data-shatra-ui][data-tech-azure][data-theme="dark"][lang][dir] body .app > :is(.tabs,.sw-nav).azure-nav:not([hidden]):not(#_):not(#_):not(#_) {
  border:0!important;
  outline:none!important;
  box-shadow:none!important;
@@ -866,7 +880,7 @@ html[data-tech-azure] #view .profile-page :is(.profile-link,.profile-edit,.profi
 /* On phones the SVG is the only painted navigation surface, including its top edge. */
 @media (max-width:767px) {
  html[data-shatra-ui][data-tech-azure][data-theme][lang][dir] body:is(.preview-lab,.azure-live)
-  .app > .tabs.azure-nav:not([hidden]):not(#_):not(#_):not(#_) {
+  .app > :is(.tabs,.sw-nav).azure-nav:not([hidden]):not(#_):not(#_):not(#_) {
   border:0!important;
   outline:0!important;
   box-shadow:none!important;
@@ -884,7 +898,7 @@ html[data-tech-azure] #view .profile-page :is(.profile-link,.profile-edit,.profi
   filter:none!important;
  }
  html[data-shatra-ui][data-tech-azure][data-theme][lang][dir] body:is(.preview-lab,.azure-live)
-  .app > .tabs.azure-nav:has(.azure-nav-shape[hidden]):not(#_):not(#_):not(#_) {
+  .app > :is(.tabs,.sw-nav).azure-nav:has(.azure-nav-shape[hidden]):not(#_):not(#_):not(#_) {
   background:var(--ta-nav)!important;
  }
 }
@@ -897,7 +911,7 @@ html[data-tech-azure] #view .profile-page :is(.profile-link,.profile-edit,.profi
   scrollbar-color:#465974 #050608;
  }
  html[data-shatra-ui][data-tech-azure][data-theme][lang][dir] body:is(.preview-lab,.azure-live)
-  .app > .tabs.azure-nav:not([hidden])::after {
+  .app > :is(.tabs,.sw-nav).azure-nav:not([hidden])::after {
   content:"";
   pointer-events:none;
   position:absolute;
@@ -914,14 +928,15 @@ html[data-tech-azure] #view .profile-page :is(.profile-link,.profile-edit,.profi
    current tab simply gets the blue disc behind its icon. */
 @media (min-width:768px) {
  .azure-nav-shape {display:none!important}
- html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button[aria-current=page] .navicon:not(#_):not(#_) {
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.sw-nav.azure-nav:not(#_):not(#_) {background:var(--az-surface)!important}
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button[aria-current=page] .navicon:not(#_):not(#_) {
   display:grid!important;place-items:center;width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;flex:none!important;margin-inline:auto;border-radius:50%!important;
   background:#0878E8!important;color:#FFFFFF!important;box-shadow:0 4px 14px #0878E855!important;
  }
- html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button .navicon:not(#_):not(#_) {
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button .navicon:not(#_):not(#_) {
   width:40px!important;height:40px!important;display:grid!important;place-items:center;margin-inline:auto;
  }
- html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav:not([hidden]):not(#_):not(#_) {border-top:0!important}
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav:not([hidden]):not(#_):not(#_) {border-top:0!important}
  /* Every rail icon sits on the same line, so the bottom-bar «lit icon» marker can land on the wrong tab. */
- html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>.tabs.azure-nav>button:not([aria-current=page]) .navicon[data-azure-disc-icon]:not(#_):not(#_):not(#_) {color:inherit!important}
+ html[data-shatra-ui][data-theme][lang][dir] body:is(.preview-lab,.azure-live) .app>:is(.tabs,.sw-nav).azure-nav>button:not([aria-current=page]) .navicon[data-azure-disc-icon]:not(#_):not(#_):not(#_) {color:inherit!important}
 }
