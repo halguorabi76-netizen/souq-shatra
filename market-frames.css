@@ -340,13 +340,21 @@
 #view.azure-home>.sq-join{margin:4px 0 16px!important;padding:0 24px!important;text-align:start!important}
 
 /* ---- Under the stores: the same sections with the same photos, four across under each heading ---- */
-#view.azure-home>.home-picks{margin:0 8px 16px!important;padding:18px 0 20px!important;border:0!important;border-radius:var(--mf-r3)!important;box-shadow:none!important;background:#DFF5F6!important}
-#view.azure-home>.home-picks~.home-picks{background:#FBEDDC!important}
+#view.azure-home>.home-picks{margin:0 8px 16px!important;padding:18px 0 20px!important;border:0!important;border-radius:var(--mf-r3)!important;box-shadow:none!important;background:#FBEDDC!important}
+#view.azure-home>.home-picks[data-kind="new"]{background:#E1EDFF!important}
 #view.azure-home>.home-picks .section-title{padding-inline:16px!important}
 #view .home-picks .category-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:0 8px!important;overflow:visible!important;background:none!important}
 #view .home-picks .category-card{width:auto!important;min-width:0!important;flex:none!important;font-size:13px!important}
 #view.azure-home>:is(.market-materials,.market-stores)>.empty{margin:0 16px!important;padding:18px 16px!important;border:0!important;border-radius:var(--mf-r2)!important;background:#ffffff8c!important}
 #view .home-picks .category-card>span[aria-hidden="true"]{width:min(100%,86px)!important;height:auto!important;aspect-ratio:1!important}
+/* ---- Which market an opened section belongs to, and a shop's used item among its new ones ---- */
+.kind-mark,.used-page .used-section small{display:inline-block!important;flex:none!important;width:max-content!important;margin:0!important;padding:0 12px!important;border-radius:999px!important;background:#E1EDFF!important;color:var(--mf-link)!important;font:700 13px/28px Cairo,system-ui,sans-serif!important}
+.kind-mark{margin-inline-end:auto!important}
+.kind-mark[data-kind="used"]{background:#FBEDDC!important;color:#7A4A12!important}
+.used-page .used-section small{background:#fff!important;color:#7A4A12!important}
+.used-page .used-section h1{margin-top:8px!important;font-size:34px!important;line-height:1.35!important}
+:is(#view,#sheet) .figma-product-card .used-tag{position:absolute!important;inset:12px 12px auto auto!important;z-index:2!important;height:28px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:#fff!important;color:#7A4A12!important;font:700 12.5px/28px Cairo,system-ui,sans-serif!important}
+:is(#view,#sheet) .figma-product-card .mp-discount~.used-tag{top:46px!important}
 /* ---- An empty section says so plainly ---- */
 .rm-icon{display:grid!important;place-items:center!important;flex:none!important;border-radius:50%!important;color:var(--mf-link)!important}
 #view .rm-empty{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;margin:0!important;padding:26px 18px 24px!important;border-radius:var(--mf-r3)!important;background:#EAF3FF!important;text-align:center!important}
@@ -377,6 +385,7 @@
 .ph-refused .confirm-actions a{border:1.5px solid var(--mf-link)!important;background:#fff!important;color:var(--mf-link)!important}
 .driver-mode .dw-v2 .dw-chips button{padding-inline:12px!important}
 #view .rm-page>.azure-category-children+.rm-empty{margin-top:14px!important}
+@media(max-width:350px){#view.azure-home>.azure-categories .section-title{padding-inline:14px!important}#view.azure-home :is(.section-title,.sq-head){gap:8px!important}#view.azure-home :is(.section-title h2,.sq-title){font-size:16px!important;padding-inline:44px 12px!important}#view.azure-home>.azure-categories .section-title button,#view.azure-home :is(.sq-more,.section-title button){padding-inline:10px!important}:is(#view,#sheet) :is(.figma-product-card .mp-discount,.used-card .used-tag,.figma-product-card .used-tag){inset:9px 9px auto auto!important;max-width:calc(100% - 57px)!important;padding:0 7px!important;font-size:11px!important}:is(#view,#sheet) .figma-product-card .mp-discount~.used-tag{top:42px!important}}
 }
 @media(prefers-reduced-motion:no-preference){
  .boutique-favorite[aria-pressed="true"] svg{animation:mf-heart .42s cubic-bezier(.3,1.6,.5,1)}

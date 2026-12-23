@@ -145,17 +145,19 @@ export function mountAzureStorefront() {
   ['أطفال','kids'],['كتب','paper'],['قرطاسية','paper'],['مواد غذائية','amber'],['مشروبات','kids']
  );
  const tone=name=>categoryTone.find(([key])=>name.includes(key))?.[1]||'violet';
- let categoryScroll=0,categoryPageScroll=null,categoryRow=null,categoryResize=null;
+ // The two rows of sections, used and new: each keeps its own place and its own small progress line.
+ let categoryPageScroll=null;
+ const rails=new Map();
  view.addEventListener('click',event=>{
   if(event.target.closest('.azure-categories .category-card,.azure-categories button[data-v="categories"]'))categoryPageScroll=window.scrollY;
  },true);
  function attachCategoryRail(section) {
-  const row=section?.querySelector('.category-cards');
-  if(row===categoryRow)return;
-  categoryResize?.disconnect();
-  categoryRow=row;
+  const row=section.querySelector('.category-cards'),key=section.dataset.kind||'',rail=rails.get(key)||{scroll:0};
+  rails.set(key,rail);
+  if(row===rail.row)return;
+  rail.resize?.disconnect();
+  rail.row=row;
   if(!row)return;
-  row.setAttribute('aria-label','أقسام سوق الشطرة');
   row.tabIndex=0;
   const progress=document.createElement('div');
   progress.className='azure-category-progress';
@@ -171,10 +173,10 @@ export function mountAzureStorefront() {
    progress.style.setProperty('--category-thumb',100*thumb+'%');
    progress.style.setProperty('--category-offset',100*offset+'%');
   };
-  row.addEventListener('scroll',()=>{categoryScroll=row.scrollLeft;updateProgress()},{passive:true});
-  categoryResize=new ResizeObserver(updateProgress);
-  categoryResize.observe(row);
-  row.scrollLeft=categoryScroll;
+  row.addEventListener('scroll',()=>{rail.scroll=row.scrollLeft;updateProgress()},{passive:true});
+  rail.resize=new ResizeObserver(updateProgress);
+  rail.resize.observe(row);
+  row.scrollLeft=rail.scroll;
   if(categoryPageScroll!==null){
    const position=categoryPageScroll;
    categoryPageScroll=null;
@@ -185,7 +187,9 @@ export function mountAzureStorefront() {
  function decorateView() {
   const isHome=!!view.querySelector('.figma-section')&&!!view.querySelector('.sq-used');
   view.classList.toggle('azure-home',isHome);
-  attachCategoryRail(view.querySelector('.azure-categories'));
+  const rows=[...view.querySelectorAll('.azure-categories:not(.home-picks)')];
+  if(!rows.length)for(const rail of rails.values()){rail.resize?.disconnect();rail.row=null}
+  rows.forEach(attachCategoryRail);
   for(const button of view.querySelectorAll('.category-card[data-v]'))button.dataset.azureTone=tone(button.dataset.v);
   const title=view.querySelector('.market-materials .section-title h1');
   view.dataset.azureTone=title?tone(title.textContent):'';
