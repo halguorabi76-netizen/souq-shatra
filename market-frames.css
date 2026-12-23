@@ -8,14 +8,17 @@
 :root{
  --mf-grad:linear-gradient(135deg,#0A93EC,#0878E8 42%,#4F46E5);--mf-line:2.5px;--mf-quiet:1.5px;--mf-soft:#C6D9EE;
  --mf-ink:#132F4F;--mf-text:#52677F;--mf-link:#0660BD;--mf-r1:16px;--mf-r2:28px;--mf-r3:36px;
+ /* The moving colours of a frame line: 240px of blues that repeat without a seam. */
+ --mf-flow:repeating-linear-gradient(115deg,#0878E8 0,#12BDF6 54px,#0878E8 108px,#4F46E5 163px,#0878E8 217.5px);
  --mf-frame:linear-gradient(#fff,#fff) padding-box,var(--mf-grad) border-box;
  /* The bent frame: a rounded picture with a bite at its bottom left for a 54px button. One mask for the line, one for the picture inside it. */
  --mf-cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='26' fill='%23fff'/%3E%3Csvg y='100%25' overflow='visible'%3E%3Cpath d='M-4-81H0A19 19 0 0 0 19-62H40A22 22 0 0 1 62-40V-19A19 19 0 0 0 81 0V4H-4Z'/%3E%3C/svg%3E%3C/mask%3E%3Crect width='100%25' height='100%25' mask='url(%23m)'/%3E%3C/svg%3E");
  --mf-cut-in:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='23.5' fill='%23fff'/%3E%3Csvg y='100%25' overflow='visible'%3E%3Cpath d='M-4-78.5H0A16.5 16.5 0 0 0 16.5-62H37.5A24.5 24.5 0 0 1 62-37.5V-16.5A16.5 16.5 0 0 0 78.5 0V4H-4Z'/%3E%3C/svg%3E%3C/mask%3E%3Crect width='100%25' height='100%25' mask='url(%23m)'/%3E%3C/svg%3E");
- --i-cat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='2'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='2'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='2'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='2'/%3E%3C/svg%3E");
- --i-used:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4'/%3E%3C/svg%3E");
- --i-new:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.3 5.9L20 11l-5.7 2.1L12 19l-2.3-5.9L4 11l5.7-2.1Z'/%3E%3C/svg%3E");
- --i-shop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v9h16v-9M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z'/%3E%3C/svg%3E");
+ --mf-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 30' preserveAspectRatio='none'%3E%3Cpath d='M0 18C70 2 130 30 200 14S330 2 390 12' fill='none' stroke='%23000' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+ --i-cat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230878E8' stroke-width='1.9' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='2'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='2'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='2'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='2'/%3E%3C/svg%3E");
+ --i-used:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230878E8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4'/%3E%3C/svg%3E");
+ --i-new:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230878E8' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.3 5.9L20 11l-5.7 2.1L12 19l-2.3-5.9L4 11l5.7-2.1Z'/%3E%3C/svg%3E");
+ --i-shop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230878E8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v9h16v-9M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z'/%3E%3C/svg%3E");
  --i-more:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6'/%3E%3C/svg%3E");
 }
 
@@ -46,8 +49,6 @@
 #view.azure-home :is(.section-title,.sq-head)>div{min-width:0!important;flex:0 1 auto!important}
 #view.azure-home :is(.section-title,.sq-head) p{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
 #view.azure-home :is(.section-title h2,.sq-title){display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:100%!important;height:46px!important;margin:0!important;padding:0 16px!important;border:var(--mf-line) solid transparent!important;border-radius:999px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.3!important;white-space:nowrap!important}
-#view.azure-home :is(.section-title h2,.sq-title)::before{content:""!important;flex:none!important;width:22px!important;height:22px!important;background:#0878E8!important;-webkit-mask:var(--mf-icon,var(--i-new)) center/contain no-repeat!important;mask:var(--mf-icon,var(--i-new)) center/contain no-repeat!important}
-#view.azure-home :is(.section-title h2,.sq-title)::after{content:none!important}
 .azure-categories{--mf-icon:var(--i-cat)}.sq-used{--mf-icon:var(--i-used)}.market-stores{--mf-icon:var(--i-shop)}
 #view.azure-home :is(.sq-more,.section-title button){display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:none!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0 14px!important;border:var(--mf-quiet) solid #fff!important;border-radius:999px!important;background:#ffffff8c!important;color:var(--mf-link)!important;box-shadow:none!important;font-size:14px!important;font-weight:700!important}
 #view.azure-home>.azure-categories .section-title button{border-color:var(--mf-soft)!important;background:#fff!important}
@@ -120,7 +121,7 @@
 /* ---- Stores: white cards, a round picture or letter ---- */
 #view.azure-home .sq-stores{display:flex!important;align-items:stretch!important;gap:12px!important;margin:0!important;padding:4px 16px!important;overflow-x:auto!important;scroll-padding-inline:16px!important;scrollbar-width:none!important}
 #view.azure-home .sq-store{flex:0 0 132px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:132px!important;min-width:0!important;height:auto!important;min-height:152px!important;margin:0!important;padding:18px 8px 14px!important;border:0!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important;color:var(--mf-ink)!important}
-#view.azure-home .sq-store:is(::before,::after){content:none!important}
+#view.azure-home .sq-store::before{content:none!important}
 #view.azure-home .sq-store .sq-logo{display:grid!important;place-items:center!important;flex:none!important;width:64px!important;height:64px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--mf-store,#0878E8)!important;box-shadow:none!important;color:#fff!important;font-size:28px!important;line-height:1!important;font-weight:800!important;overflow:hidden!important}
 #view.azure-home .sq-store .sq-logo img{width:100%!important;height:100%!important;border-radius:0!important;object-fit:cover!important}
 #view.azure-home .sq-store b{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;width:100%!important;overflow:hidden!important;color:var(--mf-ink)!important;font-size:14px!important;line-height:1.55!important;font-weight:700!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}
@@ -133,14 +134,12 @@
 #view .directory-page{padding-inline:0!important}
 #view .directory-page>.section-title{margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
 #view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2{display:flex!important;align-items:center!important;width:fit-content!important;max-width:100%!important;min-height:46px!important;margin:0!important;padding:4px 18px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.4!important}
-#view :is(.directory-page,.az-account)>.section-title>h1::after{content:none!important}
 #view .directory-tabs{gap:4px!important;padding:4px!important;border:0!important;border-radius:var(--mf-r2)!important;background:#EAF3FF!important}
 #view .directory-tabs button{min-height:46px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:none!important;color:var(--mf-ink)!important;box-shadow:none!important}
 #view .directory-tabs button[aria-pressed="true"]{background:var(--mf-frame)!important;color:var(--mf-link)!important}
 #view .directory-category{min-height:96px!important;padding:12px 14px!important;border:0!important;border-radius:var(--mf-r2)!important}
 #view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title{padding:0!important;border:0!important;background:none!important;margin:0 0 14px!important}
 #view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2){display:flex!important;align-items:center!important;width:fit-content!important;max-width:100%!important;min-height:46px!important;margin:0!important;padding:4px 18px!important;border:var(--mf-line) solid transparent!important;border-radius:24px!important;background:var(--mf-frame)!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.4!important}
-#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2)::after{content:none!important}
 #view .azure-category-children button{min-height:44px!important;padding:0 16px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-ink)!important}
 #view .azure-category-children button[aria-pressed="true"]{border:var(--mf-line) solid transparent!important;background:var(--mf-frame)!important;color:var(--mf-link)!important}
 .used-page.used-v2{padding-inline:0!important}
@@ -200,11 +199,63 @@
 #toast[data-icon="heart"]{top:auto!important;bottom:calc(var(--tabs-h,72px) + 18px + env(safe-area-inset-bottom,0px))!important;width:calc(100% - 24px)!important;max-width:460px!important;min-height:60px!important;gap:10px!important;padding:8px 18px 8px 8px!important;border:0!important;border-radius:20px!important;background:#10294A!important;color:#fff!important;font:700 15px/1.4 Cairo,system-ui,sans-serif!important;text-align:start!important}
 #toast[data-icon="heart"]::before{width:24px!important;height:24px!important;background:#FF6B8A!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important}
 #toast button{min-height:44px!important;margin-inline-start:auto!important;padding:0 18px!important;border:0!important;border-radius:14px!important;background:#fff!important;color:#0B4FA3!important;font:800 15px/1 Cairo,system-ui,sans-serif!important}
-@media(prefers-reduced-motion:reduce){:is(.figma-product-frame,.used-frame,.figma-add,#buyerSearch){transition:none!important}}
+
+/* ---- The frame lines move: blues run along inside every framed line ----
+ * The line is a strip of blues wider than its element, under a white face. Only the strip slides, so the phone does not redraw anything.
+ * azure-bloom.js marks what is on screen with data-lit; nothing moves outside it. */
+:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature){position:relative!important;isolation:isolate!important;overflow:hidden!important;border:0!important;background:#0878E8!important}
+:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature)::before{content:""!important;position:absolute!important;inset:var(--mf-line)!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:inherit!important;background:var(--mf-face,#fff)!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;transform:none!important;pointer-events:none!important}
+:is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature),#view .azure-categories .category-card>span[aria-hidden="true"],.directory-art)::after{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-2!important;display:block!important;width:calc(100% + 240px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--mf-flow)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
+#view.azure-home :is(.section-title h2,.sq-title){--mf-face:var(--mf-icon,var(--i-new)) right 15px center/22px 22px no-repeat,#fff;padding-inline:48px 18px!important}
+#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"]{padding:0 17.5px!important}
+.used-page .used-sort button[aria-pressed="true"]{padding:0 13.5px!important}
+.used-page .used-feature{padding:var(--mf-line)!important}
+.used-page .used-feature-img{overflow:hidden!important;border-radius:25.5px 25.5px 0 0!important}
+#view .azure-categories .category-card>span[aria-hidden="true"],.directory-art{position:relative!important;isolation:isolate!important;overflow:hidden!important;border:0!important;padding:0!important;background:#0878E8!important}
+#view .azure-categories .category-card>span[aria-hidden="true"] :is(.azure-category-story,img){inset:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;box-shadow:0 0 0 3px #fff!important}
+.directory-art::before{content:""!important;position:absolute!important;inset:var(--mf-line)!important;z-index:-1!important;display:block!important;border-radius:50%!important;background:#fff!important}
+.directory-art :is(.azure-category-story,img){position:absolute!important;inset:5.5px!important;width:calc(100% - 11px)!important;height:calc(100% - 11px)!important;box-shadow:0 0 0 3px #fff!important}
+/* Product and used cards: the strip runs under the picture, inside the same bent cut */
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb){isolation:isolate!important;background:#0878E8!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)::before{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-1!important;display:block!important;width:calc(100% + 240px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--mf-flow)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
+/* The river on the used market's strip: the same blues run along inside the wave */
+.used-page .used-hero .used-river{display:block!important;overflow:hidden!important;opacity:1!important;filter:none!important;background:#0878E8!important;-webkit-mask:var(--mf-wave) 0 0/100% 100% no-repeat!important;mask:var(--mf-wave) 0 0/100% 100% no-repeat!important}
+.used-page .used-hero .used-river::before{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;width:calc(100% + 240px)!important;background:var(--mf-flow)!important}
+/* Sell strip: the same moving line, with its own soft face and its own shine */
+.sq-used .sq-sell{isolation:isolate!important;border:0!important;padding:0 16.5px!important;background:#0878E8!important}
+/* z-index:auto matters: with a number the face would be drawn over the plus sign and over the strip's shine */
+.sq-used .sq-sell b{position:static!important;z-index:auto!important}
+.sq-used .sq-sell b::before{content:""!important;position:absolute!important;inset:var(--mf-line)!important;z-index:-1!important;border-radius:13.5px!important;background:linear-gradient(100deg,#DCEBFF,#E3FAFE 55%,#E8E6FF)!important}
+.sq-used .sq-sell::before{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-2!important;width:calc(100% + 240px)!important;background:var(--mf-flow)!important;pointer-events:none!important}
+.sq-used .sq-sell::after{inset-block:var(--mf-line)!important;z-index:-1!important}
+
+/* ---- A shine crosses each product and each store now and then, from the top right corner to the bottom left ----
+ * It passes over the picture only, under the labels and buttons; on a store it passes behind the words. */
+:is(#view,#sheet) .used-card .used-count{z-index:2!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#ffffff4d 32%,#ffffffe0 50%,#ffffff4d 68%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
+:is(#view.azure-home .sq-store,#view .sm-store:not(.is-on),.directory-store){position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#view.azure-home .sq-store::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:-1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#D6E8FF 32%,#A9D0FF 50%,#D6E8FF 68%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
+:is(#view .sm-store:not(.is-on),.directory-store)::after{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(240deg,transparent 34%,#D6E8FF 44%,#A9D0FF 50%,#D6E8FF 56%,transparent 66%)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+:is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature),.directory-art)[data-lit]::after{animation:mf-flow 5s linear infinite!important}
+#view .azure-categories .category-card>span[aria-hidden="true"][data-lit]::after{animation:mf-flow 5s linear infinite!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::before,.sq-used .sq-sell[data-lit]::before,.used-page .used-hero .used-river[data-lit]::before{animation:mf-flow 5s linear infinite!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::after{animation:mf-shine 8s var(--mf-wait,1s) ease-in-out infinite!important}
+#view.azure-home .sq-store[data-lit]::after{animation:mf-shine 8s var(--mf-wait,1s) ease-in-out infinite!important}
+:is(#view .sm-store:not(.is-on),.directory-store)[data-lit]::after{animation:mf-shine-row 8s var(--mf-wait,1s) ease-in-out infinite!important}
+}
+@media(prefers-reduced-motion:reduce){:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store:not(.is-on),.directory-store)::after{content:none!important}
+:is(.figma-product-frame,.used-frame,.figma-add,#buyerSearch){transition:none!important}}
 }
 @media(prefers-reduced-motion:no-preference){
  .boutique-favorite[aria-pressed="true"] svg{animation:mf-heart .42s cubic-bezier(.3,1.6,.5,1)}
  #toast[data-icon="heart"]:not(#_):not(#_){animation:mf-up .32s cubic-bezier(.2,.9,.3,1.1)}
+ @keyframes mf-flow{to{translate:240px 0}}
+ /* Resting place of the shine: outside the card. Plain on purpose, an important rule would hold it still. */
+ :is(.figma-product-media,.used-thumb,.sq-store)::after{translate:200% -37%}
+ :is(.sm-store,.directory-store)::after{translate:100% 0}
+ @keyframes mf-shine{0%{translate:200% -37%}18%,100%{translate:-200% 37%}}
+ @keyframes mf-shine-row{0%{translate:100% 0}18%,100%{translate:-100% 0}}
  @keyframes mf-heart{0%{scale:.5}60%{scale:1.22}100%{scale:1}}
  @keyframes mf-up{from{translate:0 24px;opacity:0}}
 }

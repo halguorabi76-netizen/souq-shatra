@@ -195,3 +195,34 @@ export function mountAzureBloom() {
   });
   scan();
 }
+
+// The frame lines and the passing shine (market-frames.css) move only while their element is on the screen.
+const framed = '#buyerSearch,.used-search-wrap,.sm-search,.section-title h1,.section-title h2,.sq-title,.sm-head h1,.directory-tabs button,.azure-category-children button,'
+  + '.used-river,.used-kinds button,.used-zones button,.used-sort button,.sm-cats button,.sm-store,.used-feature,.category-card>span[aria-hidden="true"],.directory-art,.sq-sell';
+const shining = '.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store,.directory-store';
+
+export function mountFrameMotion() {
+  if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
+  const known = new WeakSet();
+  let turn = 0, scheduled = false;
+  const observer = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+    if (!target.isConnected) return observer.unobserve(target);
+    // Each card waits its own time, so that neighbours never shine together.
+    if (isIntersecting && target.matches(shining)) target.style.setProperty('--mf-wait', (.4 + turn++ % 5 * .8).toFixed(2) + 's');
+    target.toggleAttribute('data-lit', isIntersecting);
+  }));
+  const scan = () => {
+    scheduled = false;
+    document.querySelectorAll(framed + ',' + shining).forEach(element => {
+      if (known.has(element)) return;
+      known.add(element);
+      observer.observe(element);
+    });
+  };
+  new MutationObserver(() => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(scan);
+  }).observe(document.body, {subtree:true, childList:true});
+  scan();
+}
