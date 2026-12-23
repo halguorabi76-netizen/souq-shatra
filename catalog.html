@@ -646,7 +646,7 @@ html:has(body.starting){padding:0!important;background:#070c1f!important}
 html body.starting{margin:0!important;padding:0!important;background:#070c1f!important}
 body.starting{overflow:hidden}
 </style>
-<link rel="stylesheet" href="ui-polish.css?v=11">
+<link rel="stylesheet" href="ui-polish.css?v=12">
 <link rel="stylesheet" href="laser-theme.css?v=2">
 <link rel="stylesheet" href="used-market.css?v=6"><link rel="stylesheet" href="brand-unify.css?v=29"><link rel="stylesheet" href="neon-theme.css?v=9">
 <link rel="stylesheet" href="preview-lab.css?v=20261242"><link rel="stylesheet" href="preview-promotion.css?v=13"><link rel="stylesheet" href="tech-azure.css?v=4"></head>
@@ -1714,7 +1714,7 @@ var profileEditing=false,homeUsedKind='all',matTab='used',storeSub='all',storeId
 function bargainTile(){const n=(D.used||[]).filter(l=>usedLive(l)&&l.details?.bargain).length;return `<button type="button" class="sq-bargain" data-a="usedBargain"><span class="sq-bargain-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="sq-bargain-text"><b>لگطة</b><small>${n?n+' غرض بسعر لگطة':'أغراض مستعملة بسعر لگطة'}</small></span><span class="sq-bargain-go" aria-hidden="true">‹</span></button>`}
 function homeUsedBlock(){
  const live=usedAll(),list=live.slice(0,12);
- return `<section class="sq-used" aria-labelledby="sqUsedTitle"><div class="sq-head"><div><h2 id="sqUsedTitle" class="sq-title">سوق المستعمل</h2><p>غراض مستعملة من بيوت الشطرة ومتاجرها</p></div><button type="button" class="sq-more" data-a="tab" data-v="usedPage">الكل ‹</button></div><div class="sq-row used-v2">${list.length?list.map(usedCard).join(''):`<p class="sq-empty">${live.length?'لا توجد إعلانات الآن.':'لا توجد إعلانات بعد. كن أول من يعرض غرضًا من بيته.'}</p>`}</div><button type="button" class="sq-sell" data-a="usedSell">${flowIcon('plus')}<b>بِع غرضك</b><small>صوّره واكتب سعره، ويراه أهل الشطرة</small></button></section>`;
+ return `<section class="sq-used" aria-labelledby="sqUsedTitle"><div class="sq-head"><div><h2 id="sqUsedTitle" class="sq-title">سوق المستعمل</h2><p>غراض مستعملة من بيوت الشطرة ومتاجرها</p></div><button type="button" class="sq-more" data-a="tab" data-v="usedPage">الكل ‹</button></div><div class="sq-row used-v2">${list.length?list.map(usedCard).join(''):`<p class="sq-empty">${live.length?'لا توجد إعلانات الآن.':'لا توجد إعلانات بعد. كن أول من يعرض غرضًا من بيته.'}</p>`}</div><button type="button" class="sq-sell" data-a="usedSell">${flowIcon('plus')}<b>بِع غرضك</b><span>صوّره واكتب سعره، ويراه أهل الشطرة</span></button></section>`;
 }
 // The seller's eye button: their store exactly as customers see it on the stores page.
 let storePreviewId=null;
