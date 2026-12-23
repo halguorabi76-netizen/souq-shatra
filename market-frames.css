@@ -336,6 +336,46 @@
 @media(prefers-reduced-motion:reduce){.seller-workspace :is(.sw-ptile-img,.sw-product-image)::after{content:none!important}
 :is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store:not(.is-on),.directory-store)::after{content:none!important}
 :is(.figma-product-frame,.used-frame,.figma-add,#buyerSearch){transition:none!important}}
+
+/* ---- Sections as rooms and tiles: they fill a page while it has few real items ---- */
+#view.azure-home>.rm-room{margin:0 8px 16px!important;padding:18px 0 20px!important;border-radius:var(--mf-r3)!important;background:var(--rm-floor,#DFF5F6)!important}
+#view.azure-home>.rm-room[data-floor="1"]{--rm-floor:#E1EDFF}
+#view.azure-home>.rm-room[data-floor="2"]{--rm-floor:#FBEDDC}
+#view.azure-home>.rm-room[data-floor="3"]{--rm-floor:#EDE7FF}
+#view.azure-home>.rm-room .section-title h2{--mf-face:#fff;gap:8px!important;padding-inline:7px 16px!important;font-size:16.5px!important}
+#view.azure-home>.rm-room .section-title{flex-wrap:nowrap!important;gap:8px!important}
+.rm-art{position:relative!important;display:block!important;flex:none!important;width:32px!important;height:32px!important;overflow:hidden!important;border-radius:50%!important}
+.rm-art>span{position:absolute!important;inset:0!important;display:block!important;border-radius:50%!important}
+:is(.rm-art,.rm-round) .azure-category-story{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;border-radius:50%!important;background:url("icons/preview-general-category-stories.webp") var(--story-x) var(--story-y)/400% 200% no-repeat!important}
+.rm-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0!important;padding:0!important}
+#view.azure-home .rm-tiles{padding:0 12px!important}
+#view .rm-tile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:14px!important;border:var(--mf-quiet) solid transparent!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important;color:var(--mf-ink)!important;text-align:start!important;transition:scale .18s cubic-bezier(.3,.7,.3,1)!important}
+#view:not(.azure-home) .rm-tile{border-color:var(--mf-soft)!important}
+#view .rm-tile:active,#view .rm-kind:active{scale:.97!important}
+#view .rm-tiles:not(.rm-small)>.rm-tile:last-child:nth-child(odd){grid-column:1 / -1!important;flex-direction:row!important;align-items:center!important;gap:14px!important}
+.rm-icon{display:grid!important;place-items:center!important;flex:none!important;width:50px!important;height:50px!important;border-radius:50%!important;background:var(--rm-floor,#EAF3FF)!important;color:var(--mf-link)!important}
+.rm-words{display:block!important;width:100%!important;min-width:0!important}
+.rm-words b{display:block!important;color:var(--mf-ink)!important;-webkit-text-fill-color:currentColor!important;font-size:15px!important;line-height:1.5!important;font-weight:700!important;overflow-wrap:anywhere!important}
+.rm-words small{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:1!important;overflow:hidden!important;color:var(--mf-text)!important;font-size:12.5px!important;line-height:1.6!important;font-weight:500!important}
+.rm-tiles.rm-small{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#view .rm-small .rm-tile{align-items:center!important;gap:8px!important;padding:14px 6px 12px!important;text-align:center!important}
+.rm-small .rm-words b{font-size:13px!important}
+.rm-kinds{display:flex!important;gap:12px!important;margin:0!important;padding:4px 16px!important;overflow-x:auto!important;scroll-padding-inline:16px!important;scrollbar-width:none!important}
+#view .rm-kind{flex:0 0 124px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;width:124px!important;min-width:0!important;min-height:138px!important;margin:0!important;padding:16px 8px 12px!important;border:var(--mf-quiet) solid transparent!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important;color:var(--mf-ink)!important;text-align:center!important;transition:scale .18s cubic-bezier(.3,.7,.3,1)!important}
+.rm-kind b{color:var(--mf-ink)!important;-webkit-text-fill-color:currentColor!important;font-size:14px!important;line-height:1.45!important;font-weight:700!important}
+.rm-round{position:relative!important;display:grid!important;place-items:center!important;flex:none!important;width:64px!important;height:64px!important;overflow:hidden!important;border-radius:50%!important;background:#EAF3FF!important;color:var(--mf-link)!important}
+.rm-round :is(img,span:not(.azure-category-story)){position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important}
+#view:not(.azure-home) .rm-kinds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:0!important;overflow:visible!important}
+#view:not(.azure-home) .rm-kind{width:auto!important;border-color:var(--mf-soft)!important}
+#view .rm-title{display:block!important;width:auto!important;height:auto!important;margin:26px 0 12px!important;padding:0 4px!important;border:0!important;background:none!important;color:var(--mf-ink)!important;font-size:17px!important;line-height:1.5!important;font-weight:800!important}
+#view .rm-empty{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;margin:0!important;padding:26px 18px 24px!important;border-radius:var(--mf-r3)!important;background:#EAF3FF!important;text-align:center!important}
+.rm-empty .rm-icon{width:72px!important;height:72px!important;margin-bottom:8px!important;background:#fff!important}
+#view .rm-empty h2{display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:var(--mf-ink)!important;font-size:18px!important;line-height:1.5!important;font-weight:800!important}
+#view .rm-empty p{margin:0!important;color:var(--mf-text)!important;font-size:14px!important;line-height:1.7!important}
+#view .rm-invite{min-height:46px!important;margin:14px 0 0!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;font-size:14.5px!important;font-weight:700!important}
+.driver-mode .dw-v2 .dw-chips button{padding-inline:12px!important}
+#view .rm-page>:is(.rm-tiles,.azure-category-children)+.rm-empty{margin-top:14px!important}
+@media(min-width:768px){.rm-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.rm-tiles.rm-small,#view:not(.azure-home) .rm-kinds{grid-template-columns:repeat(6,minmax(0,1fr))!important}#view .rm-tiles:not(.rm-small)>.rm-tile:last-child:nth-child(odd){grid-column:auto!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}}
 }
 @media(prefers-reduced-motion:no-preference){
  .boutique-favorite[aria-pressed="true"] svg{animation:mf-heart .42s cubic-bezier(.3,1.6,.5,1)}

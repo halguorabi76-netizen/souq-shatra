@@ -7,9 +7,9 @@ const bloom = {
 };
 // A gentler version for the cards that repeat, with no blur so that it stays light on a weak phone.
 const soft = {duration: 480, stagger: 35, maxDelay: 140, fromScale: .88, peakScale: 1.015, rise: 11, peakRise: -1, fromOpacity: 0, blur: 0, easing: 'cubic-bezier(0.3, 0.6, 0.3, 1)'};
-const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip';
+const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip';
 
-const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip';
+const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip';
 const groups = [
   '.section-title,.used-hero,.used-kinds,.sq-head,.sp-head,.flow-heading,.buyer-cart-heading,.mc-head,.dh',
   '.header-brand,.header-logo,#buyerSearch,.figma-header-actions > button,.azure-search-back,.preview-promotion,[data-azure-header-action]',
@@ -17,7 +17,7 @@ const groups = [
   '.pd-media,.pd-head,.pd-owner-price,.pd-desc,.pd-specs,.pd-bar,.va-choice,.product-seller-card',
   '.sm-head,.sm-logo,.sm-info,.sm-facts,.sw-public-header,.boutique-store-hero,.boutique-store-section-title',
   '.azure-favorites-heading,.azure-favorites-info,.azure-favorites-art,.azure-favorites-empty h3,.azure-favorites-empty p,.azure-favorites-explore',
-  '.empty > *, .buyer-checkout-card.empty > *, .dw-empty > *, .sw-empty > *, .sm-empty > *, .mc-empty > *',
+  '.empty > *, .rm-empty > *, .rm-title, .buyer-checkout-card.empty > *, .dw-empty > *, .sw-empty > *, .sm-empty > *, .mc-empty > *',
   '.mc-summary,.mc-total,.mc-empty > *, .sq-empty > *, .sx-empty > *,.buyer-total,.buyer-checkout-actions,.order-progress,.cart-store > .mc-store-name',
   '.az-account-hero,.az-account-out,.az-account .st-group h2,.az-account .st-row,.st-group:not(.az-account .st-group),.chat-thread,.used-mine-row,.profile-card,.profile-heading,.account-head,.account-shortcuts,.auth-top,.auth-field,.auth-submit,.auth-providers,.wa-login > label',
   '.sw-sitebar,.sw-header,.sw-card,.sw-toolbar,.sw-fold,.sw-dialog,.sw-drawer,.se-section,.dw-header,.dw-card,.dw-today,.dw-wallet',
