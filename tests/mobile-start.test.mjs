@@ -35,7 +35,7 @@ test('opening animation starts once the page is loaded, a tap skips it, and it a
   const splash={hidden:true,offsetWidth:1,classList:{add:(...k)=>k.forEach(x=>cls.add(x)),remove:(...k)=>k.forEach(x=>cls.delete(x)),contains:k=>cls.has(k)},addEventListener:(k,f)=>splashEvents[k]=f};
   const c={document:{getElementById:()=>splash,documentElement:{dataset},visibilityState:'visible',addEventListener(){},body:{classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}}},window:{addEventListener:(k,f)=>events[k]=f},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},...(now?{Date:{now}}:{})};
   vm.runInNewContext(source,c);return {timers,events,splashEvents,classes,cls,splash,dataset};};
- let r=run();assert.equal(r.splash.hidden,false);assert.ok(r.classes.has('starting'));assert.equal(r.cls.has('play'),false,'waits for the page before playing');
+ let r=run();assert.equal(r.splash.hidden,false);assert.ok(r.classes.has('starting'));assert.ok(r.cls.has('open'),'the map itself shows at once');assert.equal(r.cls.has('play'),false,'waits for the page before playing');
  r.events.load();assert.ok(r.cls.has('play'));
  r.timers.filter(x=>x.ms===4000).at(-1).fn();assert.ok(r.cls.has('leaving'));r.timers.find(x=>x.ms===350).fn();assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);
  r=run(false);r.events.load();r.timers.filter(x=>x.ms===4000).at(-1).fn();assert.equal(r.cls.has('leaving'),false,'the splash waits while the account is still loading');r.dataset.appReady='true';r.timers.filter(x=>x.ms===120).at(-1).fn();assert.ok(r.cls.has('leaving'),'then hands straight over to the ready screen');
@@ -45,4 +45,13 @@ test('opening animation starts once the page is loaded, a tap skips it, and it a
  r=run();r.timers.find(x=>x.ms===2500).fn();assert.ok(r.cls.has('play'),'starts after 2.5s even if load is slow');
  r=run();r.timers.find(x=>x.ms===24000).fn();assert.equal(r.splash.hidden,true,'never traps the user');
  r=run();r.events.pageshow({persisted:true});assert.equal(r.splash.hidden,true);
+});
+test('the map screen comes before every stylesheet, on the phone launch colour, so nothing shows before it',async()=>{
+ const launch=JSON.parse(await readFile('manifest.webmanifest','utf8')).background_color;
+ for(const path of pages){const t=await readFile(path,'utf8'),map=t.indexOf('id="startupSplash"'),script=t.indexOf('</script>',map);
+  assert.ok(map>0&&t.indexOf('<body>')<map);
+  const before=t.slice(0,script).replace(/<!--[^]*?-->/g,'');assert.doesNotMatch(before,/rel="?stylesheet/,`${path}: no stylesheet may hold back the first paint`);assert.doesNotMatch(before,/<script[^>]* src=/,`${path}: no outside script may hold back the first paint`);
+  assert.match(before,/html #startupSplash\{[^}]*background:#fff!important/);assert.match(before,/html body\.starting\{[^}]*background:#fff!important/);assert.match(before,/themeMeta\.content='#ffffff'/);assert.equal(launch,'#ffffff');
+  assert.doesNotMatch(t,/body\.starting[^{}]*\{background:#(?!fff)/,`${path}: no older dark opening colour is left`);
+ }
 });
