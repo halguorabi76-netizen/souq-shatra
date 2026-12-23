@@ -8,23 +8,23 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#24357f",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "icons/shatra-map-192-v203.png",
+      "src": "icons/shatra-map-white-192-v204.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/shatra-map-512-v203.png",
+      "src": "icons/shatra-map-white-512-v204.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/shatra-map-512-v203.png",
+      "src": "icons/shatra-map-white-maskable-512-v204.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
