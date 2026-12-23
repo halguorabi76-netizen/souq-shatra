@@ -15,8 +15,11 @@ test('a tile opens its section or subsection, and names are escaped',()=>{
  const out=rooms.tiles([{name:'تمور',under:['تمور محشوة']},{name:'<b>',parent:'ملابس',leaf:'id-1'}],esc);
  assert.match(out,/data-a="openSection" data-v="تمور"/);assert.match(out,/data-v="ملابس\|id-1"/);assert.doesNotMatch(out,/<b><b>/);
 });
-test('sections stand in for the empty rows only once the data has loaded, and step back as products arrive',()=>{
- assert.match(html,/rooms=dataReady&&products\.length<ROOMS_UNTIL\?sectionRooms\(\):\[\]/);
+test('every section keeps its place: real products first, subsections fill the row until four products fill it alone',()=>{
+ assert.match(html,/const FULL_ROW=4;/);assert.match(html,/rooms=dataReady\?sectionRooms\(products,cards\):\[\]/);assert.doesNotMatch(html,/ROOMS_UNTIL/);
+ const g={name:'أجهزة',art:'',entries:[{name:'أجهزة'}],floor:1};
+ for(const row of ['','<i>x</i>']){const out=rooms.room({...g,row},esc);assert.match(out,/الكل ‹<\/button>/);assert.match(out,/<h2>/);assert.equal(out.includes('rm-tiles'),!row)}
+ const pairs=rooms.fill([{name:'تمور'},{name:'ملابس'},{name:'x',art:'<i></i>',action:'usedCategory',value:'v"'}],esc);assert.equal(pairs.match(/rm-pair/g).length,2);assert.match(pairs,/data-a="usedCategory" data-v="v&#34;"/);
  assert.match(html,/openSection:v=>/);assert.match(html,/storeSection:v=>/);
 });
 test('an opened empty section says that it is empty and invites people to sell; a search or a price filter keeps the plain message',()=>{

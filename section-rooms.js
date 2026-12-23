@@ -53,12 +53,13 @@
  // A subsection without its own drawing wears its section's.
  const icon=(name,parent='',size=26)=>svg(symbols[name]||paths[name]||paths[parent]||box,size);
  const text=(value,esc)=>value?`<small>${esc(value)}</small>`:'';
- // entries: {name,label,parent,leaf,under}
- function tiles(entries,esc,kind=''){
-  return `<div class="rm-tiles${kind?' '+kind:''}">${entries.map(e=>`<button type="button" class="rm-tile" data-a="openSection" data-v="${esc(e.parent?e.parent+'|'+e.leaf:e.name)}"><span class="rm-icon">${icon(e.name,e.parent)}</span><span class="rm-words"><b>${esc(e.label||e.name)}</b>${text((e.under||[]).slice(0,3).join('، '),esc)}</span></button>`).join('')}</div>`;
- }
- function room({name,art,entries,floor},esc){
-  return `<section class="rm-room" data-floor="${floor}"><div class="section-title"><div><h2><span class="rm-art">${art}</span>${esc(name)}</h2></div><button data-a="openSection" data-v="${esc(name)}">الكل ‹</button></div>${tiles(entries,esc)}</section>`;
+ // entries: {name,label,parent,leaf,under}, or their own {art,action,value}
+ const tile=(e,esc)=>`<button type="button" class="rm-tile" data-a="${e.action||'openSection'}" data-v="${esc(e.value||(e.parent?e.parent+'|'+e.leaf:e.name))}">${e.art?`<span class="rm-round" aria-hidden="true">${e.art}</span>`:`<span class="rm-icon">${icon(e.name,e.parent)}</span>`}<span class="rm-words"><b>${esc(e.label||e.name)}</b>${text((e.under||[]).slice(0,3).join('، '),esc)}</span></button>`;
+ const tiles=(entries,esc,kind='')=>`<div class="rm-tiles${kind?' '+kind:''}">${entries.map(e=>tile(e,esc)).join('')}</div>`;
+ // Pairs of tiles, one above the other, as tall as the product beside them.
+ const fill=(entries,esc)=>entries.map((e,i)=>i%2?'':`<div class="rm-pair">${entries.slice(i,i+2).map(x=>tile(x,esc)).join('')}</div>`).join('');
+ function room({name,art,entries,row,floor},esc){
+  return `<section class="rm-room${row?' market-materials':''}" data-floor="${floor}"><div class="section-title"><div><h2><span class="rm-art">${art}</span>${esc(name)}</h2></div><button data-a="openSection" data-v="${esc(name)}">الكل ‹</button></div>${row||tiles(entries,esc)}</section>`;
  }
  // Round pictures that lead to a page: the kinds of used items, and the stores by section.
  function kinds(entries,action,esc,label){
@@ -68,5 +69,5 @@
   return `<div class="rm-empty" role="status"><span class="rm-icon">${icon(symbol,parent,34)}</span><h2>${esc(title)}</h2><p>${esc(note)}</p>${button?`<button type="button" class="rm-invite" data-a="${button.action}">${esc(button.label)}</button>`:''}</div>`;
  }
  const heading=(title,esc)=>`<h2 class="rm-title">${esc(title)}</h2>`;
- window.SouqRooms={icon,tiles,room,kinds,empty,heading};
+ window.SouqRooms={icon,tiles,fill,room,kinds,empty,heading};
 })();
