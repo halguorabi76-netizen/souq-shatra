@@ -1738,7 +1738,13 @@ function homeUsedBlock(){
 let storePreviewId=null;
 function storePreviewSheet(){const m=D.m.find(x=>x.id===storePreviewId);if(!m)return;const products=D.p.filter(p=>p.mid===m.id&&window.SouqMarketplace.forSale(p)),keep=storeIdx;storeIdx=0;const html=storePager([m],products);storeIdx=keep;sheet(head('هكذا يرى الزبائن متجرك')+'<div class="sp-preview">'+html+'</div>')}
 globalThis.SouqStorePreview=id=>{storePreviewId=id;storeGroup='all';storePreviewSheet()};
-function storeCircles(stores){return `<div class="sq-stores">${stores.map(m=>`<button type="button" class="sq-store" data-a="storeFrom" data-v="${esc(m.id)}"><span class="sq-logo">${m.image_url?`<img src="${esc(m.image_url)}" width="68" height="68" alt="" loading="lazy">`:esc((m.name||'').trim().slice(0,1))}</span><b>${esc(m.name)}</b></button>`).join('')}</div>`}
+// The letter and colour a store wears until it has a picture: the first letter of its own name, not of «متجر» or «معرض».
+function storeFace({id,name}){
+ const words=String(name||'').trim().split(/\s+/),own=words.length>1&&/^(ال)?(متجر|معرض|محل|محلات|بيت|دار|مركز|سوق|أسواق|اسواق|شركة|مكتب|مول|أدوات|ادوات)$/.test(words[0])?words[1]:words[0]||'';
+ return {letter:own.replace(/^ال(?=..)/,'').slice(0,1),tone:Math.max(0,D.m.findIndex(m=>m.id===id))%4};
+}
+window.SouqStoreFace=storeFace;
+function storeCircles(stores){return `<div class="sq-stores">${stores.map(m=>`<button type="button" class="sq-store" data-store-tone="${storeFace(m).tone}" data-a="storeFrom" data-v="${esc(m.id)}"><span class="sq-logo">${m.image_url?`<img src="${esc(m.image_url)}" width="68" height="68" alt="" loading="lazy">`:esc(storeFace(m).letter)}</span><b>${esc(m.name)}</b></button>`).join('')}</div>`}
 function directoryEntries(mode){
  if(mode==='new')return PREVIEW_GROUPS.map(([id],i)=>({id,name:id,art:previewGroupArt(i),tone:i,count:CATS.filter(c=>previewGroupFor(c)===PREVIEW_GROUPS[i]).length}));
  const used=USED_KINDS.slice(1).map(([id,name,path],i)=>({
