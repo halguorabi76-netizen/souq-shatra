@@ -6,9 +6,9 @@ if(!appModule)throw new Error('Missing application source module');
 const portalMain=main;
 const adminTemplate=await readFile('admin.html','utf8');
 const admin=adminTemplate.replace(/(product-variants\.(?:js|css)|seller-workspace\.js|delivery-workspace\.js)\?v=\d+/g,m=>(m.includes('?v=121')||m.includes('?v=130')||m.includes('?v=139')||m.includes('?v=156')||m.includes('?v=157')||m.includes('?v=158'))?m:m.replace(/\?v=\d+$/,'?v=110'));
-await writeFile('admin.html',admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=221'));
+await writeFile('admin.html',admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=222'));
 // The hub imports the admin app too: keep its version in step so no browser keeps an old copy.
-await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=221'));
+await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=222'));
 await writeFile('catalog.html',main.replace('<title>سوق الشطرة</title>','<title>أقسام وبحث سوق الشطرة</title>'));
 // Reuse the exact production interfaces, but replace their client at build time.
 // Preview never imports real configuration, Supabase, or live authentication.
@@ -22,6 +22,7 @@ const preview=portalMain
  .replace('import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";','')
  .replace('const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:accountSession?.storage},global:{fetch:apiFetch}});','const db=createPreviewClient();')
  .replace("const response=await apiFetch(SUPABASE_URL+'/auth/v1/settings',{headers:{apikey:SUPABASE_ANON_KEY}});","throw new Error('المعاينة تعمل بلا تسجيل دخول.');\n const response=null;")
+ .replace("url:db.preview?'':SUPABASE_URL","url:''")
  .replaceAll('souq-shatra-online','souq-preview-cart-v1')
  .replaceAll('souq-shatra-theme','souq-preview-theme-v1')
  // The preview is light only: no night mode, whatever was saved or asked for.
@@ -35,7 +36,7 @@ if(preview.includes('SUPABASE_ANON_KEY')||preview.includes('import {createClient
 await writeFile('preview.html',preview);
 await mkdir('www', { recursive: true });
 for (const file of ['figma-ui.css','figma-ui.js','delivery-zones.js','delivery-operations.js','delivery-operations.css']) await copyFile(file, `www/${file}`);
-for (const file of ['monochrome.css', 'ui-polish.css', 'laser-theme.css', 'used-market.css', 'brand-unify.css','neon-theme.css', 'tech-azure.css', 'azure-storefront.js', 'azure-bloom.js', 'seller-dashboard.css', 'checkout-review.css', 'returns.css', 'people.css', 'settings.css', 'admin-indigo.css', 'visual-identity.css', 'market-drawer.js', 'professional-login.js', 'whatsapp-login.js', 'chat.js', 'store-explorer.js', 'store-explorer.css', 'market-refinement.css', 'interaction-motion.js', 'account-access.js', 'index.html', 'admin.html', 'catalog.html', 'preview.html', 'preview-lab.js', 'preview-lab.css', 'preview-promotion.js', 'preview-promotion.css', 'preview-all.js', 'admin-portal.css', 'admin-whatsapp.css', 'admin-workspace.js', 'stable-viewport.css', 'buyer-experience.css', 'admin-hub.js', 'admin-session.js', 'admin-network-loading.js', 'admin-app.js', 'demo-lab.js', 'catalog-filter.js', 'marketplace.js', 'marketplace.css', 'activity-center.js', 'delivery-workspace.js', 'operations.css', 'config.js', 'product-variants.js', 'product-editor.js', 'product-options.js', 'product-variants.css', 'category-seeds.js', 'manifest.webmanifest', 'admin-manifest.webmanifest', 'sw.js', 'seller-workspace.js', 'seller-records.js', 'seller-workspace.css', 'site-palette.css', 'aurora-theme.css', 'main-aurora.css', 'main-loading.js', 'page-navigation.js', 'latin-digits.js', 'avatars.js', 'location-picker.js']) await copyFile(file, `www/${file}`);
+for (const file of ['monochrome.css', 'ui-polish.css', 'laser-theme.css', 'used-market.css', 'brand-unify.css','neon-theme.css', 'tech-azure.css', 'azure-storefront.js', 'azure-bloom.js', 'seller-dashboard.css', 'checkout-review.css', 'returns.css', 'people.css', 'settings.css', 'admin-indigo.css', 'visual-identity.css', 'market-drawer.js', 'professional-login.js', 'whatsapp-login.js', 'chat.js', 'push-client.js', 'terms.html', 'privacy.html', 'store-explorer.js', 'store-explorer.css', 'market-refinement.css', 'interaction-motion.js', 'account-access.js', 'index.html', 'admin.html', 'catalog.html', 'preview.html', 'preview-lab.js', 'preview-lab.css', 'preview-promotion.js', 'preview-promotion.css', 'preview-all.js', 'admin-portal.css', 'admin-whatsapp.css', 'admin-workspace.js', 'stable-viewport.css', 'buyer-experience.css', 'admin-hub.js', 'admin-session.js', 'admin-network-loading.js', 'admin-app.js', 'demo-lab.js', 'catalog-filter.js', 'marketplace.js', 'marketplace.css', 'activity-center.js', 'delivery-workspace.js', 'operations.css', 'config.js', 'product-variants.js', 'product-editor.js', 'product-options.js', 'product-variants.css', 'category-seeds.js', 'manifest.webmanifest', 'admin-manifest.webmanifest', 'sw.js', 'seller-workspace.js', 'seller-records.js', 'seller-workspace.css', 'site-palette.css', 'aurora-theme.css', 'main-aurora.css', 'main-loading.js', 'page-navigation.js', 'latin-digits.js', 'avatars.js', 'location-picker.js']) await copyFile(file, `www/${file}`);
 // Include every referenced image, including temporary startup artwork.
 await cp('icons', 'www/icons', { recursive: true });
 await cp('vendor', 'www/vendor', { recursive: true });

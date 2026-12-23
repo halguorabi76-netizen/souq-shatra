@@ -148,3 +148,11 @@ html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .az-acc
 }
 .az-account-delete .st-icon {grid-column:1;grid-row:1}
 .az-account-delete .st-chevron {grid-column:3;grid-row:1}
+
+.az-account .st-truck {--account-icon-bg:#e0f2fe;--account-icon-ink:#0369a1}
+.az-account :is(.st-login,.st-lock,.st-phone) {--account-icon-bg:#e8eeff;--account-icon-ink:#4338ca}
+.az-account :is(.st-bell,.st-share,.st-doc) {--account-icon-bg:#eaf5ff;--account-icon-ink:#0878e8}
+/* Text on the blue welcome card stays white whatever the later themes ask for. */
+html[data-tech-azure][data-shatra-ui][data-theme][lang][dir] body #view .az-account .az-account-guest :is(h2,p):not(#_):not(#_):not(#_):not(#_) {color:#fff!important;opacity:1!important}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .profile-id .profile-edit:not(#_):not(#_) :is(svg,svg *):not(#_):not(#_):not(#_) {stroke:#fff!important;color:#fff!important}
+html[data-tech-azure][data-shatra-ui][data-theme][lang][dir] body #view .az-account :is(.az-account-out,.st-foot):not(#_):not(#_) {text-align:center!important;justify-content:center}

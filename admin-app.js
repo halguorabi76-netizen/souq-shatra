@@ -1,13 +1,13 @@
-import {mountPreviewPromotion,loadPublishedPromotion} from "./preview-promotion.js?v=8";
+import {mountPreviewPromotion,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
-import {createSellerWorkspace} from "./seller-workspace.js?v=200";
-import {createActivityCenter,bellIcon} from "./activity-center.js?v=178";
-import {renderAdminWorkspace} from "./admin-workspace.js?v=195";
-import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=189";
+import {createSellerWorkspace} from "./seller-workspace.js?v=201";
+import {createActivityCenter,bellIcon} from "./activity-center.js?v=179";
+import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=197";
+import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
   const abort=()=>controller.abort();
@@ -46,7 +46,7 @@ function withTimeout(promise,ms=12000){
   return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('انتهت مهلة الاتصال. تحقق من الإنترنت وأعد المحاولة.'),{name:'TimeoutError'})),ms)})]).finally(()=>clearTimeout(timer));
 }
 function error(e){if(e?.name==='TimeoutError'||e?.name==='TypeError')window.SouqLoading?.failed?.();if(e?.message?.includes('username:')){toast('اسم المستخدم من ٣ إلى ٣٠ حرفًا إنجليزيًا أو رقمًا أو شرطة سفلية، يبدأ بحرف');return;}if(e?.code==='23505'){toast('اسم المستخدم أو رمز النسخة مستخدم بالفعل؛ اختر اسمًا آخر');return;}if(e?.message?.includes('inventory changed')){toast('تغيّر مخزون هذا المنتج أثناء التعديل. أعد فتح المنتج لتحميل الكميات الجديدة ثم احفظ.');return;}if(e?.message?.includes('product unavailable')){toast('المنتج أو الكمية المطلوبة غير متوفرة حاليًا. عدّل الكمية وحاول مجددًا.');return;}if(e?.message?.includes('invalid quantity')){toast('اختر كمية صحيحة من ١ إلى ١٠٠ قطعة للطلب الواحد.');return;}if(e?.message?.includes('customer blocked by store')){toast('هذا الحساب محظور من الطلب في هذا المتجر. تواصل مع البائع.');return;}toast(e?.name==='AbortError'||e?.name==='TimeoutError'?'انتهت مهلة الاتصال. تحقق من الإنترنت وأعد المحاولة.':'تعذّر إكمال العملية: '+(e?.message||e))}
-import {readOrders,addressContainsPhone,STAGES,createDeliveryOperations} from './delivery-operations.js?v=172';
+import {readOrders,addressContainsPhone,STAGES,createDeliveryOperations} from './delivery-operations.js?v=173';
 function orderRead(){return readOrders(db)}
 const STCODE=['new','accepted','delivery','delivered','cancelled'];
 const fromOrder=o=>({id:o.id,mid:o.store_id,tracking:o.tracking||{},can_report_late:!!o.can_report_late,delivery_batch_id:o.delivery_batch_id,route_km:o.route_km,customer_lat:o.customer_lat,customer_lng:o.customer_lng,internal:o.internal,customer_action:Array.isArray(o.order_customer_actions)?o.order_customer_actions[0]:o.order_customer_actions,cancel_reason:o.cancel_reason||'',items:(o.order_items||[]).map(i=>({pid:i.product_id,name:i.product_name,price:i.price,q:i.quantity,vid:i.variant_id,variant_snapshot:i.variant_snapshot||{}})),total:o.total,st:Math.max(0,STCODE.indexOf(o.status)),ts:o.created_at,cust:{name:o.customer_name,phone:o.customer_phone||'',addr:o.address,note:o.note}});
@@ -512,6 +512,7 @@ function searchPage(){
   $('#view').innerHTML=`<div class="search-page"><h2>البحث عن منتج أو متجر</h2><p class="note">اكتب في حقل البحث أعلى الصفحة، ثم عدّل خيارات البحث هنا.</p><div class="filter-group"><h3>القسم</h3><div class="filter-chips">${['all',...CATS].map(c=>`<button data-a="searchcat" data-v="${c}" aria-pressed="${cat===c}">${c==='all'?'الكل':c}</button>`).join('')}</div></div><div class="filter-group"><h3>الموقع</h3><select disabled aria-label="اختر المحافظة"><option>اختر المحافظة</option></select><p class="note">سيعمل هذا الخيار بعد إضافة موقع الإعلان.</p></div><div class="filter-group"><h3>السعر (د.ع)</h3><div class="filter-range"><label>من<input id="fmin" type="number" inputmode="numeric" min="0" placeholder="0" value="${esc(filt.min)}"></label><label>إلى<input id="fmax" type="number" inputmode="numeric" min="0" placeholder="بدون حد" value="${esc(filt.max)}"></label></div></div><div class="filter-group"><h3>الحالة</h3><div class="filter-chips"><button disabled>الكل</button><button disabled>جديد</button><button disabled>مستعمل</button></div><p class="note">سيعمل هذا الخيار بعد إضافة حالة المنتج إلى الإعلان.</p></div><div class="filter-group"><h3>الترتيب</h3><div class="filter-chips">${[['newest','الأحدث'],['oldest','الأقدم'],['cheap','السعر الأقل'],['expensive','السعر الأعلى']].map(([v,t])=>`<button data-a="searchsort" data-v="${v}" aria-pressed="${filt.sort===v}">${t}</button>`).join('')}</div></div><div class="filter-actions"><button class="buy" data-a="searchapply">عرض النتائج</button><button class="alt" data-a="searchclear">حذف الفلاتر</button></div></div>`;
 }
 function renderAdminPortal(){
+ if(adminLoadError||!user||profile&&profile.role!=='admin')document.getElementById('adminBar')?.remove();
  document.body.classList.add('admin-portal');
  document.body.classList.remove('seller-workspace','seller-storefront','demo-mode','welcome-mode','profile-mode');
  document.getElementById('sellerNav')?.remove();
@@ -536,60 +537,67 @@ let waAdmin=null,waAdminLoading=false;
 async function loadWaAdmin(){
  if(waAdminLoading)return;waAdminLoading=true;
  try{const r=await db.rpc('admin_whatsapp_login_status');waAdmin=r.error?{error:'تعذّر تحميل حالة واتساب. إذا كانت هذه أول مرة، تأكد من تحديث قاعدة البيانات.'}:r.data}catch{waAdmin={error:'تعذّر الاتصال. تحقق من الإنترنت.'}}finally{waAdminLoading=false}
- if(tab==='admin')admin();
+ if(tab==='admin')admin(true);
 }
 // Numbers the admin approved beforehand as sellers or drivers.
 let inviteAdmin=null,inviteLoading=false;
 async function loadInvites(){
  if(inviteLoading)return;inviteLoading=true;
  try{const [r,q,z]=await Promise.all([db.rpc('admin_professional_invites'),db.rpc('admin_join_requests'),db.rpc('admin_reset_phones')]);inviteAdmin=r.error?{error:'تعذّر التحميل. إذا كانت هذه أول مرة، تأكد من تحديث قاعدة البيانات.'}:{list:r.data||[],requests:q.error?null:q.data||[],resetPhones:z.error?null:z.data||[]}}catch{inviteAdmin={error:'تعذّر الاتصال. تحقق من الإنترنت.'}}finally{inviteLoading=false}
- if(tab==='admin')admin();
+ if(tab==='admin')admin(true);
 }
 // «بِع غرضك»: settings and live listings for the admin.
+let contentReports=null,contentReportsLoading=false;
+async function loadContentReports(){
+ if(contentReportsLoading)return;contentReportsLoading=true;
+ try{const r=await db.rpc('admin_reports');contentReports=r.error?[]:(r.data||[])}catch{contentReports=[]}finally{contentReportsLoading=false}
+ if(tab==='admin'&&adminTab==='overview')admin(true);
+}
 let usedReview=null,usedReviewLoading=false;
 async function loadUsedReview(){
  if(usedReviewLoading)return;usedReviewLoading=true;
  try{const r=await db.from('used_listings').select('*').eq('status','pending').order('created_at');usedReview=r.error?[]:(r.data||[])}catch{usedReview=[]}finally{usedReviewLoading=false}
- if(tab==='admin'&&adminTab==='overview')admin();
+ if(tab==='admin'&&adminTab==='overview')admin(true);
 }
-let usedAdmin=null,usedAdminLoading=false,auditAdmin=null,auditLoading=false,bannersAdmin=null,bannersLoading=false,bannerBusy=false;
-async function loadBannersAdmin(){
- if(bannersLoading)return;bannersLoading=true;
- try{const r=await db.from('home_banners').select('*').order('position');bannersAdmin=r.error?{error:'تعذّر تحميل البنرات.'}:{list:r.data||[]}}
- catch{bannersAdmin={error:'تعذّر الاتصال. تحقق من الإنترنت.'}}finally{bannersLoading=false}
- if(tab==='admin')admin();
-}
-async function prepareBannerImage(file){
- const url=URL.createObjectURL(file);
- try{const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error('تعذّر قراءة الصورة'));image.src=url});
- const scale=Math.min(1,1600/image.width),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
- return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('تعذّر تجهيز الصورة')),'image/jpeg',.86));
- }finally{URL.revokeObjectURL(url)}
-}
+let usedAdmin=null,usedAdminLoading=false,auditAdmin=null,auditLoading=false;
 async function loadAuditAdmin(){
  if(auditLoading)return;auditLoading=true;
  try{const r=await db.from('admin_audit').select('*').order('created_at',{ascending:false}).limit(200);auditAdmin=r.error?{error:'تعذّر تحميل السجل. إذا كانت هذه أول مرة، شغّل ملف قاعدة البيانات الخاص بسجل الإدارة.'}:{list:r.data||[]}}
  catch{auditAdmin={error:'تعذّر الاتصال. تحقق من الإنترنت.'}}finally{auditLoading=false}
- if(tab==='admin')admin();
+ if(tab==='admin')admin(true);
 }
 async function loadUsedAdmin(){
  if(usedAdminLoading)return;usedAdminLoading=true;
  try{const [cfg,list]=await Promise.all([db.from('platform_settings').select('used_monthly_limit,used_listing_days,used_listing_price').limit(1).maybeSingle(),db.from('used_listings').select('*').eq('status','active').order('created_at',{ascending:false}).limit(500)]);
   usedAdmin=cfg.error||list.error?{error:'تعذّر تحميل «بِع غرضك». إذا كانت هذه أول مرة، تأكد من تحديث قاعدة البيانات.'}:{settings:cfg.data||{},list:list.data||[]}}
  catch{usedAdmin={error:'تعذّر الاتصال. تحقق من الإنترنت.'}}finally{usedAdminLoading=false}
- if(tab==='admin')admin();
+ if(tab==='admin')admin(true);
+}
+let adminDrawn='';
+// The bottom bar stays in place while the sections change under it.
+function adminBar(){
+ let bar=document.getElementById('adminBar');const pending=D.loading?0:D.m.filter(m=>!m.ok&&!m.removed).length+D.p.filter(p=>p.review_status==='pending'||p.pending_changes).length+(usedReview||[]).length+(contentReports||[]).length;
+ if(!bar){bar=document.createElement('nav');bar.id='adminBar';bar.setAttribute('aria-label','أقسام الإدارة');bar.innerHTML=ADMIN_TABS.map(([k,t])=>`<button data-a="adminTab" data-v="${k}"><span class="admin-bar-icon" aria-hidden="true">${adminIcon(k)}</span>${t}${k==='overview'?'<i hidden></i>':''}</button>`).join('');document.body.append(bar);}
+ const current=ADMIN_TABS.some(([k])=>k===adminTab)?adminTab:'more';
+ bar.querySelectorAll('button').forEach(b=>{if(b.dataset.v===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const badge=bar.querySelector('i');badge.hidden=!pending;badge.textContent=pending>99?'99+':pending;badge.setAttribute('aria-label','بانتظار قرارك');
 }
 function admin(){
+ const quiet=arguments[0]===true;
  if(!ADMIN_PORTAL){location.assign('admin.html');return}
  if(profile?profile.disabled||profile.role!=='admin':!(typeof adminHint==='function'&&adminHint()))return;
  $('#view').setAttribute?.('data-bloom-route',JSON.stringify([adminTab,adminDetail?.id,adminDetail?.kind]));
  if(!waAdmin)loadWaAdmin();
  if(adminTab==='used'&&!usedAdmin)loadUsedAdmin();
  if(adminTab==='audit'){if(!auditAdmin)loadAuditAdmin();}else auditAdmin=null;
- if(adminTab==='banners'&&!bannersAdmin)loadBannersAdmin();
  if(adminTab==='overview'&&!usedReview)loadUsedReview();
+ if(adminTab==='overview'&&!contentReports)loadContentReports();
  if(adminTab==='invites'&&!inviteAdmin)loadInvites();
- $('#view').innerHTML=renderAdminWorkspace({usedReview:usedReview||[],usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',banners:bannersAdmin,bannerUrl:p=>p?db.storage.from('banners').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
+ const next=renderAdminWorkspace({usedReview:usedReview||[],reports:contentReports||[],usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
+ // Data that arrives in the background and changes nothing on screen must not redraw the page under his finger.
+ if(quiet&&next===adminDrawn&&$('#view .admin-layout'))return;
+ adminDrawn=next;$('#view').innerHTML=next;
+ adminBar();
  $('#waAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.waAdminSave()});
  $('#usedAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.usedAdminSave()});
  if(adminTab==='banners'&&profile?.role==='admin'&&!profile.disabled){
@@ -605,7 +613,6 @@ function admin(){
    document.dispatchEvent(new Event('souq:open-promotion-editor'));
   });
  }
- $('#bannerForm')?.addEventListener('submit',e=>{e.preventDefault();A.bannerAdd()});
  $('#inviteForm')?.addEventListener('submit',e=>{e.preventDefault();A.inviteAdd()});$('#resetPhoneForm')?.addEventListener('submit',e=>{e.preventDefault();A.resetPhoneAdd()});
  $('#adminAccountSearch')?.addEventListener('submit',e=>{e.preventDefault();adminSearch=val('adminQuery');admin()});
 }
@@ -991,16 +998,9 @@ const A={
    else if(kind==='driver'){if(decision==='approve'){A.adminDriverAsk(id);return}A.driverReject(id);return}
    await refresh();if(!usedReview)await loadUsedReview();
    toast(decision==='approve'?'تمت الموافقة':decision==='hold'?'وُضع قيد الانتظار':'تم الرفض',decision==='approve'?'ok':decision==='hold'?'warn':'error')}),
+  reportClose:v=>{const [id,action]=String(v).split('|'),run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account')await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?'أُزيل الإعلان':action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
+   if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
   reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;const url=p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,photos=(l.image_paths?.length?l.image_paths:[l.image_path]).filter(Boolean);sheet(head(esc(l.title))+`<div class="admin-used-detail">${photos.map(p=>`<img src="${esc(url(p))}" alt="" loading="lazy">`).join('')}<p class="admin-used-price">${l.price==null?'السعر عند التواصل':l.price===0?'مجاناً':fmt(l.price)}${l.details?.negotiable?' · قابل للتفاوض':''}</p><p>${esc(l.description||'')}</p></div>`)},
-  bannerAdd:()=>act(async()=>{if(bannerBusy)return;const file=$('#bnFile')?.files?.[0];if(!file||!file.type.startsWith('image/')){toast('اختر صورة البنر');return}const ext=($('#bnUrl')?.value||'').trim();if(ext&&!/^https:\/\//.test(ext)){toast('الرابط الخارجي يجب أن يبدأ بـ https://');return}
-   const start=val('bnStart'),end=val('bnEnd');if(start&&end&&end<start){toast('تاريخ النهاية قبل تاريخ البداية');return}
-   const button=$('#bannerForm button[type="submit"]');bannerBusy=true;if(button){button.disabled=true;button.textContent='جارٍ رفع البنر…'}
-   try{const path=`${crypto.randomUUID()}.jpg`;check(await db.storage.from('banners').upload(path,await prepareBannerImage(file),{contentType:'image/jpeg'}));const last=Math.max(0,...(bannersAdmin?.list||[]).map(b=>b.position||0));
-    check(await db.from('home_banners').insert({image_path:path,title:val('bnTitle')||null,subtitle:val('bnSub')||null,cta:val('bnCta')||null,link:ext||$('#bnLink')?.value||null,position:last+1,active:true,starts_at:start?new Date(start+'T00:00:00+03:00').toISOString():null,ends_at:end?new Date(end+'T23:59:59+03:00').toISOString():null}));
-    bannersAdmin=null;await loadBannersAdmin();toast('أُضيف البنر، ويظهر الآن أعلى الرئيسية')}finally{bannerBusy=false;if(button?.isConnected){button.disabled=false;button.textContent='إضافة البنر'}}}),
-  bannerMove:v=>act(async()=>{const [id,dir]=String(v).split(':'),list=(bannersAdmin?.list||[]).slice(),i=list.findIndex(b=>b.id===id),j=i+Number(dir);if(i<0||j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];for(let k=0;k<list.length;k++)if(list[k].position!==k+1)check(await db.from('home_banners').update({position:k+1}).eq('id',list[k].id));bannersAdmin=null;await loadBannersAdmin()}),
-  bannerToggle:v=>act(async()=>{const b=bannersAdmin?.list?.find(x=>x.id===v);if(!b)return;check(await db.from('home_banners').update({active:!b.active}).eq('id',v));bannersAdmin=null;await loadBannersAdmin();toast(b.active?'أُخفي البنر':'ظهر البنر')}),
-  bannerDelete:v=>{confirmBox('حذف البنر','سيُحذف هذا البنر وصورته نهائياً.','احذف',()=>act(async()=>{const b=bannersAdmin?.list?.find(x=>x.id===v);check(await db.from('home_banners').delete().eq('id',v));if(b?.image_path)await db.storage.from('banners').remove([b.image_path]);bannersAdmin=null;await loadBannersAdmin();toast('حُذف البنر')}),true)},
   usedAdminBargain:v=>act(async()=>{const [id,on]=String(v).split(':');check(await db.rpc('set_used_bargain',{p_id:id,p_on:on==='1'}));usedAdmin=null;await loadUsedAdmin();toast(on==='1'?'أُضيف إلى «لگطة»':'أُزيل من «لگطة»')}),
   usedAdminRemove:v=>{confirmBox('تأكيد','إزالة هذا الغرض من السوق؟','نعم',()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:v,p_action:'delete'}));usedAdmin=null;await loadUsedAdmin();toast('أُزيل الغرض')}),true)},
   waAdminSave:()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const number=val('waNumber'),secret=val('waSecret').trim(),token=val('waToken').trim(),digits=number.replace(/\D/g,'');if(token&&(token.length<40||/[•●*\s]/.test(token))){toast('رمز الإرسال غير صحيح؛ انسخه كاملًا من Meta (يبدأ بـ EAA)');$('#waToken')?.focus();return}if(digits&&digits.length<10){toast('رقم واتساب غير مكتمل؛ اكتبه مثل 07xxxxxxxxx أو اتركه فارغًا الآن');$('#waNumber')?.focus();return}if(/[•●*]/.test(secret)){toast('هذه نقاط الإخفاء وليست المفتاح؛ اضغط «إظهار» في Meta أولًا ثم انسخ النص الطويل');$('#waSecret')?.focus();return}if(secret&&secret.length<16){toast('المفتاح السري قصير؛ اضغط «إظهار» في Meta ثم انسخه كاملًا (حوالي 32 حرفًا)');$('#waSecret')?.focus();return}if(!digits&&!secret&&!token){toast('الصق App secret أو اكتب رقم واتساب ثم اضغط حفظ');$('#waSecret')?.focus();return}waAdmin=check(await db.rpc('admin_save_whatsapp_login',{p_number:number,p_app_secret:secret||null,...(token?{p_access_token:token}:{})}));admin();toast(waAdmin.enabled?'تم الحفظ — الدخول عبر واتساب مفعّل':waAdmin.has_secret&&!waAdmin.number?'تم حفظ المفتاح السري ✓ — أضف رقم واتساب بعد تسجيله في Meta':'تم الحفظ')}),
@@ -1112,7 +1112,7 @@ const A={
 const productEditor=createProductEditor({categories:()=>D.catalog||[],getProduct:prod,toast,base:()=>({price:Number(val('fpr'))||0,compare_at_price:$('#baseDiscount')?.checked?Number(val('fcompare')):null}),upload:async file=>{const blob=await prepareStoreImage(file),path=`${ownStore.id}/${uid()}.jpg`;check(await db.storage.from('products').upload(path,blob,{contentType:'image/jpeg'}));return path;}});
 const catalogManager=createCatalogAdmin({categories:()=>D.catalog||[],db,check,sheet,head,toast,refresh,render});
 const workspace=createSellerWorkspace({db,esc,fmt,when,thumb,status:ST,bell:bellIcon,editProduct:fsheet,inventoryVariants:p=>inventoryVariants(p,fmt),stockMovements:()=>D.stockMovements||[],driverContact:c=>driverContact(c,esc),check,sheet,head,toast,refresh,render,run:act,close:()=>A.close(),tab:v=>{tab=v;render();scrollTo(0,0)},buyerAccount:buyerAccountLogin,get:()=>({store:ownStore,data:D,dataReady,profile,mode:viewMode,canSell:canSell()}),publicStore:id=>{publicStoreId=id;tab=id?'market':viewMode==='seller'?'account':'stores';const url=new URL('./',location.href);if(id)url.searchParams.set('store',id);else if(tab==='stores')url.searchParams.set('view','stores');history.pushState(null,'',url);render();scrollTo(0,0)}});
-const activity=createActivityCenter({joinRequests:()=>{adminTab='invites';adminDetail=null;inviteAdmin=null;admin();scrollTo(0,0)},db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice,canApproveProfessional:(role,id)=>profile?.role==='admin'&&!profile.disabled&&(role==='seller'?D.m.some(m=>m.owner_id===id&&!m.ok&&!m.removed):role==='driver'&&D.drivers.some(w=>w.user_id===id&&!w.approved)&&D.driverProfiles.some(p=>p.user_id===id)),approveProfessional:async(role,id)=>{if(profile?.role!=='admin'||profile.disabled)return;await refresh();if(role==='seller'){const store=D.m.find(m=>m.owner_id===id&&!m.ok&&!m.removed);if(!store)return;check(await db.rpc('approve_store',{p_store:store.id,p_approved:true}));}else if(role==='driver'){check(await db.rpc('admin_approve_driver',{p_driver:id,p_approved:true}));}else return;await refresh();toast('تم قبول الطلب');},professional:(role,id)=>{if(profile?.role!=='admin')return;const store=D.m.find(m=>m.owner_id===id);adminDetail={kind:role==='seller'&&store?'seller':role==='driver'&&D.driverProfiles.some(p=>p.user_id===id)?'driver':'customer',id:role==='seller'&&store?store.id:id};adminTab=role==='seller'?'sellers':'drivers';admin();}});
+const activity=createActivityCenter({contentReports:()=>{adminTab='overview';adminDetail=null;contentReports=null;admin();scrollTo(0,0)},joinRequests:()=>{adminTab='invites';adminDetail=null;inviteAdmin=null;admin();scrollTo(0,0)},db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice,canApproveProfessional:(role,id)=>profile?.role==='admin'&&!profile.disabled&&(role==='seller'?D.m.some(m=>m.owner_id===id&&!m.ok&&!m.removed):role==='driver'&&D.drivers.some(w=>w.user_id===id&&!w.approved)&&D.driverProfiles.some(p=>p.user_id===id)),approveProfessional:async(role,id)=>{if(profile?.role!=='admin'||profile.disabled)return;await refresh();if(role==='seller'){const store=D.m.find(m=>m.owner_id===id&&!m.ok&&!m.removed);if(!store)return;check(await db.rpc('approve_store',{p_store:store.id,p_approved:true}));}else if(role==='driver'){check(await db.rpc('admin_approve_driver',{p_driver:id,p_approved:true}));}else return;await refresh();toast('تم قبول الطلب');},professional:(role,id)=>{if(profile?.role!=='admin')return;const store=D.m.find(m=>m.owner_id===id);adminDetail={kind:role==='seller'&&store?'seller':role==='driver'&&D.driverProfiles.some(p=>p.user_id===id)?'driver':'customer',id:role==='seller'&&store?store.id:id};adminTab=role==='seller'?'sellers':'drivers';admin();}});
 const driverWorkspace=createDriverWorkspace({db,esc,fmt,when,status:ST,bell:bellIcon,check,sheet,head,toast,refresh,run:act,noticeSync:()=>activity.sync(),tab:v=>{tab=v;render()},get:()=>({user,profile,driver:driverAccount,driverProfile,data:D,offers:deliveryOffers,payments:deliveryPayments})});
 const deliveryOps=createDeliveryOperations({db,esc,fmt,check,sheet,head,toast,refresh,error,reloadOrders:refresh,get:()=>({user,profile,store:ownStore,data:D})});
 db.preview?.init({sheet,close:()=>A.close(),role:role=>{refreshId++;dataReady=false;user=null;profile=null;ownStore=null;driverAccount=null;driverProfile=null;D.cart=[];D.o=[];activity.close();viewMode=role||'guest';rememberMode(viewMode);publicStoreId=null;tab=role==='buyer'?'market':'account';history.replaceState(null,'',new URL('preview.html',location.href));A.close();render();refresh().catch(error);},navigate:url=>{publicStoreId=url.searchParams.get('store');tab=publicStoreId?'market':url.searchParams.get('view')==='stores'?'stores':'market';cat=url.searchParams.get('category')||'all';q=url.searchParams.get('q')||'';const route=new URL('preview.html',location.href);route.search=url.search;history.pushState(null,'',route);A.close();render();scrollTo(0,0);}});

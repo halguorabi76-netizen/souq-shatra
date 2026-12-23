@@ -29,7 +29,7 @@ select pg_temp.ok((select expires_at>now()+interval '14 days' from public.used_l
 
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000e2');
 select pg_temp.ok((select count(*) from public.used_listings)=2,'others see only live listings');
-select pg_temp.ok(public.used_listing_contact((select v from t_used where k='a'))->>'phone'='07819990001','signed-in visitor gets the number');
+do $$begin perform public.used_listing_contact((select v from t_used where k='a')); raise exception 'visitor got the number'; exception when insufficient_privilege then null; end$$;
 do $$begin perform public.used_listing_action((select v from t_used where k='a'),'sold'); raise exception 'stranger sold it'; exception when others then if sqlerrm<>'not allowed' then raise; end if; end$$;
 
 select pg_temp.as_user(null);
@@ -43,7 +43,6 @@ select public.used_listing_action((select v from t_used where k='a'),'sold');
 select pg_temp.ok((select status from public.used_listings where id=(select v from t_used where k='a'))='sold','owner marks sold');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000e2');
 select pg_temp.ok((select count(*) from public.used_listings)=1,'sold listing disappears for others');
-select pg_temp.ok(public.used_listing_contact((select v from t_used where k='a')) is null,'no number for a sold listing');
 select pg_temp.as_user(null);
 update public.used_listings set expires_at=now()-interval '1 minute' where id=(select v from t_used where k='b');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000e2');

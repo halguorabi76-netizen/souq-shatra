@@ -4,7 +4,7 @@ create or replace function pg_temp.as_user(u uuid) returns void language plpgsql
 begin perform set_config('request.jwt.claim.sub',coalesce(u::text,''),false); perform set_config('role',case when u is null then 'postgres' else 'authenticated' end,false); end $$;
 create or replace function pg_temp.ok(cond boolean,msg text) returns void language plpgsql as $$
 begin if cond is not true then raise exception 'FAILED: %',msg; end if; raise notice 'ok - %',msg; end $$;
-insert into auth.users(id,email) values('00000000-0000-0000-0000-0000000088a1','sk-social@test') on conflict do nothing;
+insert into auth.users(id,email,phone) values('00000000-0000-0000-0000-0000000088a1','sk-social@test','9647819990771') on conflict do nothing;
 insert into public.profiles(id,full_name,phone,role) values('00000000-0000-0000-0000-0000000088a1','صفحة','07819990771','buyer') on conflict(id) do update set role='buyer';
 insert into public.professional_invites(phone_tail,role) values('7819990771','seller') on conflict do nothing;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000088a1');
