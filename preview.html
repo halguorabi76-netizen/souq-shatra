@@ -1734,7 +1734,7 @@ async function readProductPhoto(draft){
   const found=(D.catalog||[]).find(c=>c.id===tip.category_id&&c.active);
   if(found&&!$('#vaRoot')?.value){chooseSection(found.parent_id||found.id,found.id);filled.push('القسم')}
   updatePostProgress();
-  const list=filled.length>1?filled.slice(0,-1).join('، ')+' و'+filled.at(-1):filled[0];
+  const list=filled.join(' و');
   say(filled.length?`<b>ملأنا ${list} من الصورة.</b> راجعها وعدّل ما تريد، ثم اكتب السعر.`:'');
  }catch(e){if(draft.reading===run)say('')}
 }
@@ -1745,7 +1745,8 @@ function uploadProductImage(draft,storeId){
  draft.upload={img,store:storeId,done};done.catch(()=>{if(draft.upload?.done===done)draft.upload=null});return done;
 }
 function notAllowed(reason,what='هذا المنتج'){
- centerBox('لا يمكن نشر '+what,`<p class="cd-lead">${esc(reason||'يخالف شروط السوق.')}</p><p class="ph-appeal">إن كنت ترى أن هذا خطأ فراسلنا لننظر فيه.</p><div class="confirm-actions"><button type="button" class="confirm-ok cd-close">فهمت</button><a class="confirm-no" href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener noreferrer">راسل الدعم</a></div>`,'ph-refused');
+ const box=centerBox('لا يمكن نشر '+what,`<p class="cd-lead">${esc(reason||'يخالف شروط السوق.')}</p><p class="ph-appeal">إن كنت ترى أن هذا خطأ فراسلنا لننظر فيه.</p><div class="confirm-actions"><button type="button" class="confirm-ok" data-close>فهمت</button><a class="confirm-no" href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener noreferrer">راسل الدعم</a></div>`,'ph-refused');
+ box.querySelector('[data-close]').onclick=()=>box.remove();
 }
 function searchPage(){
   $('#view').innerHTML=`<div class="search-page"><h2>البحث عن منتج أو متجر</h2><p class="note">اكتب في حقل البحث أعلى الصفحة، ثم عدّل خيارات البحث هنا.</p><div class="filter-group"><h3>القسم</h3><div class="filter-chips">${['all',...CATS].map(c=>`<button data-a="searchcat" data-v="${c}" aria-pressed="${cat===c}">${c==='all'?'الكل':c}</button>`).join('')}</div></div><div class="filter-group"><h3>الموقع</h3><select disabled aria-label="اختر المحافظة"><option>اختر المحافظة</option></select><p class="note">سيعمل هذا الخيار بعد إضافة موقع الإعلان.</p></div><div class="filter-group"><h3>السعر (د.ع)</h3><div class="filter-range"><label>من<input id="fmin" type="number" inputmode="numeric" min="0" placeholder="0" value="${esc(filt.min)}"></label><label>إلى<input id="fmax" type="number" inputmode="numeric" min="0" placeholder="بدون حد" value="${esc(filt.max)}"></label></div></div><div class="filter-group"><h3>الحالة</h3><div class="filter-chips"><button disabled>الكل</button><button disabled>جديد</button><button disabled>مستعمل</button></div><p class="note">سيعمل هذا الخيار بعد إضافة حالة المنتج إلى الإعلان.</p></div><div class="filter-group"><h3>الترتيب</h3><div class="filter-chips">${[['newest','الأحدث'],['oldest','الأقدم'],['cheap','السعر الأقل'],['expensive','السعر الأعلى']].map(([v,t])=>`<button data-a="searchsort" data-v="${v}" aria-pressed="${filt.sort===v}">${t}</button>`).join('')}</div></div><div class="filter-actions"><button class="buy" data-a="searchapply">عرض النتائج</button><button class="alt" data-a="searchclear">حذف الفلاتر</button></div></div>`;

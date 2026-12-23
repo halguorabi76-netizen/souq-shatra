@@ -18,7 +18,7 @@
    const parent=c.parent_id?byId.get(c.parent_id):null;if(c.parent_id&&!parent)return null;
    const name=key(c.name),own=name.split(' ');let score=0;
    if(name===key(typed))score=100;
-   else{const first=Math.max(...own.map(w=>alike(tokens[0],w)));if(first)score=first*10+tokens.slice(1).reduce((n,t)=>n+Math.max(...own.map(w=>alike(t,w))),0)*3-Math.max(0,own.length-tokens.length)*2;
+   else{const first=Math.max(...own.map(w=>alike(tokens[0],w)));if(first)score=first*10-(alike(tokens[0],own[0])?0:15)+tokens.slice(1).reduce((n,t)=>n+Math.max(...own.map(w=>alike(t,w))),0)*3-Math.max(0,own.length-tokens.length)*2;
     else if(!parent&&(words[c.name]||'').split(' ').some(w=>w&&tokens.some(t=>stem(t)===stem(w))))score=12}
    return score>7?{id:c.id,root:parent?.id||c.id,name:c.name,parent:parent?.name||'',score}:null;
   }).filter(Boolean).sort((a,b)=>b.score-a.score||Number(!!a.parent)-Number(!!b.parent)).slice(0,limit);
