@@ -9,7 +9,7 @@
  --mf-grad:linear-gradient(135deg,#0A93EC,#0878E8 42%,#4F46E5);--mf-line:2.5px;--mf-quiet:1.5px;--mf-soft:#C6D9EE;
  --mf-ink:#132F4F;--mf-text:#52677F;--mf-link:#0660BD;--mf-r1:16px;--mf-r2:28px;--mf-r3:36px;
  /* The moving colours of a frame line: 240px of blues that repeat without a seam. */
- --mf-flow:repeating-linear-gradient(115deg,#0878E8 0,#12BDF6 54px,#0878E8 108px,#4F46E5 163px,#0878E8 217.5px);
+ --mf-flow:repeating-linear-gradient(115deg,#0878E8 0,#2FA8F0 54px,#0878E8 108px,#3F5FE6 163px,#0878E8 217.5px);
  --mf-frame:linear-gradient(#fff,#fff) padding-box,var(--mf-grad) border-box;
  /* The bent frame: a rounded picture with a bite at its bottom left for a 54px button. One mask for the line, one for the picture inside it. */
  --mf-cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='m'%3E%3Crect width='100%25' height='100%25' rx='26' fill='%23fff'/%3E%3Csvg y='100%25' overflow='visible'%3E%3Cpath d='M-4-81H0A19 19 0 0 0 19-62H40A22 22 0 0 1 62-40V-19A19 19 0 0 0 81 0V4H-4Z'/%3E%3C/svg%3E%3C/mask%3E%3Crect width='100%25' height='100%25' mask='url(%23m)'/%3E%3C/svg%3E");
@@ -203,9 +203,9 @@
 /* ---- The frame lines move: blues run along inside every framed line ----
  * The line is a strip of blues wider than its element, under a white face. Only the strip slides, so the phone does not redraw anything.
  * azure-bloom.js marks what is on screen with data-lit; nothing moves outside it. */
-:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature){position:relative!important;isolation:isolate!important;overflow:hidden!important;border:0!important;background:#0878E8!important}
-:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature)::before{content:""!important;position:absolute!important;inset:var(--mf-line)!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:inherit!important;background:var(--mf-face,#fff)!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;transform:none!important;pointer-events:none!important}
-:is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature),#view .azure-categories .category-card>span[aria-hidden="true"],.directory-art)::after{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-2!important;display:block!important;width:calc(100% + 240px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--mf-flow)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
+:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature,.seller-workspace :is(.se-section h2,.sw-cat-head h2,.sw-header:not(.sw-store-card) h1,.sw-search,.sw-chips button[aria-pressed="true"],.sw-product-tabs button.selected,.sw-segment button.selected),.driver-mode :is(.dw-title,.dw-trips-head h2,.dw-chips button[aria-pressed="true"]),.pe-header h1){position:relative!important;isolation:isolate!important;overflow:hidden!important;border:0!important;background:#0878E8!important}
+:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature,.seller-workspace :is(.se-section h2,.sw-cat-head h2,.sw-header:not(.sw-store-card) h1,.sw-search,.sw-chips button[aria-pressed="true"],.sw-product-tabs button.selected,.sw-segment button.selected),.driver-mode :is(.dw-title,.dw-trips-head h2,.dw-chips button[aria-pressed="true"]),.pe-header h1)::before{content:""!important;position:absolute!important;inset:var(--mf-line)!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:inherit!important;background:var(--mf-face,#fff)!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;transform:none!important;pointer-events:none!important}
+:is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature,.seller-workspace :is(.se-section h2,.sw-cat-head h2,.sw-header:not(.sw-store-card) h1,.sw-search,.sw-chips button[aria-pressed="true"],.sw-product-tabs button.selected,.sw-segment button.selected),.driver-mode :is(.dw-title,.dw-trips-head h2,.dw-chips button[aria-pressed="true"]),.pe-header h1),#view .azure-categories .category-card>span[aria-hidden="true"],.directory-art)::after{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-2!important;display:block!important;width:calc(100% + 240px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--mf-flow)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
 #view.azure-home :is(.section-title h2,.sq-title){--mf-face:var(--mf-icon,var(--i-new)) right 15px center/22px 22px no-repeat,#fff;padding-inline:48px 18px!important}
 #view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"]{padding:0 17.5px!important}
 .used-page .used-sort button[aria-pressed="true"]{padding:0 13.5px!important}
@@ -229,22 +229,112 @@
 .sq-used .sq-sell::before{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-2!important;width:calc(100% + 240px)!important;background:var(--mf-flow)!important;pointer-events:none!important}
 .sq-used .sq-sell::after{inset-block:var(--mf-line)!important;z-index:-1!important}
 
+/* ---- Seller and driver: the storefront's own frames ----
+ * Headings, search and the chosen tab carry the moving line; cards of figures and orders carry the quiet one. */
+.seller-workspace .sw-sitebar .sw-icon{width:44px!important;height:44px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:50%!important;background:#fff!important;color:var(--mf-ink)!important}
+.seller-workspace .sw-sitebar .sw-bell>span{top:-5px!important;right:-5px!important;left:auto!important;min-width:22px!important;height:22px!important;padding:0 5px!important;border-radius:11px!important;box-shadow:0 0 0 2px #fff!important;font:800 12.5px/22px Cairo,system-ui,sans-serif!important}
+.seller-workspace :is(.se-section h2,.sw-cat-head h2,.sw-header:not(.sw-store-card) h1),.driver-mode :is(.dw-title,.dw-trips-head h2),.pe-header h1{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;width:fit-content!important;max-width:100%!important;min-height:46px!important;margin:0!important;padding:4px 18px!important;border-radius:24px!important;color:var(--mf-ink)!important;font-size:18px!important;font-weight:800!important;line-height:1.4!important}
+.seller-workspace :is(.se-section,.sw-cat-head){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:22px 0 12px!important;padding:0!important}
+.seller-workspace .se-section button{min-height:44px!important;padding:0 14px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-link)!important;font-size:14px!important;font-weight:700!important}
+.seller-workspace .sw-cat-line{display:none!important}
+.seller-workspace .sw-cat-head small{color:var(--mf-text)!important;font-size:13px!important;font-weight:600!important}
+.driver-mode .dw-title{margin:14px 0 2px!important}
+.driver-mode .dw-title small{min-width:24px!important;height:24px!important;padding:0 7px!important;border-radius:12px!important;background:#EAF3FF!important;color:var(--mf-link)!important;font-size:13px!important;line-height:24px!important;text-align:center!important}
+.driver-mode .dw-trips-head{align-items:center!important;gap:12px!important}
+.driver-mode .dw-trips-head small{display:block!important;margin-top:6px!important;color:var(--mf-text)!important}
+.seller-workspace .sw-sitebar{box-shadow:none!important}
+.driver-mode .top :is(#activityBell,.azure-bell,.header-bell):not([hidden]){border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important;color:var(--mf-ink)!important}
+.seller-workspace .sw-status{padding:4px 12px!important;border-radius:999px!important}
+.seller-workspace .sw-empty,.driver-mode .dw-v2 .dw-empty{border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:var(--mf-r2)!important;background:#fff!important;color:var(--mf-text)!important}
+/* Search and the row of choices */
+.seller-workspace .sw-search{min-height:52px!important;padding:0 6px 0 4px!important;gap:4px!important;border-radius:26px!important;box-shadow:none!important}
+.seller-workspace .sw-search:focus-within{box-shadow:0 0 0 5px #0878E826,0 8px 24px -8px #4F46E566!important}
+.seller-workspace .sw-search button{width:44px!important;height:44px!important;min-width:44px!important;border:0!important;border-radius:50%!important;background:none!important;color:var(--mf-ink)!important}
+.seller-workspace .sw-chips,.driver-mode .dw-chips{padding:2px 0 12px!important}
+.seller-workspace :is(.sw-chips,.sw-product-tabs) button,.driver-mode .dw-chips button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:46px!important;padding:0 16px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-ink)!important;box-shadow:none!important;font-size:14px!important;font-weight:700!important}
+.seller-workspace :is(.sw-chips,.sw-product-tabs) button b,.driver-mode .dw-chips button b{min-width:22px!important;height:22px!important;padding:0 6px!important;border-radius:11px!important;background:#EAF3FF!important;color:var(--mf-link)!important;font-size:12.5px!important;line-height:22px!important;text-align:center!important}
+.seller-workspace .sw-segment{padding:4px!important;border:0!important;border-radius:26px!important;background:#EAF3FF!important;box-shadow:none!important}
+.seller-workspace .sw-segment button{min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:22px!important;background:none!important;color:var(--mf-ink)!important;box-shadow:none!important;font-weight:700!important}
+.seller-workspace :is(.sw-chips button[aria-pressed="true"],.sw-product-tabs button.selected),.driver-mode .dw-chips button[aria-pressed="true"]{padding:0 17.5px!important;color:var(--mf-link)!important}
+.seller-workspace .sw-segment button.selected{color:var(--mf-link)!important}
+/* Cards of figures, orders and settings: one quiet line, the same corner */
+.seller-workspace :is(.se-card-stat,.se-alert,.sw-order,.sw-fold,.sw-product,.sw-menu,.sw-dashboard>.sw-card,#view .sw-shell>.sw-card),.driver-mode .dw-v2 :is(.dw-order,.dw-card,.dw-trip,.dw-wallet){border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important}
+.seller-workspace .sw-fold-body .sw-card{border:0!important;border-radius:0!important;background:none!important}
+.seller-workspace :is(.se-chip,.sw-fold-icon){border:0!important;border-radius:50%!important;background:#EAF3FF!important;color:var(--mf-link)!important}
+.seller-workspace .se-card-stat>b{color:var(--mf-ink)!important}
+.seller-workspace .se-alert{background:#FBEDDC!important;border-color:#F3D9B8!important}
+.seller-workspace .se-alert .se-chip{background:#fff!important}
+.seller-workspace .sw-order-items,.driver-mode .dw-order-items{border:0!important;border-radius:var(--mf-r1)!important;background:#EAF3FF!important}
+.seller-workspace .sw-store-card,.driver-mode .dw-v2 .dw-header{border-radius:var(--mf-r2)!important}
+.driver-mode .dw-v2 .dw-wallet-grid>div{border:0!important;border-radius:var(--mf-r1)!important;background:#EAF3FF!important}
+.driver-mode .dw-v2 .dw-task{border-radius:var(--mf-r2)!important}
+.driver-mode .dw-v2 .dw-task .dw-step{border-radius:var(--mf-r2) var(--mf-r2) 0 0!important;background:var(--mf-grad)!important}
+.driver-mode .dw-v2 .dw-task>.dw-order{border-radius:0 0 var(--mf-r2) var(--mf-r2)!important}
+/* Buttons: the storefront's blue for the main act, a quiet line for the other */
+.seller-workspace :is(.sw-order .sw-actions .sw-primary,.se-alert em,.sw-add),.driver-mode .dw-v2 .buy{border:0!important;border-radius:var(--mf-r1)!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;box-shadow:none!important}
+.seller-workspace .sw-order .sw-actions button:not(.sw-primary),.driver-mode .dw-v2 .alt{min-height:46px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:var(--mf-r1)!important;background:#fff!important;color:var(--mf-ink)!important}
+#sellerNav .sw-fab{background:linear-gradient(135deg,#0878E8,#4F46E5)!important;box-shadow:0 8px 18px -8px #4F46E5b3!important}
+.seller-workspace .sw-product .sw-actions>button:not(.sw-switch){min-height:44px!important;padding:0 16px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:999px!important;background:#fff!important;color:var(--mf-ink)!important}
+.seller-workspace .sw-product .sw-switch{min-height:44px!important;padding:0 4px!important;border:0!important;background:none!important}
+.seller-workspace .sw-cat .sw-product{border-color:transparent!important}
+.seller-workspace .sw-product .mp-price strong{color:var(--mf-ink)!important}
+.driver-mode .dw-v2 :is(.dw-map-link,.chat-open){min-height:48px!important;border-radius:var(--mf-r1)!important}
+.driver-mode .dw-v2 .chat-open{border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important;color:var(--mf-link)!important}
+.driver-mode .dw-v2 .dw-leg-ic{border-radius:50%!important;background:#EAF3FF!important;color:var(--mf-link)!important}
+.driver-mode .dw-v2 .dw-leg-ic.is-cust{background:#EDE7FF!important;color:#4F46E5!important}
+.driver-mode .dw-v2 :is(.dw-prices,.dw-money){border:0!important;border-radius:var(--mf-r1)!important;background:#EAF3FF!important}
+.driver-mode .dw-v2 :is(.dw-new,.dw-done){border-radius:999px!important}
+/* Room for a thumb, and words that stay readable */
+.pe-header h1{flex:0 1 auto!important;margin-inline-end:auto!important}
+.seller-workspace .sw-add{width:46px!important;height:46px!important;min-width:46px!important}
+.seller-workspace .sw-ptile .sw-switch{min-height:44px!important}
+.seller-workspace .sw-card-title button{min-height:44px!important;color:var(--mf-link)!important}
+.seller-workspace .sw-return-missing{display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0 14px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;background:#EAF3FF!important;color:var(--mf-link)!important}
+.seller-workspace .sw-foot-links button{min-height:44px!important}
+.seller-workspace .sw-shell>.sw-card+.sw-card{margin-top:12px!important}
+.seller-workspace :is(.sw-status.status-0,.sw-best-rank),.driver-mode .dw-v2 .dw-new{background:var(--mf-link)!important;color:#fff!important}
+.driver-mode .dw-v2 .dw-map-link{background:var(--mf-link)!important;color:#fff!important}
+.driver-mode .dw-v2 :is(.dw-wallet-grid span,.dw-order-head>span){color:var(--mf-text)!important}
+/* The seller's own products: rooms of colour as on the home page, large framed pictures, words straight below */
+.seller-workspace #view .sw-cat{margin:0 0 16px!important;padding:18px 14px 20px!important;border:0!important;border-radius:var(--mf-r3)!important;background:#E1EDFF!important}
+.seller-workspace #view .sw-cat:nth-of-type(4n+1){background:#FBEDDC!important}
+.seller-workspace #view .sw-cat:nth-of-type(4n+2){background:#E1EDFF!important}
+.seller-workspace #view .sw-cat:nth-of-type(4n+3){background:#EDE7FF!important}
+.seller-workspace #view .sw-cat:nth-of-type(4n){background:#DFF5F6!important}
+.seller-workspace .sw-cat .sw-cat-head{margin:0 0 14px!important}
+.seller-workspace .sw-cat-row{gap:16px!important;padding:0 0 4px!important}
+.seller-workspace .sw-ptile{flex:0 0 168px!important;gap:2px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.seller-workspace .sw-ptile>b{margin-top:8px!important;color:var(--mf-ink)!important;font-size:13px!important;line-height:1.6!important;font-weight:600!important}
+.seller-workspace .sw-ptile .mp-price strong{color:var(--mf-ink)!important;font-size:17px!important;font-weight:800!important}
+.seller-workspace .sw-ptile .sw-status{background:#fff!important}
+.seller-workspace .sw-ptile .sw-ptile-actions .sw-icon{width:44px!important;height:44px!important;min-width:44px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:50%!important;background:#fff!important;color:var(--mf-ink)!important}
+.seller-workspace :is(.sw-ptile-img,.sw-product-image){position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:0!important;border:0!important;border-radius:26px!important;background:#0878E8!important}
+.seller-workspace .sw-ptile-img{aspect-ratio:1!important}
+.seller-workspace .sw-product-image{border-radius:20px!important}
+.seller-workspace :is(.sw-ptile-img,.sw-product-image)::before{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-1!important;display:block!important;width:calc(100% + 240px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--mf-flow)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
+.seller-workspace :is(.sw-ptile-img,.sw-product-image)>*{position:absolute!important;inset:var(--mf-line)!important;display:grid!important;place-items:center!important;width:calc(100% - 5px)!important;height:calc(100% - 5px)!important;max-width:none!important;margin:0!important;border:0!important;border-radius:23.5px!important;object-fit:cover!important;background:#EAF3FF!important}
+.seller-workspace .sw-product-image>*{border-radius:17.5px!important}
+.seller-workspace :is(.sw-ptile-img,.sw-product-image)::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:1!important;display:block!important;width:38%!important;height:136%!important;background:linear-gradient(90deg,transparent,#ffffff2e 30%,#ffffff94 50%,#ffffff2e 70%,transparent)!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
+
 /* ---- A shine crosses each product and each store now and then, from the top right corner to the bottom left ----
  * It passes over the picture only, under the labels and buttons; on a store it passes behind the words. */
 :is(#view,#sheet) .used-card .used-count{z-index:2!important}
-:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#ffffff4d 32%,#ffffffe0 50%,#ffffff4d 68%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#ffffff2e 30%,#ffffff94 50%,#ffffff2e 70%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
 :is(#view.azure-home .sq-store,#view .sm-store:not(.is-on),.directory-store){position:relative!important;isolation:isolate!important;overflow:hidden!important}
-#view.azure-home .sq-store::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:-1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#D6E8FF 32%,#A9D0FF 50%,#D6E8FF 68%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
-:is(#view .sm-store:not(.is-on),.directory-store)::after{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(240deg,transparent 34%,#D6E8FF 44%,#A9D0FF 50%,#D6E8FF 56%,transparent 66%)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
+#view.azure-home .sq-store::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:-1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#E8F2FF 30%,#CBE2FF 50%,#E8F2FF 70%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
+:is(#view .sm-store:not(.is-on),.directory-store)::after{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(240deg,transparent 32%,#E8F2FF 43%,#CBE2FF 50%,#E8F2FF 57%,transparent 68%)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
 @media(prefers-reduced-motion:no-preference){
-:is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature),.directory-art)[data-lit]::after{animation:mf-flow 5s linear infinite!important}
-#view .azure-categories .category-card>span[aria-hidden="true"][data-lit]::after{animation:mf-flow 5s linear infinite!important}
-:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::before,.sq-used .sq-sell[data-lit]::before,.used-page .used-hero .used-river[data-lit]::before{animation:mf-flow 5s linear infinite!important}
-:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::after{animation:mf-shine 8s var(--mf-wait,1s) ease-in-out infinite!important}
-#view.azure-home .sq-store[data-lit]::after{animation:mf-shine 8s var(--mf-wait,1s) ease-in-out infinite!important}
-:is(#view .sm-store:not(.is-on),.directory-store)[data-lit]::after{animation:mf-shine-row 8s var(--mf-wait,1s) ease-in-out infinite!important}
+:is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature,.seller-workspace :is(.se-section h2,.sw-cat-head h2,.sw-header:not(.sw-store-card) h1,.sw-search,.sw-chips button[aria-pressed="true"],.sw-product-tabs button.selected,.sw-segment button.selected),.driver-mode :is(.dw-title,.dw-trips-head h2,.dw-chips button[aria-pressed="true"]),.pe-header h1),.directory-art)[data-lit]::after{animation:mf-flow 11s linear infinite!important}
+#view .azure-categories .category-card>span[aria-hidden="true"][data-lit]::after{animation:mf-flow 11s linear infinite!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::before,.sq-used .sq-sell[data-lit]::before,.used-page .used-hero .used-river[data-lit]::before{animation:mf-flow 11s linear infinite!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::after{animation:mf-shine 14s var(--mf-wait,1s) ease-in-out infinite!important}
+.seller-workspace :is(.sw-ptile-img,.sw-product-image)[data-lit]::before{animation:mf-flow 11s linear infinite!important}
+.seller-workspace :is(.sw-ptile-img,.sw-product-image)[data-lit]::after{animation:mf-shine 14s var(--mf-wait,1s) ease-in-out infinite!important}
+#view.azure-home .sq-store[data-lit]::after{animation:mf-shine 14s var(--mf-wait,1s) ease-in-out infinite!important}
+:is(#view .sm-store:not(.is-on),.directory-store)[data-lit]::after{animation:mf-shine-row 14s var(--mf-wait,1s) ease-in-out infinite!important}
 }
-@media(prefers-reduced-motion:reduce){:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store:not(.is-on),.directory-store)::after{content:none!important}
+@media(prefers-reduced-motion:reduce){.seller-workspace :is(.sw-ptile-img,.sw-product-image)::after{content:none!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store:not(.is-on),.directory-store)::after{content:none!important}
 :is(.figma-product-frame,.used-frame,.figma-add,#buyerSearch){transition:none!important}}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -252,7 +342,7 @@
  #toast[data-icon="heart"]:not(#_):not(#_){animation:mf-up .32s cubic-bezier(.2,.9,.3,1.1)}
  @keyframes mf-flow{to{translate:240px 0}}
  /* Resting place of the shine: outside the card. Plain on purpose, an important rule would hold it still. */
- :is(.figma-product-media,.used-thumb,.sq-store)::after{translate:200% -37%}
+ :is(.figma-product-media,.used-thumb,.sq-store,.sw-ptile-img,.sw-product-image)::after{translate:200% -37%}
  :is(.sm-store,.directory-store)::after{translate:100% 0}
  @keyframes mf-shine{0%{translate:200% -37%}18%,100%{translate:-200% 37%}}
  @keyframes mf-shine-row{0%{translate:100% 0}18%,100%{translate:-100% 0}}

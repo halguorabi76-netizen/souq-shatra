@@ -198,8 +198,10 @@ export function mountAzureBloom() {
 
 // The frame lines and the passing shine (market-frames.css) move only while their element is on the screen.
 const framed = '#buyerSearch,.used-search-wrap,.sm-search,.section-title h1,.section-title h2,.sq-title,.sm-head h1,.directory-tabs button,.azure-category-children button,'
-  + '.used-river,.used-kinds button,.used-zones button,.used-sort button,.sm-cats button,.sm-store,.used-feature,.category-card>span[aria-hidden="true"],.directory-art,.sq-sell';
-const shining = '.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store,.directory-store';
+  + '.used-river,.used-kinds button,.used-zones button,.used-sort button,.sm-cats button,.sm-store,.used-feature,.category-card>span[aria-hidden="true"],.directory-art,.sq-sell,'
+  // Seller and driver pages
+  + '.se-section h2,.sw-cat-head h2,.sw-header h1,.sw-search,.sw-chips button,.sw-product-tabs button,.sw-segment button,.dw-title,.dw-trips-head h2,.dw-chips button,.pe-header h1';
+const shining = '.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store,.directory-store,.sw-ptile-img,.sw-product-image';
 
 export function mountFrameMotion() {
   if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
@@ -208,7 +210,7 @@ export function mountFrameMotion() {
   const observer = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
     if (!target.isConnected) return observer.unobserve(target);
     // Each card waits its own time, so that neighbours never shine together.
-    if (isIntersecting && target.matches(shining)) target.style.setProperty('--mf-wait', (.4 + turn++ % 5 * .8).toFixed(2) + 's');
+    if (isIntersecting && target.matches(shining)) target.style.setProperty('--mf-wait', (.6 + turn++ % 7 * 1.7).toFixed(2) + 's');
     target.toggleAttribute('data-lit', isIntersecting);
   }));
   const scan = () => {
