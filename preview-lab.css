@@ -237,7 +237,7 @@ html[data-shatra-ui] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not(
 }
 /* Override the legacy white icon colors and hidden cart in both themes. */
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
- .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites):not(#_):not(#_) {
+ .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell:not([hidden])):not(#_):not(#_) {
  display:grid!important;place-items:center;visibility:visible;flex:0 0 44px;
  position:relative!important;inset:auto!important;transform:none!important;
  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
@@ -245,7 +245,7 @@ html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-li
  background:var(--az-tint)!important;color:var(--az-link)!important;box-shadow:none!important;
 }
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
- .top .figma-header-actions :is(.header-cart,.azure-favorites) > svg:not(#_) {
+ .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell) > svg:not(#_) {
  display:block!important;width:22px;height:22px;opacity:1;visibility:visible;
  fill:none;stroke:var(--az-link)!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
