@@ -134,11 +134,11 @@ html[data-shatra-ui] body .sq-used .sq-sell>span:not(#_){flex:0 1 auto;min-width
 .sq-used .sq-sell::after{content:"";position:absolute;z-index:0;inset-block:0;right:-40%;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffffd9 50%,transparent);animation:sellShine 5.5s ease-in-out infinite}
 @keyframes sellShine{0%,8%{transform:translateX(0)}32%,100%{transform:translateX(-520%)}}
 @media (prefers-reduced-motion:reduce){.sq-used .sq-sell::after{display:none}}
-/* Bell in the customer's top bar */
+/* The bell's count, in every top bar */
 .azure-bell{position:relative}
 .azure-bell[hidden]{display:none!important}
-.azure-bell [data-notice-count]{position:absolute;top:1px;inset-inline-end:1px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d7263d;color:#fff!important;font:700 10.5px/17px Tajawal,sans-serif;text-align:center}
-.azure-bell [data-notice-count][hidden]{display:none}
+html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [data-notice-count]:not(#_){position:absolute;inset:1px auto auto 1px;width:auto;margin:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d7263d;color:#fff!important;font:700 10.5px/17px Tajawal,sans-serif;text-align:center;-webkit-text-fill-color:#fff}
+html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [data-notice-count][hidden]:not(#_){display:none}
 /* Reporting and blocking */
 .chat-tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 8px}
 .chat-tools button{min-height:36px;margin:0;padding:0 14px;border-radius:10px;border:1px solid #cfd9f3;background:#fff;color:#1b3555;font:700 13px Tajawal,sans-serif}

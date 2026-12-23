@@ -48,25 +48,29 @@ html[data-tech-azure][data-shatra-ui][data-theme=dark] body #view .az-account {
 }
 html[data-tech-azure] body #view .az-account > .section-title {margin:0 0 4px}
 html[data-tech-azure] body #view .az-account .section-title h1 {margin:0;color:var(--st-ink);font-size:24px}
-html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .az-account-hero {
+/* The same blue card welcomes the customer, the seller and the driver. */
+html[data-tech-azure][data-shatra-ui][data-theme] body #view :is(.az-account .az-account-hero,.sw-store-card.sw-header,.dw-v2 .dw-header) {
   position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;
   margin:0;padding:16px;min-height:100px;border:0;border-radius:22px;
-  background:linear-gradient(125deg,#2563eb,#0878e8 63%,#00a9f5)!important;
+  background:var(--az-hero)!important;
   color:#fff!important;box-shadow:0 4px 13px #0878e826;
 }
-.az-account-hero::before,.az-account-hero::after {
+:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::before,:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::after {
   content:'';position:absolute;z-index:-1;pointer-events:none;
 }
-.az-account-hero::before {
+:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::before {
   inset:auto auto -78px -40px;width:176px;height:176px;border-radius:50%;
   border:1px solid #ffffff51;background:#ffffff13;
 }
-.az-account-hero::after {
+:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::after {
   inset:-23px auto auto 63px;width:70px;height:70px;border:1px solid #ffffff37;
   border-radius:16px;transform:rotate(32deg);
 }
 html[data-tech-azure] body #view .az-account .az-account-greeting {font-size:13px}
 html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .profile-id-text :is(b,small,.profile-id-phone):not(#_) {color:#fff!important}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view :is(.sw-store-card,.dw-v2 .dw-header) :is(h1,small,.sw-followers,.sw-followers *,.sw-open):not(#_):not(#_) {color:#fff!important}
+html[data-tech-azure] body #view .sw-store-card .sw-open i {background:#fff}
+html[data-tech-azure] body #view .dw-v2 .dw-header :is(.dw-status,.dw-today):not(#_) {background:#fff;color:#0759ae}
 html[data-tech-azure] body #view .az-account .profile-id-phone {justify-self:start}
 html[data-tech-azure][data-shatra-ui] body #view .az-account .profile-id .profile-edit {
   background:#ffffff26!important;color:#fff!important;border-color:#ffffff50!important;

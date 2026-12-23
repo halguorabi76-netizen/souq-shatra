@@ -1,5 +1,5 @@
 // Entrance motion is tracked per visit and restarts when the destination changes.
-// Product, used-item and store cards play it again each time they come back into view.
+// Product, used-item, store, order and trip cards play it again each time they come back into view.
 const bloom = {
   duration: 450, stagger: 45,
   fromScale: .72, peakScale: 1.045, rise: 18, peakRise: -3,
@@ -7,7 +7,7 @@ const bloom = {
 };
 // A gentler version for the cards that repeat, with no blur so that it stays light on a weak phone.
 const soft = {duration: 480, stagger: 35, maxDelay: 140, fromScale: .88, peakScale: 1.015, rise: 11, peakRise: -1, fromOpacity: 0, blur: 0, easing: 'cubic-bezier(0.3, 0.6, 0.3, 1)'};
-const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.sx-card,.sm-card,.sw-public-product,.boutique-store-product';
+const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip';
 
 const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip';
 const groups = [

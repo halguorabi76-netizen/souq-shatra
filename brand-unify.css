@@ -78,8 +78,7 @@ html[data-shatra-ui] .topline #buyerFloating i:not(#_){top:-6px;right:-6px;min-w
 
 /* Notifications bell: in the seller header on every page and in the driver's top bar, never floating */
 body.seller-workspace:has(.sw-bell) #activityBell{display:none!important}
-html[data-shatra-ui] .topline #activityBell:not(#_){position:relative!important;inset:auto!important;transform:none!important;flex:none;width:42px!important;height:42px!important;border-radius:11px!important;margin:0!important;z-index:auto}
-html[data-shatra-ui] .topline #activityBell svg{width:22px;height:22px}
+html[data-shatra-ui] .topline #activityBell:not(#_){flex:none;margin:0!important;z-index:auto}
 html[data-shatra-ui] body .sw-header-actions:not(#_){display:flex;gap:8px;align-items:center}
 
 /* Profile page link list: readable in both themes (it was brown text with a pink divider) */
@@ -136,8 +135,7 @@ html[data-shatra-ui] body #view .figma-section .category-cards:not(.sx-sections)
 
 /* Driver accounts: their own bottom bar on every page (it was hidden on the delivery home and
  * showed the customer's bar elsewhere), no market search, no cart. */
-html[data-shatra-ui] body.driver-mode .app>.tabs:not([hidden]):not(#_){display:grid!important}
-@media (max-width:1023px){html[data-shatra-ui] body.driver-mode .app>.tabs:not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:1023px){html[data-shatra-ui] body.driver-mode .app>.tabs:not([hidden]):not(#_){display:grid!important}}
 html[data-shatra-ui] body.driver-mode .desktop-search-row:not(#_),html[data-shatra-ui] body.driver-mode #buyerFloating:not(#_),html[data-shatra-ui] body.driver-mode .tabs-cart:not(#_){display:none!important}
 
 /* ===== «سوق الشطرة» layout: home (used market first), materials rows, framed stores ===== */
@@ -306,18 +304,17 @@ html[data-shatra-ui] .tabs .cart-centre>i{position:absolute;top:-8px;left:calc(5
 html[data-shatra-ui] .tabs .cart-centre>i[hidden]{display:none}
 
 /* ===== Seller workspace in the merchant-app style (owner's reference), indigo palette =====
- * Glass cards on the night ground, one glow on the primary action, the same data and actions. */
-html[data-shatra-ui][data-theme] body.seller-workspace{--sx-card:color-mix(in srgb,var(--u-tint) 82%,transparent);--sx-line:color-mix(in srgb,var(--u-ice) 16%,transparent);--sx-glow:0 0 24px -4px rgba(10,82,230,.55)}
-html[data-shatra-ui][data-theme=light] body.seller-workspace{--sx-card:#ffffff;--sx-line:#e3e8f5;--sx-glow:0 8px 22px -6px rgba(0,52,204,.35)}
+ * Colours come from the main site's --az-* set (tech-azure.css). */
+html[data-shatra-ui][data-theme] body.seller-workspace{--sx-card:var(--az-surface);--sx-line:var(--az-border);--sx-glow:var(--az-shadow);--u-tint-2:var(--az-tint);--u-strong:var(--az-link);--u-btn:var(--az-action);--u-violet:var(--az-indigo);--u-ink:var(--az-text);--u-soft:var(--az-secondary);--u-deep:var(--az-text)}
 html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace :is(.sw-card,.sw-fold,.sw-order,.sw-product,.se-card-stat,.se-alert,.sw-menu):not(#_){background:var(--sx-card)!important;border:1px solid var(--sx-line)!important;border-radius:22px!important;box-shadow:none!important;backdrop-filter:blur(12px)}
 
 /* The active-store card at the top of the home page */
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card:not(#_){margin:4px 0 14px;padding:14px!important;border-radius:22px;background:var(--sx-card)!important;border:1px solid var(--sx-line)!important}
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card .sw-monogram:not(#_){width:56px!important;height:56px!important;border-radius:16px!important;border:2px solid color-mix(in srgb,var(--u-strong) 60%,transparent)!important;overflow:hidden}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card:not(#_){margin:4px 0 14px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card .sw-monogram:not(#_){width:56px!important;height:56px!important;border-radius:16px!important;border:2px solid #ffffff80!important;overflow:hidden}
 .sw-store-card small:first-child{color:var(--u-soft)!important}
 .sw-open{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--u-soft)}
 .sw-open i{width:8px;height:8px;border-radius:50%;background:var(--u-soft)}
-.sw-open.is-open{color:var(--u-ice)}.sw-open.is-open i{background:var(--u-strong);box-shadow:0 0 10px var(--u-strong)}
+.sw-open.is-open i{box-shadow:0 0 0 3px #ffffff50}
 .sw-open.is-unset{font-weight:500}
 
 /* Home: 2×2 stat cards and the low-stock alert */
@@ -376,11 +373,6 @@ html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu
 html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button:not(#_)::after{content:"‹";margin-inline-start:auto;color:var(--u-soft);font-size:18px}
 html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu-title:not(#_){margin:18px 4px 8px;font-size:14px;color:var(--u-soft);font-weight:800}
 
-/* Bottom bar: frosted glass with the raised «+» */
-html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav:not(#_){background:color-mix(in srgb,var(--paper,#0b1230) 86%,transparent)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--sx-line)!important}
-html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav button[aria-current="page"]:not(#_){color:var(--u-strong)!important}
-html[data-shatra-ui][data-theme] body.seller-workspace #sellerNav .sw-fab:not(#_){background:var(--u-btn)!important;color:#fff!important;box-shadow:var(--sx-glow)!important;border:0!important}
-
 /* Notifications panel for sellers: the same glass cards */
 html[data-shatra-ui][data-theme] body.seller-workspace #activityPanel:not(#_){background:var(--paper,#0b1230)!important;border:1px solid var(--sx-line)!important}
 html[data-shatra-ui][data-theme] body.seller-workspace #activityPanel :is(article,li,.ac-item):not(#_){background:var(--sx-card)!important;border:1px solid var(--sx-line)!important;border-radius:16px!important}
@@ -396,12 +388,6 @@ html[data-shatra-ui] body #toast:not(#_)::before{content:"";flex:none;width:26px
 html[data-shatra-ui] body #toast[data-kind=error]:not(#_)::before{background:#ef4444 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v8M12 18.5v.01'/%3E%3C/svg%3E") center/16px no-repeat}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){html[data-shatra-ui] body #toast:not(#_){animation:none}}
-
-/* Seller top bar: mode, preview, messages and the bell share one indigo look */
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-sitebar .sw-icon:not(#_){position:relative;background:var(--sx-card)!important;color:var(--u-strong)!important;border:1px solid var(--sx-line)!important;box-shadow:none!important}
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-sitebar .sw-icon svg:not(#_){stroke:currentColor!important;fill:none!important}
-html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-sitebar .sw-icon:active:not(#_){box-shadow:var(--sx-glow)!important}
-html[data-shatra-ui][data-theme] body.seller-workspace .sw-bell [data-notice-count]:not([hidden]){position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--u-btn);color:#fff;font:800 11px/18px Tajawal,system-ui,sans-serif}
 
 /* Orders as full-width strips: number, customer and address, items, then the action */
 .sw-order-no{font-size:15px;color:var(--u-strong)}
@@ -423,7 +409,7 @@ html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-orde
 .sw-cat{margin:14px 0 4px}
 .sw-cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}
 .sw-cat-head h2{margin:0;font-size:16px;font-weight:800}.sw-cat-head small{color:var(--u-soft)}
-.sw-cat-line{height:1px;margin:6px 4px 10px;background:linear-gradient(90deg,transparent,var(--sx-line,var(--u-line)),transparent)}
+.sw-cat-line{height:10px}
 .sw-cat-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}
 .sw-cat-row::-webkit-scrollbar{display:none}
 .sw-ptile{flex:0 0 150px;scroll-snap-align:start;display:grid;gap:4px;padding:8px;border-radius:18px;background:var(--sx-card,var(--u-tint));border:1px solid var(--sx-line,var(--u-line));min-width:0}
@@ -500,6 +486,10 @@ html[data-shatra-ui][data-theme=light] .confirm-no:not(#_){border-color:#cfdaf5}
 .cd-ig svg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 8px 18px -8px rgba(214,36,159,.8)}
 .cd-social a:active{transform:scale(.97)}
 
+/* The seller's and driver's windows in the main site's blue */
+body:is(.seller-workspace,.driver-mode) :is(.cd-icon,.confirm-ok:not(.danger)):not(#_):not(#_){background:var(--az-action);box-shadow:var(--az-shadow)}
+body:is(.seller-workspace,.driver-mode) .cd-link:not(#_){background:var(--az-tint);border-color:var(--az-border)}
+
 /* ===== Back buttons: a soft round button with the arrow truly centred ===== */
 html[data-shatra-ui] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-back):not(#_){width:42px!important;height:42px!important;min-width:42px;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:rgba(10,82,230,.14)!important;color:var(--u-strong,#3d7bff)!important;border:1px solid rgba(91,140,255,.24)!important;box-shadow:none!important;outline-offset:2px;line-height:0}
 html[data-shatra-ui][data-theme=light] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-back):not(#_){background:#f1f5ff!important;color:#0034cc!important;border-color:#e3e8f5!important}
@@ -510,7 +500,7 @@ html[data-shatra-ui] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-b
 html[data-shatra-ui][data-theme] body.seller-workspace .pe-shell:not(#_){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions:not(#_){position:static!important;max-width:none;margin:18px 0 0!important;padding:0!important;background:transparent!important;border:0!important;display:grid!important;grid-template-columns:2fr 1fr;gap:10px}
 html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions button:not(#_){min-height:46px!important;border-radius:14px!important;font:700 15px Tajawal,system-ui,sans-serif!important}
-html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions .buy:not(#_){background:linear-gradient(135deg,#0a52e6,#0034cc)!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px -8px rgba(10,82,230,.7)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions .buy:not(#_){background:var(--az-action)!important;color:#fff!important;border:0!important;box-shadow:var(--az-shadow)!important}
 html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions .alt:not(#_){background:transparent!important;color:var(--u-ink)!important;border:1px solid var(--sx-line)!important}
 html[data-shatra-ui][data-theme] body.seller-workspace .pe-header:not(#_){display:flex;align-items:center;gap:12px;margin:6px 0 12px}
 html[data-shatra-ui][data-theme] body.seller-workspace .pe-header h1:not(#_){flex:1;margin:0;font-size:20px}
@@ -554,13 +544,12 @@ html[data-shatra-ui][data-theme] body.seller-workspace .sw-foot-links button:not
 
 /* ===== Driver app (indigo): home with tasks and new orders, trips, wallet; four tabs ===== */
 @media (max-width:1023px){html[data-shatra-ui] body.driver-mode .app>.tabs:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-html[data-shatra-ui][data-theme] body.driver-mode{--dv-card:color-mix(in srgb,var(--u-tint) 82%,transparent);--dv-line:color-mix(in srgb,var(--u-ice) 16%,transparent);--dv-glow:0 0 24px -6px rgba(10,82,230,.6)}
-html[data-shatra-ui][data-theme=light] body.driver-mode{--dv-card:#fff;--dv-line:#e3e8f5;--dv-glow:0 8px 22px -8px rgba(0,52,204,.4)}
+html[data-shatra-ui][data-theme] body.driver-mode{--dv-card:var(--az-surface);--dv-line:var(--az-border);--dv-glow:var(--az-shadow);--u-tint-2:var(--az-tint);--u-strong:var(--az-link);--u-btn:var(--az-action);--u-violet:var(--az-indigo);--u-ink:var(--az-text);--u-soft:var(--az-secondary);--u-deep:var(--az-text)}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2:not(#_){display:grid;gap:12px;padding-bottom:110px}
-html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-header:not(#_){display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;background:var(--dv-card);border:1px solid var(--dv-line);box-shadow:none}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-header{display:flex;align-items:center;gap:12px}
 .dw-v2 .dw-who{flex:1;min-width:0;display:grid;gap:2px}
 .dw-v2 .dw-who small{color:var(--u-soft);font-size:12px}
-.dw-v2 .dw-who h1{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-v2 .dw-who h1{margin:0;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-status:not(#_){justify-self:start;padding:2px 10px;border-radius:999px;background:var(--u-tint-2);color:var(--u-strong);font-size:11.5px;font-weight:800;border:0}
 .dw-v2 .dw-today{flex:none;padding:6px 10px;border-radius:12px;background:var(--u-tint-2);color:var(--u-strong);font-size:12px;font-weight:700}
 .dw-v2 .dw-today b{font-size:15px}
@@ -590,15 +579,16 @@ html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-offer:not(#_){paddi
 .dw-money>div{display:grid;gap:2px}.dw-money>div+div{border-inline-start:1px solid var(--dv-line);padding-inline-start:10px}
 .dw-money small{color:var(--u-soft);font-size:11.5px}.dw-money b{font-size:16px;font-weight:800;color:var(--u-strong)}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-actions:not(#_){display:grid;grid-template-columns:2fr 1fr;gap:8px}
-html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 :is(.dw-actions,.delivery-queue,.dw-order) .buy:not(#_){min-height:46px;border-radius:14px!important;background:linear-gradient(135deg,#0a52e6,#0034cc)!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px -8px rgba(10,82,230,.7)!important;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 :is(.dw-actions,.delivery-queue,.dw-order) .buy:not(#_){min-height:46px;border-radius:14px!important;background:var(--az-action)!important;color:#fff!important;border:0!important;box-shadow:var(--az-shadow)!important;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 :is(.dw-actions,.delivery-queue,.dw-order,.dw-card) .alt:not(#_){min-height:44px;border-radius:14px!important;background:transparent!important;color:var(--u-ink)!important;border:1px solid var(--dv-line)!important}
 .dw-v2 .dw-actions svg,.dw-v2 .buy svg{width:17px;height:17px}
 /* Current task: a step badge above the order */
-.dw-task{display:grid;gap:0}
+html[data-shatra-ui] body.driver-mode .dw-v2 .dw-task{display:grid;gap:0}
 .dw-step{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:18px 18px 0 0;background:var(--u-btn);color:#fff;font-size:13px}
 .dw-step b{flex:1}.dw-step span{font-weight:800}
+.dw-v2 .dw-step :is(b,span):not(#_){color:#fff!important}
 .dw-step i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
-html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-task .dw-order:not(#_){border-radius:0 0 22px 22px!important;border-top:0!important;padding:14px!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-task .dw-order:not(#_){border-radius:0 0 22px 22px!important;border-top:0!important;padding:14px!important;margin:0!important}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-prices:not(#_){display:grid;gap:6px;padding:10px;border-radius:16px;background:var(--u-tint-2)}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-prices b:not(#_){color:var(--u-strong)}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-route:not(#_){display:grid;gap:10px}
@@ -622,14 +612,14 @@ html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-debt.is-locked:not(
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-trip:not(#_){padding:12px 14px!important;display:grid;gap:8px}
 .dw-trip-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--dv-line)}
 .dw-trip-head small{flex:1;color:var(--u-soft);font-size:12px}
-.dw-done{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#22c55e 16%,transparent);color:#22c55e;font-size:11.5px;font-weight:800}
+.dw-done{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--az-success-surface);color:var(--az-success);font-size:11.5px;font-weight:800}
 .dw-done svg{width:13px;height:13px}
 .dw-trip-body{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .dw-trip-body p{margin:0;font-size:13.5px;font-weight:600}.dw-trip-body small{color:var(--u-soft);font-size:12px}
 .dw-trip-money{display:grid;justify-items:end;gap:2px;flex:none}
 .dw-trip-money b{color:var(--u-strong);font-size:14.5px}
 /* Wallet */
-html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-wallet:not(#_){padding:16px!important;display:grid;gap:12px;background:linear-gradient(140deg,color-mix(in srgb,#0034cc 34%,transparent),var(--dv-card) 70%)!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-wallet:not(#_){padding:16px!important;display:grid;gap:12px}
 .dw-wallet-top small{color:var(--u-soft);font-size:12.5px}
 .dw-wallet-top b{display:block;margin-top:2px;font-size:28px;font-weight:800;color:var(--u-ink)}
 .dw-wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--dv-line)}
@@ -651,7 +641,7 @@ html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-nav:not(#_){gap:8px
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-nav .dw-map-link:not(#_){margin:0!important}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-route a[href^="tel:"]:not(#_){color:var(--u-strong)!important;font-weight:700}
 /* Directions: one button; the chooser window offers the phone's map apps */
-html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-order>.dw-map-link:not(#_){display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;margin:0;border-radius:14px;background:linear-gradient(135deg,#0a52e6,#0034cc);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(10,82,230,.7)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-order>.dw-map-link:not(#_){display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;margin:10px 0 0;border-radius:14px;background:var(--az-action);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:var(--az-shadow)}
 html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-order>.dw-map-link svg:not(#_){width:18px;height:18px;stroke:currentColor}
 .dw-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dw-pick a{display:grid;justify-items:center;gap:8px;padding:14px 8px;border-radius:18px;background:rgba(10,82,230,.1);border:1px solid rgba(91,140,255,.22);color:inherit;text-decoration:none;font-weight:700;font-size:14px}

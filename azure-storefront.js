@@ -1,4 +1,64 @@
 // Shared marketplace presentation. Routing and data access remain with the host.
+// The bottom bar's moving disc and recess. The customer's, driver's and seller's bars all use it.
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function movingDisc(nav) {
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ const recess=document.createElementNS(svg.namespaceURI,'path');
+ recess.classList.add('azure-nav-recess');
+ path.classList.add('azure-nav-surface');
+ const disc=document.createElementNS(svg.namespaceURI,'circle');
+ svg.classList.add('azure-nav-shape'); svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('preserveAspectRatio','xMidYMax meet');
+ disc.setAttribute('cy','23');disc.setAttribute('r','20');svg.append(recess,path,disc);
+ let center=null, frame=0, iconCenters=[], litIcon=null;
+ function paint(x,width,height,depth=1) {
+  const y=20, a=Math.min(35,width/10), b=23, d=(Number(disc.getAttribute('cy'))+24-y)*depth;
+  svg.setAttribute('viewBox',`0 0 ${width} ${height+18}`);
+  const curve=`C${x-b} ${y} ${x-b} ${y+d} ${x} ${y+d} S${x+b} ${y} ${x+a} ${y}`;
+  recess.setAttribute('d',`M${x-a} ${y} ${curve} Z`);
+  path.setAttribute('d',`M0 ${y} H${x-a} ${curve} H${width} V${height+18} H0 Z`);
+  disc.setAttribute('cx',x);
+  const lit=iconCenters.find(({at})=>Math.abs(at-x)<=10)?.icon;
+  if(lit!==litIcon){
+   litIcon?.removeAttribute('data-azure-disc-icon');
+   lit?.setAttribute('data-azure-disc-icon','');
+   litIcon=lit;
+  }
+  center=x;
+ }
+ function align() {
+  const bounds=nav.getBoundingClientRect(), button=nav.querySelector('[aria-current=page]');
+  const icon=button?.querySelector('.navicon')?.getBoundingClientRect();
+  cancelAnimationFrame(frame);
+  if(!nav.classList.contains('azure-nav')||!bounds.width)return;
+  if(svg.parentElement!==nav)nav.prepend(svg);
+  if(!icon){
+   svg.hidden=true;
+   litIcon?.removeAttribute('data-azure-disc-icon');litIcon=null;
+   return;
+  }
+  iconCenters=[...nav.querySelectorAll('button .navicon')].map(icon=>{
+   const rect=icon.getBoundingClientRect();
+   return {icon,at:rect.left+rect.width/2-bounds.left};
+  });
+  svg.hidden=false;
+  const next=icon.left+icon.width/2-bounds.left;
+  disc.setAttribute('cy',icon.top+icon.height/2-bounds.top+18);
+  const previous=center??next, start=performance.now();
+  const moving=previous!==next&&!reduce.matches;
+  if(!moving){paint(next,bounds.width,bounds.height);return;}
+  function tick(now) {
+   const t=Math.min(1,(now-start)/365), ease=1-Math.pow(1-t,3);
+   paint(previous+(next-previous)*ease,bounds.width,bounds.height,1-.13*Math.sin(Math.PI*t));
+   if(t<1)frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ new ResizeObserver(align).observe(nav);
+ return align;
+}
+
 export function mountAzureStorefront() {
  const nav=document.querySelector('.app > .tabs'), view=document.getElementById('view');
  if(!nav||!view)return;
@@ -55,64 +115,15 @@ export function mountAzureStorefront() {
    if(event.target.closest('button')&&app.classList.contains('azure-search-mode'))setSearchMode(false);
   });
  }
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- const path=document.createElementNS(svg.namespaceURI,'path');
- const recess=document.createElementNS(svg.namespaceURI,'path');
- recess.classList.add('azure-nav-recess');
- path.classList.add('azure-nav-surface');
- const disc=document.createElementNS(svg.namespaceURI,'circle');
- svg.classList.add('azure-nav-shape'); svg.setAttribute('aria-hidden','true');
- svg.setAttribute('preserveAspectRatio','xMidYMax meet');
- disc.setAttribute('cy','23');disc.setAttribute('r','20');svg.append(recess,path,disc);
- let center=null, frame=0, iconCenters=[], litIcon=null;
- function paint(x,width,height,depth=1) {
-  const y=20, a=Math.min(35,width/10), b=23, d=(Number(disc.getAttribute('cy'))+24-y)*depth;
-  svg.setAttribute('viewBox',`0 0 ${width} ${height+18}`);
-  const curve=`C${x-b} ${y} ${x-b} ${y+d} ${x} ${y+d} S${x+b} ${y} ${x+a} ${y}`;
-  recess.setAttribute('d',`M${x-a} ${y} ${curve} Z`);
-  path.setAttribute('d',`M0 ${y} H${x-a} ${curve} H${width} V${height+18} H0 Z`);
-  disc.setAttribute('cx',x);
-  const lit=iconCenters.find(({at})=>Math.abs(at-x)<=10)?.icon;
-  if(lit!==litIcon){
-   litIcon?.removeAttribute('data-azure-disc-icon');
-   lit?.setAttribute('data-azure-disc-icon','');
-   litIcon=lit;
-  }
-  center=x;
- }
- function align() {
-  const bounds=nav.getBoundingClientRect(), button=nav.querySelector('[aria-current=page]');
-  const icon=button?.querySelector('.navicon')?.getBoundingClientRect();
-  cancelAnimationFrame(frame);
-  if(!nav.classList.contains('azure-nav')||!bounds.width)return;
-  if(svg.parentElement!==nav)nav.prepend(svg);
-  if(!icon){
-   svg.hidden=true;
-   litIcon?.removeAttribute('data-azure-disc-icon');litIcon=null;
-   return;
-  }
-  iconCenters=[...nav.querySelectorAll('button .navicon')].map(icon=>{
-   const rect=icon.getBoundingClientRect();
-   return {icon,at:rect.left+rect.width/2-bounds.left};
-  });
-  svg.hidden=false;
-  const next=icon.left+icon.width/2-bounds.left;
-  disc.setAttribute('cy',icon.top+icon.height/2-bounds.top+18);
-  const previous=center??next, start=performance.now();
-  const moving=previous!==next&&!reduce.matches;
-  if(!moving){paint(next,bounds.width,bounds.height);return;}
-  function tick(now) {
-   const t=Math.min(1,(now-start)/365), ease=1-Math.pow(1-t,3);
-   paint(previous+(next-previous)*ease,bounds.width,bounds.height,1-.13*Math.sin(Math.PI*t));
-   if(t<1)frame=requestAnimationFrame(tick);
-  }
-  frame=requestAnimationFrame(tick);
- }
+ const align=movingDisc(nav);
  function decorateNavigation() {
   const offer=nav.querySelector('.offers-tab,[data-a="offers"]');
-  nav.classList.toggle('azure-nav',!!offer);
-  if(!offer)return;
+  const driver=!offer&&!!nav.querySelector('[data-v="trips"]');
+  nav.classList.toggle('azure-nav',!!offer||driver);
+  if(!offer){
+   if(driver)nav.append(...['account','trips','wallet','profilePage'].map(tab=>nav.querySelector(`[data-v="${tab}"]`)));
+   align();return;
+  }
   if(offer.dataset.a!=='offers'){
    offer.classList.remove('cart-centre','media-placeholder','offers-tab');
    offer.dataset.a='offers';offer.setAttribute('aria-label','العروض');
@@ -217,8 +228,22 @@ export function mountAzureStorefront() {
   });
  };
  const navObserver=new MutationObserver(update),viewObserver=new MutationObserver(update);
- new ResizeObserver(align).observe(nav);
  update();
+ // The seller's bar is added when the store opens and rewritten on every page.
+ let sellerNav=null, sellerAlign=null;
+ const sellerObserver=new MutationObserver(()=>decorateSeller());
+ function decorateSeller() {
+  const found=document.getElementById('sellerNav');
+  if(found!==sellerNav){sellerNav=found;sellerAlign=found&&movingDisc(found);}
+  sellerObserver.disconnect();
+  if(sellerNav){
+   sellerNav.classList.add('azure-nav');
+   sellerAlign();
+   sellerObserver.observe(sellerNav,{childList:true});
+  }
+  sellerObserver.observe(nav.parentElement,{childList:true});
+ }
+ decorateSeller();
  let pauseUntil=0, last=0;
  for(const type of ['pointerdown','wheel','focusin'])view.addEventListener(type,event=>{
   if(event.target.closest('.sq-stores'))pauseUntil=performance.now()+4000;

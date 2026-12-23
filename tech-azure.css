@@ -70,6 +70,7 @@ html[data-tech-azure][lang][dir]:not(#_) {
   --az-stores: #E9DEFF;
   --az-picks: #FFE1E7;
   --az-gradient: linear-gradient(90deg, var(--az-action), var(--az-cyan), var(--az-blue), var(--az-indigo), var(--az-action), var(--az-cyan), var(--az-blue), var(--az-indigo), var(--az-action));
+  --az-hero: linear-gradient(125deg, #2563eb, #0878e8 63%, #00a9f5);
   --az-bloom-duration: 450ms;
   --az-bloom-stagger: 45ms;
   --az-bloom-easing: cubic-bezier(0.2, 0.75, 0.25, 1);
@@ -120,7 +121,7 @@ html[data-tech-azure] body:is(.preview-lab,.azure-live,.admin-portal)
 }
 
 html[data-tech-azure] body:is(.preview-lab,.azure-live,.admin-portal)
-  :is(.section-title h2,.sq-title,.sq-head h2,.admin-panel h2,.sw-card h2,.dw-card h2):not(#_):not(#_) {
+  :is(.section-title h2,.sq-title,.sq-head h2,.admin-panel h2,.sw-card h2,.dw-card h2,.dw-trips-head h2):not(#_):not(#_) {
   font-size: var(--az-section-title) !important;
   font-weight: var(--az-bold) !important;
   color: var(--az-text) !important;
@@ -189,7 +190,7 @@ html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
 }
 
 html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal)
-  :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea):not(#q):not(#_):not(#_) {
+  :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea):not(#q,.sw-search *,.seller-workspace .cd-link *):not(#_):not(#_) {
   background: var(--az-subtle) !important;
   color: var(--az-text) !important;
   border: 1px solid var(--az-border) !important;
