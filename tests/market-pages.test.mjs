@@ -12,16 +12,12 @@ function ui(tab='market',cat='all'){
 test('home opens with the used market, then new materials and the stores row, with one destination chooser',()=>{
  const {context,view}=ui();vm.runInContext('market()',context);assert.match(view.innerHTML,/market-materials/);assert.match(view.innerHTML,/market-stores/);assert.ok(view.innerHTML.indexOf('sq-used')<view.innerHTML.indexOf('product-cards'));assert.ok(view.innerHTML.indexOf('product-cards')<view.innerHTML.indexOf('sq-stores'));assert.equal((view.innerHTML.match(/class="switcher"/g)||[]).length,1);
 });
-test('category chooser switches between new catalog groups and used listing categories',()=>{
+test('the sections page lists the new sections only, with no kind switch and no used section',()=>{
  const {context,view}=ui('catalog');vm.runInContext('market()',context);
  assert.match(view.innerHTML,/directory-categories/);
- assert.match(view.innerHTML,/data-v="used" aria-pressed="true">مستعمل<\/button><button[^>]+data-v="new"/);
- assert.match(view.innerHTML,/data-a="usedCategory" data-v="car"/);
- assert.doesNotMatch(view.innerHTML,/data-a="newCategory"/);
- context.matTab='new';vm.runInContext('market()',context);
- assert.match(view.innerHTML,/data-v="new" aria-pressed="true"/);
  assert.match(view.innerHTML,/data-a="newCategory" data-v="الإلكترونيات"/);
- assert.doesNotMatch(view.innerHTML,/product-cards|store-cards/);
+ assert.equal((view.innerHTML.match(/class="directory-category"/g)||[]).length,8);
+ assert.doesNotMatch(view.innerHTML,/directory-tabs|usedCategory|مستعمل|سيارات<|دراجات نارية|product-cards|store-cards/);
 });
 test('stores use the shared categories and list only the stores for the selected section',()=>{
  const {context,view}=ui('stores');
@@ -57,16 +53,18 @@ function mixedMarket(tab,cat){
  for(const lib of [page.context.window.SouqMarketplace,page.context.window.SouqFigmaUI].filter(Boolean))lib.productCards=shown;
  return page;
 }
-test('the sections come as two rows, used above new, and every circle opens its own kind',()=>{
- const {context,view}=mixedMarket();vm.runInContext('market()',context);const html=view.innerHTML,at=mark=>html.indexOf(mark);
- const order=['<h2>أقسام المستعمل','<h2>أقسام الجديد','sq-used','سوق الجديد</h2>','متاجر الشطرة','مختارات لك من المستعمل</h2>','لبيتك وعائلتك من الجديد</h2>','id="homeFeed"'].map(at);
+test('the home shows one row of new sections, and the used market keeps its own band and its own kinds',()=>{
+ const {context,view}=mixedMarket();vm.runInContext('market()',context);const home=view.innerHTML,at=mark=>home.indexOf(mark);
+ const order=['<h2>الأقسام','sq-used','سوق الجديد</h2>','متاجر الشطرة','لبيتك وعائلتك</h2>','id="homeFeed"'].map(at);
  assert.ok(order.every((n,i)=>n>(order[i-1]??-1)),order.join());
- for(const row of html.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0])){
-  const used=row.includes('data-kind="used"'),cards=[...row.matchAll(/class="category-card[^"]*" data-a="(\w+)"/g)].map(m=>m[1]);
-  assert.ok(cards.length>=4);assert.ok(cards.every(a=>a===(used?'usedCategory':'newCategory')),cards.join());
- }
- const rows=html.split('data-kind="').slice(1,3);
- assert.match(rows[0],/data-v="car"/);assert.doesNotMatch(rows[0],/الأغذية|data-v="other"/);assert.match(rows[1],/الأغذية والمشروبات/);assert.doesNotMatch(rows[1],/دراجات نارية/);
+ assert.doesNotMatch(home,/أقسام المستعمل|من المستعمل<|usedCategory|used-category-|data-kind="used"/);
+ const rows=home.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0]);
+ assert.deepEqual(rows.map(row=>[...row.matchAll(/class="category-card[^"]*" data-a="newCategory"/g)].length),[8,4]);
+ // Every kind of used item is still a button on the used page.
+ assert.match(code('usedPage'),/USED_KINDS\.slice\(1\),\.\.\.USED_EXTRA_SECTIONS.*customSections\('used'\)/);
+});
+test('no button asks for an action that is gone',()=>{
+ for(const file of ['index.html','azure-storefront.js','marketplace.js','market-drawer.js','figma-ui.js'])assert.doesNotMatch(readFileSync(file,'utf8'),/newMarket|usedCategory\b|matTab/,file);
 });
 test("a shop's used item stays out of «سوق الجديد» and of an opened new section",()=>{
  const home=mixedMarket();vm.runInContext('market()',home.context);assert.match(home.view.innerHTML,/\[fresh\]/);assert.doesNotMatch(home.view.innerHTML,/\[worn\]/);
