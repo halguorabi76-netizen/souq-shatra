@@ -1,15 +1,18 @@
 import { mkdir, copyFile, cp, readFile, writeFile } from 'node:fs/promises';
-const main=await readFile('index.html','utf8');
+import { withPolicy, withoutPolicy } from './page-policy.mjs';
+const main=withoutPolicy(await readFile('index.html','utf8'));
+await writeFile('index.html',withPolicy(main));
+for(const page of ['terms.html','privacy.html','preview/index.html'])await writeFile(page,withPolicy(await readFile(page,'utf8'),false));
 const appModule=main.match(/<script type="module">([\s\S]*?)<\/script>/);
 if(!appModule)throw new Error('Missing application source module');
 // Preserve the independent admin entry and its fast authorization gate.
 const portalMain=main;
 const adminTemplate=await readFile('admin.html','utf8');
 const admin=adminTemplate.replace(/(product-variants\.(?:js|css)|seller-workspace\.js|delivery-workspace\.js)\?v=\d+/g,m=>(m.includes('?v=121')||m.includes('?v=130')||m.includes('?v=139')||m.includes('?v=156')||m.includes('?v=157')||m.includes('?v=158'))?m:m.replace(/\?v=\d+$/,'?v=110'));
-await writeFile('admin.html',admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=224'));
+await writeFile('admin.html',withPolicy(admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=225')));
 // The hub imports the admin app too: keep its version in step so no browser keeps an old copy.
-await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=224'));
-await writeFile('catalog.html',main.replace('<title>سوق الشطرة</title>','<title>أقسام وبحث سوق الشطرة</title>'));
+await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=225'));
+await writeFile('catalog.html',withPolicy(main.replace('<title>سوق الشطرة</title>','<title>أقسام وبحث سوق الشطرة</title>')));
 // Reuse the exact production interfaces, but replace their client at build time.
 // Preview never imports real configuration, Supabase, or live authentication.
 const preview=portalMain
@@ -33,7 +36,7 @@ const preview=portalMain
  .replace("cust:local.cust||{name:'',phone:'',addr:''}","cust:local.cust||{name:'معاينة زبون',phone:'00000000000',addr:'عنوان تجريبي'}")
  .replace('location.assign(url.href)','db.preview.navigate(url)');
 if(preview.includes('SUPABASE_ANON_KEY')||preview.includes('import {createClient}'))throw new Error('Preview must not contain the production client');
-await writeFile('preview.html',preview);
+await writeFile('preview.html',withPolicy(preview,false));
 await mkdir('www', { recursive: true });
 for (const file of ['figma-ui.css','figma-ui.js','delivery-zones.js','delivery-operations.js','delivery-operations.css']) await copyFile(file, `www/${file}`);
 for (const file of ['monochrome.css', 'ui-polish.css', 'laser-theme.css', 'used-market.css', 'brand-unify.css','neon-theme.css', 'tech-azure.css', 'market-frames.css', 'section-rooms.js', 'product-help.js', 'photo-clean.js', 'azure-storefront.js', 'azure-bloom.js', 'seller-dashboard.css', 'checkout-review.css', 'returns.css', 'people.css', 'settings.css', 'admin-indigo.css', 'visual-identity.css', 'market-drawer.js', 'professional-login.js', 'whatsapp-login.js', 'chat.js', 'push-client.js', 'terms.html', 'privacy.html', 'store-explorer.js', 'store-explorer.css', 'market-refinement.css', 'interaction-motion.js', 'account-access.js', 'index.html', 'admin.html', 'catalog.html', 'preview.html', 'preview-lab.js', 'preview-lab.css', 'preview-promotion.js', 'preview-promotion.css', 'preview-all.js', 'admin-portal.css', 'admin-whatsapp.css', 'admin-workspace.js', 'stable-viewport.css', 'buyer-experience.css', 'admin-hub.js', 'admin-session.js', 'admin-network-loading.js', 'admin-app.js', 'demo-lab.js', 'catalog-filter.js', 'marketplace.js', 'marketplace.css', 'activity-center.js', 'delivery-workspace.js', 'operations.css', 'config.js', 'product-variants.js', 'product-editor.js', 'product-options.js', 'product-variants.css', 'category-seeds.js', 'manifest.webmanifest', 'admin-manifest.webmanifest', 'sw.js', 'seller-workspace.js', 'seller-records.js', 'seller-workspace.css', 'site-palette.css', 'aurora-theme.css', 'main-aurora.css', 'main-loading.js', 'page-navigation.js', 'latin-digits.js', 'avatars.js', 'location-picker.js']) await copyFile(file, `www/${file}`);
@@ -49,7 +52,8 @@ const APP_EXCLUDED=['admin.html','admin-app.js','admin-hub.js','admin-session.js
 for (const file of APP_EXCLUDED) await rm(`www/${file}`, { force: true });
 // index.html and catalog.html are the same storefront page: both drop the admin and demo code.
 for(const page of ['index.html','catalog.html']){
- const appPage=(await readFile(`www/${page}`,'utf8'))
+ // The phone app's shell adds its own script to the page, so the page rules stay with the website.
+ const appPage=withoutPolicy(await readFile(`www/${page}`,'utf8'))
   .replace(/<script src="demo-lab\.js\?v=\d+"><\/script>/,'').replace(/<link rel="stylesheet" href="admin-portal\.css\?v=\d+">/,'')
   .replace(/import \{renderAdminWorkspace\} from "\.\/admin-workspace\.js\?v=\d+";/,'const renderAdminWorkspace=()=>"";');
  if(/demo-lab\.js|admin-workspace\.js|admin-portal\.css/.test(appPage))throw new Error(`The app build must not load admin or demo code (${page})`);
@@ -94,7 +98,7 @@ for(const file of ['admin.html','admin-app.js','admin-hub.js','admin-session.js'
 for(const file of ['catalog.html','manifest.webmanifest','sw.js'])await rm(`${ADMIN_WWW}/${file}`,{force:true});
 // The app opens on index.html: send it straight to the administration.
 await writeFile(`${ADMIN_WWW}/index.html`,'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>إدارة سوق الشطرة</title><script>location.replace("admin.html")</script></head><body style="background:#fff"></body></html>\n');
-const adminPage=(await readFile(`${ADMIN_WWW}/admin.html`,'utf8')).replace(/<script src="demo-lab\.js\?v=\d+"><\/script>/,'');
+const adminPage=withoutPolicy(await readFile(`${ADMIN_WWW}/admin.html`,'utf8')).replace(/<script src="demo-lab\.js\?v=\d+"><\/script>/,'');
 await writeFile(`${ADMIN_WWW}/admin.html`,adminPage);
 await checkBundle(ADMIN_WWW,['admin.html','admin-hub.js']);
 

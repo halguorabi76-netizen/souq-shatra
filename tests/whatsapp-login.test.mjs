@@ -22,7 +22,8 @@ const message=(from,body)=>({entry:[{changes:[{value:{messages:[{from,type:'text
 
 test('code reader accepts the prepared message and Arabic-Indic digits only as a whole 6-digit code',()=>{
  assert.equal(codeIn('رمز الدخول إلى سوق الشطرة: 482913'),'482913');assert.equal(codeIn('رمز ٤٨٢٩١٣'),'482913');assert.equal(codeIn('07801234567'),null);assert.equal(codeIn(null),null);assert.equal(localPhone('9647801234567'),'07801234567');
- assert.equal(whatsappLink('9647837271707','482913'),'https://wa.me/9647837271707?text='+encodeURIComponent('رمز الدخول إلى سوق الشطرة: 482913'));
+ assert.equal(whatsappLink('9647837271707','482913'),'https://wa.me/9647837271707?text='+encodeURIComponent('رمز الدخول إلى سوق الشطرة: 482913\n(أرسله فقط إذا طلبت الدخول بنفسك)'));
+ assert.equal(codeIn('رمز الدخول إلى سوق الشطرة: 482913\n(أرسله فقط إذا طلبت الدخول بنفسك)'),'482913');
 });
 test('start returns a code, a browser-only secret and the business number; the database stores only the secret hash',async()=>{
  const f=fixture({whatsapp_login_start:{code:'482913'}});const r=await f.site({action:'start'});assert.equal(r.status,200);const body=await r.json();
@@ -90,7 +91,7 @@ test('customer login offers WhatsApp first; professionals keep their username lo
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/\$\{professional\?'':`<button type="button" class="auth-provider whatsapp" data-a="waLogin">/);assert.match(html,/waLogin:\(\)=>waAccountSheet\(\)/);assert.match(html,/waStart:\(\)=>act\(/);assert.match(html,/waDraftProblem\(waDraft\)/);assert.match(html,/if\(waMode==='new'\)await waApplyDraft\(signedIn\?\.id\)/);assert.match(html,/claimWhatsappLogin\(db,r\.code,r\.secret\)/);
  assert.match(readFileSync(new URL('../supabase/config.toml',import.meta.url),'utf8'),/\[functions\.whatsapp-login\]\nverify_jwt = false/);
- assert.match(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),/whatsapp-login\.js\?v=3/);
+ assert.match(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),/whatsapp-login\.js\?v=4/);
 });
 function deletion({role='buyer',busy=[],signedIn=true,close=null}={}){
  const calls=[],id='11111111-2222-3333-4444-555555555555';

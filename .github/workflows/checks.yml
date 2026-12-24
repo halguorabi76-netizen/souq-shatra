@@ -25,7 +25,7 @@ jobs:
       - name: Build the store app and the admin app (fails if a page loads a missing file)
         run: npm run build
       - name: Generated pages are committed
-        run: git diff --exit-code -- preview.html catalog.html admin.html admin-hub.js
+        run: git diff --exit-code -- index.html preview.html catalog.html admin.html admin-hub.js preview/index.html terms.html privacy.html
       - name: Site tests
         run: npm test
   database:

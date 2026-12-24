@@ -96,12 +96,13 @@ test('the account page has every row: joining, notices, addresses, password, ter
 test('a new seller or driver must choose a password, and it is never kept in long-term storage',()=>{
  const code=html.slice(html.indexOf('function waDraftProblem(d){'),html.indexOf('function passwordField('));
  const check=new Function(code+';return waDraftProblem')(),d={name:'اسم كامل',phone:'07800000000',zone:'shatra',point:{},join:'seller',storeName:'متجر',storeKind:'physical'};
- assert.equal(check(d)[0],'waPassword');assert.equal(check({...d,password:'secret1',password2:'other'})[0],'waPassword2');assert.equal(check({...d,password:'secret1',password2:'secret1'}),null);
+ assert.equal(check(d)[0],'waPassword');assert.equal(check({...d,password:'secret-1',password2:'other'})[0],'waPassword2');assert.equal(check({...d,password:'secret-1',password2:'secret-1'}),null);
+ assert.equal(check({...d,password:'short77',password2:'short77'})[0],'waPassword');
  assert.equal(check({...d,join:'driver',vehicle:'دراجة'})[0],'waPassword');assert.equal(check({...d,join:'buyer'}),null);
  const box=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),all:()=>[...m.values()].join()}},local=box(),session=box();
  const keep=html.match(/function waKeep\(r,number\)\{[^\n]*/)[0];
- new Function('db','localStorage','sessionStorage','waMode','waDraft','WA_PENDING',keep+';waKeep({code:"1",secret:"2",until:3},"4")')({},local,session,'new',{...d,password:'secret1',password2:'secret1'},'k');
- assert.doesNotMatch(local.all(),/secret1/);assert.match(local.all(),/07800000000/);assert.equal(session.getItem('k'),'secret1');
+ new Function('db','localStorage','sessionStorage','waMode','waDraft','WA_PENDING',keep+';waKeep({code:"1",secret:"2",until:3},"4")')({},local,session,'new',{...d,password:'secret-1',password2:'secret-1'},'k');
+ assert.doesNotMatch(local.all(),/secret-1/);assert.match(local.all(),/07800000000/);assert.equal(session.getItem('k'),'secret-1');
 });
 test('terms, privacy and the notices module are part of the site and the phone app',()=>{
  const build=read('scripts/build.mjs');for(const f of ['terms.html','privacy.html','push-client.js'])assert.ok(build.includes(`'${f}'`),f);
