@@ -1,0 +1,11 @@
+supabase/migrations/20261019200000_profile_avatars.sql
+supabase/migrations/20261108100000_seller_handover.sql
+supabase/migrations/20261108120000_pickup_coordinates_for_driver.sql
+supabase/migrations/20261108140000_used_negotiable.sql
+supabase/migrations/20261108150000_used_bargain.sql
+supabase/migrations/20261109100000_admin_audit_log.sql
+supabase/migrations/20261109120000_order_cancel_reason.sql
+supabase/migrations/20261109140000_review_queue.sql
+supabase/migrations/20261223160000_product_check.sql
+supabase/migrations/20261223170000_photo_clean.sql
+supabase/migrations/20261224100000_account_order_storage_guards.sql

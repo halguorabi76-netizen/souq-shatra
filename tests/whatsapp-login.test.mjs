@@ -165,3 +165,11 @@ test('a seller or driver still waiting for approval keeps signing in to the same
  assert.ok(checks.some(c=>c.url.includes('approved=is.true')));
  assert.ok(!f.calls.some(c=>c.url.includes('/rest/v1/driver_profiles?')),'a pending driver profile alone is not a professional account');
 });
+const {clientIp}=await import('data:text/javascript;base64,'+Buffer.from(readFileSync(new URL('../supabase/functions/whatsapp-login/index.ts',import.meta.url),'utf8')).toString('base64'));
+test('whatsapp sign-in: tries are counted by the address the network saw, not the one a visitor writes',()=>{
+ const ip=h=>clientIp(new Request('https://edge.invalid',{headers:h}));
+ assert.equal(ip({'cf-connecting-ip':'203.0.113.7','x-forwarded-for':'1.1.1.1, 203.0.113.7'}),'203.0.113.7');
+ assert.equal(ip({'x-forwarded-for':'1.1.1.1, 203.0.113.7'}),'203.0.113.7');
+ assert.equal(ip({'cf-connecting-ip':'2001:db8:1:2:aaaa::1'}),ip({'cf-connecting-ip':'2001:db8:1:2:bbbb::9'}));
+ assert.equal(ip({}),'unknown');
+});

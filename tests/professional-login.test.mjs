@@ -40,3 +40,11 @@ test('choosing «زبون» never opens a seller or driver account, even when bo
  assert.deepEqual(await run(['shop@x.invalid','buyer@x.invalid'],'shop'),{status:200,body:{access_token:'t-buyer@x.invalid',refresh_token:'r'}});
  assert.deepEqual(await run(['shop@x.invalid'],'shop'),{status:401,body:{code:'professional_account'}});
 });
+const {clientIp}=await import('data:text/javascript;base64,'+Buffer.from(readFileSync(new URL('../supabase/functions/professional-login/index.ts',import.meta.url),'utf8')).toString('base64'));
+test('password sign-in: tries are counted by the address the network saw, not the one a visitor writes',()=>{
+ const ip=h=>clientIp(new Request('https://edge.invalid',{headers:h}));
+ assert.equal(ip({'cf-connecting-ip':'203.0.113.7','x-forwarded-for':'1.1.1.1, 203.0.113.7'}),'203.0.113.7');
+ assert.equal(ip({'x-forwarded-for':'1.1.1.1, 203.0.113.7'}),'203.0.113.7');
+ assert.equal(ip({'cf-connecting-ip':'2001:db8:1:2:aaaa::1'}),ip({'cf-connecting-ip':'2001:db8:1:2:bbbb::9'}));
+ assert.equal(ip({}),'unknown');
+});
