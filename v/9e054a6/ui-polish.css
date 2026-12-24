@@ -1,0 +1,164 @@
+/* Customer interface polish, loaded after every theme file.
+ * One place for the shared scale (type, touch, contrast) and the wide-screen layouts:
+ * phone keeps the bottom bar, iPad landscape and laptops get a side rail on the right.
+ * Seller, driver and admin workspaces are left untouched. */
+:root{
+ --ui-touch:44px;
+ --ui-rail:96px;
+ --ui-text-xs:12px;
+ --ui-text-sm:13px;
+ --ui-quiet:color-mix(in srgb,var(--ink,#1d2a5a) 70%,var(--paper,#fff));
+}
+
+/* ---- Touch targets: 44px for everything the customer taps ----
+ * :not(#_) lifts specificity above the theme files' id-free !important rules. */
+html[data-shatra-ui]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) :is(#themeToggle,.topline .header-page-back,.pd-visit,.figma-button,[data-a=cartMenu],[data-a=chooseAvatar],.profile-edit,.profile-gps,.market-drawer-close):not(#_){min-width:var(--ui-touch)!important;min-height:var(--ui-touch)!important;width:auto;height:auto}
+html[data-shatra-ui]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) #buyerSearch:not(#_) :is(input,button){min-height:var(--ui-touch)!important}
+html[data-shatra-ui]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) #buyerSearch:not(#_) button{min-width:var(--ui-touch)!important;display:grid!important;place-items:center!important}
+html[data-shatra-ui]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) :is(.pd2 .va-chip,.section-title>button,[data-a=exploreSection],.buyer-phone-action,.profile-action):not(#_){min-height:var(--ui-touch)!important;display:inline-flex;align-items:center;justify-content:center}
+/* The photo dots stay small to look at but get a 24px tap area each. */
+html:root body .pd2 .pd-dots{gap:2px}
+html:root body .pd2 .pd-dots button{position:relative;width:24px!important;height:24px!important;background:transparent!important;display:grid;place-items:center}
+html:root body .pd2 .pd-dots button::before{content:'';width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s,background .2s}
+html:root body .pd2 .pd-dots button[aria-pressed="true"]{width:34px!important}
+html:root body .pd2 .pd-dots button[aria-pressed="true"]::before{width:26px;background:var(--ink)}
+
+/* ---- Bottom bar: readable labels (12px, contrast above 4.5:1) ---- */
+html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button{font-size:var(--ui-text-xs)!important;color:var(--ui-quiet)!important}
+html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button[aria-current=page]{color:var(--warm-2,var(--ink))!important}
+html[data-shatra-ui][data-theme=dark]:not([data-portal]) body .tabs button:not([aria-current=page]){color:var(--ui-quiet,#c3c8e6)!important}
+html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart{display:none!important}
+
+/* ---- Icons that replaced emoji ---- */
+html[data-shatra-ui]:not([data-portal]) body :is(.mk-icon,.picon,.profile-edit,.profile-gps,.profile-photo button,.used-ph-add b) svg{width:22px;height:22px;display:block;margin:auto}
+html[data-shatra-ui]:not([data-portal]) body :is(.profile-link,.profile-role-actions button,.profile-logout,[data-a=usedSell]) svg{width:20px;height:20px;vertical-align:-4px;margin-inline-end:4px;flex:none}
+html[data-shatra-ui]:not([data-portal]) body .profile-logout{color:var(--danger,#c62828)!important}
+
+/* ---- Product page below 1024px: the home button shares the purchase bar's row, so it never covers the heart or the store card ---- */
+@media (max-width:1023px){
+ html:root body .pd2 .detail-home:not(#_){bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:12px!important;inset-inline-start:auto!important;left:12px!important;right:auto!important;width:56px!important;height:56px!important}
+ html:root body #sheet .pd2 .pd-bar:not(#_){inset-inline-end:80px!important;inset-inline-start:12px!important;left:80px!important;right:12px!important;margin:0!important;max-width:none!important}
+}
+@media (min-width:600px) and (max-width:1023px){
+ html:root body #sheet .pd2 .pd-bar:not(#_){left:max(80px,calc(50% - 248px))!important;right:max(12px,calc(50% - 248px))!important}
+}
+
+/* ---- iPad landscape and laptop: side rail instead of the bottom bar ---- */
+@media (min-width:1024px){
+ html[data-shatra-ui][data-theme]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace):not(.welcome-mode){padding-inline-start:var(--ui-rail)!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) .app>.tabs:not([hidden]),
+ html[data-shatra-ui][data-theme]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) .tabs:not([hidden]){
+  display:flex!important;flex-direction:column-reverse!important;justify-content:flex-end!important;align-items:stretch!important;gap:6px!important;direction:rtl!important;
+  position:fixed!important;top:0!important;bottom:0!important;inset-inline-start:0!important;inset-inline-end:auto!important;left:auto!important;right:0!important;
+  width:var(--ui-rail)!important;max-width:none!important;height:100dvh!important;min-height:0!important;margin:0!important;transform:none!important;
+  padding:calc(96px + env(safe-area-inset-top,0px)) 8px 24px!important;
+  border:0!important;border-inline-end:1px solid var(--line)!important;border-top:0!important;border-radius:0!important;box-shadow:none!important;background:var(--paper,var(--surface))!important;z-index:40!important
+ }
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;flex:0 0 68px!important;min-height:68px!important;height:68px!important;padding:8px 4px!important;font-weight:600!important;border-radius:16px!important;margin:0!important;position:static!important;transform:none!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button[aria-current=page]{background:color-mix(in srgb,var(--ink) 9%,transparent)!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs :is(.offers-tab,.media-placeholder){width:100%!important;height:auto!important;min-height:68px!important;border-radius:16px!important;box-shadow:none!important;top:auto!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs :is(.offers-tab,.media-placeholder) .navicon{width:auto!important;height:auto!important;background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important;transform:none!important;position:static!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs .navicon svg{width:24px;height:24px}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs .navicon:not(#_){margin:0!important;padding:0!important;display:grid!important;place-items:center!important;min-height:0!important;line-height:1!important}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button:not(#_){padding:8px 4px!important;margin:0!important;top:auto!important;translate:none!important}
+ /* The cart lives in the rail on wide screens, so the floating button is not needed. */
+ html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart{display:flex!important;position:relative!important;margin-top:auto!important;order:-1}
+ html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart i{position:absolute;top:6px;inset-inline-end:16px;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:800;background:var(--warm-btn,var(--ink));color:#fff}
+ html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart i[hidden]{display:none}
+ html[data-shatra-ui][data-theme]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) #buyerFloating{display:none!important}
+ /* The product page is a full-screen sheet with its own back button, so it keeps the whole width. */
+ html:root body .pd2 .detail-home{display:none!important}
+ /* Header: brand, a search of reasonable width, theme toggle. */
+ html[data-shatra-ui]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) :is(.desktop-search-row,.search-row){max-width:720px!important;margin-inline:auto!important}
+}
+
+/* ---- Product page on wide screens: photo on the right, details on the left ---- */
+@media (min-width:1024px){
+ html:root body .product-detail.pd2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-auto-flow:row dense;gap:0 40px;max-width:1080px!important;align-items:start}
+ html:root body .product-detail.pd2>*{grid-column:2!important}
+ html:root body .product-detail.pd2>.pd-media{grid-column:1!important;grid-row:1 / span 20;position:sticky;top:12px;margin:4px 0 0}
+ html:root body .product-detail.pd2>.pd-bar{grid-column:auto!important}
+ html:root body .pd2 .pd-media .tile.big{width:100%!important}
+}
+
+@media (prefers-reduced-motion:reduce){html:root body .pd2 .pd-dots button::before{transition:none}}
+
+/* ---- One primary action per screen: secondary actions sit on the field colour, in the brand ink ---- */
+html[data-shatra-ui][data-theme]:not([data-portal]) body :is(.profile-action,.pd2 .pd-visit):not(#_){background:var(--surface-2)!important;color:var(--warm-2,var(--ink))!important;border:1px solid var(--line)!important;box-shadow:none!important;font-weight:700!important}
+html[data-shatra-ui][data-theme]:not([data-portal]) body :is(.profile-action,.pd2 .pd-visit):not(#_):hover{background:color-mix(in srgb,var(--warm-2,var(--ink)) 10%,var(--surface-2))!important}
+
+/* ---- Text and media basics ---- */
+:where(h1,h2,h3){text-wrap:balance}
+:where(img[width][height]){height:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Zoom is allowed again, so inputs stay at 16px to keep iOS from zooming in on focus. */
+html[data-shatra-ui]:not([data-portal]) body :is(input,select,textarea):not([type=checkbox]):not([type=radio]){font-size:max(16px,1em)}
+
+/* WhatsApp sign-in: clear "please wait" once the customer is back from WhatsApp. */
+.wa-status.wa-wait{font-weight:800;color:#0034cc}
+
+/* Sections added by sellers: round photo like the main sections. */
+.category-card.custom-section .custom-section-art{display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px}
+.category-card.custom-section .custom-section-art img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.home-feed-chunk{margin-top:18px}
+.home-feed-end{height:1px}
+.ac-tabs>[role=tablist]{display:flex;flex:1;gap:6px;min-width:0;padding:4px;border-radius:14px;background:#0878e814}
+:root:not([data-portal]) #activityPanel.ac-corner .ac-tabs [role=tab]{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;height:40px;margin:0;border:0;border-radius:11px;background:transparent;color:#1b3555;font:700 15px/1 Tajawal,sans-serif;cursor:pointer}
+:root:not([data-portal]) #activityPanel.ac-corner .ac-tabs [role=tab][aria-selected=true]{background:#fff;color:#0878e8;box-shadow:0 2px 8px #0878e826}
+.ac-tab-count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d7263d;color:#fff;font:700 11px/18px Tajawal,sans-serif;text-align:center}
+:root:not([data-portal]) #activityPanel.ac-corner:has(.ac-tabs){height:min(560px,65dvh)}
+:root:not([data-portal]) #activityPanel.ac-corner .ac-tabs{display:flex;align-items:center;gap:10px}
+.ac-threads{display:flex;flex-direction:column;gap:8px}
+.chat-thread.is-unread b::after{content:"";display:inline-block;width:8px;height:8px;margin-inline-start:6px;border-radius:50%;background:#d7263d}
+/* Chat bubbles: always readable text */
+html body .chat-log .chat-msg{background:#fff;color:#0f1f4d;border:1px solid #cfd9f3}
+html body .chat-log .chat-msg p,html body .chat-log .chat-msg time,html body .chat-log .chat-msg small{color:inherit;opacity:1}
+html body .chat-log .chat-msg small{color:#0a52e6;opacity:.9}
+html body .chat-log .chat-msg.mine{background:#0a52e6;color:#fff;border-color:transparent}
+html body .chat-log .chat-msg.mine p,html body .chat-log .chat-msg.mine time{color:#fff}
+html body .chat-log .chat-msg.mine time{opacity:.85}
+html body .chat-log .chat-msg.mine .chat-ticks{color:#cfe0ff}
+html body .chat-log .chat-msg.mine .chat-ticks.is-read{color:#7cf0b0}
+
+/* The endless home sections cost nothing while they are off screen. */
+.home-feed-chunk{content-visibility:auto;contain-intrinsic-size:auto 620px}
+/* «بِع غرضك» under the used row on the home page */
+.sq-used .sq-sell{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;width:100%;min-height:46px;margin:10px 0 0;padding:6px 14px;border:1px solid #0878e833;border-radius:14px;background:linear-gradient(100deg,#0878e83d,#00d8f529 55%,#4f46e52e),#ffffff8c;color:#0b3f86;text-align:start;cursor:pointer}
+.sq-used .sq-sell svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor}
+.sq-used .sq-sell b{flex:none;font:800 14.5px/1.4 Tajawal,sans-serif}
+html[data-shatra-ui] body .sq-used .sq-sell b:not(#_):not(#_){color:#0b3f86!important}
+html[data-shatra-ui] body .sq-used .sq-sell>span:not(#_){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1b3555!important;font:500 12.5px/1.4 Tajawal,sans-serif}
+/* A soft shine crosses it from its start (right) to its end, then rests a few seconds */
+.sq-used .sq-sell>*{position:relative;z-index:1}
+.sq-used .sq-sell::after{content:"";position:absolute;z-index:0;inset-block:0;right:-40%;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffffd9 50%,transparent);animation:sellShine 5.5s ease-in-out infinite}
+@keyframes sellShine{0%,8%{transform:translateX(0)}32%,100%{transform:translateX(-520%)}}
+@media (prefers-reduced-motion:reduce){.sq-used .sq-sell::after{display:none}}
+/* The bell's count, in every top bar */
+.azure-bell{position:relative}
+.azure-bell[hidden]{display:none!important}
+html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [data-notice-count]:not(#_){position:absolute;inset:1px auto auto 1px;width:auto;margin:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d7263d;color:#fff!important;font:700 10.5px/17px Tajawal,sans-serif;text-align:center;-webkit-text-fill-color:#fff}
+html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [data-notice-count][hidden]:not(#_){display:none}
+/* Reporting and blocking */
+.chat-tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 8px}
+.chat-tools button{min-height:36px;margin:0;padding:0 14px;border-radius:10px;border:1px solid #cfd9f3;background:#fff;color:#1b3555;font:700 13px Tajawal,sans-serif}
+.chat-tools [data-chat-tool=block]{color:#b4233d}
+.chat-tools [hidden],.chat-form[hidden],.chat-quick[hidden]{display:none!important}
+.chat-closed{margin:10px 0 0;padding:12px;border-radius:12px;background:#eef3ff;color:#1b3555;text-align:center}
+.chat-closed[hidden]{display:none}
+.report-link{display:block;margin:14px auto 0;min-height:40px;padding:0 14px;border:0;background:none;color:#b4233d;font:700 13.5px Tajawal,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.report-form fieldset{display:grid;gap:8px;margin:0 0 14px;padding:0;border:0}
+.report-form legend{margin-bottom:8px;font-weight:800}
+.report-form fieldset label{display:flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:0 14px;border:1px solid var(--line,#dce8f5);border-radius:12px;cursor:pointer}
+.report-form fieldset input{width:19px;height:19px;min-height:0;margin:0;flex:none;accent-color:#0a52e6}
+.report-form fieldset label:has(input:checked){border-color:#0a52e6;background:#eef3ff}
+/* Saved delivery places */
+.address-book{display:grid;gap:10px}
+.address-book-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line,#dce8f5);border-radius:14px}
+.address-book-row>span{flex:1;min-width:0;display:grid;gap:2px}
+.address-book-row svg{width:21px;height:21px;flex:none}
+.address-book-row button{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:12px;background:#ffeaf0;color:#b4233d;display:grid;place-items:center}
+.address-book .buy{display:flex;align-items:center;justify-content:center;gap:8px}
+.wa-account .auth-field{position:relative}
+html[data-tech-azure][data-shatra-ui][data-theme] body .top .figma-header-actions .azure-bell [data-notice-count]:not(#_):not(#_){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-shatra-ui] body .chat-log .chat-msg.mine :is(p,time):not(#_):not(#_){color:#fff!important}

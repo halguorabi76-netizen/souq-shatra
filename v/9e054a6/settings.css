@@ -1,0 +1,162 @@
+/* الإعدادات: grouped rows like a phone's own settings, in the site's indigo. Follows day and night mode. */
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-page{--st-card:var(--surface,var(--card,#fff));--st-soft:var(--surface-2,var(--tile,#edf2f8));--st-ink:var(--ink,#0d1834);--st-mut:var(--ink-soft,var(--mut,#4e5d78));--st-line:var(--line,#dce3ee);--st-accent:#001a8c;--st-danger:#c0283f;display:flex;flex-direction:column;gap:18px;max-width:640px;margin:0 auto;padding:8px 16px 120px;color:var(--st-ink)}
+:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .st-page{--st-accent:#9cacfa;--st-danger:#ff8c9e}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-title h1{margin:4px 0 0;font-size:28px;font-weight:800;color:var(--st-ink)}
+/* Who you are */
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-profile{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:16px;border-radius:22px;border:1px solid var(--st-line);background:radial-gradient(120% 140% at 100% 0%,rgba(91,111,209,.16),transparent 60%),var(--st-card);color:var(--st-ink);text-align:start;box-shadow:0 10px 30px rgba(13,24,52,.06)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-profile .st-avatar{--av:64px;box-shadow:0 0 0 3px var(--st-card),0 0 0 5px rgba(91,111,209,.35)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-profile .st-text b{font-size:18px}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-profile em{align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--st-soft);color:var(--st-accent);font-size:11.5px;font-style:normal;font-weight:800}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-guest{flex-wrap:wrap}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-guest .buy{width:100%;margin:4px 0 0;min-height:48px;border-radius:14px}
+/* Groups */
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-group h2{margin:0 6px 8px;font-size:13px;font-weight:800;letter-spacing:0;color:var(--st-mut)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-list{overflow:hidden;border-radius:20px;border:1px solid var(--st-line);background:var(--st-card)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:10px 14px;border:0;border-radius:0;background:none;color:var(--st-ink);text-align:start;box-shadow:none;cursor:pointer}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-row+.st-row{border-top:1px solid var(--st-line)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body button.st-row:active{background:var(--st-soft)}
+@media (hover:hover){:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body button.st-row:hover{background:var(--st-soft)}}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-static{cursor:default}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-text b{font-size:15px;font-weight:800;color:var(--st-ink)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-text small{font-size:12.5px;color:var(--st-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-chevron{flex:none;font-style:normal;font-size:22px;line-height:1;color:var(--st-mut);opacity:.7}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#5b6fd1,#001a8c)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-bag,:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-box{background:linear-gradient(135deg,#2f9e8f,#1f6f7a)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-heart{background:linear-gradient(135deg,#e2607a,#b8324f)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-sun{background:linear-gradient(135deg,#f0a93b,#d9792b)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-help,:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-chat{background:linear-gradient(135deg,#7a8bdc,#4b5bb8)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-icon.st-out{background:var(--st-soft);color:var(--st-danger)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-danger .st-text b{color:var(--st-danger)}
+/* Day / night switch */
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-segment{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 14px 14px;padding:4px;border-radius:14px;background:var(--st-soft)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-segment button{margin:0;min-height:42px;border:0;border-radius:11px;background:none;color:var(--st-mut);font:inherit;font-size:14px;font-weight:800;box-shadow:none}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-segment button[aria-checked=true]{background:var(--st-card);color:var(--st-accent);box-shadow:0 2px 8px rgba(13,24,52,.12)}
+:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-foot{margin:4px 0 0;text-align:center;font-size:12px;color:var(--st-mut)}
+/* Relative times keep their numbers left-to-right inside Arabic text. */
+.rel-time{unicode-bidi:isolate;white-space:nowrap}
+
+/* Buyer account on the TECH AZURE storefront. */
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account {
+  --st-card:#fff;--st-ink:#1b3555;--st-mut:#61758d;--st-line:#dce8f5;
+  --st-soft:#eaf5ff;--st-accent:#0878e8;--st-danger:#b4233d;
+  max-width:640px;min-height:0;gap:14px;padding:8px 16px 28px;background:none;
+}
+html[data-tech-azure][data-shatra-ui][data-theme=dark] body #view .az-account {
+  --st-card:#14253b;--st-ink:#eaf5ff;--st-mut:#adc1d8;--st-line:#2b435f;
+  --st-soft:#203852;--st-accent:#94ccff;--st-danger:#ff9cab;
+}
+html[data-tech-azure] body #view .az-account > .section-title {margin:0 0 4px}
+html[data-tech-azure] body #view .az-account .section-title h1 {margin:0;color:var(--st-ink);font-size:24px}
+/* The same blue card welcomes the customer, the seller and the driver. */
+html[data-tech-azure][data-shatra-ui][data-theme] body #view :is(.az-account .az-account-hero,.sw-store-card.sw-header,.dw-v2 .dw-header) {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;
+  margin:0;padding:16px;min-height:100px;border:0;border-radius:22px;
+  background:var(--az-hero)!important;
+  color:#fff!important;box-shadow:0 4px 13px #0878e826;
+}
+:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::before,:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::after {
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+}
+:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::before {
+  inset:auto auto -78px -40px;width:176px;height:176px;border-radius:50%;
+  border:1px solid #ffffff51;background:#ffffff13;
+}
+:is(.az-account-hero,.sw-store-card,.dw-v2 .dw-header)::after {
+  inset:-23px auto auto 63px;width:70px;height:70px;border:1px solid #ffffff37;
+  border-radius:16px;transform:rotate(32deg);
+}
+html[data-tech-azure] body #view .az-account .az-account-greeting {font-size:13px}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .profile-id-text :is(b,small,.profile-id-phone):not(#_) {color:#fff!important}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view :is(.sw-store-card,.dw-v2 .dw-header) :is(h1,small,.sw-followers,.sw-followers *,.sw-open):not(#_):not(#_) {color:#fff!important}
+html[data-tech-azure] body #view .sw-store-card .sw-open i {background:#fff}
+html[data-tech-azure] body #view .dw-v2 .dw-header :is(.dw-status,.dw-today):not(#_) {background:#fff;color:#0759ae}
+html[data-tech-azure] body #view .az-account .profile-id-phone {justify-self:start}
+html[data-tech-azure][data-shatra-ui] body #view .az-account .profile-id .profile-edit {
+  background:#ffffff26!important;color:#fff!important;border-color:#ffffff50!important;
+}
+html[data-tech-azure] body #view .az-account .profile-inline label {color:#fff}
+html[data-tech-azure] body #view .az-account .az-account-guest {flex-wrap:wrap}
+html[data-tech-azure] body #view .az-account .az-account-guest :is(h2,p) {color:#fff;margin:0}
+html[data-tech-azure] body #view .az-account .az-account-guest h2 {font-size:17px!important}
+html[data-tech-azure] body #view .az-account .az-account-guest p {font-size:13px}
+html[data-tech-azure] body #view .az-account .az-account-guest .buy {
+  margin:0;width:100%;min-height:40px;background:#fff!important;color:#174b9c!important;
+}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .st-group h2 {
+  margin:0 4px 5px;font-family:Cairo,system-ui,sans-serif!important;font-size:13px!important;font-weight:600!important;color:var(--st-mut)!important;text-align:start;
+}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .st-list {
+  overflow:clip;border-radius:16px;background:var(--st-card);border-color:var(--st-line);
+}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .st-row {
+  min-height:56px;padding:8px 11px;gap:10px;background:none;text-decoration:none;
+}
+html[data-tech-azure] body #view .az-account :is(button,a).st-row:is(:hover,:focus-visible) {background:var(--st-soft)}
+html[data-tech-azure] body #view .az-account .st-text b {font-size:14px;font-weight:700}
+html[data-tech-azure] body #view .az-account .st-row:has(.st-trash) .st-text b {color:var(--st-danger)}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .st-icon {
+  width:38px;height:38px;border-radius:11px;background:var(--account-icon-bg,#e3f2fd)!important;color:var(--account-icon-ink,#1976d2)!important;
+}
+.az-account .st-icon svg {width:20px;height:20px}
+html[data-tech-azure] #view .az-account .profile-edit svg:not(#_):not(#_) {stroke:currentColor!important}
+.az-account .st-bag {--account-icon-bg:#eaf5ff;--account-icon-ink:#0878e8}
+.az-account .st-cart {--account-icon-bg:#dcebff;--account-icon-ink:#2563eb}
+.az-account .st-heart {--account-icon-bg:#e0e7ff;--account-icon-ink:#4f46e5}
+.az-account :is(.st-chat,.st-help) {--account-icon-bg:#dff4ff;--account-icon-ink:#0369a1}
+.az-account .st-store {--account-icon-bg:#dbeafe;--account-icon-ink:#1d4ed8}
+.az-account .st-sun {--account-icon-bg:#e8eeff;--account-icon-ink:#4338ca}
+.az-account .st-shield {--account-icon-bg:#edf5ff;--account-icon-ink:#1b3555}
+.az-account .st-trash {--account-icon-bg:#ffeaf0;--account-icon-ink:#b4233d}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-theme-choice {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
+  padding:3px;border-radius:999px;background:#eaf5ff;
+}
+.az-theme-choice::before {
+  content:'';position:absolute;z-index:-1;inset-block:3px;inset-inline-start:3px;
+  width:calc(50% - 3px);border-radius:999px;background:#0878e8;transition:transform 220ms ease;
+}
+.az-theme-choice[data-mode=dark]::before {transform:translateX(-100%)}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-theme-choice button {
+  display:flex!important;align-items:center;justify-content:center;gap:4px;min-height:36px;
+  margin:0;padding:0 8px;border:0;border-radius:999px;background:transparent!important;
+  color:#1b3555!important;box-shadow:none;font-size:12px;
+}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-theme-choice button[aria-pressed=true] {color:white!important}
+.az-theme-choice svg {width:15px;height:15px}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .az-account-out {
+  width:100%;min-height:46px;margin:0;background:transparent;color:var(--st-accent);
+  border:1px solid var(--st-accent);border-radius:14px;font-size:14px;font-weight:700;
+}
+html[data-tech-azure] body #view .az-account .chat-inbox:empty {display:none}
+@media(max-width:350px) {
+  html[data-tech-azure] body #view .az-account .az-account-appearance {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce) {.az-theme-choice::before {transition:none}}
+
+html[data-tech-azure] body[data-main-page=profilePage] .app:has(>.azure-nav) .topline .figma-header-brand {
+  order:-1;margin-inline-end:auto;
+}
+html[data-tech-azure] body[data-main-page=profilePage] .app:has(>.azure-nav) .topline .header-page-back {
+  order:1;
+}
+html[data-tech-azure] body[data-main-page=profilePage] .app:has(>.azure-nav) .topline .figma-header-actions {
+  order:2;
+}
+html[data-tech-azure][data-shatra-ui] body #view .az-account .profile-photo button:not(#_) {
+  width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;padding:0!important;
+}
+.az-account :is(.chat-thread,.used-mine-row) {min-width:0}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .az-account-delete {
+ display:grid;grid-template-columns:auto 1fr auto;color:var(--st-danger);font-size:14px;font-weight:700;
+}
+.az-account-delete .st-icon {grid-column:1;grid-row:1}
+.az-account-delete .st-chevron {grid-column:3;grid-row:1}
+
+.az-account .st-truck {--account-icon-bg:#e0f2fe;--account-icon-ink:#0369a1}
+.az-account :is(.st-login,.st-lock,.st-phone) {--account-icon-bg:#e8eeff;--account-icon-ink:#4338ca}
+.az-account :is(.st-bell,.st-share,.st-doc) {--account-icon-bg:#eaf5ff;--account-icon-ink:#0878e8}
+/* Text on the blue welcome card stays white whatever the later themes ask for. */
+html[data-tech-azure][data-shatra-ui][data-theme][lang][dir] body #view .az-account .az-account-guest :is(h2,p):not(#_):not(#_):not(#_):not(#_) {color:#fff!important;opacity:1!important}
+html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .profile-id .profile-edit:not(#_):not(#_) :is(svg,svg *):not(#_):not(#_):not(#_) {stroke:#fff!important;color:#fff!important}
+html[data-tech-azure][data-shatra-ui][data-theme][lang][dir] body #view .az-account :is(.az-account-out,.st-foot):not(#_):not(#_) {text-align:center!important;justify-content:center}

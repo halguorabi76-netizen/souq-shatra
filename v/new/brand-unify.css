@@ -1,0 +1,677 @@
+/* سوق الشطرة — one colour family on every screen (customer, seller, driver).
+ * Loaded after laser-theme.css and used-market.css. It replaces the leftover teal, green, amber,
+ * pink and beige accents with shades of indigo and blue, in the night and day themes alike.
+ * Red stays only where an action cannot be undone (deleting an account) and for error text. */
+
+:root,html[data-theme=dark]{
+ --u-ink:#f3f5ff;--u-soft:#aeb6d8;--u-tint:#1b2556;--u-tint-2:#222d66;--u-line:#2a3570;
+ --u-strong:#3d7bff;--u-deep:#0a52e6;--u-blue:#7aa2ff;--u-violet:#a99cff;--u-ice:#5b8cff;
+ --u-btn:linear-gradient(135deg,#0a52e6 0%,#0034cc 55%,#001a8c 100%);
+}
+html[data-theme=light]{
+ --u-ink:#050a1c;--u-soft:#39445f;--u-tint:#f1f5ff;--u-tint-2:#e3ebff;--u-line:#cfdaf5;
+ --u-strong:#0034cc;--u-deep:#00229e;--u-blue:#2563eb;--u-violet:#6d5df6;--u-ice:#0034cc;
+ --u-btn:linear-gradient(135deg,#0a52e6 0%,#0034cc 55%,#00229e 100%);
+}
+/* «Done» and other good news read as indigo too; errors keep their red. */
+html[data-shatra-ui][data-theme]:not([data-portal]):not(#_){--ok:var(--u-ice)}
+
+/* Settings list: every row icon from the same indigo tile */
+html[data-shatra-ui][data-theme] body .st-icon:is(.st-bag,.st-box,.st-heart,.st-sun,.st-help,.st-chat):not(#_){background:var(--u-btn)!important;color:#fff!important}
+html[data-shatra-ui][data-theme] body .st-icon.st-out:not(#_){background:var(--u-tint)!important;color:var(--u-strong)!important}
+html[data-shatra-ui][data-theme] body .st-row:has(.st-out) .st-text b:not(#_){color:var(--u-strong)!important}
+
+/* Profile page: sign out, location and role buttons */
+html[data-shatra-ui][data-theme] body .profile-logout:not(#_){color:var(--u-strong)!important;border-color:var(--u-line)!important;background:transparent!important}
+html[data-shatra-ui][data-theme] body .profile-logout svg:not(#_){stroke:currentColor!important}
+html[data-shatra-ui][data-theme] body :is(.profile-gps,.profile-role-actions button):not(#_){background:var(--u-tint)!important;color:var(--u-ink)!important;border-color:var(--u-line)!important;background-image:none!important}
+html[data-shatra-ui][data-theme] body :is(.profile-gps,.profile-role-actions button) svg:not(#_){stroke:var(--u-strong)!important}
+html[data-shatra-ui][data-theme] body .profile-delete:not(#_){background:transparent!important;color:var(--danger,#c62828)!important;border:1px solid currentColor!important}
+
+/* Orders and cart links */
+html[data-shatra-ui][data-theme] body :is(.customer-orders .dh .link,.mc-orders,.mc-orders span):not(#_){color:var(--u-strong)!important}
+html[data-shatra-ui][data-theme] body :is(.mc-orders,.customer-orders .dh .link) svg:not(#_){stroke:currentColor!important}
+html[data-shatra-ui][data-theme] body .customer-orders .dh .link:not(#_){display:inline-flex;align-items:center;gap:6px}
+html[data-shatra-ui][data-theme] body .customer-orders .dh .link svg{width:18px;height:18px}
+
+/* Category tiles: no beige behind the icon in the day theme */
+html[data-shatra-ui][data-theme] body .category-card>span:not(#_){background:var(--u-tint)!important;color:var(--u-strong)!important}
+html[data-shatra-ui][data-theme] body .category-card>span svg{stroke:currentColor}
+
+/* Product without a photo: the category icon instead of an emoji */
+.thumb-icon{display:grid;place-items:center;width:100%;height:100%;min-height:72px;color:var(--u-strong);background:var(--u-tint);border-radius:inherit}
+.thumb-icon svg{width:44%;max-width:72px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* Floating activity bell: the brand gradient in both themes */
+html[data-shatra-ui][data-theme] body #activityBell:not(#_),html[data-shatra-ui][data-theme] body .ac-floating:not(#_){background:var(--u-btn)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 8px 22px rgba(0,52,204,.35)!important}
+
+/* Seller dashboard: stat chips in three indigo shades instead of green, amber and red */
+html[data-shatra-ui][data-theme] body .se-stat .se-chip:not(#_){background:var(--u-tint)!important;color:var(--u-strong)!important}
+html[data-shatra-ui][data-theme] body .se-stat.se-amber .se-chip:not(#_){color:var(--u-violet)!important}
+html[data-shatra-ui][data-theme] body .se-stat.se-red .se-chip:not(#_){color:var(--u-blue)!important}
+html[data-shatra-ui][data-theme] body .se-stat .se-chip svg:not(#_){stroke:currentColor!important}
+html[data-shatra-ui][data-theme] body .se-trend:not(#_),html[data-shatra-ui][data-theme] body .se-trend.down:not(#_){color:#c7cdff!important}
+html[data-shatra-ui][data-theme] body .sw-legend>div:nth-child(1)>i:not(#_){background:var(--u-ice)!important}
+html[data-shatra-ui][data-theme] body .sw-legend>div:nth-child(2)>i:not(#_){background:var(--u-deep)!important}
+html[data-shatra-ui][data-theme] body .sw-legend>div:nth-child(3)>i:not(#_){background:var(--u-blue)!important}
+html[data-shatra-ui][data-theme] body .sw-legend>div:nth-child(n+4)>i:not(#_){background:var(--u-violet)!important}
+
+/* Product return badges */
+html[data-shatra-ui][data-theme] body .return-badge:not(#_){display:inline-flex;align-items:center;gap:4px;background:var(--u-tint)!important;color:var(--u-strong)!important;border:1px solid var(--u-line)!important}
+html[data-shatra-ui][data-theme] body .return-badge.is-no:not(#_){color:var(--u-soft)!important;background:transparent!important}
+html[data-shatra-ui][data-theme] body .return-badge svg{width:13px;height:13px;stroke-width:2.2}
+
+/* Driver workspace: the top buttons and tabs were dark text on a dark tile at night */
+html[data-shatra-ui][data-theme] body :is(.dw-topnav,.dw-tabs) button:not(#_){color:var(--u-ink)!important;background:var(--u-tint)!important;border-color:var(--u-line)!important}
+html[data-shatra-ui][data-theme] body .dw-tabs button[aria-pressed=true]:not(#_){background:var(--u-btn)!important;color:#fff!important;border-color:transparent!important}
+
+/* Icons that replaced text symbols sit on the text line */
+html[data-shatra-ui][data-theme] body :is(.st-theme,[data-a="theme"],[data-a="customerReload"],[data-a="adminRefresh"]) svg{width:18px;height:18px;vertical-align:-4px;margin-inline-end:4px}
+.profile-back svg{width:22px;height:22px}
+
+/* The cart in the top bar (it used to float over the page above the bottom bar) */
+html[data-shatra-ui] .topline #buyerFloating:not(#_){position:relative!important;inset:auto!important;transform:none!important;flex:none;width:42px!important;height:42px!important;min-width:42px;border-radius:11px!important;margin:0!important;z-index:auto}
+html[data-shatra-ui] .topline #buyerFloating svg{width:22px;height:22px}
+html[data-shatra-ui] .topline #buyerFloating i:not(#_){top:-6px;right:-6px;min-width:18px;height:18px;line-height:14px;background:#fff!important;color:#00229e!important;border:2px solid var(--u-deep);font-weight:800}
+.topline:has(#buyerFloating:not([hidden])) #themeToggle{margin-inline-end:0!important}
+.topline>#themeToggle+#buyerFloating{order:0}
+
+/* Notifications bell: in the seller header on every page and in the driver's top bar, never floating */
+body.seller-workspace:has(.sw-bell) #activityBell{display:none!important}
+html[data-shatra-ui] .topline #activityBell:not(#_){flex:none;margin:0!important;z-index:auto}
+html[data-shatra-ui] body .sw-header-actions:not(#_){display:flex;gap:8px;align-items:center}
+
+/* Profile page link list: readable in both themes (it was brown text with a pink divider) */
+html[data-shatra-ui][data-theme] body .profile-link:not(#_){color:var(--u-ink)!important}
+html[data-shatra-ui][data-theme] body .profile-link+.profile-link:not(#_){border-top-color:var(--u-line)!important}
+html[data-shatra-ui][data-theme] body .profile-link svg:not(#_){stroke:var(--u-strong)!important}
+
+/* Store page cards: same price colour, offer badge and add button as the home cards */
+html[data-shatra-ui][data-theme] body .sm-price:not(#_){color:var(--u-strong)!important;font-weight:800}
+html[data-shatra-ui][data-theme] body .sm-price s:not(#_){color:var(--u-soft)!important;font-weight:500;margin-inline-end:6px}
+html[data-shatra-ui][data-theme] body .sm-sale:not(#_){background:var(--u-btn)!important;color:#fff!important}
+html[data-shatra-ui][data-theme] body .sm-row .market-card-plus:not(#_){background:var(--u-btn)!important;color:#fff!important;box-shadow:0 6px 16px rgba(0,52,204,.3)}
+html[data-shatra-ui][data-theme] body .sm-facts :is(span,button):not(#_){display:inline-flex;align-items:center;gap:6px}
+html[data-shatra-ui][data-theme] body .sm-facts svg,.sm-open+svg,.seller-verified svg,.sm-verified svg,.sx-verified svg,.pd-verified svg{width:15px;height:15px;stroke:var(--u-strong)}
+
+/* Icons that replaced emoji inside text lines and buttons */
+html[data-shatra-ui] body :is(.note,.sw-muted,.mc-actions,.co-pay,.co-link,.wa-map,.alt,.wa-join-note p,.wa-join-wa,.account-shortcuts button,.customer-order-controls button,.progress-mark,.ck,.return-badge,.pe-return span,.checkout-map-card span,.co-map-pick span,.sw-return-request b,.sm-preview-bar span,.flow-heading button,small,strong,b) > svg:not(#_){width:17px;height:17px;vertical-align:-3px;margin-inline-end:5px;flex:none}
+html[data-shatra-ui] body .account-shortcuts button>svg:not(#_){width:24px;height:24px;margin:0 0 4px}
+html[data-shatra-ui] body .ck>svg:not(#_){width:34px;height:34px;margin:0}
+html[data-shatra-ui][data-theme] body .sm-cats button:not(#_){display:inline-flex;align-items:center;gap:5px}
+html[data-shatra-ui][data-theme] body .sm-cats button svg{width:15px;height:15px;flex:none}
+
+/* Window title bars (sell your item, an ad, product details…): part of the window in its indigo
+ * ground instead of a black band, and they scroll away with the content instead of covering it. */
+html[data-shatra-ui][data-theme]:not([data-portal]) #sheet>.sh:not(#_){position:relative!important;top:auto!important;z-index:auto!important;background:transparent!important;box-shadow:none!important;border-bottom:1px solid var(--u-line)!important;color:var(--u-ink)!important}
+html[data-shatra-ui][data-theme]:not([data-portal]) #sheet>.sh h2:not(#_){color:var(--u-ink)!important}
+html[data-shatra-ui][data-theme]:not([data-portal]) #sheet>.sh .x:not(#_){color:var(--u-strong)!important;background:var(--u-tint)!important;border:1px solid var(--u-line)!important;border-radius:12px}
+html[data-shatra-ui] body .used-ph-add b:not(#_){display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:16px;background:var(--u-tint);color:var(--u-strong)}
+html[data-shatra-ui] body .used-ph-add b>svg:not(#_){width:26px;height:26px;margin:0;vertical-align:0}
+
+/* Home «تسوّق حسب القسم»: always one row that scrolls sideways, on phone, iPad and laptop alike */
+html[data-shatra-ui] body #view .figma-section .category-cards:not(.sx-sections):not(#_){display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto!important;overflow-y:hidden!important;gap:12px!important;padding:2px 2px 10px!important;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+html[data-shatra-ui] body #view .figma-section .category-cards:not(.sx-sections)::-webkit-scrollbar{display:none}
+html[data-shatra-ui] body #view .figma-section .category-cards:not(.sx-sections)>.category-card:not(#_){flex:0 0 clamp(92px,11vw,128px)!important;width:auto!important;scroll-snap-align:start}
+
+/* One search bar per page: the used market and a store's page have their own, so the main bar steps aside */
+:root:not([data-portal]) body:is([data-main-page="usedPage"],:has(#swPublicQuery)) .desktop-search-row:not(#_){display:none!important}
+/* Live suggestions under a page's own search bar */
+.used-search-wrap,.sm-search,.sw-search{position:relative}
+.live-suggest{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:30;display:grid;gap:2px;padding:6px;border-radius:16px;background:var(--u-tint);border:1px solid var(--u-line);box-shadow:0 14px 34px rgba(11,18,48,.35);max-height:min(60vh,360px);overflow:auto}
+.live-suggest button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 8px;border:0;border-radius:12px;background:transparent;color:var(--u-ink);text-align:start;font:inherit;cursor:pointer}
+.live-suggest button:hover,.live-suggest button:focus-visible{background:var(--u-tint-2);outline:none}
+.live-suggest img,.live-suggest .ls-icon{flex:none;width:40px;height:40px;border-radius:10px;object-fit:cover;display:grid;place-items:center;background:var(--u-tint-2);color:var(--u-strong)}
+.live-suggest .ls-icon svg{width:20px;height:20px}
+.ls-text{display:grid;min-width:0}.ls-text b{font-weight:800;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ls-text small{color:var(--u-soft);font-size:12.5px}
+.ls-empty{margin:0;padding:12px;color:var(--u-soft);font-size:14px;text-align:center}
+
+/* Home is a showcase: «مختارات اليوم» and «متاجر من الشطرة» are each one row that scrolls sideways,
+ * like the categories row (the full products and stores pages keep their grids). */
+:root:not([data-portal]) body[data-main-page="market"] #view :is(.market-materials>.figma-product-grid,.market-stores>.figma-store-grid):not(#_){display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto!important;overflow-y:hidden;gap:12px!important;padding:2px 2px 12px!important;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+:root:not([data-portal]) body[data-main-page="market"] #view :is(.market-materials>.figma-product-grid,.market-stores>.figma-store-grid)::-webkit-scrollbar{display:none}
+:root:not([data-portal]) body[data-main-page="market"] #view .market-materials>.figma-product-grid>*:not(#_){flex:0 0 clamp(158px,42vw,220px)!important;width:auto!important;max-width:none!important;scroll-snap-align:start}
+:root:not([data-portal]) body[data-main-page="market"] #view .market-stores>.figma-store-grid>*:not(#_){flex:0 0 clamp(240px,72vw,320px)!important;width:auto!important;max-width:none!important;scroll-snap-align:start}
+
+/* Driver accounts: their own bottom bar on every page (it was hidden on the delivery home and
+ * showed the customer's bar elsewhere), no market search, no cart. */
+@media (max-width:1023px){html[data-shatra-ui] body.driver-mode .app>.tabs:not([hidden]):not(#_){display:grid!important}}
+html[data-shatra-ui] body.driver-mode .desktop-search-row:not(#_),html[data-shatra-ui] body.driver-mode #buyerFloating:not(#_),html[data-shatra-ui] body.driver-mode .tabs-cart:not(#_){display:none!important}
+
+/* ===== «سوق الشطرة» layout: home (used market first), materials rows, framed stores ===== */
+.sq-used{margin:14px 0 0;padding:18px 0 12px;border-top:1px solid var(--u-line);background:linear-gradient(180deg,var(--u-tint) 0%,transparent 100%)}
+.sq-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sq-title{margin:0;font:700 clamp(28px,6vw,40px)/1.1 "Aref Ruqaa","Amiri",serif;color:var(--u-ink)}
+.sq-head p{margin:6px 0 0;color:var(--u-soft);font-size:14px}
+.sq-more{flex:none;min-height:44px;padding:0 4px;background:none;border:0;color:var(--u-strong);font:800 14px Tajawal,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.sq-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;overscroll-behavior-x:contain}
+.sq-chips::-webkit-scrollbar,.sq-row::-webkit-scrollbar,.sq-stores::-webkit-scrollbar,.sq-secs::-webkit-scrollbar{display:none}
+.sq-chips button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--u-line);background:var(--u-tint);color:var(--u-ink);font:800 13.5px Tajawal,system-ui,sans-serif;cursor:pointer}
+.sq-chips button[aria-pressed="true"]{background:var(--u-btn);color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(10,82,230,.45)}
+.sq-subs button[aria-pressed="true"]{background:#e3ebff;color:#050a1c;box-shadow:none}
+.sq-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 0 10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.sq-row>.used-card,.sq-row .sq-cards>.used-card{flex:0 0 clamp(150px,40vw,200px)!important;width:auto!important;scroll-snap-align:start}
+html[data-shatra-ui] body .sq-row :is(.figma-product-grid,.sq-cards):not(#_){display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-shatra-ui] body .sq-row .figma-product-grid>*:not(#_){flex:0 0 clamp(158px,42vw,220px)!important;width:auto!important;max-width:none!important;scroll-snap-align:start}
+.sq-empty{margin:0;padding:18px 0;color:var(--u-soft);font-size:14px}
+.sq-hint{margin:4px 0 0;color:var(--u-soft);font-size:14px}
+.sq-hint .link{padding:0;border:0;background:none;color:var(--u-strong);font:inherit;font-weight:800;cursor:pointer}
+.sq-new{margin-top:26px}
+.sq-stores{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
+.sq-store{flex:none;width:80px;display:grid;justify-items:center;gap:6px;padding:0;border:0;background:none;color:var(--u-ink);font:inherit;text-align:center;cursor:pointer}
+.sq-logo{width:68px;height:68px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:2px solid var(--u-strong);background:linear-gradient(150deg,#0a52e6,#2a2a9e);color:#fff;font:700 28px "Aref Ruqaa","Amiri",serif}
+.sq-logo img,.sp-logo img,.sp-peek-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.sq-store b{font-size:12.5px;line-height:1.3;font-weight:700}
+
+.sq-materials{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding-top:6px}
+.sq-materials>*,.sq-section,.sq-used,.sp-page{min-width:0;max-width:100%}
+.sq-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;border-radius:18px;background:var(--u-tint);border:1px solid var(--u-line)}
+.sq-tabs button{min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--u-soft);font:800 16px Tajawal,system-ui,sans-serif;cursor:pointer}
+.sq-tabs button[aria-selected="true"]{background:var(--u-btn);color:#fff;box-shadow:0 0 18px rgba(10,82,230,.45)}
+.sq-tab-hint{margin:6px 0 0;text-align:center;color:var(--u-soft);font-size:12.5px}
+.sq-section{padding-top:18px}
+.sq-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sq-sec-head h2{margin:0;display:flex;align-items:center;gap:8px;font:800 19px Tajawal,system-ui,sans-serif;color:var(--u-ink)}
+.sq-sec-icon{flex:none;width:34px;height:34px;border-radius:11px;background:var(--u-tint);color:var(--u-strong);display:grid;place-items:center}
+.sq-sec-icon svg{width:19px;height:19px;fill:none;stroke:currentColor}
+.sq-line{height:1px;margin:10px 0 2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--u-strong) 45%,transparent),transparent)}
+.sq-sell{display:flex;align-items:center;gap:12px;margin:22px 0 8px;padding:16px;border-radius:20px;background:var(--u-tint);border:1px solid var(--u-line)}
+.sq-sell span{flex:1;min-width:0;color:var(--u-soft);font-size:14px;line-height:1.6}
+html[data-shatra-ui] body .sq-sell .buy:not(#_){flex:none;width:auto!important;min-height:44px;padding:0 18px;margin:0}
+
+body[data-main-page="stores"] #view{overflow-x:clip}
+.sq-secs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
+.sq-secs button{flex:none;width:86px;display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 4px;border-radius:18px;border:1px solid var(--u-line);background:var(--u-tint);color:var(--u-ink);font:700 12px/1.3 Tajawal,system-ui,sans-serif;cursor:pointer}
+.sq-secs button>span{width:40px;height:40px;border-radius:13px;background:var(--u-tint-2);color:var(--u-strong);display:grid;place-items:center}
+.sq-secs svg{width:22px;height:22px;fill:none;stroke:currentColor}
+.sq-secs button[aria-pressed="true"]{background:var(--u-btn);color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(10,82,230,.45)}
+.sq-secs button[aria-pressed="true"]>span{background:rgba(255,255,255,.18);color:#fff}
+.sp-pager{position:relative;margin:12px 0 8px;padding:0 24px;touch-action:pan-y}
+.sp-card{display:grid;justify-items:center;gap:8px;padding:18px 14px 16px;text-align:center;border-radius:30px;border:1px solid color-mix(in srgb,var(--u-strong) 42%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--u-deep) 13%,transparent) 0%,color-mix(in srgb,var(--u-tint) 50%,transparent) 42%,transparent 100%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--u-ice) 30%,transparent),0 0 28px rgba(0,52,204,.2)}
+.sp-logo{width:108px;height:108px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:3px solid var(--u-strong);background:linear-gradient(150deg,#0a52e6,#2a2a9e);color:#fff;font:700 46px "Aref Ruqaa","Amiri",serif;box-shadow:0 0 30px rgba(10,82,230,.45)}
+.sp-card h2{margin:4px 0 0;font:800 22px Tajawal,system-ui,sans-serif;color:var(--u-ink)}
+.sp-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sp-facts span{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:9px;background:var(--u-tint);border:1px solid var(--u-line);color:var(--u-ink);font-size:12px;font-weight:700}
+.sp-facts svg{width:14px;height:14px;stroke:var(--u-strong)}
+.sp-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+html[data-shatra-ui] body .sp-actions .buy:not(#_){width:auto!important;min-height:44px;padding:0 20px;margin:0}
+.sp-actions small{color:var(--u-soft);font-weight:700;font-size:12.5px}
+.sp-products{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--u-ice) 22%,transparent)}
+@media (min-width:700px){.sp-products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.sp-products{grid-template-columns:repeat(4,minmax(0,1fr))}.sp-pager{max-width:900px;margin-inline:auto}}
+.sp-prod{display:grid;align-content:start;gap:2px;padding:0 0 10px;border-radius:18px;border:1px solid var(--u-line);background:var(--u-tint);color:var(--u-ink);font:inherit;text-align:start;overflow:hidden;cursor:pointer}
+.sp-thumb{display:block;aspect-ratio:1;background:var(--u-tint-2);overflow:hidden}
+.sp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-prod>span:not(.sp-thumb){padding:6px 10px 0;font-weight:700;font-size:13.5px;line-height:1.35}
+.sp-prod b{padding:0 10px;color:var(--u-strong);font-weight:800}
+.sp-peek{position:absolute;top:34px;z-index:2;width:76px;height:76px;padding:0;border-radius:50%;border:2px solid var(--u-line);background:none;opacity:.75;overflow:hidden;cursor:pointer}
+.sp-prev{right:-40px}.sp-next{left:-40px}
+.sp-peek-logo{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(150deg,#3b3a9e,#1b2556);color:#e3ebff;font:700 30px "Aref Ruqaa","Amiri",serif}
+
+/* Stores: section tiles as a full screen, then one framed store with its products one under another */
+.sp-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 0 12px}
+@media (min-width:700px){.sp-sections{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.sp-sections{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sp-section{display:grid;justify-items:center;gap:8px;padding:18px 10px;border-radius:22px;border:1px solid color-mix(in srgb,var(--u-strong) 35%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--u-deep) 12%,transparent),var(--u-tint));color:var(--u-ink);font:inherit;text-align:center;cursor:pointer}
+.sp-section>span{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--u-tint-2);color:var(--u-strong)}
+.sp-section svg{width:28px;height:28px;fill:none;stroke:currentColor}
+.sp-section b{font-size:15px;font-weight:800}.sp-section small{color:var(--u-soft);font-size:12.5px}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sp-top h1{margin:0;font:800 22px Tajawal,system-ui,sans-serif;color:var(--u-ink)}
+.sp-rate .rating-badge{color:var(--u-strong)!important;font-size:14px}
+.sp-facts .sp-open{background:var(--u-btn)!important;color:#fff!important;border-color:transparent!important}
+.sp-facts .sp-closed{color:var(--u-soft)!important}
+.sp-count{color:var(--u-soft);font-weight:700;font-size:12.5px}
+.sp-groups{width:100%;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.sp-list{width:100%;display:grid;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--u-ice) 22%,transparent)}
+.sp-item{display:flex;align-items:stretch;gap:12px;width:100%;padding:8px;border-radius:18px;border:1px solid var(--u-line);background:var(--u-tint);color:var(--u-ink);font:inherit;text-align:start;cursor:pointer}
+.sp-item .sp-thumb{flex:none;width:96px;height:96px;aspect-ratio:auto;border-radius:14px}
+.sp-text{display:grid;align-content:center;gap:4px;min-width:0}
+.sp-text b{font-size:15.5px;font-weight:800;line-height:1.35}
+.sp-text small{color:var(--u-soft);font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-text em{font-style:normal;color:var(--u-strong);font-weight:800;font-size:14.5px}
+.sq-join{margin:26px 0 8px;text-align:right;color:var(--u-soft);font-size:13px}
+.sq-join .link{padding:0;border:0;background:none;color:var(--u-strong);font:inherit;font-weight:800;cursor:pointer}
+html[data-shatra-ui][data-theme] body .account-popover:not(#_){background:var(--u-tint)!important;color:var(--u-ink)!important;border:1px solid var(--u-line)!important;box-shadow:0 14px 34px rgba(11,18,48,.35)!important}
+html[data-shatra-ui][data-theme] body .account-popover .sq-join:not(#_){margin:10px 0 0;font-size:12.5px}
+
+/* حسابي: one card with the photo, name and phone; the pencil edits them in place */
+html[data-shatra-ui] body .profile-id:not(#_){display:flex!important;align-items:center;gap:14px;flex-wrap:nowrap}
+.profile-id .profile-photo{flex:none}
+.profile-id-text{flex:1;min-width:0;display:grid;gap:3px;text-align:right}
+.profile-id-text b{font-size:20px;font-weight:800;color:var(--u-ink);overflow-wrap:anywhere}
+.profile-id-text small{color:var(--u-soft);font-size:14px;text-align:right}
+html[data-shatra-ui] body .profile-id .profile-edit:not(#_){flex:none;width:44px;height:44px;border-radius:13px;background:var(--u-tint)!important;border:1px solid var(--u-line)!important;color:var(--u-strong)!important;display:grid;place-items:center}
+.profile-inline{flex:1;min-width:0;display:grid;gap:6px}
+.profile-inline label{font-size:12.5px;color:var(--u-soft);font-weight:700}
+.profile-inline input{width:100%;box-sizing:border-box}
+.profile-inline-actions{display:flex;gap:8px;margin-top:4px}
+html[data-shatra-ui] body .profile-inline-actions :is(.buy,.alt):not(#_){flex:1;width:auto!important;min-height:44px;margin:0}
+/* Sign out and delete account: small, quiet text buttons */
+html[data-shatra-ui][data-theme] body :is(.profile-logout,.profile-delete):not(#_){display:inline-flex!important;align-items:center;justify-content:center;gap:6px;width:auto!important;min-height:36px!important;height:auto!important;margin:8px auto 0!important;padding:6px 14px!important;border-radius:11px!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .profile-logout svg:not(#_){width:16px!important;height:16px!important}
+html[data-shatra-ui][data-theme] body .profile-page:has(.profile-logout){text-align:center}
+html[data-shatra-ui][data-theme] body .profile-page>:not(.profile-logout):not(.profile-delete){text-align:initial}
+.profile-id-phone{justify-self:end;padding:0;border:0;background:none;color:var(--u-soft)!important;font:500 14px Tajawal,system-ui,sans-serif;text-decoration:none!important;cursor:pointer}
+
+/* Seller workspace: indigo search bar with the filter inside, today's order counts on the orders page */
+html[data-shatra-ui][data-theme] body :is(.sw-search):not(#_){display:flex;align-items:center;gap:6px;padding:4px 6px 4px 4px!important;border-radius:16px!important;background:var(--u-tint)!important;border:1px solid var(--u-line)!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .sw-search input:not(#_){flex:1;min-width:0;border:0!important;background:transparent!important;color:var(--u-ink)!important;box-shadow:none!important;padding:0 10px!important;font-size:16px}
+html[data-shatra-ui][data-theme] body .sw-search input::placeholder{color:var(--u-soft)}
+html[data-shatra-ui][data-theme] body .sw-search button:not(#_){flex:none;width:40px!important;height:40px!important;min-width:40px;border-radius:12px!important;border:0!important;background:var(--u-tint-2)!important;color:var(--u-strong)!important;display:grid;place-items:center;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .sw-search button svg:not(#_){width:19px!important;height:19px!important;stroke:currentColor;fill:none}
+.sw-order-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.sw-order-stats div{display:grid;justify-items:center;gap:2px;padding:12px 6px;border-radius:16px;background:var(--u-tint);border:1px solid var(--u-line)}
+.sw-order-stats b{font-size:20px;font-weight:800;color:var(--u-strong)}
+.sw-order-stats small{font-size:12px;color:var(--u-soft);text-align:center}
+.sw-filter-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+html[data-shatra-ui] body .sw-filter-tools button:not(#_){display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-tint);color:var(--u-ink);font-weight:700}
+.sw-filter-tools svg{width:17px;height:17px}
+/* Smaller, lighter icons in the seller workspace */
+html[data-shatra-ui] body.seller-workspace :is(.sw-icon,.sw-add):not(#_){width:40px!important;height:40px!important;min-width:40px;border-radius:12px!important}
+html[data-shatra-ui] body.seller-workspace :is(.sw-icon,.sw-add) svg:not(#_){width:19px!important;height:19px!important}
+html[data-shatra-ui] body.seller-workspace .se-stat .se-chip:not(#_){width:34px;height:34px;border-radius:11px}
+html[data-shatra-ui] body.seller-workspace .se-stat .se-chip svg:not(#_){width:17px!important;height:17px!important}
+html[data-shatra-ui] body.seller-workspace .sw-fold-icon svg:not(#_){width:18px!important;height:18px!important}
+.se-stats:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.sp-preview .sp-pager{padding:0;margin:0}
+html[data-shatra-ui][data-theme] body #sheet label:not(.sw-check):not(#_){color:var(--u-soft)!important}
+
+/* A section's store fills the whole screen: its photo, arrows and details stay put and only the
+ * product list scrolls, so the pointer or finger never moves the store itself. */
+html.sp-locked,html.sp-locked body{overflow:hidden!important;overscroll-behavior:none}
+.sp-full{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;gap:8px;margin:0;background:var(--paper,#0b1230);padding:calc(env(safe-area-inset-top,0px) + 8px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(14px,env(safe-area-inset-left,0px));max-width:none!important}
+@media (min-width:1024px){.sp-full{padding-inline:max(14px,calc((100vw - 900px)/2))}}
+.sp-full .sp-top{flex:none;display:flex;align-items:center;gap:10px}
+.sp-full .sp-top h1{font-size:20px}
+.sp-full .sp-top .note{margin-inline-start:auto;color:var(--u-soft)}
+.sp-back,.sp-arrow{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--u-line);background:var(--u-tint);color:var(--u-strong);display:grid;place-items:center;cursor:pointer}
+.sp-back{border-radius:13px}
+.sp-back svg,.sp-arrow svg{width:22px;height:22px}
+.sp-next svg{transform:scaleX(-1)}
+.sp-arrow-gap{flex:none;width:44px;height:44px}
+.sp-full .sq-subs{flex:none}
+.sp-full .sp-card{flex:1;min-height:0;display:flex!important;flex-direction:column;gap:8px;padding:14px 12px 10px}
+.sp-head{flex:none;display:grid;justify-items:center;gap:6px;text-align:center;touch-action:pan-y}
+.sp-logo-row{display:flex;align-items:center;justify-content:center;gap:18px}
+.sp-full .sp-logo{width:92px;height:92px;font-size:40px}
+.sp-full .sp-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;margin-top:4px}
+
+/* The cart is the centre button of the bottom bar now, so the top-bar cart steps aside */
+html[data-shatra-ui] .topline #buyerFloating:not(#_){display:none!important}
+html[data-shatra-ui] .tabs .cart-centre{position:relative}
+html[data-shatra-ui] .tabs .cart-centre>i{position:absolute;top:-8px;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:#00229e;font:800 11px/18px Tajawal,system-ui,sans-serif;font-style:normal;z-index:2}
+html[data-shatra-ui] .tabs .cart-centre>i[hidden]{display:none}
+
+/* ===== Seller workspace in the merchant-app style (owner's reference), indigo palette =====
+ * Colours come from the main site's --az-* set (tech-azure.css). */
+html[data-shatra-ui][data-theme] body.seller-workspace{--sx-card:var(--az-surface);--sx-line:var(--az-border);--sx-glow:var(--az-shadow);--u-tint-2:var(--az-tint);--u-strong:var(--az-link);--u-btn:var(--az-action);--u-violet:var(--az-indigo);--u-ink:var(--az-text);--u-soft:var(--az-secondary);--u-deep:var(--az-text)}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace :is(.sw-card,.sw-fold,.sw-order,.sw-product,.se-card-stat,.se-alert,.sw-menu):not(#_){background:var(--sx-card)!important;border:1px solid var(--sx-line)!important;border-radius:22px!important;box-shadow:none!important;backdrop-filter:blur(12px)}
+
+/* The active-store card at the top of the home page */
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card:not(#_){margin:4px 0 14px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card .sw-monogram:not(#_){width:56px!important;height:56px!important;border-radius:16px!important;border:2px solid #ffffff80!important;overflow:hidden}
+.sw-store-card small:first-child{color:var(--u-soft)!important}
+.sw-open{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--u-soft)}
+.sw-open i{width:8px;height:8px;border-radius:50%;background:var(--u-soft)}
+.sw-open.is-open i{box-shadow:0 0 0 3px #ffffff50}
+.sw-open.is-unset{font-weight:500}
+
+/* Home: 2×2 stat cards and the low-stock alert */
+.se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+@media (min-width:900px){.se-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .se-card-stat:not(#_){display:grid;align-content:start;gap:6px;padding:14px!important;text-align:start;color:var(--u-ink)!important;font:inherit;min-height:118px}
+.se-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.se-card-head small{color:var(--u-soft);font-size:13px;font-weight:700}
+.se-card-stat>b{font-size:24px;font-weight:800;line-height:1.2;color:var(--u-ink);font-variant-numeric:tabular-nums}
+.se-card-stat .se-sub{color:var(--u-strong);font-size:12px;font-weight:700}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace :is(.se-card-stat,.se-alert) .se-chip:not(#_){flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--u-tint-2)!important;color:var(--u-strong)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace :is(.se-card-stat,.se-alert) .se-chip svg:not(#_){width:17px!important;height:17px!important;stroke:currentColor!important;fill:none}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .se-alert:not(#_){display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:12px 14px!important;color:var(--u-ink)!important;font:inherit;text-align:start;border-color:color-mix(in srgb,var(--u-violet) 45%,transparent)!important}
+.se-alert>span:not(.se-chip){flex:1;display:grid;gap:2px}.se-alert b{font-size:14px}.se-alert small{color:var(--u-soft);font-size:12.5px}
+.se-alert em{font-style:normal;padding:6px 12px;border-radius:10px;background:var(--u-btn);color:#fff;font-weight:800;font-size:12.5px}
+
+/* Orders: status chips with counts, cards with a clear primary action */
+.sw-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.sw-chips::-webkit-scrollbar{display:none}
+.sw-chips button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--sx-line);background:var(--sx-card);color:var(--u-ink);font:700 13px Tajawal,system-ui,sans-serif;cursor:pointer}
+.sw-chips button b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--u-tint-2);color:var(--u-strong);font-size:11.5px;line-height:20px}
+.sw-chips button[aria-pressed="true"]{background:var(--u-btn);color:#fff;border-color:transparent;box-shadow:var(--sx-glow)}
+.sw-chips button[aria-pressed="true"] b{background:rgba(255,255,255,.22);color:#fff}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order:not(#_){padding:14px!important;display:grid;gap:6px}
+.sw-order-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-status:not(#_){padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--u-tint-2)!important;color:var(--u-strong)!important;border:0!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-status.status-0:not(#_){background:var(--u-btn)!important;color:#fff!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-status.status-4:not(#_){background:transparent!important;color:var(--u-soft)!important;border:1px solid var(--sx-line)!important}
+.sw-order h3{margin:4px 0 0;font-size:16px}
+.sw-order-total{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--sx-line)}
+.sw-order-total b{color:var(--u-strong);font-size:16px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions:not(#_){display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:6px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions .sw-primary:not(#_){min-height:46px;border-radius:14px!important;background:var(--u-btn)!important;color:#fff!important;border:0!important;box-shadow:var(--sx-glow)!important;font-weight:800}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions button:not(.sw-primary):not(#_){min-height:46px;border-radius:14px!important;background:transparent!important;color:var(--u-ink)!important;border:1px solid var(--sx-line)!important}
+
+/* Products: a row per product with its photo, price, stock and a publish switch */
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-products:not(.as-grid) .sw-product:not(#_){display:grid!important;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;padding:10px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-products:not(.as-grid) .sw-product-image:not(#_){width:84px;height:84px;border-radius:16px;overflow:hidden}
+.sw-product-info{display:grid;gap:3px;min-width:0}
+.sw-product-info h3{margin:0;font-size:15px}
+.sw-switch{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--u-soft);font:700 12.5px Tajawal,system-ui,sans-serif;cursor:pointer}
+.sw-switch i{position:relative;width:42px;height:24px;border-radius:12px;background:var(--u-tint-2);border:1px solid var(--sx-line);transition:background .2s}
+.sw-switch i::after{content:"";position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--u-soft);transition:transform .2s,background .2s}
+.sw-switch[aria-checked="true"]{color:var(--u-strong)}
+.sw-switch[aria-checked="true"] i{background:var(--u-btn);border-color:transparent;box-shadow:var(--sx-glow)}
+.sw-switch[aria-checked="true"] i::after{background:#fff;transform:translateX(-18px)}
+@media (prefers-reduced-motion:reduce){.sw-switch i,.sw-switch i::after{transition:none}}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-product .sw-actions:not(#_){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-product .sw-actions>button:not(.sw-switch):not(#_){min-height:38px;padding:0 14px;border-radius:12px!important;background:var(--u-tint-2)!important;color:var(--u-ink)!important;border:1px solid var(--sx-line)!important;font-weight:700}
+
+/* «المزيد»: settings rows with an icon tile and a chevron */
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu:not(#_){padding:6px!important;display:grid}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button:not(#_){display:flex!important;align-items:center;gap:12px;min-height:56px;padding:8px 10px!important;border:0!important;border-radius:16px!important;background:transparent!important;color:var(--u-ink)!important;font-weight:700;text-align:start}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button+button:not(#_){border-top:1px solid var(--sx-line)!important;border-radius:0!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button svg:not(#_){flex:none;width:36px!important;height:36px!important;padding:8px;border-radius:11px;background:var(--u-tint-2);color:var(--u-strong);stroke:currentColor}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button:not(#_)::after{content:"‹";margin-inline-start:auto;color:var(--u-soft);font-size:18px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu-title:not(#_){margin:18px 4px 8px;font-size:14px;color:var(--u-soft);font-weight:800}
+
+/* Notifications panel for sellers: the same glass cards */
+html[data-shatra-ui][data-theme] body.seller-workspace #activityPanel:not(#_){background:var(--paper,#0b1230)!important;border:1px solid var(--sx-line)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace #activityPanel :is(article,li,.ac-item):not(#_){background:var(--sx-card)!important;border:1px solid var(--sx-line)!important;border-radius:16px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card:not(#_){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between;gap:12px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card .sw-store-id:not(#_){flex:1;min-width:0}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-store-card .sw-header-actions:not(#_){flex:none;align-self:flex-start}
+
+/* ===== Notices: a small pill at the top centre, green check for success, red mark for a problem ===== */
+html[data-shatra-ui] body #toast:not(#_){position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:1000!important;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,420px);min-height:46px;margin:0!important;padding:8px 16px 8px 10px!important;border-radius:14px!important;background:var(--u-deep,#141d45)!important;color:#fff!important;border:1px solid color-mix(in srgb,var(--u-ice,#5b8cff) 22%,transparent)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)!important;font:700 14px/1.4 Tajawal,system-ui,sans-serif;text-align:start;animation:toastIn .22s ease-out}
+html[data-shatra-ui][data-theme=light] body #toast:not(#_){background:#fff!important;color:#141d45!important;border-color:#e3e8f5!important;box-shadow:0 12px 30px -12px rgba(0,52,204,.35)!important}
+html[data-shatra-ui] body #toast[hidden]:not(#_){display:none!important}
+html[data-shatra-ui] body #toast:not(#_)::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+html[data-shatra-ui] body #toast[data-kind=error]:not(#_)::before{background:#ef4444 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v8M12 18.5v.01'/%3E%3C/svg%3E") center/16px no-repeat}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){html[data-shatra-ui] body #toast:not(#_){animation:none}}
+
+/* Orders as full-width strips: number, customer and address, items, then the action */
+.sw-order-no{font-size:15px;color:var(--u-strong)}
+.sw-order-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:520px){.sw-order-body{grid-template-columns:minmax(0,1fr)}}
+.sw-order-who p{display:flex;align-items:center;gap:6px;margin:4px 0 0;color:var(--u-soft);font-size:13.5px}
+.sw-order-who p svg{width:15px;height:15px;flex:none}
+.sw-order-items{list-style:none;margin:0;padding:8px 10px;border-radius:14px;background:var(--u-tint-2);display:grid;gap:4px;font-size:13.5px}
+.sw-order-items li{display:flex;justify-content:space-between;gap:8px}.sw-order-items b{color:var(--u-strong)}
+.sw-order-foot{display:grid;gap:8px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions.sw-actions-one:not(#_){grid-template-columns:1fr}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions .sw-muted:not(#_){display:flex;align-items:center;gap:6px;font-size:13px}
+.sw-order .sw-actions svg,.sw-order .sw-muted svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:4px}
+.se-latest{display:grid;gap:10px;margin-bottom:12px;scroll-margin-top:80px}
+.sw-stock-summary button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:2px;padding:6px;border-radius:12px}
+.sw-stock-summary button:active{box-shadow:var(--sx-glow)}
+
+/* Products grouped by category: a heading per category and a sideways row of its products */
+.sw-cat{margin:14px 0 4px}
+.sw-cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}
+.sw-cat-head h2{margin:0;font-size:16px;font-weight:800}.sw-cat-head small{color:var(--u-soft)}
+.sw-cat-line{height:10px}
+.sw-cat-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}
+.sw-cat-row::-webkit-scrollbar{display:none}
+.sw-ptile{flex:0 0 150px;scroll-snap-align:start;display:grid;gap:4px;padding:8px;border-radius:18px;background:var(--sx-card,var(--u-tint));border:1px solid var(--sx-line,var(--u-line));min-width:0}
+.sw-ptile-img{padding:0;border:0;background:var(--u-tint-2);border-radius:13px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;cursor:pointer}
+.sw-ptile-img img{width:100%;height:100%;object-fit:cover}
+.sw-ptile>b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-ptile .sw-status{justify-self:start}
+.sw-ptile-actions{display:flex;align-items:center;justify-content:space-between}
+html[data-shatra-ui] body.seller-workspace .sw-ptile-actions .sw-icon:not(#_){width:36px!important;height:36px!important;min-width:36px}
+
+/* «المزيد»: delete-store row in the same style, its icon in a soft red */
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button.sw-danger-row:not(#_){color:#f87171!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-menu>button.sw-danger-row svg:not(#_){background:color-mix(in srgb,#ef4444 14%,transparent)!important;color:#f87171!important}
+html[data-shatra-ui][data-theme=light] body.seller-workspace.seller-workspace .sw-menu>button.sw-danger-row:not(#_){color:#dc2626!important}
+
+/* Add/edit product and every seller dialog: indigo glass instead of white */
+html[data-shatra-ui][data-theme] body.seller-workspace :is(.post-card,.sw-dialog,.sheet .pe-section,.sheet .pe-card):not(#_){background:var(--sx-card,var(--u-tint))!important;color:var(--u-ink)!important;border-color:var(--sx-line,var(--u-line))!important}
+html[data-shatra-ui][data-theme] body.seller-workspace :is(.post-card,.sw-dialog,.sheet) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not(#_){background:var(--u-tint-2)!important;color:var(--u-ink)!important;border:1px solid var(--sx-line,var(--u-line))!important;border-radius:12px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace :is(.post-card,.sw-dialog,.sheet) :is(label,legend,h2,h3,p,small,span):not(.sw-status):not(#_){color:inherit}
+html[data-shatra-ui][data-theme] body.seller-workspace :is(.post-card,.sw-dialog,.sheet) :is(small,.hint,.muted):not(#_){color:var(--u-soft)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace :is(.post-card,.sw-dialog,.sheet) ::placeholder{color:var(--u-soft);opacity:.85}
+/* The assigned driver inside a seller order: indigo glass, not a white box */
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-contact:not(#_){display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px!important;border-radius:16px!important;background:var(--u-tint-2)!important;border:1px solid var(--sx-line)!important;box-shadow:none!important;color:var(--u-ink)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-info:not(#_){flex:1;display:grid;gap:1px;min-width:0}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-info :is(b,small):not(#_){color:inherit!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-info small:not(#_){color:var(--u-soft)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-call:not(#_){display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px!important;background:transparent!important;color:var(--u-strong)!important;border:1px solid var(--sx-line)!important;box-shadow:none!important;font-weight:800;font-size:13px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-call svg:not(#_){width:16px;height:16px}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .dw-driver-call:not(#_){flex-basis:100%;justify-content:center}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions:not(.sw-actions-one):not(#_){grid-template-columns:1.5fr 1fr}
+html[data-shatra-ui][data-theme] body.seller-workspace.seller-workspace .sw-order .sw-actions button:not(#_){white-space:nowrap}
+
+/* Notice pill like the owner's reference: dark, fully rounded, slides down from the top,
+ * green check inside an outlined circle. Same in both themes so it reads as a system banner. */
+html[data-shatra-ui] body #toast:not(#_){top:calc(env(safe-area-inset-top,0px) + 10px)!important;gap:12px;min-height:54px;max-width:min(92vw,460px);padding:10px 22px 10px 16px!important;border-radius:999px!important;background:rgba(20,21,40,.96)!important;color:#fff!important;border:1.5px solid rgba(61,123,255,.45)!important;box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:700 16px/1.4 Tajawal,system-ui,sans-serif;animation:toastDrop .42s cubic-bezier(.2,1.25,.4,1) both}
+html[data-shatra-ui][data-theme=light] body #toast:not(#_){background:rgba(20,21,40,.96)!important;color:#fff!important;border-color:rgba(61,123,255,.5)!important}
+html[data-shatra-ui] body #toast:not(#_)::before{width:28px;height:28px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.3l2.8 2.8 5.6-5.8'/%3E%3C/svg%3E") center/28px no-repeat}
+html[data-shatra-ui] body #toast[data-kind=error]:not(#_)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f87171' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/28px no-repeat}
+html[data-shatra-ui] body #toast.is-tap:not(#_){cursor:pointer}
+html[data-shatra-ui] body #toast.is-leaving:not(#_){animation:toastLift .26s ease-in both}
+@keyframes toastDrop{from{opacity:0;transform:translate(-50%,-130%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toastLift{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-130%)}}
+@media (prefers-reduced-motion:reduce){html[data-shatra-ui] body #toast:not(#_),html[data-shatra-ui] body #toast.is-leaving:not(#_){animation:none}}
+
+/* ===== Centred windows (confirm, store link, support): themed glass, never white over white text ===== */
+html[data-shatra-ui] .confirm-modal:not(#_){background:rgba(6,9,26,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-shatra-ui] .confirm-card:not(#_){width:min(100%,360px);background:#141d45;color:#f1f5ff;border:1px solid rgba(91,140,255,.22);border-radius:24px;padding:20px 18px 18px;box-shadow:0 24px 60px -18px rgba(0,0,0,.7),0 0 0 1px rgba(0,52,204,.12);animation:cardPop .22s cubic-bezier(.2,1.2,.4,1)}
+html[data-shatra-ui][data-theme=light] .confirm-card:not(#_){background:#fff;color:#141d45;border-color:#e3e8f5;box-shadow:0 24px 60px -20px rgba(49,46,129,.35)}
+html[data-shatra-ui] .confirm-card h2:not(#_){color:inherit;font-size:18px;font-weight:800}
+html[data-shatra-ui] .confirm-card p:not(#_){color:inherit;opacity:.82}
+html[data-shatra-ui] .confirm-actions button:not(#_){min-height:46px;padding:10px 8px;border-radius:14px;font:700 15px Tajawal,system-ui,sans-serif;cursor:pointer}
+html[data-shatra-ui] .confirm-ok:not(#_){background:linear-gradient(135deg,#0a52e6,#0034cc);color:#fff;border:0;box-shadow:0 8px 20px -8px rgba(10,82,230,.7)}
+html[data-shatra-ui] .confirm-ok.danger:not(#_){background:#dc2626;box-shadow:0 8px 20px -8px rgba(220,38,38,.6)}
+html[data-shatra-ui] .confirm-no:not(#_){background:transparent;color:inherit;border:1px solid rgba(91,140,255,.3)}
+html[data-shatra-ui][data-theme=light] .confirm-no:not(#_){border-color:#cfdaf5}
+@keyframes cardPop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-shatra-ui] .confirm-card:not(#_){animation:none}}
+.center-card{text-align:start!important}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.cd-head h2{margin:0!important}
+.cd-close{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(91,140,255,.25);background:rgba(10,82,230,.12);color:inherit;cursor:pointer}
+.cd-close svg,.cd-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd-lead{margin:0 0 14px!important;font-size:14.5px;line-height:1.7;opacity:.85}
+.cd-link{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 6px;border-radius:16px;background:rgba(10,82,230,.12);border:1px solid rgba(91,140,255,.22)}
+.cd-link input{flex:1;min-width:0;height:40px;padding:0 10px;border:0!important;background:transparent!important;color:inherit!important;font:600 13.5px/1 system-ui,sans-serif;outline:none;text-overflow:ellipsis}
+.cd-link>span{flex:none;padding-inline-start:8px;opacity:.6;font:600 13px system-ui,sans-serif}
+.cd-icon{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px;border:0;background:linear-gradient(135deg,#0a52e6,#0034cc);color:#fff;cursor:pointer;box-shadow:0 6px 16px -8px rgba(10,82,230,.8)}
+.cd-label{display:block;margin:16px 2px 6px;font-size:13px;font-weight:700;opacity:.8}
+.cd-hint{margin:6px 2px 0!important;font-size:12px!important;opacity:.6!important}
+.cd-social{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cd-social a{display:grid;justify-items:center;gap:8px;padding:16px 8px 12px;border-radius:18px;text-decoration:none;color:inherit;background:rgba(10,82,230,.1);border:1px solid rgba(91,140,255,.2);font-weight:700;font-size:14px}
+.cd-social svg{width:46px;height:46px;padding:10px;border-radius:15px;color:#fff}
+.cd-wa svg{background:#22c55e;box-shadow:0 8px 18px -8px rgba(34,197,94,.8)}
+.cd-ig svg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 8px 18px -8px rgba(214,36,159,.8)}
+.cd-social a:active{transform:scale(.97)}
+
+/* The seller's and driver's windows in the main site's blue */
+body:is(.seller-workspace,.driver-mode) :is(.cd-icon,.confirm-ok:not(.danger)):not(#_):not(#_){background:var(--az-action);box-shadow:var(--az-shadow)}
+body:is(.seller-workspace,.driver-mode) .cd-link:not(#_){background:var(--az-tint);border-color:var(--az-border)}
+
+/* ===== Back buttons: a soft round button with the arrow truly centred ===== */
+html[data-shatra-ui] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-back):not(#_){width:42px!important;height:42px!important;min-width:42px;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:rgba(10,82,230,.14)!important;color:var(--u-strong,#3d7bff)!important;border:1px solid rgba(91,140,255,.24)!important;box-shadow:none!important;outline-offset:2px;line-height:0}
+html[data-shatra-ui][data-theme=light] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-back):not(#_){background:#f1f5ff!important;color:#0034cc!important;border-color:#e3e8f5!important}
+html[data-shatra-ui] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-back) svg:not(#_){width:20px!important;height:20px!important;margin:0!important;display:block}
+html[data-shatra-ui] :is(#sheet .sh .x,.pe-header>button,.sm-back,.sp-back,.sw-back):active:not(#_){transform:scale(.94);box-shadow:0 0 18px -4px rgba(10,82,230,.7)!important}
+
+/* ===== Add / edit product: compact, indigo, actions at the end of the form (nothing hidden, no gap) ===== */
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-shell:not(#_){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions:not(#_){position:static!important;max-width:none;margin:18px 0 0!important;padding:0!important;background:transparent!important;border:0!important;display:grid!important;grid-template-columns:2fr 1fr;gap:10px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions button:not(#_){min-height:46px!important;border-radius:14px!important;font:700 15px Tajawal,system-ui,sans-serif!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions .buy:not(#_){background:var(--az-action)!important;color:#fff!important;border:0!important;box-shadow:var(--az-shadow)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-actions .alt:not(#_){background:transparent!important;color:var(--u-ink)!important;border:1px solid var(--sx-line)!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-header:not(#_){display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-header h1:not(#_){flex:1;margin:0;font-size:20px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form .post-card:not(#_){padding:14px!important;border-radius:20px!important;margin-bottom:12px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form :is(h2,h3,legend):not(#_){font-size:15px!important;margin:0 0 8px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form label:not(#_){font-size:13.5px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form :is(input,select):not([type=checkbox]):not([type=radio]):not([type=file]):not(#_){min-height:44px!important;height:auto;font-size:15px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form textarea:not(#_){min-height:88px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form .pe-field:not(#_){margin-bottom:10px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-form input[type=checkbox]:not(#_){width:20px;height:20px;accent-color:#0a52e6}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-upload:not(#_){padding:9px 16px!important;font-size:14px;border-color:var(--u-strong)!important;color:var(--u-strong)!important;margin-top:4px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-upload svg:not(#_){width:18px;height:18px}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-images .tile:not(#_){width:96px;height:96px;margin-top:10px;background:var(--u-tint-2)!important;border:1px dashed var(--sx-line)!important;color:var(--u-soft)}
+html[data-shatra-ui][data-theme] body.seller-workspace .pe-images .tile svg:not(#_){width:24px;height:24px}
+
+/* Orders grouped by state; switches show their word */
+.sw-order-group{margin:6px 0 10px}
+.sw-order-group .sw-orders{display:grid;gap:10px}
+.sw-older{text-align:center;margin:10px 0 0}
+.sw-switch span{font-size:12px}
+/* Support: just the two known icons, small and side by side */
+.cd-support .cd-lead{text-align:center}
+.cd-social{display:flex!important;justify-content:center;gap:14px}
+.cd-social a{display:grid!important;place-items:center;padding:0!important;width:auto;background:none!important;border:0!important;border-radius:14px}
+.cd-social svg{width:44px!important;height:44px!important;padding:10px!important;border-radius:14px!important}
+/* «المزيد»: sign-out and deletions as quiet small links at the very end of the page */
+.sw-account-foot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 0;margin:34px 0 8px;padding-bottom:8px}
+.sw-account-foot button{background:none!important;border:0!important;box-shadow:none!important;min-height:32px;padding:0 12px;color:var(--u-soft)!important;font:500 12px Tajawal,system-ui,sans-serif;opacity:.75;cursor:pointer}
+.sw-account-foot button+button{border-inline-start:1px solid var(--sx-line,rgba(91,140,255,.2))!important}
+.sw-account-foot button:active{opacity:1}
+.cd-social{gap:12px!important}
+.cd-social a{border-radius:50%!important}
+.cd-social svg{width:36px!important;height:36px!important;padding:8px!important;border-radius:50%!important}
+/* Sign-out above delete-store: two small stacked boxes at the very end, smaller than the menu rows */
+.sw-account-foot{flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:min(100%,240px);margin:30px auto 8px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .sw-account-foot button:not(#_){display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:12px!important;background:var(--sx-card)!important;border:1px solid var(--sx-line)!important;color:var(--u-soft)!important;font:600 12.5px Tajawal,system-ui,sans-serif;opacity:1}
+html[data-shatra-ui][data-theme] body.seller-workspace .sw-account-foot button svg:not(#_){width:15px;height:15px;stroke:currentColor;fill:none}
+/* Sign-out and delete-store: plain words side by side, a thin underline, no box, no icon */
+html[data-shatra-ui][data-theme] body.seller-workspace .sw-account-foot.sw-foot-links:not(#_){flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:28px!important;width:auto;margin:34px auto 10px!important}
+html[data-shatra-ui][data-theme] body.seller-workspace .sw-foot-links button:not(#_){display:inline;min-height:32px;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--u-soft)!important;font:500 13px Tajawal,system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--u-soft) 55%,transparent)}
+
+/* ===== Driver app (indigo): home with tasks and new orders, trips, wallet; four tabs ===== */
+@media (max-width:1023px){html[data-shatra-ui] body.driver-mode .app>.tabs:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+html[data-shatra-ui][data-theme] body.driver-mode{--dv-card:var(--az-surface);--dv-line:var(--az-border);--dv-glow:var(--az-shadow);--u-tint-2:var(--az-tint);--u-strong:var(--az-link);--u-btn:var(--az-action);--u-violet:var(--az-indigo);--u-ink:var(--az-text);--u-soft:var(--az-secondary);--u-deep:var(--az-text)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2:not(#_){display:grid;gap:12px;padding-bottom:110px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-header{display:flex;align-items:center;gap:12px}
+.dw-v2 .dw-who{flex:1;min-width:0;display:grid;gap:2px}
+.dw-v2 .dw-who small{color:var(--u-soft);font-size:12px}
+.dw-v2 .dw-who h1{margin:0;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-status:not(#_){justify-self:start;padding:2px 10px;border-radius:999px;background:var(--u-tint-2);color:var(--u-strong);font-size:11.5px;font-weight:800;border:0}
+.dw-v2 .dw-today{flex:none;padding:6px 10px;border-radius:12px;background:var(--u-tint-2);color:var(--u-strong);font-size:12px;font-weight:700}
+.dw-v2 .dw-today b{font-size:15px}
+.dw-v2 .dw-title{display:flex;align-items:baseline;gap:8px;margin:8px 4px 0;font-size:16px;font-weight:800}
+.dw-v2 .dw-title small{min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--u-tint-2);color:var(--u-strong);font-size:12px;line-height:22px;text-align:center}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 :is(.dw-order,.dw-card,.dw-trip,.dw-wallet):not(#_){background:var(--dv-card)!important;border:1px solid var(--dv-line)!important;border-radius:22px!important;box-shadow:none!important;color:var(--u-ink)!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-empty:not(#_){padding:18px;border-radius:18px;border:1px dashed var(--dv-line);background:transparent;color:var(--u-soft);text-align:center;font-size:13.5px}
+/* Radar pulse while waiting for orders */
+.dw-radar{display:grid;justify-items:center;gap:12px}
+.dw-radar span{position:relative;width:14px;height:14px;border-radius:50%;background:var(--u-strong);box-shadow:0 0 12px var(--u-strong)}
+.dw-radar span::before,.dw-radar span::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--u-strong);animation:dwRadar 2.6s cubic-bezier(.2,.6,.35,1) infinite}
+.dw-radar span::after{animation-delay:1.3s}
+@keyframes dwRadar{from{transform:scale(1);opacity:.8}to{transform:scale(4.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dw-radar span::before,.dw-radar span::after{animation:none}}
+/* New order card */
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-offer:not(#_){padding:14px!important;display:grid;gap:10px;border:1.5px solid color-mix(in srgb,var(--u-strong) 55%,transparent)!important;box-shadow:var(--dv-glow)!important}
+.dw-offer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--dv-line)}
+.dw-offer-head small{color:var(--u-soft);font-size:12px}
+.dw-new{padding:3px 10px;border-radius:9px;background:var(--u-btn);color:#fff;font-size:12px;font-weight:800}
+.dw-leg{display:flex;align-items:flex-start;gap:10px}
+.dw-leg>div{display:grid;gap:1px;min-width:0}
+.dw-leg small{color:var(--u-soft);font-size:11.5px}.dw-leg b{font-size:14px}
+.dw-leg-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:var(--u-tint-2);color:var(--u-strong)}
+.dw-leg-ic.is-cust{color:#ec4899;background:color-mix(in srgb,#ec4899 14%,transparent)}
+.dw-leg-ic svg{width:17px;height:17px}
+.dw-money{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border-radius:16px;background:var(--u-tint-2)}
+.dw-money>div{display:grid;gap:2px}.dw-money>div+div{border-inline-start:1px solid var(--dv-line);padding-inline-start:10px}
+.dw-money small{color:var(--u-soft);font-size:11.5px}.dw-money b{font-size:16px;font-weight:800;color:var(--u-strong)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-actions:not(#_){display:grid;grid-template-columns:2fr 1fr;gap:8px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 :is(.dw-actions,.delivery-queue,.dw-order) .buy:not(#_){min-height:46px;border-radius:14px!important;background:var(--az-action)!important;color:#fff!important;border:0!important;box-shadow:var(--az-shadow)!important;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 :is(.dw-actions,.delivery-queue,.dw-order,.dw-card) .alt:not(#_){min-height:44px;border-radius:14px!important;background:transparent!important;color:var(--u-ink)!important;border:1px solid var(--dv-line)!important}
+.dw-v2 .dw-actions svg,.dw-v2 .buy svg{width:17px;height:17px}
+/* Current task: a step badge above the order */
+html[data-shatra-ui] body.driver-mode .dw-v2 .dw-task{display:grid;gap:0}
+.dw-step{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:18px 18px 0 0;background:var(--u-btn);color:#fff;font-size:13px}
+.dw-step b{flex:1}.dw-step span{font-weight:800}
+.dw-v2 .dw-step :is(b,span):not(#_){color:#fff!important}
+.dw-step i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-task .dw-order:not(#_){border-radius:0 0 22px 22px!important;border-top:0!important;padding:14px!important;margin:0!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-prices:not(#_){display:grid;gap:6px;padding:10px;border-radius:16px;background:var(--u-tint-2)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-prices b:not(#_){color:var(--u-strong)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-route:not(#_){display:grid;gap:10px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-map-link:not(#_){display:inline-flex;align-items:center;gap:6px;color:var(--u-strong);font-weight:700;font-size:13.5px}
+/* Balance strip */
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-debt:not(#_){padding:12px 14px!important;display:grid;gap:6px}
+.dw-debt .dw-order-head{display:flex;justify-content:space-between;align-items:center}
+.dw-debt .dw-order-head span{font-size:13px;color:var(--u-soft)}.dw-debt .dw-order-head b{font-size:16px}
+.dw-debt small{color:var(--u-soft);font-size:12px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-debt.is-locked:not(#_){border-color:rgba(248,113,113,.5)!important}
+/* Trips */
+.dw-trips-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.dw-trips-head h2{margin:0;font-size:17px}.dw-trips-head small{color:var(--u-soft);font-size:12px}
+.dw-trips-head>b{padding:6px 12px;border-radius:12px;background:var(--u-tint-2);color:var(--u-strong);font-size:14px}
+.dw-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.dw-chips::-webkit-scrollbar{display:none}
+.dw-chips button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--dv-line);background:var(--dv-card);color:var(--u-ink);font:700 13px Tajawal,system-ui,sans-serif;cursor:pointer}
+.dw-chips button b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--u-tint-2);color:var(--u-strong);font-size:11.5px;line-height:20px}
+.dw-chips button[aria-pressed="true"]{background:var(--u-btn);color:#fff;border-color:transparent;box-shadow:var(--dv-glow)}
+.dw-chips button[aria-pressed="true"] b{background:rgba(255,255,255,.22);color:#fff}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-trip:not(#_){padding:12px 14px!important;display:grid;gap:8px}
+.dw-trip-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--dv-line)}
+.dw-trip-head small{flex:1;color:var(--u-soft);font-size:12px}
+.dw-done{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--az-success-surface);color:var(--az-success);font-size:11.5px;font-weight:800}
+.dw-done svg{width:13px;height:13px}
+.dw-trip-body{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dw-trip-body p{margin:0;font-size:13.5px;font-weight:600}.dw-trip-body small{color:var(--u-soft);font-size:12px}
+.dw-trip-money{display:grid;justify-items:end;gap:2px;flex:none}
+.dw-trip-money b{color:var(--u-strong);font-size:14.5px}
+/* Wallet */
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-wallet:not(#_){padding:16px!important;display:grid;gap:12px}
+.dw-wallet-top small{color:var(--u-soft);font-size:12.5px}
+.dw-wallet-top b{display:block;margin-top:2px;font-size:28px;font-weight:800;color:var(--u-ink)}
+.dw-wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--dv-line)}
+.dw-wallet-grid>div{display:grid;gap:3px;padding:10px;border-radius:16px;background:var(--u-tint-2)}
+.dw-wallet-grid small{color:var(--u-soft);font-size:11.5px}.dw-wallet-grid b{font-size:16px;color:var(--u-strong)}.dw-wallet-grid span{font-size:11px;color:var(--u-soft)}
+.dw-wallet-note{color:var(--u-soft);font-size:11.5px}
+/* Driver: open the route in Google Maps or Waze */
+.dw-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-nav .dw-map-link:not(#_){justify-content:center;min-height:44px;padding:0 10px;border-radius:14px;background:var(--u-tint-2);border:1px solid var(--dv-line);color:var(--u-ink);font-size:12.5px;text-align:center;text-decoration:none}
+.dw-nav .dw-map-link svg{width:20px;height:20px;flex:none}
+.dw-nav [data-nav=g]:only-child{grid-column:1/-1}
+.cd-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(135deg,#0a52e6,#0034cc);color:#fff;font:800 15px Tajawal,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(10,82,230,.7)}
+.cd-wide svg{width:18px;height:18px}
+.dw-nav{grid-template-columns:1fr!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-nav .dw-map-link:not(#_){font-size:13.5px;white-space:nowrap}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .chat-open:not(#_){display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:14px!important;background:transparent!important;color:var(--u-strong)!important;border:1px solid var(--dv-line)!important;font-weight:700}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .chat-open svg:not(#_){width:18px;height:18px;stroke:currentColor}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-nav:not(#_){gap:8px!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-nav .dw-map-link:not(#_){margin:0!important}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-route a[href^="tel:"]:not(#_){color:var(--u-strong)!important;font-weight:700}
+/* Directions: one button; the chooser window offers the phone's map apps */
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-order>.dw-map-link:not(#_){display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;margin:10px 0 0;border-radius:14px;background:var(--az-action);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:var(--az-shadow)}
+html[data-shatra-ui][data-theme] body.driver-mode .dw-v2 .dw-order>.dw-map-link svg:not(#_){width:18px;height:18px;stroke:currentColor}
+.dw-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dw-pick a{display:grid;justify-items:center;gap:8px;padding:14px 8px;border-radius:18px;background:rgba(10,82,230,.1);border:1px solid rgba(91,140,255,.22);color:inherit;text-decoration:none;font-weight:700;font-size:14px}
+.dw-pick svg{width:34px;height:34px}
+/* Customer and driver «حسابي»: sign-out and delete as plain underlined words, like the seller */
+html[data-shatra-ui][data-theme] .profile-foot:not(#_){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:28px;margin:30px auto 10px;padding:0;background:none;border:0}
+html[data-shatra-ui][data-theme] .profile-foot button:not(#_){display:inline;min-height:32px;width:auto;padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--u-soft,#9aa3d9)!important;font:500 13px Tajawal,system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--u-soft,#9aa3d9) 55%,transparent);cursor:pointer}
+html[data-shatra-ui] .profile-page section.profile-card:not(.chat-inbox):not(:has(*)):not(#_){display:none!important}
+
+/* Admin-uploaded home banners: a swipeable strip with dots, optional title and button */
+.hb-wrap{position:relative;margin:4px 0 14px}
+.hb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;gap:0}
+.hb-track::-webkit-scrollbar{display:none}
+.hb-slide{flex:0 0 100%;scroll-snap-align:center;position:relative;padding:0;border:0;background:var(--u-tint,#f1f5ff);cursor:pointer;aspect-ratio:2/1;max-width:100%;overflow:hidden}
+.hb-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hb-copy{position:absolute;inset:auto 0 0 0;display:grid;gap:4px;justify-items:start;padding:28px 16px 14px;background:linear-gradient(to top,rgba(5,8,25,.78),transparent);color:#fff;text-align:start}
+.hb-copy b{font-size:clamp(17px,4.6vw,24px);font-weight:800;line-height:1.3}
+.hb-copy small{font-size:13.5px;opacity:.9}
+.hb-copy em{margin-top:4px;padding:6px 14px;border-radius:999px;background:#fff;color:#141d45;font:800 13px Tajawal,system-ui,sans-serif;font-style:normal}
+.hb-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.hb-dots i{width:7px;height:7px;border-radius:50%;background:var(--u-line,#cfdaf5);transition:width .2s,background .2s}
+.hb-dots i.on{width:20px;border-radius:4px;background:var(--u-strong,#0a52e6)}
+@media (min-width:900px){.hb-slide{aspect-ratio:3/1}}
+@media (prefers-reduced-motion:reduce){.hb-dots i{transition:none}}
+/* Cancel-order window: quick reasons and a free note */
+.cancel-reasons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.cancel-chip{padding:7px 12px;border-radius:999px;border:1px solid rgba(91,140,255,.3);background:rgba(10,82,230,.1);color:inherit;font:600 13px Tajawal,system-ui,sans-serif;cursor:pointer}
+.cd-cancel textarea{width:100%;min-height:80px;padding:10px 12px;border-radius:14px;border:1px solid rgba(91,140,255,.3);background:rgba(10,82,230,.08);color:inherit;font:15px Tajawal,system-ui,sans-serif;resize:vertical}
+.cd-wide.cancel-go{background:#dc2626;box-shadow:0 8px 20px -8px rgba(220,38,38,.6)}
+/* Seller: a product waiting for the admin */
+.sw-review{display:inline-block;justify-self:start;margin:2px 0;padding:2px 9px;border-radius:999px;background:rgba(234,179,8,.16);color:#a16207;font:700 11.5px Tajawal,system-ui,sans-serif}
+html[data-theme=dark] .sw-review{color:#facc15}
+.sw-review.is-no{background:rgba(220,38,38,.12);color:#dc2626}

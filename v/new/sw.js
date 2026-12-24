@@ -1,0 +1,94 @@
+const CACHE = 'souq-shatra-design-v361';
+const FIGMA_CORE=['./delivery-zones.js?v=165','./figma-ui.css?v=164','./monochrome.css?v=21','./ui-polish.css?v=14','./laser-theme.css?v=2','./used-market.css?v=7','./brand-unify.css?v=30','./checkout-review.css?v=2','./returns.css?v=1','./people.css?v=2','./settings.css?v=4','./seller-dashboard.css?v=6','./figma-ui.js?v=169','./section-rooms.js?v=3','./product-help.js?v=1','./photo-clean.js?v=1','./icons/figma-shatra-logo-transparent-v146.png'];
+const CORE = ['./icons/used-category-car.webp','./icons/used-category-motorcycle.webp',new Request('./azure-storefront.js?v=8',{cache:'reload'}),'./azure-bloom.js?v=7','./tech-azure.css?v=5','./market-frames.css?v=5',new Request('./preview-lab.css?v=20261243',{cache:'reload'}),'./preview-promotion.css?v=13','./preview-promotion.js?v=9','./icons/preview-general-category-stories.webp','./neon-theme.css?v=10','./delivery-operations.js?v=173','./delivery-operations.css?v=172','./admin-session.js?v=154', './vendor/supabase/supabase-2.117.3.js', './visual-identity.css?v=142', './market-drawer.js?v=139', './icons/shatra-smile-display-v139.png', './professional-login.js?v=140', './whatsapp-login.js?v=4','./chat.js?v=7','./push-client.js?v=1','./store-explorer.js?v=2','./store-explorer.css?v=1', './market-refinement.css?v=137', './interaction-motion.js?v=141', './product-editor.js?v=111', './product-options.js?v=103', './account-access.js?v=89', './location-picker.js?v=164', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './seller-workspace.js?v=202', './activity-center.js?v=181', './page-navigation.js?v=81','./latin-digits.js?v=2','./avatars.js?v=1', './main-aurora.css?v=172', './main-loading.js?v=155', './aurora-theme.css?v=72', './icons/basket-mascot-v69.png', './', './index.html', './buyer-experience.css?v=87', './stable-viewport.css?v=65', './admin.html', './admin-hub.js?v=20261229', './admin-app.js?v=225', './catalog.html', './preview.html', './preview-lab.js?v=166', './preview-lab.css?v=65','./preview-all.js?v=3', './admin-portal.css?v=66', './admin-indigo.css?v=13', './admin-whatsapp.css?v=5', './admin-workspace.js?v=198', './catalog-filter.js?v=63', './marketplace.js?v=139', './marketplace.css?v=85', './activity-center.js?v=181', './delivery-workspace.js?v=190', './operations.css?v=170', './demo-lab.js?v=51', './config.js', './product-variants.js?v=111', './product-variants.css?v=110', './category-seeds.js?v=62', './seller-workspace.js?v=202', './seller-records.js?v=65', './seller-workspace.css?v=175', './site-palette.css?v=56', './manifest.webmanifest', './icons/shatra-map-192-v203.png', './icons/shatra-map-white-192-v204.png', './icons/shatra-map-white-512-v204.png', './icons/shatra-map-white-maskable-512-v204.png', './admin-manifest.webmanifest?v=121'];
+
+self.addEventListener('install', event => {
+  const requests = CORE.concat(FIGMA_CORE).map(entry => new Request(entry, {cache:'reload'}));
+  const unique = Array.from(new Map(requests.map(request => [request.url, request])).values());
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(unique)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+
+  // Refresh install metadata instead of retaining an obsolete launch identity.
+  if (new URL(request.url).pathname.endsWith('/manifest.webmanifest')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch(request, {cache:'no-cache', signal:controller.signal});
+        if (!response.ok) throw new Error('Manifest unavailable');
+        await cache.put('./manifest.webmanifest', response.clone());
+        return response;
+      } catch {
+        return await cache.match('./manifest.webmanifest') || Response.error();
+      } finally {
+        clearTimeout(timer);
+      }
+    })());
+    return;
+  }
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const path=new URL(request.url).pathname;
+      const pageKey=/\/preview\/(?:index\.html)?$/.test(path)?'./preview/':path.endsWith('/preview.html')?'./preview.html':path.endsWith('/admin.html')?'./admin.html':path.endsWith('/catalog.html')?'./catalog.html':'./index.html';
+      try {
+        const response = await fetch(request, {signal: controller.signal, cache:'no-cache'});
+        if (response.ok) {
+          const cache = await caches.open(CACHE);
+          await cache.put(pageKey, response.clone());
+        }
+        return response;
+      } catch {
+        return await caches.match(pageKey) || new Response('تعذّر الاتصال. أعد المحاولة عند توفر الإنترنت.', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+      } finally {
+        clearTimeout(timer);
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) {
+      const cache = await caches.open(CACHE);
+      event.waitUntil(cache.put(request, response.clone()));
+    }
+    return response;
+  })());
+});
+
+
+
+// A notice from the shop, shown even when the site is closed. Tapping it opens the conversation it is about.
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data.json(); } catch {}
+  event.waitUntil(self.registration.showNotification(data.title || 'سوق الشطرة', {
+    body: data.body || '', tag: data.tag || 'souq-shatra', renotify: true, dir: 'rtl', lang: 'ar',
+    icon: './icons/shatra-map-192-v203.png', badge: './icons/shatra-map-192-v203.png', data: {url: data.url || './?notices=1'}
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || './', self.registration.scope);
+  if (url.origin !== self.location.origin) return;
+  event.waitUntil((async () => {
+    const pages = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    const page = pages.find(p => !/\/(?:admin|preview)/.test(new URL(p.url).pathname));
+    if (page) { page.postMessage({type: 'open-notice', url: url.href}); return page.focus(); }
+    return self.clients.openWindow(url.href);
+  })());
+});

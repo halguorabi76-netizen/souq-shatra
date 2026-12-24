@@ -1,0 +1,27 @@
+{
+  "id": "./admin.html",
+  "name": "إدارة سوق الشطرة",
+  "short_name": "الإدارة",
+  "description": "لوحة إدارة سوق الشطرة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./admin.html",
+  "scope": "./admin.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00126e",
+  "icons": [
+    {
+      "src": "icons/admin-192-v97.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/admin-512-v97.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
