@@ -197,10 +197,10 @@ export function mountAzureBloom() {
 }
 
 // The frame lines and the passing shine (market-frames.css) move only while their element is on the screen.
-const framed = '#buyerSearch,.used-search-wrap,.sm-search,.section-title h1,.section-title h2,.sq-title,.sm-head h1,.directory-tabs button,.azure-category-children button,'
+const framed = '#buyerSearch,.used-search-wrap,.sm-search,.section-title h1,.section-title h2,.sq-title,.sq-more,.section-title button,.sm-head h1,.directory-tabs button,.azure-category-children button,'
   + '.used-river,.used-kinds button,.used-zones button,.used-sort button,.sm-cats button,.sm-store,.used-feature,.category-card>span[aria-hidden="true"],.directory-art,.sq-sell,'
   // Seller and driver pages
-  + '.se-section h2,.sw-cat-head h2,.sw-header h1,.sw-search,.sw-chips button,.sw-product-tabs button,.sw-segment button,.dw-title,.dw-trips-head h2,.dw-chips button,.pe-header h1';
+  + '.se-section h2,.se-section button,.sw-cat-head h2,.sw-header h1,.sw-search,.sw-chips button,.sw-product-tabs button,.sw-segment button,.dw-title,.dw-trips-head h2,.dw-chips button,.pe-header h1';
 const shining = '.figma-product-media,.used-card .used-thumb,.sq-store,.sm-store,.directory-store,.sw-ptile-img,.sw-product-image';
 
 export function mountFrameMotion() {
