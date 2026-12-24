@@ -24,3 +24,6 @@ Framework skills (React, Next.js, Tailwind, Vercel deploy) do not apply to this 
 - Used-market styles live in `used-market.css`.
 - RTL first; layouts must work on phone, iPad (portrait and landscape) and laptop.
 - Shared UI polish lives in `ui-polish.css`; `laser-theme.css` and `used-market.css` load after it. Bump the `?v=` query and the `sw.js` cache name when a cached file changes.
+
+- Database: a new table or function starts closed. Give `anon` / `authenticated` exactly the rights a screen needs, in the same migration, and try it in `tests/db/latest/`.
+- After changing a script inside `index.html`, `admin.html` or `preview/index.html`, run `npm run build` and commit the pages: the browser only runs scripts the page's own list names.

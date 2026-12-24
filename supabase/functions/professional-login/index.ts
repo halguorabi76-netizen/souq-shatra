@@ -1,5 +1,11 @@
 // Credentials are verified by Supabase Auth; lookup never exposes account emails.
 const origins = new Set(['https://halguorabi76-netizen.github.io', 'https://souq-shatra.halguorabi76.workers.dev', 'http://localhost', 'https://localhost', 'capacitor://localhost']);
+// The visitor's own internet address as the network in front of this function saw it, never as the visitor wrote it.
+export const clientIp = req => {
+ const ip = req.headers.get('cf-connecting-ip')?.trim() || req.headers.get('x-real-ip')?.trim() || req.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'unknown';
+ // One home or phone owns a whole block of the long (IPv6) addresses: count the block, not each address.
+ return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip;
+};
 export function createHandler({ url, anonKey, serviceKey, fetcher = fetch, hash = async value => {
  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
@@ -24,7 +30,7 @@ export function createHandler({ url, anonKey, serviceKey, fetcher = fetch, hash 
    // Phone number + password, for customers, sellers and delivery workers alike.
    if (typeof body.phone === 'string') {
     if (!/^[0-9+\s-]{10,18}$/.test(body.phone) || !['buyer', 'seller', 'driver'].includes(body.role) || typeof body.password !== 'string' || body.password.length < 6 || body.password.length > 1024) return reply({ code: 'invalid_credentials' }, 400);
-    const clientKey = await hash(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown');
+    const clientKey = await hash(clientIp(req));
     const lookup = await fetcher(url + '/rest/v1/rpc/prepare_phone_login', { method: 'POST', headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_phone: body.phone, p_role: body.role, p_client_key: clientKey }) });
     if (!lookup.ok) return reply({ code: 'temporarily_unavailable' }, 503);
     const found = await lookup.json();
@@ -45,7 +51,7 @@ export function createHandler({ url, anonKey, serviceKey, fetcher = fetch, hash 
     return reply({ code: professionalOnly ? 'professional_account' : 'invalid_credentials' }, 401);
    }
    if (!/^[a-z][a-z0-9_]{2,29}$/.test(username) || !['seller', 'driver'].includes(body.role) || typeof body.password !== 'string' || body.password.length < 6 || body.password.length > 1024) return reply({ code: 'invalid_credentials' }, 400);
-   const clientKey = await hash(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown');
+   const clientKey = await hash(clientIp(req));
    const lookup = await fetcher(url + '/rest/v1/rpc/prepare_professional_login', { method: 'POST', headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_username: username, p_role: body.role, p_client_key: clientKey }) });
    if (!lookup.ok) return reply({ code: 'temporarily_unavailable' }, 503);
    const account = await lookup.json();

@@ -5,6 +5,12 @@ const origins = new Set(['https://halguorabi76-netizen.github.io', 'https://souq
 const hex = (bytes) => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 const sha256 = async (value) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
 const randomHex = () => hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
+// The visitor's own internet address as the network in front of this function saw it, never as the visitor wrote it.
+export const clientIp = req => {
+ const ip = req.headers.get('cf-connecting-ip')?.trim() || req.headers.get('x-real-ip')?.trim() || req.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'unknown';
+ // One home or phone owns a whole block of the long (IPv6) addresses: count the block, not each address.
+ return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip;
+};
 async function hmac(secret, body) {
  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
  return hex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body)));
@@ -27,7 +33,7 @@ export const customerEmail = (key) => 'wac' + key.replace(/@.*$/, '') + '@phone.
 // The automatic reply after a code message; the link brings the customer back to finish signing in.
 const SITE = 'https://souq-shatra.halguorabi76.workers.dev/?wa=1';
 export const replyText = linked => linked
- ? '✅ تم تأكيد رقمك في سوق الشطرة.\nارجع إلى الموقع ليكتمل دخولك تلقائيًا:\n' + SITE
+ ? '✅ تم تأكيد رقمك في سوق الشطرة.\nارجع إلى الموقع ليكتمل دخولك تلقائيًا:\n' + SITE + '\nإن لم تكن أنت من طلب الدخول فراسل الدعم فورًا.'
  : 'لم نجد طلب دخول بهذا الرمز أو انتهت صلاحيته.\nاطلب رمزًا جديدًا من الموقع:\n' + SITE;
 // Number, webhook token, app secret and reply token come from the admin page (database), with optional env fallbacks.
 export function createHandler({ url, anonKey, serviceKey, number: envNumber, verifyToken: envToken, appSecret: envSecret, accessToken: envAccess, fetcher = fetch }) {
@@ -183,7 +189,7 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
    if (body.action === 'start') {
     const { number, appSecret } = await config();
     if (!appSecret || !/^[0-9]{8,15}$/.test(number || '')) return reply({ code: 'not_configured' }, 503);
-    const secret = randomHex(), clientKey = await sha256(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown');
+    const secret = randomHex(), clientKey = await sha256(clientIp(req));
     const started = await rpc('whatsapp_login_start', { p_secret_hash: await sha256(secret), p_client_key: clientKey });
     if (started.limited) return reply({ code: 'rate_limited' }, 429);
     return reply({ code: started.code, secret, number, expires_in: 600 });
