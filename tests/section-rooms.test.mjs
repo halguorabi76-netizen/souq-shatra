@@ -15,7 +15,7 @@ test('no drawn tiles stand in the place of products and stores',()=>assert.doesN
 test('«سوق الجديد» shows the discounted products first, and «الكل» opens the new sections',()=>{
  const line=html.match(/ const cheaper=.*slice\(0,12\);/)[0],pick=new Function('l',line+'return pick');
  assert.deepEqual(pick([{id:1,price:5},{id:3,price:5,compare_at_price:9},{id:4,price:5}]).map(p=>p.id),[3,1,4]);
- assert.match(html,/newMarket:\(\)=>\{marketSection\('materials'\);matTab='new'/);
+ assert.match(html,/سوق الجديد<\/h2><p>[^<]*<\/p><\/div><button data-a="marketSection" data-v="materials">/);
 });
 test('offers and suggestions leave out used items, which carry their mark where they do show',()=>{
  assert.match(html,/discounted\(p\)&&!isUsed\(p\)/);assert.match(html,/startHomeFeed\(fresh,cards\)/);
