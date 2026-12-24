@@ -11,16 +11,15 @@ test('every main section has its own drawing, and a subsection without one wears
  for(const {name} of CATALOG_SEEDS.filter(c=>!c.parent_id&&c.name!=='أخرى'))assert.notEqual(rooms.icon(name),fallback,name);
  assert.equal(rooms.icon('غسالات','أجهزة كهربائية'),rooms.icon('أجهزة كهربائية'));
 });
-test('a tile opens its section or subsection, and names are escaped',()=>{
- const out=rooms.tiles([{name:'تمور',under:['تمور محشوة']},{name:'<b>',parent:'ملابس',leaf:'id-1'}],esc);
- assert.match(out,/data-a="openSection" data-v="تمور"/);assert.match(out,/data-v="ملابس\|id-1"/);assert.doesNotMatch(out,/<b><b>/);
+test('no drawn tiles stand in the place of products and stores',()=>assert.doesNotMatch(html,/sectionRooms|rowWith|allSections|usedSections|rm-tile|rm-kind/));
+test('«سوق الجديد» shows the discounted products first, and «الكل» opens the new sections',()=>{
+ const line=html.match(/ const cheaper=.*slice\(0,12\);/)[0],pick=new Function('l',line+'return pick');
+ assert.deepEqual(pick([{id:1,price:5},{id:3,price:5,compare_at_price:9},{id:4,price:5}]).map(p=>p.id),[3,1,4]);
+ assert.match(html,/newMarket:\(\)=>\{marketSection\('materials'\);matTab='new'/);
 });
-test('every section keeps its place: real products first, subsections fill the row until four products fill it alone',()=>{
- assert.match(html,/const FULL_ROW=4;/);assert.match(html,/rooms=dataReady\?sectionRooms\(products,cards\):\[\]/);assert.doesNotMatch(html,/ROOMS_UNTIL/);
- const g={name:'أجهزة',art:'',entries:[{name:'أجهزة'}],floor:1};
- for(const row of ['','<i>x</i>']){const out=rooms.room({...g,row},esc);assert.match(out,/الكل ‹<\/button>/);assert.match(out,/<h2>/);assert.equal(out.includes('rm-tiles'),!row)}
- const pairs=rooms.fill([{name:'تمور'},{name:'ملابس'},{name:'x',art:'<i></i>',action:'usedCategory',value:'v"'}],esc);assert.equal(pairs.match(/rm-pair/g).length,2);assert.match(pairs,/data-a="usedCategory" data-v="v&#34;"/);
- assert.match(html,/openSection:v=>/);assert.match(html,/storeSection:v=>/);
+test('offers and suggestions leave out used items, which carry their mark where they do show',()=>{
+ assert.match(html,/discounted\(p\)&&!isUsed\(p\)/);assert.match(html,/startHomeFeed\(fresh,cards\)/);
+ assert.match(readFileSync(new URL('../figma-ui.js',import.meta.url),'utf8'),/condition==='used'\?'<em class="used-tag">مستعمل/);
 });
 test('an opened empty section says that it is empty and invites people to sell; a search or a price filter keeps the plain message',()=>{
  assert.match(rooms.empty({symbol:'تمور',title:'هذا القسم فارغ حاليًا',note:'x',button:{action:'usedSell',label:'بِع غرضك'}},esc),/data-a="usedSell"/);

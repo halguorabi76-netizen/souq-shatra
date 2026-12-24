@@ -7,7 +7,7 @@ const code=name=>html.match(new RegExp('function '+name+'\\([^]*?(?=\\nfunction 
 function ui(tab='market',cat='all'){
  const view={innerHTML:''},context={URLSearchParams,location:{search:''},tab,cat,q:'',filt:{},storeQuery:'',dataReady:true,CATS:['ملابس','أجهزة'],D:{p:[{id:'one',mid:'a',cat:'ملابس',active:true,blocked:false},{id:'two',mid:'b',cat:'أجهزة',active:true,blocked:false}],m:[{id:'a',name:'Store A',ok:true},{id:'b',name:'Store B',ok:true},{id:'removed',name:'Removed',ok:true,removed:true}]},esc:s=>s,fmt:s=>s,thumb:()=>'',mname:()=>'',mok:()=>true,catIcon:()=>'',flowIcon:()=>'',bannerHtml:()=>'<div>banner</div>',usedSection:()=>'',marketKinds:()=>'',homeUsedBlock:()=>'<section class="sq-used"></section>',usedAll:()=>[],matTab:'used',storeSub:'all',storeIdx:0,storeView:'list',storeGroup:'all',backIcon:'',STORE_KINDS:[],USED_KINDS:[['all','الكل',''],['car','سيارات','']],usedSvg:()=>'',$:()=>view,window:{SouqCatalog:{category:value=>value,productType:p=>({condition:p.condition}),matches:(s,q)=>!q||s.includes(q),select:(items,options)=>items.filter(p=>options.category==='all'||p.cat===options.category)},SouqMarketplace:{switcher:()=>'<nav class="switcher">المواد والمتاجر</nav>',icon:()=>'',forSale:p=>p.active&&!p.blocked,searchProducts:items=>items,searchStores:(stores,products,query)=>stores.filter(m=>!query||m.name.includes(query)).map(store=>({store,products:products.filter(p=>p.mid===store.id)})),productCards:items=>'<div class="product-cards">'+items.map(p=>p.id).join(',')+'</div>',storeMatches:rows=>'<div class="store-cards">'+rows.map(x=>x.store.name).join(',')+'</div>',storeCards:items=>'<div class="store-cards">'+items.map(m=>m.name).join(',')+'</div>'}}};
  const groups=html.slice(html.indexOf('const PREVIEW_GROUPS='),html.indexOf('function categories(){'));
- vm.createContext(context);vm.runInContext(groups+html.slice(html.indexOf('const USED_KINDS='),html.indexOf('const usedKindOf=')),context);vm.runInContext(['storeFace','storeCircles','directoryEntries','directoryTabs','directoryRows','materialsHome','storeHours','storePager','materialCategories','startHomeFeed','publicMarketplace','market','storesPage'].map(code).join('\n'),context);return {context,view};
+ vm.createContext(context);vm.runInContext(groups+html.slice(html.indexOf('const USED_KINDS='),html.indexOf('const usedKindOf=')),context);vm.runInContext(['storeFace','storeCircles','directoryEntries','directoryTabs','directoryRows','materialsHome','storeHours','storePager','startHomeFeed','publicMarketplace','market','storesPage'].map(code).join('\n'),context);return {context,view};
 }
 test('home opens with the used market, then new materials and the stores row, with one destination chooser',()=>{
  const {context,view}=ui();vm.runInContext('market()',context);assert.match(view.innerHTML,/market-materials/);assert.match(view.innerHTML,/market-stores/);assert.ok(view.innerHTML.indexOf('sq-used')<view.innerHTML.indexOf('product-cards'));assert.ok(view.innerHTML.indexOf('product-cards')<view.innerHTML.indexOf('sq-stores'));assert.equal((view.innerHTML.match(/class="switcher"/g)||[]).length,1);
@@ -48,3 +48,34 @@ test('materials and stores chooser routes to dedicated pages while home stays ho
  }
 });
 
+// One market with a new and a used item of the same shop, in the same section.
+function mixedMarket(tab,cat){
+ const page=ui(tab,cat);Object.assign(page.context.D,{p:[{id:'fresh',mid:'a',cat:'ملابس',active:true,condition:'new',price:5},{id:'worn',mid:'a',cat:'ملابس',active:true,condition:'used',price:5,compare_at_price:9}]});
+ page.context.window.SouqCatalog.productType=p=>({condition:p.condition});
+ page.context.window.SouqCatalog.select=products=>products;
+ const shown=list=>'<div class="product-cards">'+list.map(p=>'['+p.id+']').join('')+'</div>';
+ for(const lib of [page.context.window.SouqMarketplace,page.context.window.SouqFigmaUI].filter(Boolean))lib.productCards=shown;
+ return page;
+}
+test('the sections come as two rows, used above new, and every circle opens its own kind',()=>{
+ const {context,view}=mixedMarket();vm.runInContext('market()',context);const html=view.innerHTML,at=mark=>html.indexOf(mark);
+ const order=['<h2>أقسام المستعمل','<h2>أقسام الجديد','sq-used','سوق الجديد</h2>','متاجر الشطرة','مختارات لك من المستعمل</h2>','لبيتك وعائلتك من الجديد</h2>','id="homeFeed"'].map(at);
+ assert.ok(order.every((n,i)=>n>(order[i-1]??-1)),order.join());
+ for(const row of html.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0])){
+  const used=row.includes('data-kind="used"'),cards=[...row.matchAll(/class="category-card[^"]*" data-a="(\w+)"/g)].map(m=>m[1]);
+  assert.ok(cards.length>=4);assert.ok(cards.every(a=>a===(used?'usedCategory':'newCategory')),cards.join());
+ }
+ const rows=html.split('data-kind="').slice(1,3);
+ assert.match(rows[0],/data-v="car"/);assert.doesNotMatch(rows[0],/الأغذية|data-v="other"/);assert.match(rows[1],/الأغذية والمشروبات/);assert.doesNotMatch(rows[1],/دراجات نارية/);
+});
+test("a shop's used item stays out of «سوق الجديد» and of an opened new section",()=>{
+ const home=mixedMarket();vm.runInContext('market()',home.context);assert.match(home.view.innerHTML,/\[fresh\]/);assert.doesNotMatch(home.view.innerHTML,/\[worn\]/);
+ const section=mixedMarket('catalog','الأزياء والإكسسوارات');vm.runInContext('market()',section.context);
+ assert.match(section.view.innerHTML,/\[fresh\]/);assert.doesNotMatch(section.view.innerHTML,/\[worn\]/);assert.match(section.view.innerHTML,/kind-mark" data-kind="new">جديد/);
+});
+test("a shop's used item is found in the used section of its own group",()=>{
+ const {context}=mixedMarket();vm.runInContext(html.match(/const usedKindOf=.*/)[0],context);
+ const has=(cat,section)=>vm.runInContext('usedMatchesSection('+JSON.stringify({title:'x',store:{cat}})+','+JSON.stringify(section)+')',context);
+ for(const [cat,section] of [['أحذية','clothing'],['أثاث','furniture'],['تلفزيونات','electronics'],['مستلزمات أطفال','kids'],['إطارات وبطاريات','parts'],['رياضة','hobbies'],['دراجات كهربائية','cat:دراجات كهربائية']])assert.equal(has(cat,section),true,cat);
+ assert.equal(has('أحذية','kids'),false);assert.equal(has('دراجات كهربائية','hobbies'),false);
+});
