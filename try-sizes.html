@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>sizes</title><style>body{margin:0;background:#E7EDF6;font:700 26px Tajawal,Cairo,system-ui,sans-serif;color:#132F4F}#r{display:flex;justify-content:center;gap:34px;padding:14px 0}figure{margin:0;text-align:center}figcaption{height:48px;line-height:44px}.p{overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 6px 24px #132f4f22}iframe{border:0;display:block}</style><div id="r"></div>
+<script>
+const q=new URLSearchParams(location.search),w=+(q.get('w')||384),h=+(q.get('h')||860),z=t=>new Promise(r=>setTimeout(r,t));
+const names=(q.get('n')||'قبل التكبير|الموقع الآن|بعد التعديل').split('|');
+(async()=>{const y=(q.get('y')||'').split(',');await Promise.all(q.get('v').split(',').map(async(v,i)=>{
+ const g=document.createElement('figure');g.innerHTML=`<figcaption>${names[i]||''}</figcaption><div class="p" style="width:${w}px;height:${h}px"></div>`;r.append(g);
+ const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px`;f.src=`v/${v}/try-frames.html?`+((q.get('x')||'today').split('~')[i]??q.get('x').split('~')[0]);g.lastChild.append(f);
+ await z(+(q.get('t')||9000));const D=f.contentDocument;const st=D.createElement('style');st.textContent='::-webkit-scrollbar{display:none}html{scrollbar-width:none}';D.head.append(st);
+ for(const step of ((q.get('go')||'').split('~')[i]||'').split('>').filter(Boolean)){if(/^act:/.test(step)){const [,a,x]=step.split(':');const b=D.createElement('button');b.dataset.a=a;b.dataset.v=x||'';D.body.append(b);b.click();b.remove()}else if(/^tab:/.test(step))D.querySelector(`[data-tab="${step.slice(4)}"]`)?.click();else D.querySelector(step)?.click();await z(1800)}
+ const H=D.documentElement.scrollHeight;for(let s=0;s<H;s+=500){f.contentWindow.scrollTo(0,s);await z(250)}
+ const t=y[i]??y[0]??'0';f.contentWindow.scrollTo(0,/^\d+$/.test(t)?+t:(D.querySelector(t)?.getBoundingClientRect().top||0)+f.contentWindow.scrollY-(+(q.get('o')||130)));await z(2500)}));document.title='ready'})()
+</script></html>

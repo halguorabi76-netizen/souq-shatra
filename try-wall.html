@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>wall</title><style>body{margin:0;background:#cfd6e2;display:flex;gap:10px}iframe{border:0;width:384px;flex:none;background:#fff}</style><script>
+// ?as=seller&tabs=account,chats&h=1500 : one phone per tab, side by side; "a>b" taps b after the tab opens (a data-s, data-a or CSS selector)
+const q=new URLSearchParams(location.search),as=q.get('as')||'buyer',H=q.get('h')||900,z=ms=>new Promise(r=>setTimeout(r,ms));
+localStorage.setItem('souq-shatra-theme',q.get('theme')||'light');
+addEventListener('DOMContentLoaded',async()=>{const list=(q.get('tabs')||'account').split(',');let done=0;
+ list.forEach(async(t,n)=>{const f=document.createElement('iframe');f.style.height=H+'px';if(q.get('w'))f.style.width=q.get('w')+'px';f.src='try-index.html?as='+as+(n?'':'&reset')+'&n='+n;await z(n*900);document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument,w=f.contentWindow;
+  const s=d.createElement('style');s.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';d.head.append(s);
+  await z(4500);for(const step of t.split('>')){let el=null;if(/^[.#\[]/.test(step))el=d.querySelector(step);else el=d.querySelector(`[data-a="tab"][data-v="${step}"]`)||d.querySelector(`[data-s="${step}"]`)||d.querySelector(`[data-a="${step}"]`);if(!el){const b=d.createElement('button');b.dataset.a='tab';b.dataset.v=step;d.body.append(b);b.click();b.remove()}else el.click();await z(1300)}
+  if(q.get('y'))w.scrollTo(0,+q.get('y'));await z(700);if(++done===list.length)document.title='ready'})});
+</script>

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>perf</title><style>iframe{border:0;width:390px;height:804px}pre{font:15px monospace}</style><pre id=o></pre><iframe src="try-frames.html?as=buyer&reset"></iframe><script>
+const z=ms=>new Promise(r=>setTimeout(r,ms));
+onload=async()=>{const f=document.querySelector('iframe'),d=f.contentDocument,w=f.contentWindow;await z(7000);const s=d.createElement('style');d.head.append(s);
+ const run=async(label,css)=>{s.textContent='html{scroll-behavior:auto!important}'+css;w.scrollTo(0,0);await z(1200);let n=0,worst=0,last=performance.now(),slow=0;const t0=last;while(last-t0<6000){await new Promise(r=>requestAnimationFrame(r));const now=performance.now(),g=now-last;last=now;n++;worst=Math.max(worst,g);if(g>34)slow++;w.scrollTo(0,(Math.sin((now-t0)/900-1.57)+1)*900)}
+  o.textContent+=`${label}: ${Math.round(n/6)} fps, worst ${Math.round(worst)} ms, slow ${slow}\n`};
+ await run('warm','');for(let i=0;i<2;i++){await run('still ','*,*::before,*::after{animation:none!important}[data-lit]::before,[data-lit]::after{animation:none!important}');await run('moving','')}
+ const lit=d.querySelectorAll('[data-lit]').length,run2=d.getAnimations().filter(a=>/^mf-/.test(a.animationName)&&a.playState==='running');
+ o.textContent+=`lit ${lit} of ${d.querySelectorAll('.figma-product-media,.used-thumb,.sq-store,.section-title h2,.category-card').length}, running ${run2.length}, properties ${[...new Set(run2.flatMap(a=>a.effect.getKeyframes().flatMap(k=>Object.keys(k).filter(x=>!/offset|easing|composite/i.test(x)))))]}\n`;
+ const waits=[...d.querySelectorAll('[data-lit]')].map(e=>e.style.getPropertyValue('--mf-wait')).filter(Boolean);o.textContent+='waits '+waits+'\n';document.title='perf done'};
+</script>

@@ -64,7 +64,7 @@
 
 /* ---- Product and used-item cards ---- */
 :is(#view,#sheet) :is(.figma-product-card,.used-card){position:relative!important;display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;text-align:start!important}
-:is(.figma-product-frame,.used-frame){position:relative!important;flex:none!important;width:100%!important;aspect-ratio:1!important;transition:scale .18s cubic-bezier(.3,.7,.3,1)!important}
+:is(.figma-product-frame,.used-frame){position:relative!important;flex:none!important;width:100%!important;aspect-ratio:5/6!important;transition:scale .18s cubic-bezier(.3,.7,.3,1)!important}
 :is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb){position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:var(--mf-grad)!important;box-shadow:none!important;outline:none!important;-webkit-mask:var(--mf-cut) 0 0/100% 100% no-repeat!important;mask:var(--mf-cut) 0 0/100% 100% no-repeat!important}
 :is(#view,#sheet) :is(.figma-product-card,.used-card):active :is(.figma-product-frame,.used-frame){scale:.975!important}
 :is(#view,#sheet) :is(.figma-product-card,.used-card):active :is(.figma-product-media,.used-thumb)>:not(em,.mp-discount,.used-count){inset:4.5px!important;width:calc(100% - 9px)!important;height:calc(100% - 9px)!important}
@@ -309,7 +309,7 @@
 .seller-workspace .sw-ptile .sw-status{background:#fff!important}
 .seller-workspace .sw-ptile .sw-ptile-actions .sw-icon{width:44px!important;height:44px!important;min-width:44px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:50%!important;background:#fff!important;color:var(--mf-ink)!important}
 .seller-workspace :is(.sw-ptile-img,.sw-product-image){position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:0!important;border:0!important;border-radius:26px!important;background:#0878E8!important}
-.seller-workspace .sw-ptile-img{aspect-ratio:1!important}
+.seller-workspace .sw-ptile-img{aspect-ratio:5/6!important}
 .seller-workspace .sw-product-image{border-radius:20px!important}
 .seller-workspace :is(.sw-ptile-img,.sw-product-image)::before{content:""!important;position:absolute!important;inset:0 auto 0 -240px!important;z-index:-1!important;display:block!important;width:calc(100% + 240px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--mf-flow)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
 .seller-workspace :is(.sw-ptile-img,.sw-product-image)>*{position:absolute!important;inset:var(--mf-line)!important;display:grid!important;place-items:center!important;width:calc(100% - 5px)!important;height:calc(100% - 5px)!important;max-width:none!important;margin:0!important;border:0!important;border-radius:23.5px!important;object-fit:cover!important;background:#EAF3FF!important}

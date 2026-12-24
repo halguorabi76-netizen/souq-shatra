@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>film</title><style>body{margin:0;background:#fff;overflow:hidden;display:flex}div{width:390px;flex:none}iframe{border:0;width:390px;height:749px;display:block}p{margin:0;height:28px;display:flex}p i{width:20px;height:28px}</style><script>
+// Four phones film one timeline, a quarter each, slowed down; the bar under each one is its time in ms, in binary.
+const Q=new URLSearchParams(location.search),K=+Q.get('k')||4,N=4,HOLD=+Q.get('hold')||2100,LEG=1300,REST=450,legs=[[0,1],[1,0],[0,1]],T=HOLD+3*(LEG+REST),part=T/N;
+const ease=p=>p<.5?2*p*p:1-(2-2*p)**2/2;
+const at=v=>{v-=HOLD;if(v<=0)return 0;const i=Math.min(2,Math.floor(v/(LEG+REST))),p=Math.min(1,(v-i*(LEG+REST))/LEG);return legs[i][0]+(legs[i][1]-legs[i][0])*ease(p)};
+const film=[...Array(N)].map((_,n)=>{const b=document.createElement('div'),f=document.createElement('iframe'),p=document.createElement('p');for(let i=0;i<14;i++)p.append(document.createElement('i'));b.append(f,p);return{b,f,p,n}});
+addEventListener('DOMContentLoaded',()=>{film.forEach(x=>{document.body.append(x.b);x.f.src='try-index.html'});
+let go=0;addEventListener('keydown',e=>{if(e.key==='g')go=performance.now()});
+addEventListener('keydown',e=>{if(e.key!=='p')return;const t0=performance.now()+(N-1)*part;
+ film.forEach(x=>{const w=x.f.contentWindow,d=x.f.contentDocument,s=d.createElement('style');s.textContent='html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}';d.head.append(s);
+  const base=d.querySelector('.sq-used').getBoundingClientRect().top+w.scrollY-150,far=1150;w.scrollTo(0,base);let shine=false;
+  const tick=now=>{const start=x.n*part,r=now-t0;let v=r<0?start+r:start,rate=1;if(r>=0){rate=0;if(go){v=Math.min(start+part,start+Math.max(0,now-go)/K);rate=1/K}}
+   if(v>=0){for(const a of d.getAnimations()){if(!shine&&a.animationName==='sellShine'){a.currentTime=v;shine=true}if(a.playbackRate!==rate)a.updatePlaybackRate(rate)}w.scrollTo(0,base+far*at(v))}
+   const c=Math.max(0,Math.round(v));[...x.p.children].forEach((e,i)=>e.style.background=c>>i&1?'#000':'#fff');
+   if(v<start+part)requestAnimationFrame(tick);else document.title='done'};
+  requestAnimationFrame(tick)})})});
+</script>

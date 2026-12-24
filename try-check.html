@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>check</title><body><pre id=o style="font:14px/1.5 monospace"></pre><script>
+const q=new URLSearchParams(location.search),z=ms=>new Promise(r=>setTimeout(r,ms)),o=document.getElementById('o');let bad=0;const ok=(c,m,x='')=>{if(!c)bad++;o.textContent+=(c?'ok   ':'FAIL ')+m+(x!==''?'  ['+x+']':'')+'\n'};
+const open=async(as,first)=>{const f=document.createElement('iframe');f.style.cssText=`width:${q.get('w')||390}px;height:900px;border:0`;f.src='try-frames.html?as='+as+(first?'&reset':'');document.body.append(f);await new Promise(r=>f.onload=r);await z(6500);return f};
+(async()=>{try{let f=await open('buyer',1),d=f.contentDocument,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)],cnt=s=>{const e=$(s+' .top-count');return e&&!e.hidden?e.textContent:'0'},vis=e=>e&&e.getClientRects().length>0&&!e.hidden;
+ const toast=()=>$('#toast'),nm=()=>toast().firstChild?.textContent;
+ ok(cnt('.azure-favorites')==='0','no saved items at first',cnt('.azure-favorites'));
+ const h=$('.market-materials [data-a="cardFavorite"]');h.click();await z(700);
+ ok(h.getAttribute('aria-pressed')==='true','heart filled');ok(cnt('.azure-favorites')==='1','count beside the heart is 1',cnt('.azure-favorites'));ok(nm()==='أضيف إلى المفضلة'&&toast().querySelector('button')?.textContent==='عرضها','line after saving with its button',nm());
+ const u=$('.used-card [data-a="usedFavorite"]');u.click();await z(700);ok(cnt('.azure-favorites')==='2','a used ad is saved too',cnt('.azure-favorites'));
+ toast().querySelector('button').click();await z(1200);let cards=$$('#sheet .azure-favorites-page :is(.figma-product-card,.used-card)');ok(cards.length===2&&vis(cards[0]),'the line opens the saved list with both',cards.length);
+ ok(/منتجان/.test($('.azure-favorites-info')?.textContent),'the list says how many',$('.azure-favorites-info')?.textContent);
+ $('#sheet .azure-favorites-page [data-a="cardFavorite"]').click();await z(1200);ok($$('#sheet .azure-favorites-page :is(.figma-product-card,.used-card)').length===1,'removing one leaves the other');ok(cnt('.azure-favorites')==='1','count went down',cnt('.azure-favorites'));ok(nm()==='أزيل من المفضلة'&&!toast().querySelector('button'),'line after removing',nm());
+ ok(h.getAttribute('aria-pressed')==='false'||!h.isConnected,'the card on the home page is no longer filled');
+ $('#sheet .azure-favorites-page [data-a="back"]').click();await z(900);ok($('#shade').hidden,'back closes the list');
+ $('.tabs [data-v="profilePage"]').click();await z(1200);const row=$('#view [data-a="favorites"]');ok(/محفوظ/.test(row?.textContent),'the row in the account says how many',row?.textContent.trim());row.click();await z(1200);ok($$('#sheet .azure-favorites-page .used-card').length===1,'the row opens the same list');$('#sheet .azure-favorites-page [data-a="back"]').click();await z(700);
+ $('.tabs [data-v="market"]').click();await z(1200);
+ const before=+cnt('.header-cart'),add=$('.market-materials [data-a="quickAdd"]'),pid=add.dataset.v,had=+(add.querySelector('b')?.textContent||0);add.click();await z(1800);ok(+cnt('.header-cart')===before+1,'basket count goes up by one',cnt('.header-cart'));$('#shade [data-a="close"],#shade [data-a="back"]')?.click();await z(900);const b=$(`.market-materials [data-a="quickAdd"][data-v="${pid}"] .figma-add-count`);ok(b&&!b.hidden&&+b.textContent===had+1,'the product button shows how many',b?.textContent);
+ const small=[];for(const e of $$('#view :is(.boutique-favorite,.figma-add,.sq-more,.section-title button,.sq-store,.category-card,.sq-sell),.top .header-icon,.top .header-cart')){const r=e.getBoundingClientRect();if(r.width&&(r.width<43.5||r.height<43.5))small.push(e.className+':'+Math.round(r.width)+'x'+Math.round(r.height))}ok(!small.length,'every button is at least 44 by 44',small.slice(0,4).join(' '));
+ ok(d.documentElement.scrollWidth<=f.clientWidth,'the page does not slide sideways',d.documentElement.scrollWidth);
+ for(const [t,s] of [['usedPage','.used-grid .used-card'],['stores','.directory-category']]){const x=d.createElement('button');x.dataset.a='tab';x.dataset.v=t;d.body.append(x);x.click();x.remove();await z(1200);ok($$(s).length>0&&d.documentElement.scrollWidth<=f.clientWidth,t+' opens with no sideways slide',$$(s).length)}
+ ok($('.azure-nav-shape').hasAttribute('hidden')===!$('.app>.tabs [aria-current=page]'),'bottom circle only when a tab is open');
+ f.remove();f=await open('buyer');d=f.contentDocument;await z(1500);ok(cnt('.azure-favorites')==='1','still saved after opening the site again',cnt('.azure-favorites'));ok($('.used-card [data-a="usedFavorite"][aria-pressed="true"]')!=null,'its heart is filled on opening');f.remove();
+ f=await open('');d=f.contentDocument;const g=$('.market-materials [data-a="cardFavorite"]');g.click();await z(1200);ok(g.getAttribute('aria-pressed')==='false'&&!$('#shade').hidden,'a visitor is led to sign in',$('#sheet')?.textContent.trim().slice(0,40));ok(cnt('.azure-favorites')==='0','a visitor sees no count');f.remove();
+}catch(e){bad++;o.textContent+='ERROR '+e.stack}
+o.textContent+='\n'+(bad?bad+' failed':'ALL OK');document.title=bad?'bad':'all ok'})();
+</script>

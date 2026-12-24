@@ -1,0 +1,14 @@
+<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>two</title><style>
+html{overflow:hidden}body{margin:0;background:#10294A;font-family:Cairo,system-ui,sans-serif}
+#m{position:absolute;inset:0 0 auto 0;display:flex;gap:40px;padding:0 20px;transform-origin:0 0}
+.c{width:780px;flex:none}h1{margin:0;height:120px;display:grid;place-items:center;color:#fff;font-size:40px;font-weight:800}
+.f{width:780px;overflow:hidden;background:#fff}iframe{border:0;width:390px;transform:scale(2);transform-origin:100% 0;display:block}</style>
+<link rel=stylesheet href="market-fonts.css">
+<div id=m></div><script>
+const q=new URLSearchParams(location.search),z=ms=>new Promise(r=>setTimeout(r,ms)),V=+(q.get('vh')||1000),step=+(q.get('step')||980);
+const S=[['كما هي اليوم','&today'],['مع منتجات ومتاجر تجريبية','&mix']],H=(q.get('h')||'2400,3600').split(',').map(Number);let k=0,ready=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowDown')k++;if(e.key==='ArrowUp')k--;m.style.transform=`translateY(${-k*step}px)`;document.title='k'+k});
+(async()=>{for(const [i,[t,x]] of S.entries()){const c=document.createElement('div');c.className='c';c.innerHTML='<h1>'+t+'</h1>';const b=document.createElement('div');b.className='f';b.style.height=H[i]*2+'px';const f=document.createElement('iframe');f.style.height=H[i]+'px';f.setAttribute('aria-hidden','true');f.src='try-frames.html?as=buyer&reset'+x;b.append(f);c.append(b);m.append(c);
+await new Promise(r=>f.onload=r);const d=f.contentDocument,w=f.contentWindow,s=d.createElement('style');s.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}.app>:is(.tabs,.azure-nav){display:none!important}';d.head.append(s);setInterval(()=>d.querySelector('.sq-stores')?.dispatchEvent(new w.Event('pointerdown',{bubbles:true})),300);await z(7000);
+const y=e=>e?Math.round(e.getBoundingClientRect().top):null;console.log(t,JSON.stringify({feed:y(d.querySelector('#homeFeed')),join:y(d.querySelector('.sq-join')),h:d.documentElement.scrollHeight,sw:d.documentElement.scrollWidth}));c.querySelector('h1').title=JSON.stringify({feed:y(d.querySelector('#homeFeed')),join:y(d.querySelector('.sq-join')),h:d.documentElement.scrollHeight,sw:d.documentElement.scrollWidth});ready++}document.title='ready';document.body.setAttribute('aria-label',[...document.querySelectorAll('h1')].map(h=>h.title).join(' | '))})();
+</script>

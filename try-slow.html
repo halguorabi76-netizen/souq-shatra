@@ -1,0 +1,18 @@
+<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><title>slow</title><style>
+body{margin:0;background:#eef1f6;font-family:Tajawal,"Noto Sans Arabic",sans-serif;color:#14243d;padding:22px 26px}
+.r{display:flex;gap:26px;justify-content:center}section{width:250px}h2{font-size:19px;margin:0 0 3px}p{font-size:14.5px;margin:0 0 10px;min-height:42px;line-height:1.45;color:#44546d}
+.ph{width:250px;height:520px;border-radius:26px;overflow:hidden;border:6px solid #1c2536;box-sizing:border-box;background:#fff;position:relative}
+.ph iframe{width:390px;height:832px;border:0;transform:scale(.6103);transform-origin:0 0;position:absolute;left:0;top:0}
+.sp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;font-size:16px}.sp i{display:block;width:32px;height:32px;padding:4px;background:#fff}.sp img{width:32px;display:block}
+pre{font:13px monospace;direction:ltr;text-align:left;margin:8px 0 0}
+</style><div class=r>
+<section><h2>قبل: شاشة الهاتف</h2><p>زرقاء غامقة، والأيقونة في مربع أبيض.</p><div class="ph sp" style="background:#24357f;color:#fff"><i><img src="icons/shatra-map-512-v203.png"></i>سوق الشطرة</div></section>
+<section><h2>بعد: شاشة الهاتف</h2><p>بيضاء، وفيها خريطة الشطرة نفسها.</p><div class="ph sp" style="color:#222"><i><img src="icons/shatra-map-white-512-v204.png"></i>سوق الشطرة</div></section>
+<section><h2>قبل: لحظة التحميل</h2><p>صفحة بيضاء فارغة عند بطء الإنترنت.</p><div class=ph id=a></div></section>
+<section><h2>بعد: لحظة التحميل</h2><p>الخريطة تظهر فورا عند بطء الإنترنت.</p><div class=ph id=b></div></section>
+</div><pre id=o></pre><script>
+(async()=>{const o=document.getElementById('o'),z=ms=>new Promise(r=>setTimeout(r,ms));await navigator.serviceWorker.register('try-slow-sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));
+sessionStorage.clear();const fr={};for(const [k,s] of [['a','try-old.html'],['b','try-new.html']]){const f=document.createElement('iframe');f.src=s+'?x='+Date.now();document.getElementById(k).append(f);fr[k]=f}
+const t0=performance.now(),seen={};document.title='loading';while(performance.now()-t0<24000){await z(100);let line='';for(const k of ['a','b']){const w=fr[k].contentWindow,d=fr[k].contentDocument,sp=d?.getElementById('startupSplash'),l=sp?.querySelector('.ss-logo'),t=Math.round(performance.now()-t0);const p=w.performance.getEntriesByType('paint').map(e=>e.name+' '+Math.round(e.startTime)).join(', ');const st=!sp?'no map in page':sp.hidden?'closed':[...sp.classList].slice(1).join('+')+' op='+(+w.getComputedStyle(l).opacity).toFixed(1)+' bg='+w.getComputedStyle(sp).backgroundColor+' body='+w.getComputedStyle(d.body).backgroundColor+' bar='+d.querySelector('meta[name=theme-color]')?.content;seen[k]??=[];if(seen[k].at(-1)?.s!==st.replace(/op=0\.[1-9]/,'op=~'))seen[k].push({t,s:st.replace(/op=0\.[1-9]/,'op=~')});line+=(k==='a'?'OLD ':'NEW ')+p+'\n'+seen[k].map(x=>'   '+x.t+'ms '+x.s).join('\n')+'\n'}o.dataset.x=line;if(/log/.test(location.search))o.textContent=line}
+o.textContent=o.dataset.x;document.title='slow done'})();
+</script>

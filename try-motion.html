@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>film</title><style>body{margin:0;background:#fff;overflow:hidden;display:flex}div{width:500px;flex:none}section{height:974px;overflow:hidden}iframe{border:0;width:390px;height:760px;transform-origin:0 0;transform:scale(1.282051)}p{margin:0;height:16px;display:flex}p i{width:30px;height:16px}</style><script>
+// Three phones film three parts of one clip, slowed down K times; the bar under each is its own time in ms, in binary. The site's motions run on the site's own times.
+const q=new URLSearchParams(location.search),K=+q.get('k')||16,PART=5000,z=ms=>new Promise(r=>setTimeout(r,ms));
+const home=[[0,0],[.8,0],[2,400],[5.2,400],[6.4,930],[20,930]],usedPath=[[0,0],[9,0]];
+const ease=p=>p<.5?2*p*p:1-(2-2*p)**2/2,yAt=(path,t)=>{for(let i=1;i<path.length;i++)if(t<=path[i][0]){const[a,b]=[path[i-1],path[i]];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]))}return path.at(-1)[1]};
+const phones=[{path:home,from:0},{path:home,from:PART},{path:usedPath,from:0,used:true}];let go=0;
+addEventListener('DOMContentLoaded',async()=>{for(const x of phones){if(x.used)await z(7000);const b=document.createElement('div'),c=document.createElement('section'),f=x.f=document.createElement('iframe'),p=x.p=document.createElement('p');for(let i=0;i<14;i++)p.append(document.createElement('i'));c.append(f);b.append(c,p);document.body.append(b);f.src='try-frames.html?as='+(x.used?'seller':'buyer')+(x===phones[0]?'&reset':'');await z(700)}
+ await z(7000);
+ for(const x of phones){const d=x.f.contentDocument,w=x.f.contentWindow,s=d.createElement('style');s.textContent='html{scrollbar-width:none;scroll-behavior:auto!important}::-webkit-scrollbar{display:none}';d.head.append(s);
+  setInterval(()=>d.querySelector('.sq-stores')?.dispatchEvent(new w.Event('pointerdown',{bubbles:true})),300);
+  if(x.used){const b=d.createElement('button');b.dataset.a='tab';b.dataset.v='listings';d.body.append(b);b.click();b.remove();await z(800)}
+  for(let y=0;y<=2000;y+=400){w.scrollTo(0,y);await z(250)}w.scrollTo(0,0)}
+ await z(2500);
+ for(const x of phones){const d=x.f.contentDocument,w=x.f.contentWindow;let k=0;
+  x.cards=[...d.querySelectorAll('.figma-product-media,.used-card .used-thumb,.sq-store,.sw-ptile-img')].map(e=>{const r=e.getBoundingClientRect();return{e,top:r.top+w.scrollY,seen:r.right>4&&r.left<386}}).filter(c=>c.seen);
+  for(let t=0;t<12;t+=1/30)for(const c of x.cards)if(c.at===undefined&&yAt(x.path,t)+760>c.top){c.at=t;c.wait=.6+k++%7*1.7}}
+ const t0=performance.now();addEventListener('keydown',e=>{if(e.key==='g')go=performance.now();if(e.key==='h')go=performance.now()-PART*K*.48});document.title='ready';
+ const tick=()=>{const ms=go?Math.min(PART-1,(performance.now()-go)/K):0;
+  for(const x of phones){const t=(x.from+ms)/1000,d=x.f.contentDocument;x.f.contentWindow.scrollTo(0,yAt(x.path,t));
+   for(const c of x.cards)c.e.style.setProperty('--mf-wait',c.wait+'s');
+   for(const a of d.getAnimations()){const name=a.animationName;if(!name){a.cancel();continue}if(a.playState!=='paused')a.pause();
+    if(name==='mf-shine'){const c=x.cards.find(c=>c.e===a.effect.target);a.currentTime=c&&c.at!==undefined?Math.max(0,(t-c.at)*1000):0}
+    else if(a.effect.getComputedTiming().iterations===Infinity)a.currentTime=(t+(name==='mf-flow'?0:2))*1000;else a.finish()}
+   const v=Math.round(ms);[...x.p.children].forEach((e,i)=>e.style.background=v>>i&1?'#000':'#fff')}
+  if(ms>=PART-1)document.title='done';requestAnimationFrame(tick)};tick()});
+</script>
