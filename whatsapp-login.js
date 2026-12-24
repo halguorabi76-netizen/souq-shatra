@@ -10,7 +10,7 @@ async function call(db,body){
  if(response.error){let code=response.data?.code;try{code=(await response.error.context?.json())?.code||code}catch{}return failure(code||'temporarily_unavailable')}
  return {data:response.data,error:null};
 }
-export const whatsappLink=(number,code)=>'https://wa.me/'+number+'?text='+encodeURIComponent('رمز الدخول إلى سوق الشطرة: '+code);
+export const whatsappLink=(number,code)=>'https://wa.me/'+number+'?text='+encodeURIComponent('رمز الدخول إلى سوق الشطرة: '+code+'\n(أرسله فقط إذا طلبت الدخول بنفسك)');
 export async function startWhatsappLogin(db){
  const result=await call(db,{action:'start'});
  if(result.error)return result;
