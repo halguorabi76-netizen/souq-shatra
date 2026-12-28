@@ -34,6 +34,6 @@ async function phone(k){
  const phones=await Promise.all(Array.from({length:PER},(_,k)=>phone(k)));
  const n=document.getElementById('n'),bits=document.getElementById('bits');
  const paint=(v)=>{bits.innerHTML=[...Array(8)].map((_,i)=>`<div style="width:60px;height:60px;background:${v===null?'#f00':v>>i&1?'#000':'#fff'}"></div>`).join('')};
- for(let s=FROM;s*PER<TOTAL;s++){paint(null);phones.forEach((p,k)=>p.seek(Math.min(TOTAL-1,s*PER+k)/FPS));await w(120);n.textContent=s;paint(s);window.now=s;await w(Number(P.get('ms')||2600));}
+ for(let s=FROM;;s=s+1){if(s*PER>=TOTAL){if(V==='b'){s=0}else break}paint(null);phones.forEach((p,k)=>p.seek(Math.min(TOTAL-1,s*PER+k)/FPS));await w(120);n.textContent=s;paint(s);window.now=s;await w(Number(P.get('ms')||2600));}
  n.textContent='FILMEND';
 })();
