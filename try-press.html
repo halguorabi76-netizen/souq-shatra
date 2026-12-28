@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>press</title><style>body{font:14px sans-serif;margin:8px}#f{display:flex;gap:8px}iframe{width:384px;height:560px;border:1px solid #aac}pre{direction:ltr;text-align:left;font:13px monospace;background:#fff;margin:4px}</style><pre id="log"></pre><div id="f"></div><script>
+const w=ms=>new Promise(r=>setTimeout(r,ms)),t0=performance.now(),log=s=>document.getElementById('log').textContent+=((performance.now()-t0)/1000).toFixed(1)+' '+s+'\n';
+const A='d0000000-0000-4000-8000-00000000a7c1',B='d0000000-0000-4000-8000-00000000b3f2';
+const open=async(as,reset)=>{const f=document.createElement('iframe');document.getElementById('f').append(f);f.src='try-index.html?as='+as+(reset?'&reset':'');const q=s=>f.contentDocument?.querySelector(s);return{as,f,q,wait:async(fn,ms,what)=>{const s=performance.now();while(performance.now()-s<ms){let r;try{r=fn()}catch{}if(r){log(as+' ok '+what+' in '+((performance.now()-s)/1000).toFixed(1)+'s');return r}await w(60)}log(as+' MISSING '+what);return null}}};
+const card=(o,id)=>o.q(`.oc[data-order-id="${id}"]`),txt=(o,id)=>card(o,id)?.innerText.replace(/\s+/g,' ')||'';
+const go=(o,sel)=>o.q(sel)?.click();
+(async()=>{
+ const c=await open('buyer',true);await c.wait(()=>c.q('.azure-nav button,nav button'),20000,'open');await w(1500);
+ [...c.f.contentDocument.querySelectorAll('nav button')].find(x=>x.textContent.includes('حسابي')).click();(await c.wait(()=>c.q('#view [data-a="tab"][data-v="orders"]'),8000,'account')).click();await c.wait(()=>card(c,A),8000,'orders');
+ const s=await open('seller');(await s.wait(()=>s.q('#sellerNav [data-v="chats"]'),20000,'open')).click();await s.wait(()=>card(s,A),8000,'orders');
+ const d=await open('driver');await d.wait(()=>card(d,A),20000,'offers');
+ const e=await open('driver2');await e.wait(()=>card(e,A),20000,'offers');await w(1200);
+ log('both press accept');const press=o=>card(o,A).querySelector('[data-a="claimAsk"]').click();press(d);press(e);
+ await Promise.all([d.wait(()=>card(d,A)?.querySelector('[data-op="TAKEN"]'),15000,'has the order'),e.wait(()=>!card(e,A),15000,'lost it'),e.wait(()=>/سبقك/.test(e.f.contentDocument.body.innerText),6000,'told'),
+  s.wait(()=>/المندوب قادم/.test(txt(s,A)),40000,'sees the driver coming: '),c.wait(()=>/تم قبول طلبك/.test(txt(c,A)),40000,'sees accepted')]);
+ log('S '+txt(s,A));log('C '+txt(c,A));
+ card(d,A).querySelector('[data-op="TAKEN"]').click();await Promise.all([d.wait(()=>card(d,A)?.querySelector('[data-v$="|delivered"]'),15000,'collected'),c.wait(()=>/في طريقه إليك/.test(txt(c,A)),40000,'on the way')]);
+ card(c,A).querySelector('[data-op="received"]')?.click();await c.wait(()=>/أكدت الاستلام/.test(txt(c,A)),12000,'received pressed');
+ card(d,A).querySelector('[data-v$="|delivered"]').click();await w(700);log('D asks: '+[...d.f.contentDocument.querySelectorAll('dialog,[role=dialog],[role=alertdialog],.confirm-actions')].map(x=>x.innerText.replace(/\s+/g,' ')).join(' | ').slice(0,200));
+ (d.q('.confirm-ok')||d.q('[data-a="driverStepYes"]'))?.click();await Promise.all([d.wait(()=>!card(d,A),15000,'finished'),c.wait(()=>/تم التسليم/.test(txt(c,A)),40000,'delivered')]);
+ card(s,B)?.querySelector('[data-a="cancel"]').click();await w(700);log('S asks: '+[...s.f.contentDocument.querySelectorAll('dialog,[role=dialog],.confirm-actions,#sheet')].map(x=>x.innerText.replace(/\s+/g,' ')+' ['+[...x.querySelectorAll('input,textarea')].map(i=>i.value)+']').join(' | ').slice(0,300));
+ document.title='DONE';log('done');
+})().catch(x=>{log('ERR '+x.stack);document.title='ERR'});
+</script>
