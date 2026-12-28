@@ -16,7 +16,7 @@ test('the sections page lists the new sections only, with no kind switch and no 
  const {context,view}=ui('catalog');vm.runInContext('market()',context);
  assert.match(view.innerHTML,/directory-categories/);
  assert.match(view.innerHTML,/data-a="newCategory" data-v="الإلكترونيات"/);
- assert.equal((view.innerHTML.match(/class="directory-category"/g)||[]).length,8);
+ assert.equal((view.innerHTML.match(/class="directory-category"/g)||[]).length,9);
  assert.doesNotMatch(view.innerHTML,/directory-tabs|usedCategory|مستعمل|سيارات<|دراجات نارية|product-cards|store-cards/);
 });
 test('stores use the shared categories and list only the stores for the selected section',()=>{
@@ -59,7 +59,7 @@ test('the home shows one row of new sections, and the used market keeps its own 
  assert.ok(order.every((n,i)=>n>(order[i-1]??-1)),order.join());
  assert.doesNotMatch(home,/أقسام المستعمل|من المستعمل<|usedCategory|used-category-|data-kind="used"/);
  const rows=home.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0]);
- assert.deepEqual(rows.map(row=>[...row.matchAll(/class="category-card[^"]*" data-a="newCategory"/g)].length),[8,4]);
+ assert.deepEqual(rows.map(row=>[...row.matchAll(/class="category-card[^"]*" data-a="newCategory"/g)].length),[9,4]);
  // Every kind of used item is still a button on the used page.
  assert.match(code('usedPage'),/USED_KINDS\.slice\(1\),\.\.\.USED_EXTRA_SECTIONS.*customSections\('used'\)/);
 });
@@ -76,4 +76,33 @@ test("a shop's used item is found in the used section of its own group",()=>{
  const has=(cat,section)=>vm.runInContext('usedMatchesSection('+JSON.stringify({title:'x',store:{cat}})+','+JSON.stringify(section)+')',context);
  for(const [cat,section] of [['أحذية','clothing'],['أثاث','furniture'],['تلفزيونات','electronics'],['مستلزمات أطفال','kids'],['إطارات وبطاريات','parts'],['رياضة','hobbies'],['دراجات كهربائية','cat:دراجات كهربائية']])assert.equal(has(cat,section),true,cat);
  assert.equal(has('أحذية','kids'),false);assert.equal(has('دراجات كهربائية','hobbies'),false);
+});
+// A section a seller typed, and the administration did not add, is named to nobody but the seller and the administration.
+const typedRules=html.slice(html.indexOf('const approvedSection='),html.indexOf("const CATS=['مواد غذائية'"));
+function typedMarket(tab,cat,own=null){
+ const page=mixedMarket(tab,cat);vm.runInContext('var ownStore=null;'+typedRules,page.context);
+ Object.assign(page.context,{ownStore:own});
+ page.context.D.catalog=[{id:'1',name:'ملابس',active:true},{id:'2',name:'مسابح',active:true},{id:'3',name:'أقلام',active:false}];
+ const p=(id,cat,condition='new')=>({id,mid:'a',cat,active:true,condition,price:5,img:''});
+ page.context.D.p=[p('shirt','ملابس'),p('beads','مسابح'),p('horn','دراجات'),p('plug','للدراجات الكهربائيه','used'),p('pen','أقلام')];
+ vm.runInContext('hideTypedSections()',page.context);return page;
+}
+test('customers never read a section name that is not on the list, and its products stay in the market',()=>{
+ const {context,view}=typedMarket();
+ assert.deepEqual([...context.D.p].map(p=>p.cat),['ملابس','مسابح','أخرى','أخرى','أخرى']);
+ vm.runInContext('market()',context);assert.doesNotMatch(view.innerHTML,/دراجات|أقلام/);for(const id of ['shirt','beads','horn','pen'])assert.match(view.innerHTML,new RegExp('\\['+id+'\\]'));
+ assert.match(view.innerHTML,/data-v="مسابح"/,'a main section the administration added keeps its own button');
+ assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify([customSections('new').map(c=>c.name),customSections('used').map(c=>c.name)])",context)),[['مسابح'],[]]);
+});
+test('an old link with such a name opens the sections page instead',()=>{
+ const {context,view}=typedMarket('catalog','للدراجات الكهربائيه');vm.runInContext('market()',context);
+ assert.match(view.innerHTML,/directory-categories/);assert.doesNotMatch(view.innerHTML,/للدراجات/);
+});
+test('the seller keeps the name they typed in their own products, so saving a product never changes it, and no button carries it',()=>{
+ const {context,view}=typedMarket('market','all',{id:'a'});assert.equal(context.D.p[2].cat,'دراجات');
+ vm.runInContext('market()',context);assert.doesNotMatch(view.innerHTML,/data-v="دراجات"/);
+});
+test('before the list of sections has loaded nothing is renamed',()=>{
+ const {context}=typedMarket();context.D.catalog=[];context.D.p=[{id:'x',mid:'a',cat:'دراجات'}];vm.runInContext('hideTypedSections()',context);assert.equal(context.D.p[0].cat,'دراجات');
+ assert.equal(html.match(/hideTypedSections\(\);/g).length,2,'both ways of loading the market use it');
 });
