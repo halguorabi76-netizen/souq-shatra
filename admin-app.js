@@ -8,6 +8,7 @@ import {createSellerWorkspace} from "./seller-workspace.js?v=202";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=179";
 import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=198";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
+import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=1";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
   const abort=()=>controller.abort();
@@ -810,16 +811,33 @@ async function saveProduct(){
     }finally{productSaveBusy=false;if(button?.isConnected){button.disabled=false;button.textContent=cur?.id?'حفظ التعديلات':'إنشاء'}}
 }
 
-function productDetailBody(){
- const {p,n}=cur,chosen=selectedProduct(p,cur.vid),display=chosen||p,m=mrec(p.mid),owner=canSell()&&ownStore?.id===p.mid;
- const defs=[...categoryDefinitions(D.catalog||[],p.catalog_category_id),...(p.attributes?._custom_options||[])],vs=(p.variants||[]).filter(v=>!v.archived),axes=[...new Set(vs.flatMap(v=>Object.keys(v.attributes)))];
- const selected=cur.options||{},unit=p.attributes?._selling?.unit||p.attributes?.sale_unit||'قطعة';
- return `<div class="product-detail"><div class="tile big" id="productPhoto">${thumb(display)}</div><h1>${esc(p.name)}</h1><div id="productPrice">${window.SouqMarketplace.price(display,fmt)} <small>/ ${esc(unit)}</small></div>${p.has_variants?`<section class="va-choice" aria-label="خيارات المنتج">${variantChoices(p,defs,selected)}<p role="status">${chosen?esc(chosen.selectedVariant.label):'اختر خصائص النسخة المطلوبة؛ الخيارات غير المتوفرة معطلة.'}</p></section>`:''}
- ${owner?`<section class="item owner-product"><h2>إدارة منتجي</h2><div class="acts"><button data-a="pform" data-v="${p.id}">تعديل</button><button data-a="archiveProduct" data-v="${p.id}">${p.active?'أرشفة':'إعادة نشر'}</button><button data-a="pdel" data-v="${p.id}">حذف</button></div>${inventoryVariants(p,fmt)}</section>`:`<div class="row"><span>الكمية</span><div class="qty"><button type="button" data-a="pq" data-v="-1" aria-label="تقليل الكمية">−</button><b id="productQuantity">${n}</b><button type="button" data-a="pq" data-v="1" aria-label="زيادة الكمية">+</button></div></div><button type="button" class="buy" data-a="add" ${!chosen||chosen.stock<1?'disabled':''}>${!chosen?'اختر النسخة أولًا':chosen.stock<1?'غير متوفرة حاليًا':'أضف للسلة · '+fmt(chosen.price*n)}</button>`}
- ${p.desc?`<section><h2>معلومات المنتج</h2><p class="product-description">${esc(p.desc)}</p></section>`:''}${specifications(p,D.catalog||[])?`<details><summary>مواصفات المنتج</summary>${specifications(p,D.catalog||[])}</details>`:''}${m?`<a class="product-seller-card" href="./?store=${encodeURIComponent(m.id)}" data-a="visitStore" data-v="${esc(m.id)}">${window.SouqMarketplace.avatar(m,esc)}<div><b>${esc(m.name)}</b>${m.username?`<small dir="ltr">@${esc(m.username)}</small>`:''}<small>${esc(m.description||m.address||'عرض معلومات المتجر ومنتجاته')}</small>${m.verified?'<small class="seller-verified">✓ بائع موثّق</small>':''}</div><span>←</span></a>`:''}</div>`;
+// The decision stays under his thumb while he looks at the item the way a customer will see it.
+mountPhotoGallery();
+function reviewBar(kind,id,held){
+ const b=(decision,label,cls)=>`<button type="button" class="${cls}" data-a="reviewDo" data-v="${esc(kind+'|'+id+'|'+decision)}">${label}</button>`;
+ return `<div class="admin-review-bar"><small>${held?'قيد الانتظار. ':''}هكذا يراه الزبون بعد موافقتك.</small><div>${b('approve','موافقة','go')}${b('reject','رفض','danger')}${b('hold','قيد الانتظار','hold')}</div></div>`;
 }
-function psheet(){if(cur?.vid&&!cur.options)cur.options={...(cur.p.variants||[]).find(v=>v.id===cur.vid)?.attributes};if(!cur?.p){toast('المنتج غير متاح');return;}sheet(head(esc(cur.p.name))+'<div id="productDetailBody">'+productDetailBody()+'</div>');}
-function updateProductDetail(){const el=$('#productDetailBody');if(el)el.innerHTML=productDetailBody();}
+// A waiting edit is shown as already made: that is what his approval publishes.
+function productAfterReview(p){
+ const c=p.pending_changes;if(!c)return p;
+ return {...p,name:c.name??p.name,price:c.price??p.price,desc:'description' in c?c.description:p.desc,cat:c.category??p.cat,compare_at_price:'compare_at_price' in c?c.compare_at_price:p.compare_at_price,img:c.image_path?db.storage.from('products').getPublicUrl(c.image_path).data.publicUrl:p.img};
+}
+function productPhotos(p){
+ const held=(checksAdmin?.variant_photos||[]).filter(v=>v.product_id===p.id).map(v=>db.storage.from('products').getPublicUrl(v.image_path).data.publicUrl);
+ return [...new Set([p.img,...(p.variants||[]).filter(v=>!v.archived).map(v=>v.img),...held].filter(Boolean))];
+}
+function productDetailBody(){
+ const p=productAfterReview(cur.p),chosen=selectedProduct(p,cur.vid),display=chosen||p,m=mrec(p.mid),owner=canSell()&&ownStore?.id===p.mid;
+ const defs=[...categoryDefinitions(D.catalog||[],p.catalog_category_id),...(p.attributes?._custom_options||[])],photos=productPhotos(p),specs=specifications(p,D.catalog||[]);
+ const unit=p.attributes?._selling?.unit||p.attributes?.sale_unit||'قطعة',cat=(D.catalog||[]).find(c=>c.id===p.catalog_category_id)?.name||p.cat||'',back=p.attributes?._returnable;
+ const chips=[window.SouqCatalog.productType(p).condition==='used'?'مستعمل':'',typeof back==='boolean'?(back?'قابل للإرجاع':'غير قابل للإرجاع'):'',display.stock<1&&!p.has_variants?'غير متوفر':''].filter(Boolean);
+ return `<div class="used-detail used-v2 admin-product-view">${photos.length?photoGallery(photos,p.name,esc):`<div class="tile big" id="productPhoto">${thumb(display)}</div>`}<div class="used-detail-top">${cat?`<small>${esc(cat)}</small>`:''}<h1>${esc(p.name)}</h1><div id="productPrice" class="used-detail-price">${window.SouqMarketplace.price(display,fmt)} <small>/ ${esc(unit)}</small></div>${chips.length?`<div class="used-meta">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div>${m.id?`<div class="admin-view-store">${window.SouqMarketplace.avatar(m,esc)}<span><b>${esc(m.name)}</b><small>${esc(m.verified?'متجر موثّق':m.address||'متجر في الشطرة')}</small></span></div>`:''}${p.has_variants?`<section class="va-choice" aria-label="خيارات المنتج">${variantChoices(p,defs,cur.options||{})}<p role="status">${chosen?esc(chosen.selectedVariant.label):'اختر النوع المطلوب'}</p></section>`:''}${owner?`<section class="item owner-product"><h2>إدارة منتجي</h2><div class="acts"><button data-a="pform" data-v="${p.id}">تعديل</button><button data-a="archiveProduct" data-v="${p.id}">${p.active?'أرشفة':'إعادة نشر'}</button><button data-a="pdel" data-v="${p.id}">حذف</button></div>${inventoryVariants(p,fmt)}</section>`:''}${p.desc?`<section class="used-about"><h3>الوصف</h3><p class="used-detail-desc">${esc(p.desc)}</p></section>`:''}${specs?`<details class="admin-view-specs"><summary>المواصفات</summary>${specs}</details>`:''}${p.review_status==='pending'||p.pending_changes?reviewBar('product',p.id,p.review_hold):''}</div>`;
+}
+function psheet(){if(cur?.vid&&!cur.options)cur.options={...(cur.p.variants||[]).find(v=>v.id===cur.vid)?.attributes};if(!cur?.p){toast('المنتج غير متاح');return;}sheet(head('تفاصيل المنتج')+'<div id="productDetailBody">'+productDetailBody()+'</div>');}
+function updateProductDetail(){
+ const el=$('#productDetailBody');if(!el)return;el.innerHTML=productDetailBody();
+ const p=productAfterReview(cur.p),chosen=selectedProduct(p,cur.vid);if(chosen)showPhoto(el,productPhotos(p).indexOf(chosen.img),'instant');
+}
 function updateProductQuantity(){const chosen=selectedProduct(cur.p,cur.vid),el=$('#productQuantity'),add=$('#sheet [data-a="add"]');if(el)el.textContent=cur.n;if(add&&chosen)add.textContent='أضف للسلة · '+fmt(chosen.price*cur.n);}
 function cartRows(){return D.cart.map(c=>({c,p:selectedProduct(prod(c.pid),c.vid)}));}
 function captureCheckout(){if(tab!=='cartPage'||!$('#cn'))return;D.cust={name:val('cn'),phone:val('cp'),addr:val('ca')};checkoutNote=val('cno');save()}
@@ -1034,6 +1052,7 @@ const A={
    else if(decision==='hold')check(await db.rpc('set_review_hold',{p_kind:kind,p_id:id,p_on:true}));
    else if(kind==='store'){if(decision==='approve')check(await db.rpc('approve_store',{p_store:id,p_approved:true}));else{A.storeRemoveAsk(id);return}}
    else if(kind==='driver'){if(decision==='approve'){A.adminDriverAsk(id);return}A.driverReject(id);return}
+   if($('#sheet .admin-review-bar')&&!$('#shade').hidden)A.close();
    await refresh();if(!usedReview)await loadUsedReview();checksAdmin=null;await loadChecks();
    toast(decision==='approve'?'تمت الموافقة':decision==='hold'?'وُضع قيد الانتظار':'تم الرفض',decision==='approve'?'ok':decision==='hold'?'warn':'error')}),
   checksReload:()=>{checksAdmin=null;loadChecks()},
@@ -1060,7 +1079,8 @@ const A={
   sectionReject:v=>confirmBox('رفض القسم؟','لن يُضاف القسم، ويبقى المنتج معروضا مكانه.','ارفضه',()=>A.sectionDecide(v,'reject'),true),
   reportClose:v=>{const [id,action]=String(v).split('|'),run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account')await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?'أُزيل الإعلان':action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
    if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
-  reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;const url=p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,photos=(l.image_paths?.length?l.image_paths:[l.image_path]).filter(Boolean);sheet(head(esc(l.title))+`<div class="admin-used-detail">${photos.map(p=>`<img src="${esc(url(p))}" alt="" loading="lazy">`).join('')}<p class="admin-used-price">${l.price==null?'السعر عند التواصل':l.price===0?'مجاناً':fmt(l.price)}${l.details?.negotiable?' · قابل للتفاوض':''}</p><p>${esc(l.description||'')}</p></div>`)},
+  reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;
+   sheet(head(esc(l.title))+usedDetail(l,{esc,fmt,image:p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,chips:[deliveryZones.find(z=>z.id===l.zone_id)?.name],tail:usedSafety+reviewBar('used',l.id,l.review_hold)}))},
   usedAdminBargain:v=>act(async()=>{const [id,on]=String(v).split(':');check(await db.rpc('set_used_bargain',{p_id:id,p_on:on==='1'}));usedAdmin=null;await loadUsedAdmin();toast(on==='1'?'أُضيف إلى «لگطة»':'أُزيل من «لگطة»')}),
   usedAdminRemove:v=>{confirmBox('تأكيد','إزالة هذا الغرض من السوق؟','نعم',()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:v,p_action:'delete'}));usedAdmin=null;await loadUsedAdmin();toast('أُزيل الغرض')}),true)},
   waAdminSave:()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const number=val('waNumber'),secret=val('waSecret').trim(),token=val('waToken').trim(),digits=number.replace(/\D/g,'');if(token&&(token.length<40||/[•●*\s]/.test(token))){toast('رمز الإرسال غير صحيح؛ انسخه كاملًا من Meta (يبدأ بـ EAA)');$('#waToken')?.focus();return}if(digits&&digits.length<10){toast('رقم واتساب غير مكتمل؛ اكتبه مثل 07xxxxxxxxx أو اتركه فارغًا الآن');$('#waNumber')?.focus();return}if(/[•●*]/.test(secret)){toast('هذه نقاط الإخفاء وليست المفتاح؛ اضغط «إظهار» في Meta أولًا ثم انسخ النص الطويل');$('#waSecret')?.focus();return}if(secret&&secret.length<16){toast('المفتاح السري قصير؛ اضغط «إظهار» في Meta ثم انسخه كاملًا (حوالي 32 حرفًا)');$('#waSecret')?.focus();return}if(!digits&&!secret&&!token){toast('الصق App secret أو اكتب رقم واتساب ثم اضغط حفظ');$('#waSecret')?.focus();return}waAdmin=check(await db.rpc('admin_save_whatsapp_login',{p_number:number,p_app_secret:secret||null,...(token?{p_access_token:token}:{})}));admin();toast(waAdmin.enabled?'تم الحفظ — الدخول عبر واتساب مفعّل':waAdmin.has_secret&&!waAdmin.number?'تم حفظ المفتاح السري ✓ — أضف رقم واتساب بعد تسجيله في Meta':'تم الحفظ')}),
