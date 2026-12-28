@@ -111,16 +111,6 @@ html[data-shatra-ui]:not([data-portal]) body :is(input,select,textarea):not([typ
 :root:not([data-portal]) #activityPanel.ac-corner .ac-tabs{display:flex;align-items:center;gap:10px}
 .ac-threads{display:flex;flex-direction:column;gap:8px}
 .chat-thread.is-unread b::after{content:"";display:inline-block;width:8px;height:8px;margin-inline-start:6px;border-radius:50%;background:#d7263d}
-/* Chat bubbles: always readable text */
-html body .chat-log .chat-msg{background:#fff;color:#0f1f4d;border:1px solid #cfd9f3}
-html body .chat-log .chat-msg p,html body .chat-log .chat-msg time,html body .chat-log .chat-msg small{color:inherit;opacity:1}
-html body .chat-log .chat-msg small{color:#0a52e6;opacity:.9}
-html body .chat-log .chat-msg.mine{background:#0a52e6;color:#fff;border-color:transparent}
-html body .chat-log .chat-msg.mine p,html body .chat-log .chat-msg.mine time{color:#fff}
-html body .chat-log .chat-msg.mine time{opacity:.85}
-html body .chat-log .chat-msg.mine .chat-ticks{color:#cfe0ff}
-html body .chat-log .chat-msg.mine .chat-ticks.is-read{color:#7cf0b0}
-
 /* The endless home sections cost nothing while they are off screen. */
 .home-feed-chunk{content-visibility:auto;contain-intrinsic-size:auto 620px}
 /* «بِع غرضك» under the used row on the home page */
@@ -140,12 +130,6 @@ html[data-shatra-ui] body .sq-used .sq-sell>span:not(#_){flex:0 1 auto;min-width
 html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [data-notice-count]:not(#_){position:absolute;inset:1px auto auto 1px;width:auto;margin:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d7263d;color:#fff!important;font:700 10.5px/17px Tajawal,sans-serif;text-align:center;-webkit-text-fill-color:#fff}
 html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [data-notice-count][hidden]:not(#_){display:none}
 /* Reporting and blocking */
-.chat-tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 8px}
-.chat-tools button{min-height:36px;margin:0;padding:0 14px;border-radius:10px;border:1px solid #cfd9f3;background:#fff;color:#1b3555;font:700 13px Tajawal,sans-serif}
-.chat-tools [data-chat-tool=block]{color:#b4233d}
-.chat-tools [hidden],.chat-form[hidden],.chat-quick[hidden]{display:none!important}
-.chat-closed{margin:10px 0 0;padding:12px;border-radius:12px;background:#eef3ff;color:#1b3555;text-align:center}
-.chat-closed[hidden]{display:none}
 .report-link{display:block;margin:14px auto 0;min-height:40px;padding:0 14px;border:0;background:none;color:#b4233d;font:700 13.5px Tajawal,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .report-form fieldset{display:grid;gap:8px;margin:0 0 14px;padding:0;border:0}
 .report-form legend{margin-bottom:8px;font-weight:800}
@@ -161,4 +145,3 @@ html[data-shatra-ui][data-theme] body :is(.azure-bell,.sw-bell,#activityBell) [d
 .address-book .buy{display:flex;align-items:center;justify-content:center;gap:8px}
 .wa-account .auth-field{position:relative}
 html[data-tech-azure][data-shatra-ui][data-theme] body .top .figma-header-actions .azure-bell [data-notice-count]:not(#_):not(#_){color:#fff!important;-webkit-text-fill-color:#fff!important}
-html[data-shatra-ui] body .chat-log .chat-msg.mine :is(p,time):not(#_):not(#_){color:#fff!important}

@@ -200,3 +200,5 @@ html[data-theme=light] .sq-bargain-text b,html[data-theme=light] .sq-bargain-go{
 #view .azure-category-children.one-row>button[aria-pressed="true"]{padding:0 13.5px!important}
 }
 .used-vehicle [data-used-for][hidden]{display:none!important}
+/* The name of my item opens its page */
+.used-mine-open{display:block;width:100%;min-height:32px;padding:0;border:0;background:none;color:inherit;font-weight:700;font-size:inherit;text-align:start}

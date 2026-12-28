@@ -55,7 +55,7 @@ function mixedMarket(tab,cat){
 }
 test('the home shows one row of new sections, and the used market keeps its own band and its own kinds',()=>{
  const {context,view}=mixedMarket();vm.runInContext('market()',context);const home=view.innerHTML,at=mark=>home.indexOf(mark);
- const order=['<h2>الأقسام','sq-used','سوق الجديد</h2>','متاجر الشطرة','لبيتك وعائلتك</h2>','id="homeFeed"'].map(at);
+ const order=['<h2>الأقسام','sq-used','سوق الجديد</h2>','متاجر الشطرة','لبيتك وعائلتك</span></h2>','id="homeFeed"'].map(at);
  assert.ok(order.every((n,i)=>n>(order[i-1]??-1)),order.join());
  assert.doesNotMatch(home,/أقسام المستعمل|من المستعمل<|usedCategory|used-category-|data-kind="used"/);
  const rows=home.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0]);
