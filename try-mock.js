@@ -1,6 +1,6 @@
 /* Throwaway test page: answers every server request from this browser only, with invented data. */
 (()=>{
-const BASE='https://nbktyynshqldyerqtjrd.supabase.co',K='try-item-3',now=Date.now(),day=864e5,iso=d=>new Date(now-d*day).toISOString();
+const BASE='https://nbktyynshqldyerqtjrd.supabase.co',K='try-item-4',now=Date.now(),day=864e5,iso=d=>new Date(now-d*day).toISOString();
 const id=(a,n)=>a+'0000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const prod=(n,name,cat,price,stock,img,o={})=>({id:id('a',n),store_id:id('c',n%2+1),name,category:cat,price,stock,description:'منتج تجريبي',active:true,blocked:false,review_status:'approved',created_at:iso(n/4),image_path:'p'+img+'.jpg',compare_at_price:null,low_stock_threshold:3,attributes:{},has_variants:false,catalog_category_id:null,...o});
 const person=(n,r,name,d=0)=>({id:id('b',n),role:r,full_name:name,phone:'0770000000'+n,disabled:false,created_at:iso(d)});
