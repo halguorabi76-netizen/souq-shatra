@@ -32,3 +32,9 @@ test('the page can find the item a notice is about, and says so when it is gone'
 test('one place styles the administration panel: no older theme forces its own colours on it',()=>{
  assert.doesNotMatch(read('aurora-theme.css'),/\.ac-(panel|notice)/);assert.doesNotMatch(read('operations.css'),/\.ac-notice/);assert.match(read('admin-indigo.css'),/#activityPanel \.ac-notice\{/);
 });
+test('the administration panel refreshes with an icon that keeps its name, and has no mark-all button',()=>{
+ const source=read('activity-center.js'),panel=source.slice(source.indexOf('function paintAdminPanel'),source.indexOf('async function openAdminPlace'));
+ assert.match(panel,/data-n="refresh" aria-label="تحديث الإشعارات"><svg/);assert.doesNotMatch(panel,/data-n="read"/);
+ // Opening the panel is what marks notices as seen.
+ assert.match(source.slice(source.indexOf('async function show(')),/open=true[^}]*await markViewed\(\)/);
+});
