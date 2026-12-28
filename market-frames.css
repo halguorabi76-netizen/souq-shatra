@@ -339,6 +339,12 @@
 
 #view.azure-home>.sq-join{margin:4px 0 16px!important;padding:0 24px!important;text-align:start!important}
 
+/* ---- A tap anywhere on a panel opens its page: the pointer shows it, and iPhones only report the tap when it does ---- */
+#view.azure-home>:is(.figma-section,.sq-used,.market-materials,.market-stores),#view.azure-home .home-feed-chunk{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view.azure-home h2>[role="link"]{color:inherit!important}
+#view.azure-home [role="link"]:focus{outline:none}
+#view.azure-home [role="link"]:focus-visible{outline:2px solid var(--mf-link);outline-offset:3px;border-radius:6px}
+
 /* ---- Under the stores: the same sections with the same photos, four across under each heading ---- */
 #view.azure-home>.home-picks{margin:0 8px 16px!important;padding:18px 0 20px!important;border:0!important;border-radius:var(--mf-r3)!important;box-shadow:none!important;background:#FBEDDC!important}
 #view.azure-home>.home-picks[data-kind="new"]{background:#E1EDFF!important}
