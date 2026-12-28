@@ -10,7 +10,7 @@ test('a conversation opens as its own window over the page, and a tap outside or
  const back=shop.slice(shop.indexOf("addEventListener('popstate',e=>{\n  if(e.state?.souqGuard)"));
  assert.ok(back.indexOf('chat.close({back:true})')>0&&back.indexOf('chat.close({back:true})')<back.indexOf('goBack()'),'the back button closes the chat before anything under it');
  // A half-written message is never lost to an automatic reload or a pull to refresh.
- assert.match(shop,/'\.confirm-modal,#chatPop,input:focus,textarea:focus'\)\)return;if\(await newBuildReady\(\)\)/);assert.match(shop,/querySelector\('\.confirm-modal,#chatPop'\)\|\|t\.closest/);
+ assert.match(read('fresh-version.js'),/OPEN='[^']*\.confirm-modal,#chatPop,/);assert.match(shop,/createFreshVersion\(/);assert.match(shop,/querySelector\('\.confirm-modal,#chatPop'\)\|\|t\.closest/);
 });
 
 test('words in the blue bubbles are white and no shared text colour reaches them',()=>{

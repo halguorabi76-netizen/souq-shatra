@@ -106,3 +106,12 @@ test('before the list of sections has loaded nothing is renamed',()=>{
  const {context}=typedMarket();context.D.catalog=[];context.D.p=[{id:'x',mid:'a',cat:'دراجات'}];vm.runInContext('hideTypedSections()',context);assert.equal(context.D.p[0].cat,'دراجات');
  assert.equal(html.match(/hideTypedSections\(\);/g).length,2,'both ways of loading the market use it');
 });
+test('neighbouring stores never wear the same blue, also where the moving row meets its own start',()=>{
+ const {context}=ui();
+ for(const count of [1,2,5,6,7,13,16]){
+  context.list=Array.from({length:count},(_,i)=>({id:'s'+i,name:'متجر '+i}));
+  const blues=[...vm.runInContext('storeCircles(list)',context).matchAll(/data-blue="(\d)"/g)].map(m=>m[1]);
+  assert.equal(blues.length,count);if(count>1)blues.forEach((blue,i)=>assert.notEqual(blue,blues[(i+1)%count],count+' stores'));
+ }
+ const css=readFileSync('market-frames.css','utf8');for(const n of [1,2,3,4,5])assert.match(css,new RegExp('\\.sq-store\\[data-blue="'+n+'"\\]'));
+});

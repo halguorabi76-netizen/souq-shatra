@@ -139,7 +139,7 @@ export function mountAzureStorefront() {
  const categoryTone=[['أجهزة','tech'],['إلكترونيات','tech'],['هواتف','tech'],['ملابس','fashion'],['سيارات','gold'],['منزل','mint'],['خضار','mint'],['عطور','rose'],['تجميل','rose'],['أثاث','violet'],['رياضة','sport'],['تمور','gold']];
  categoryTone.unshift(
   ['الأغذية والمشروبات','gold'],['الأزياء والإكسسوارات','fashion'],['المنزل والحديقة','mint'],
-  ['الجمال والعناية','rose'],['السيارات والأدوات','amber'],['الهوايات والمتنوعات','sport'],
+  ['الجمال والعناية','rose'],['الإطارات والأدوات','amber'],['الهوايات والمتنوعات','sport'],
   ['حاسبات','indigo'],['حواسيب','indigo'],['تابلت','indigo'],['تلفزيونات','indigo'],
   ['أجهزة كهربائية','mint'],['أحذية','amber'],['حقائب','amber'],['هدايا','floral'],['ورود','floral'],
   ['أطفال','kids'],['كتب','paper'],['قرطاسية','paper'],['مواد غذائية','amber'],['مشروبات','kids']
@@ -246,26 +246,72 @@ export function mountAzureStorefront() {
   sellerObserver.observe(nav.parentElement,{childList:true});
  }
  decorateSeller();
- let pauseUntil=0, last=0;
- for(const type of ['pointerdown','wheel','focusin'])view.addEventListener(type,event=>{
-  if(event.target.closest('.sq-stores'))pauseUntil=performance.now()+4000;
- },{passive:true});
- function advance(now) {
-  const row=view.querySelector('.azure-home .sq-stores');
-  if(row&&!reduce.matches&&!document.hidden&&now>pauseUntil&&!row.matches(':hover,:focus-within')&&row.scrollWidth>row.clientWidth+2) {
-   const first=row.firstElementChild, step=first?.getBoundingClientRect().width+(parseFloat(getComputedStyle(row).columnGap)||0);
-   if(last&&now-last<100&&step) {
-    row._azureOffset=(row._azureOffset??Math.abs(row.scrollLeft))+(now-last)*.024;
-    if(row._azureOffset>=step) { row.append(first);row._azureOffset-=step; }
-    row.scrollLeft=-row._azureOffset;
-   }
-  }else if(row)row._azureOffset=null;
-  last=now;
-  requestAnimationFrame(advance);
- }
- requestAnimationFrame(advance);
+ mountStoresRow(view);
 }
 
+
+// The stores row on the home page moves slowly by itself, and stops while a finger, the mouse or the keyboard is on it.
+// Enough stores: it rolls without end. A few: it goes to its end and back. All of them fit: a light sway (market-frames.css).
+function mountStoresRow(view) {
+ const speed=.022, mouse=matchMedia('(hover: hover)');
+ let row=null, visible=false, held=false, focused=false, until=0, last=0, offset=0, way=1, step=0, room=0, set=0, frame=0, place=null;
+ const measure=()=>{
+  const first=row?.firstElementChild;if(!first)return;
+  // From the cards' own widths: a card that waits at the edge is drawn smaller and would shorten scrollWidth.
+  const style=getComputedStyle(row),gap=parseFloat(style.columnGap)||0;
+  step=first.offsetWidth+gap;
+  room=row.children.length*step-gap+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)-row.clientWidth;
+  row.toggleAttribute('data-sway',visible&&room<=2);
+  wake();
+ };
+ const size=new ResizeObserver(measure);
+ const seen=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;measure();});
+ const wake=()=>{if(!frame&&row&&visible&&room>2&&!reduce.matches){last=0;frame=requestAnimationFrame(move);}};
+ const rest=ms=>{until=Math.max(until,performance.now()+ms);last=0;};
+ function move(now) {
+  frame=0;
+  if(!row?.isConnected||!visible||room<=2||reduce.matches)return;
+  frame=requestAnimationFrame(move);
+  if(held||focused||now<until||(mouse.matches&&row.matches(':hover'))){last=0;return;}
+  if(!last){last=now;offset=set=Math.abs(row.scrollLeft);return;}
+  const by=Math.min(now-last,64)*speed;last=now;
+  if(room>=step) {
+   offset+=by;
+   if(offset>=step){row.append(row.firstElementChild);offset-=step;}
+  }else {
+   offset+=by*way;
+   if(offset>=room||offset<=0){offset=Math.max(0,Math.min(room,offset));way=offset?-1:1;until=now+900;}
+  }
+  set=offset;row.scrollLeft=-offset;
+  place={store:row.firstElementChild.dataset.v,offset};
+ }
+ const on=(types,run)=>types.split(' ').forEach(type=>view.addEventListener(type,event=>{if(row&&row.contains(event.target))run(event);},{passive:true,capture:true}));
+ on('touchstart',()=>{held=true;});
+ on('pointerdown',event=>{if(event.pointerType!=='touch')rest(2500);});
+ on('wheel',()=>rest(2500));
+ // The row still glides after a swipe: wait until it settles.
+ on('scroll',()=>{if(Math.abs(Math.abs(row.scrollLeft)-set)>3)rest(1200);});
+ on('focusin',event=>{focused=event.target.matches(':focus-visible');});
+ on('focusout',()=>{focused=false;});
+ for(const type of ['touchend','touchcancel'])document.addEventListener(type,event=>{if(held&&!event.touches.length){held=false;rest(1200);}},{passive:true});
+ reduce.addEventListener?.('change',wake);
+ const find=()=>{
+  const next=view.querySelector('.azure-home .sq-stores');
+  if(next===row)return;
+  seen.disconnect();size.disconnect();
+  row=next;visible=held=focused=false;offset=set=until=0;way=1;
+  if(!row)return;
+  // The page is drawn again when new data arrives: carry on from the same store.
+  if(place){
+   const first=[...row.children].findIndex(store=>store.dataset.v===place.store);
+   if(first>0)row.append(...[...row.children].slice(0,first));
+   if(first>=0){set=place.offset;row.scrollLeft=-set;}
+  }
+  seen.observe(row);size.observe(row);
+ };
+ new MutationObserver(find).observe(view,{childList:true,attributes:true,attributeFilter:['class']});
+ find();
+}
 
 const favoritesHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.5-8.8 9.9-8.8 9.9S3.2 13.1 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z"/></svg>';
 
