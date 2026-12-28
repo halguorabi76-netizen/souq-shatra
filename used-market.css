@@ -70,6 +70,7 @@ body:has(.used-v2 .used-sell-fab) #buyerFloating{display:none!important}
 .used-detail.used-v2 .used-gallery-wrap{position:relative}
 .used-detail.used-v2 .used-gallery{border-radius:24px;overflow:hidden}
 .used-detail.used-v2 .used-gallery-count{position:absolute;bottom:10px;inset-inline-end:10px;font:700 12px/1 Tajawal,sans-serif;color:#fff;background:rgba(11,18,48,.75);padding:7px 10px;border-radius:9px}
+.used-detail.used-v2 .used-gallery-count i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .used-detail.used-v2 .used-detail-top{position:relative;display:flex;flex-direction:column;gap:8px}
 .used-detail.used-v2 .used-detail-top .used-tag{position:static;align-self:flex-start}
 .used-detail.used-v2 .used-detail-price{margin:0;font-size:28px;text-shadow:0 0 16px color-mix(in srgb,var(--laser-2,#3d7bff) 40%,transparent)}
@@ -155,13 +156,8 @@ html[data-shatra-ui]:not([data-portal]) body .market-doors small:not(#_){font:50
 .used-near-row .used-card{flex:0 0 160px;scroll-snap-align:start}
 @media (min-width:768px){.used-near-row .used-card{flex-basis:200px}}
 
-/* Ad photos: the gallery scrolls sideways (it was clipped to the first photo), with thumbnails below */
+/* Ad photos: the gallery scrolls sideways (it was clipped to the first photo) */
 .used-detail.used-v2 .used-gallery{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-.used-thumbs{display:flex;gap:8px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.used-thumbs::-webkit-scrollbar{display:none}
-.used-thumbs button{flex:none;width:64px;height:64px;padding:0;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:var(--tile)}
-.used-thumbs button[aria-pressed="true"]{border-color:var(--laser-2,#0a52e6);box-shadow:0 0 14px rgba(10,82,230,.45)}
-.used-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 /* «قابل للتفاوض»: a quiet tag beside the price */
 .used-nego{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,#5b8cff 18%,transparent);color:#5b8cff;font:700 10.5px/1.6 Tajawal,system-ui,sans-serif;font-style:normal;vertical-align:middle;white-space:nowrap}
 html[data-theme=light] .used-nego{background:#f1f5ff;color:#0034cc}
