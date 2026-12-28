@@ -39,7 +39,7 @@
 #view.azure-home>.azure-categories{padding-block:8px!important;background:none!important;border-radius:0!important;margin-inline:0!important}
 #view.azure-home>.sq-used{background:#FBEDDC!important}
 #view.azure-home>.market-materials{background:#E1EDFF!important}
-#view.azure-home>.market-stores{background:#EDE7FF!important}
+#view.azure-home>.market-stores{background:#E6F1FF!important}
 #view.azure-home .home-feed-chunk:nth-child(4n+1){background:#DFF5F6!important}
 #view.azure-home .home-feed-chunk:nth-child(4n+2){background:#EDE7FF!important}
 #view.azure-home .home-feed-chunk:nth-child(4n+3){background:#E1EDFF!important}
@@ -116,13 +116,20 @@
 /* Sell strip: framed like the search, with its soft colour and its passing shine */
 .sq-used .sq-sell{width:calc(100% - 32px)!important;min-height:56px!important;margin:20px 16px 0!important;padding:0 14px!important;border:var(--mf-line) solid transparent!important;border-radius:var(--mf-r1)!important;background:linear-gradient(100deg,#DCEBFF,#E3FAFE 55%,#E8E6FF) padding-box,var(--mf-grad) border-box!important;color:#0B3F86!important}
 
-/* ---- Stores: white cards, a round picture or letter ---- */
+/* ---- Stores: each card in its own shades of blue, a round picture or letter ----
+ * The shades are a strip wider than the card that slides under it, so the phone does not redraw anything. It moves only on screen (data-lit). */
 #view.azure-home .sq-stores{display:flex!important;align-items:stretch!important;gap:12px!important;margin:0!important;padding:4px 16px!important;overflow-x:auto!important;scroll-padding-inline:16px!important;scrollbar-width:none!important}
-#view.azure-home .sq-store{flex:0 0 124px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:124px!important;min-width:0!important;height:auto!important;min-height:130px!important;margin:0!important;padding:14px 8px 12px!important;border:0!important;border-radius:var(--mf-r2)!important;background:#fff!important;box-shadow:none!important;color:var(--mf-ink)!important}
-#view.azure-home .sq-store::before{content:none!important}
+#view.azure-home .sq-store{flex:0 0 124px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:124px!important;min-width:0!important;height:auto!important;min-height:130px!important;margin:0!important;padding:14px 8px 12px!important;border:0!important;border-radius:var(--mf-r2)!important;background:var(--sb-1)!important;box-shadow:none!important;color:var(--mf-ink)!important}
+#view.azure-home .sq-store{--sb-1:#D3E8FF;--sb-2:#A6D0FF;--sb-3:#BFE3FF;--sb-ink:#0B3F86}
+#view.azure-home .sq-store[data-blue="1"]{--sb-1:#D9E1FF;--sb-2:#B0BFFF;--sb-3:#CAD8FF;--sb-ink:#2A3A9E}
+#view.azure-home .sq-store[data-blue="2"]{--sb-1:#CFF2FC;--sb-2:#98DEF5;--sb-3:#BCEBFA;--sb-ink:#0A5273}
+#view.azure-home .sq-store[data-blue="3"]{--sb-1:#C3DAFB;--sb-2:#86B2F2;--sb-3:#A9CBFA;--sb-ink:#0A357A}
+#view.azure-home .sq-store[data-blue="4"]{--sb-1:#D8EEF9;--sb-2:#A9D3EC;--sb-3:#C5E4F5;--sb-ink:#17486B}
+#view.azure-home .sq-store[data-blue="5"]{--sb-1:#CBD8FD;--sb-2:#97AFF8;--sb-3:#B6CCFF;--sb-ink:#1B3593}
+#view.azure-home .sq-store::before{content:""!important;position:absolute!important;inset:0 auto 0 -320px!important;z-index:-2!important;display:block!important;width:calc(100% + 320px)!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:repeating-linear-gradient(115deg,var(--sb-1) 0,var(--sb-2) 82px,var(--sb-3) 145px,var(--sb-2) 208px,var(--sb-1) 290px)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
 #view.azure-home .sq-store .sq-logo{display:grid!important;place-items:center!important;flex:none!important;width:54px!important;height:54px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--mf-store,#0878E8)!important;box-shadow:none!important;color:#fff!important;font-size:24px!important;line-height:1!important;font-weight:800!important;overflow:hidden!important}
 #view.azure-home .sq-store .sq-logo img{width:100%!important;height:100%!important;border-radius:0!important;object-fit:cover!important}
-#view.azure-home .sq-store b{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;width:100%!important;overflow:hidden!important;color:var(--mf-ink)!important;font-size:13px!important;line-height:1.5!important;font-weight:700!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#view.azure-home .sq-store b{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;width:100%!important;overflow:hidden!important;color:var(--sb-ink)!important;font-size:13px!important;line-height:1.5!important;font-weight:700!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}
 [data-store-tone="1"]{--mf-store:#4F46E5}
 [data-store-tone="2"]{--mf-store:#0E7490}
 [data-store-tone="3"]{--mf-store:#1D4ED8}
@@ -324,7 +331,7 @@
 :is(#view,#sheet) .used-card .used-count{z-index:2!important}
 :is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#ffffff2e 30%,#ffffff94 50%,#ffffff2e 70%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
 :is(#view.azure-home .sq-store,#view .sm-store:not(.is-on),.directory-store){position:relative!important;isolation:isolate!important;overflow:hidden!important}
-#view.azure-home .sq-store::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:-1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#E8F2FF 30%,#CBE2FF 50%,#E8F2FF 70%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
+#view.azure-home .sq-store::after{content:""!important;position:absolute!important;inset:-18% auto auto 31%!important;z-index:-1!important;display:block!important;width:38%!important;height:136%!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#ffffff2e 30%,#ffffff94 50%,#ffffff2e 70%,transparent)!important;opacity:1!important;transform:none!important;rotate:-39deg!important;pointer-events:none!important;animation:none!important}
 :is(#view .sm-store:not(.is-on),.directory-store)::after{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(240deg,transparent 32%,#E8F2FF 43%,#CBE2FF 50%,#E8F2FF 57%,transparent 68%)!important;opacity:1!important;transform:none!important;pointer-events:none!important;animation:none!important}
 @media(prefers-reduced-motion:no-preference){
 :is(:is(.app:has(>.azure-nav:not([hidden])) #buyerSearch,.used-page .used-search-wrap,#view .sm-search,#view.azure-home :is(.section-title h2,.sq-title,.sq-more,.section-title button),#view :is(.directory-page,.az-account)>.section-title>h1,#view:not(.azure-home) .market-stores>.section-title>h2,#view:not(.azure-home) :is(.market-materials,.offers-page)>.section-title :is(h1,h2),#view .sm-head h1,#view .directory-tabs button[aria-pressed="true"],#view .azure-category-children button[aria-pressed="true"],.used-page :is(.used-kinds,.used-zones,.used-sort) button[aria-pressed="true"],#view .sm-cats button[aria-pressed="true"],#view .sm-store.is-on,.used-page .used-feature,.seller-workspace :is(.se-section h2,.se-section button,.sw-cat-head h2,.sw-header:not(.sw-store-card) h1,.sw-search,.sw-chips button[aria-pressed="true"],.sw-product-tabs button.selected,.sw-segment button.selected),.driver-mode :is(.dw-title,.dw-trips-head h2,.dw-chips button[aria-pressed="true"]),.pe-header h1),.directory-art)[data-lit]::after{animation:mf-flow 11s linear infinite!important}
@@ -333,6 +340,8 @@
 :is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb)[data-lit]::after{animation:mf-shine 14s var(--mf-wait,1s) ease-in-out infinite!important}
 .seller-workspace :is(.sw-ptile-img,.sw-product-image)[data-lit]::before{animation:mf-flow 11s linear infinite!important}
 .seller-workspace :is(.sw-ptile-img,.sw-product-image)[data-lit]::after{animation:mf-shine 14s var(--mf-wait,1s) ease-in-out infinite!important}
+#view.azure-home .sq-store[data-lit]::before{animation:mf-blues 16s linear infinite!important}
+#view.azure-home .sq-stores[data-sway]>.sq-store:not(:active){animation:mf-sway 7s ease-in-out infinite alternate!important}
 #view.azure-home .sq-store[data-lit]::after{animation:mf-shine 14s var(--mf-wait,1s) ease-in-out infinite!important}
 :is(#view .sm-store:not(.is-on),.directory-store)[data-lit]::after{animation:mf-shine-row 14s var(--mf-wait,1s) ease-in-out infinite!important}
 }
@@ -400,6 +409,8 @@
  .boutique-favorite[aria-pressed="true"] svg{animation:mf-heart .42s cubic-bezier(.3,1.6,.5,1)}
  #toast[data-icon="heart"]:not(.is-held):not(.is-leaving):not(#_):not(#_){animation:mf-up .32s cubic-bezier(.2,.9,.3,1.1)}
  @keyframes mf-flow{to{translate:240px 0}}
+ @keyframes mf-blues{to{translate:320px 0}}
+ @keyframes mf-sway{to{translate:-28px 0}}
  /* Resting place of the shine: outside the card. Plain on purpose, an important rule would hold it still. */
  :is(.figma-product-media,.used-thumb,.sq-store,.sw-ptile-img,.sw-product-image)::after{translate:200% -37%}
  :is(.sm-store,.directory-store)::after{translate:100% 0}
@@ -408,3 +419,5 @@
  @keyframes mf-heart{0%{scale:.5}60%{scale:1.22}100%{scale:1}}
  @keyframes mf-up{from{translate:0 24px;opacity:0}}
 }
+/* A card waiting at the edge of a sideways row: the first frame of its entrance (azure-bloom.js) */
+@media(prefers-reduced-motion:no-preference){[data-bloom-wait]{translate:0 6px;scale:.88;opacity:.45}}
