@@ -467,3 +467,10 @@ html[lang][dir] body.admin-portal .admin-used-live .admin-used-acts button{displ
 /* White letters on the green button (they were blue on green). */
 html[lang][dir] body.admin-portal .admin-main a.admin-tell:not(#_){background:#0B6B4B!important;color:#fff!important}
 @media (min-width:641px){.admin-used-live{max-width:640px}}
+
+/* Sections and categories: the name gets the room, and its button stays small beside it. */
+html[lang][dir] body.admin-portal .admin-main .post-card>.row{display:flex;align-items:center;gap:12px;padding:12px 0}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row>div{flex:1;min-width:0}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row b{display:block;font-size:16px}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row small{color:#39445f!important;opacity:1;font-size:14px;line-height:1.5}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row>button{flex:none!important;width:auto!important;min-height:44px;margin:0!important;padding:0 18px!important;font-size:15px}
