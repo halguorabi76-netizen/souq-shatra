@@ -23,6 +23,7 @@ test('an icon shrinks under the finger and springs back, whole or inside its but
  played.length=0;const heart=button(44,{'svg,img':{}});listeners.pointerdown({target:heart});listeners.pointercancel();assert.equal(played.length,2);assert.equal(played[0][0],heart);
  played.length=0;listeners.pointerdown({target:button(200,{})});listeners.pointerup();assert.equal(played.length,0,'a wide button with no icon stays as it is');
  const store=button(124,{'.navicon':icon()},['.sq-store']);listeners.pointerdown({target:store});listeners.pointerup();assert.equal(played[0][0],store,'a store moves as one card');assert.ok(Math.max(...played[1][1])<1.05);
+ played.length=0;listeners.pointerdown({target:button(124,{},['.figma-product-card'])});listeners.pointerup();assert.equal(played.length,2,'a tap on a card beside its buttons moves it too');
  played.length=0;heart.card=store;listeners.pointerdown({target:heart});listeners.pointerup();assert.equal(played[0][0],heart,'the heart on a card moves alone');played.length=0;
  reduced=true;listeners.pointerdown({target:heart});listeners.pointerup();assert.equal(played.length,0);
 });
