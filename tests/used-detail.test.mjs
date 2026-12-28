@@ -44,3 +44,10 @@ test('a product waiting for a decision shows its waiting edit, all its photos an
  const body=part('function productDetailBody(','function psheet(');assert.match(body,/reviewBar\('product'/);assert.doesNotMatch(body,/data-a="add"|data-a="pq"/);
  for(const d of ['approve','reject','hold'])assert.ok(part('function reviewBar(','function productAfterReview(').includes(`b('${d}'`));
 });
+test('the message button carries the site\'s small outline message icon, never an icon that does not exist',()=>{
+ const shop=read('index.html'),button=shop.match(/const chatButton=.*/)[0];
+ assert.match(button,/flowIcon\('chat'\)/);assert.match(read('figma-ui.js'),/\n\s*chat:'<path/);assert.match(shop,/\.chat-open svg\{flex:none;width:18px;height:18px\}/);
+ // authIcon draws a person when it does not know the name, and gives no size.
+ const drawn=shop.slice(shop.indexOf('function authIcon('),shop.indexOf('function authField('));
+ for(const [,name] of shop.matchAll(/authIcon\('(\w+)'\)/g))assert.ok(drawn.includes(name+":'"),'authIcon has no drawing for '+name);
+});
