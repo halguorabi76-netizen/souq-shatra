@@ -12,14 +12,15 @@ body:has(#chatPop){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.chat-pop,.chat-window{animation:none}}
 
 /* Who and what the conversation is about */
-.chat-head{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:8px;padding:12px 10px;background:linear-gradient(120deg,#0a52e6,#0638b8);color:#fff}
+.chat-head{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:6px;padding:12px 14px 12px 8px;background:linear-gradient(120deg,#0a52e6,#0638b8);color:#fff}
 .chat-head>button{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
 .chat-head>button:is(:hover,:active,[aria-expanded=true]){background:#ffffff2b}
 .chat-photo{flex:none;display:grid;place-items:center;width:44px;height:44px;overflow:hidden;border-radius:14px;background:#ffffff2b;color:#fff}
 .chat-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.chat-name{flex:1;min-width:0}
-.chat-pop .chat-name h2{margin:0;overflow:hidden;color:#fff;font-size:17px;font-weight:700;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
-.chat-pop .chat-name p{margin:0;overflow:hidden;color:#e3ecff;font-size:13.5px;font-weight:500;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
+.chat-name{flex:1;min-width:0;margin-inline-start:6px}
+/* Page titles are painted dark by a shared rule; this one stands on blue. */
+#chatPop#chatPop#chatPop .chat-name h2{margin:0;overflow:hidden;color:#fff!important;font-size:18px;font-weight:700;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
+.chat-pop .chat-name p{margin:0;overflow:hidden;color:#e3ecff;font-size:13.5px;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .chat-tools{position:absolute;top:calc(100% - 4px);left:12px;display:grid;min-width:190px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 12px 34px rgba(3,14,44,.28)}
 .chat-tools button{min-height:44px;margin:0;padding:0 14px;border:0;border-radius:11px;background:none;color:#0b1a38;font-size:15px;font-weight:500;text-align:start;cursor:pointer}
 .chat-tools button:is(:hover,:active){background:#eef3fd}
@@ -27,7 +28,7 @@ body:has(#chatPop){overflow:hidden}
 .chat-pop [hidden]{display:none!important}
 
 /* Messages */
-.chat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:3px;padding:14px 12px;background:#e9f0fc}
+.chat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:3px;padding:14px 12px;background:#e9f0fc}
 .chat-pop .chat-day{align-self:center;margin:8px 0 6px;padding:3px 14px;border-radius:12px;background:#d3e0f8;color:#24406f;font-size:13px;font-weight:500;line-height:1.6}
 .chat-msg{align-self:flex-end;display:flex;flex-direction:column;max-width:82%;box-sizing:border-box;padding:8px 14px 6px;border-radius:20px;background:#fff;color:#0b1a38;box-shadow:0 1px 2px rgba(11,26,56,.12)}
 .chat-msg.mine{align-self:flex-start;background:#0a52e6;color:#fff}
