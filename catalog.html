@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-account-boot="true" data-shatra-ui="figma-20261012">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-g6LytljH8ltB5UT5SvOLnpwgruGp7lqTP8ourgbaFjk=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-SDcp4//3I1CZ20MWK+nsApgm/nH6z9rCDZXl1JYIcQ8=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
 <script>if(self!==top){let own=false;try{own=top.location.origin===location.origin}catch{}if(!own){document.documentElement.style.display="none";top.location=self.location}}</script>
 <script>document.documentElement.setAttribute("data-tech-azure","")</script>
 <script>
@@ -709,11 +709,11 @@ html[data-shatra-ui][data-theme] body #sheet .product-purchase .buy.added.added,
 
 <script src="account-access.js?v=89"></script>
 <script src="catalog-filter.js?v=63"></script>
-<script src="delivery-zones.js?v=165"></script><script src="marketplace.js?v=139"></script><script src="figma-ui.js?v=169"></script><script src="section-rooms.js?v=4"></script><script src="product-help.js?v=2"></script><script src="photo-clean.js?v=1"></script>
+<script src="delivery-zones.js?v=165"></script><script src="marketplace.js?v=139"></script><script src="figma-ui.js?v=169"></script><script src="section-rooms.js?v=5"></script><script src="product-help.js?v=3"></script><script src="photo-clean.js?v=1"></script>
 <script src="demo-lab.js?v=51"></script>
 <script src="vendor/supabase/supabase-2.117.3.js"></script>
 <script type="module">
-import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=8";
+import {mountAzureStorefront,openAzureFavorites} from "./azure-storefront.js?v=9";
 import {mountPreviewPromotion,previewPromotionMarkup,loadPublishedPromotion} from "./preview-promotion.js?v=9";
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
@@ -1350,7 +1350,7 @@ function usedPriceLabel(){return usedQuota?.price?fmt(usedQuota.price):'مجان
 function usedFromStores(){
  const {products}=publicMarketplace();
  return products.filter(p=>window.SouqCatalog.productType(p).condition==='used').map(p=>{
-  const name=p.name||'',vehicle=p.attributes?.vehicle||p.attributes?._selling?.vehicle||vehicleOfProduct(p)||(/دراج.*ناري|موتوسيكل|سكوتر/.test(name)?'motorcycle':window.SouqCatalog.category(p.cat)==='قطع سيارات'?'':/^سيار/.test(name.trim())?'car':vehicleNamed(name,VEHICLES.slice(2)));
+  const name=p.name||'',vehicle=p.attributes?.vehicle||p.attributes?._selling?.vehicle||(isVehiclePart(p)?'':vehicleOfProduct(p)||(/دراج.*ناري|موتوسيكل|سكوتر/.test(name)?'motorcycle':window.SouqCatalog.category(p.cat)==='قطع سيارات'?'':/^سيار/.test(name.trim())?'car':vehicleNamed(name,VEHICLES.slice(2))));
   return {id:p.id,store:p,title:name,description:p.desc||'',price:p.price,created_at:p.created_at,zone_id:'',status:'active',details:vehicle?{vehicle}:{}};
  });
 }
@@ -1407,10 +1407,11 @@ function rateSheet(id){
 }
 const usedPriceText=l=>usedPrice(l,fmt);
 const USED_KINDS=[['all','الكل','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],['car','سيارات','M3 16v-3l2-5h14l2 5v3H3zM7 16v2M17 16v2M5 13h14'],['motorcycle','دراجات نارية','M2 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M15 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M5.5 16.5 9 11h6l3.5 5.5M9 16.5h5.5M15 11l-2-4h3M4.5 10H9'],['ebike','دراجات كهربائية','M2 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M15 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M5.5 16.5h7L15.5 7h2l1 9.5M14 7h2M9.5 3 7 7.5h3.5L8.5 11.5'],['bicycle','دراجات هوائية','M2 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M15 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M5.5 16.5 9 9.5h6l3.5 7M9 9.5l3 7H5.5M12 16.5l3-7-.8-3H17M7.5 7.5h3'],['other','أغراض البيت','M4 20V10l8-6 8 6v10H4zM9 20v-6h6v6']];
-// The vehicles, the same four in «المركبات» and in the used market: [kind of a used ad, name of its section, one of it, how its name starts].
+// The vehicles of the used market; «المركبات» shows the kinds that have a category in it: [kind of a used ad, name of its section, one of it, how its name starts].
 const VEHICLES=[['car','سيارات','سيارة',/^سيار/],['motorcycle','دراجات نارية','دراجة نارية',/^دراج\S*\s+(ال)?ناري|موتوسيكل|سكوتر/],['ebike','دراجات كهربائية','دراجة كهربائية',/^دراج\S*\s+(ال)?كهربا/],['bicycle','دراجات هوائية','دراجة هوائية',/^(دراج\S*\s+(ال)?هوائي|بايسكل)/]];
 const vehicleNamed=(name,kinds=VEHICLES)=>kinds.find(v=>v[3].test(String(name||'').trim()))?.[0]||'';
 // A shop's vehicle is known by the section its seller chose.
+const isVehiclePart=p=>/^قطع غيار/.test((D.catalog||[]).find(c=>c.id===p.catalog_category_id)?.name||p.attributes?._selling?.subcategory||'');
 const vehicleOfProduct=p=>{const sub=(D.catalog||[]).find(c=>c.id===p.catalog_category_id)?.name||p.attributes?._selling?.subcategory;return VEHICLES.find(v=>v[1]===sub)?.[0]||''};
 const USED_EXTRA_SECTIONS=[
  ['electronics','إلكترونيات','أجهزة',['هاتف','موبايل','ايفون','سامسونج','لابتوب','حاسوب','تابلت','تلفزيون','بلايستيشن']],
@@ -1418,7 +1419,7 @@ const USED_EXTRA_SECTIONS=[
  ['clothing','ملابس وإكسسوارات','ملابس',['ملابس','فستان','قميص','حذاء','جاكيت','عباية','حقيبة']],
  ['kids','الأطفال','ألعاب أطفال',['العاب اطفال','لعبة','عربة','حاضنة','كاروك','ملابس اطفال']],
  ['hobbies','رياضة وهوايات','أخرى',['رياضة','دامبل','كرة قدم','كتاب','العاب','قيثارة']],
- ['parts','قطع سيارات وأدوات','قطع سيارات',['بطارية','تاير','اطارات','دريل','عدة','ادوات','قطع غيار']]
+ ['parts','قطع سيارات وأدوات','إطارات وبطاريات',['بطارية','تاير','اطارات','دريل','عدة','ادوات','قطع غيار']]
 ];
 const usedCategoryPhotos={car:'icons/used-category-car.webp',motorcycle:'icons/used-category-motorcycle.webp'};
 // A shop's used item belongs to the used section that stands for its own group. A section a seller wrote is opened by its name.
@@ -1677,7 +1678,7 @@ const PREVIEW_GROUPS=[
  ['المنزل والحديقة',['منزلية','أثاث','منتجات تنظيف','زراعة وحدائق']],
  ['الجمال والعناية',['عطور وتجميل']],
  ['الأطفال',['ألعاب أطفال','مستلزمات أطفال']],
- ['السيارات والأدوات',['قطع سيارات','إطارات وبطاريات','مواد بناء وأدوات']],
+ ['الإطارات والأدوات',['إطارات وبطاريات','مواد بناء وأدوات']],
  ['الهوايات والمتنوعات',['كتب وقرطاسية','رياضة','مستلزمات حيوانات','أخرى']],
  ['المركبات',['المركبات']]
  ];
@@ -1685,7 +1686,7 @@ const PREVIEW_GROUPS=[
  const sectionChildren=name=>{const root=(D.catalog||[]).find(c=>!c.parent_id&&c.active&&c.name===name);return root?D.catalog.filter(c=>c.active&&c.parent_id===root.id):[]};
  const inSectionChild=(p,child)=>p.catalog_category_id===child.id||p.attributes?.subcategory===child.name||p.attributes?._selling?.subcategory===child.name;
  const previewGroupFor=name=>PREVIEW_GROUPS.find(([,members])=>members.includes(name))||PREVIEW_GROUPS.find(([,members])=>members.includes('أخرى'));
- const previewGroupArt=i=>PREVIEW_GROUPS[i][0]==='المركبات'?'<img src="icons/category-vehicles-v1.webp" width="60" height="60" alt="">':'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
+ const previewGroupArt=i=>PREVIEW_GROUPS[i][0]==='المركبات'?'<img src="icons/category-vehicles-v2.webp" width="60" height="60" alt="">':'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
 // Sections that came from sellers and the admin added: shown beside the main sections with a product's photo, so they can be browsed and searched.
  const isUsed=p=>window.SouqCatalog.productType(p).condition==='used';
  const customSections=kind=>{
@@ -1850,10 +1851,10 @@ function syncMarketSearch(){
 }
 var profileEditing=false,homeUsedKind='all',storeSub='all',storeIdx=0,storeGroup='all';
 function bargainTile(){const n=(D.used||[]).filter(l=>usedLive(l)&&l.details?.bargain).length;return `<button type="button" class="sq-bargain" data-a="usedBargain"><span class="sq-bargain-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="sq-bargain-text"><b>لگطة</b><small>${n?n+' غرض بسعر لگطة':'أغراض مستعملة بسعر لگطة'}</small></span><span class="sq-bargain-go" aria-hidden="true">‹</span></button>`}
-// The used vehicles of the chosen kind, or of every kind, with the way to the rest of them.
+// The used vehicles of the chosen category, or of every kind that has a category here, with the way to the rest of them.
 function usedVehicles(leaf){
- const own=VEHICLES.find(v=>v[1]===leaf?.name),kinds=own?[own[0]]:leaf?[]:VEHICLES.map(v=>v[0]),list=usedAll().filter(l=>kinds.includes(usedKindOf(l))).slice(0,12);
- return list.length?`<section class="sq-used used-vehicles used-v2" aria-labelledby="usedVehiclesTitle"><div class="sq-head"><div><h2 id="usedVehiclesTitle" class="sq-title">مستعمل من أهالي الشطرة</h2></div><button type="button" class="sq-more" data-a="usedVehiclesAll" data-v="${own?own[0]:'all'}">${own?'الكل':'سوق المستعمل'} ‹</button></div><div class="used-grid">${list.map(usedCard).join('')}</div><button type="button" class="sq-sell" data-a="usedSell">${flowIcon('plus')}<b>بِع مركبتك</b><span>صوّرها واكتب سعرها</span></button></section>`:'';
+ const here=sectionChildren('المركبات').map(c=>c.name),own=VEHICLES.find(v=>v[1]===leaf?.name),kinds=own?[own[0]]:leaf?[]:VEHICLES.filter(v=>here.includes(v[1])).map(v=>v[0]),list=usedAll().filter(l=>kinds.includes(usedKindOf(l))).slice(0,12);
+ return list.length?`<section class="sq-used used-vehicles used-v2" aria-labelledby="usedVehiclesTitle"><div class="sq-head"><div><h2 id="usedVehiclesTitle" class="sq-title">مستعمل من أهالي الشطرة</h2></div><button type="button" class="sq-more" data-a="usedVehiclesAll" data-v="${own?own[0]:'all'}">${own?'الكل':'سوق المستعمل'} ‹</button></div><div class="used-grid">${list.map(usedCard).join('')}</div><button type="button" class="sq-sell" data-a="usedSell">${flowIcon('plus')}<b>بِع دراجتك</b><span>صوّرها واكتب سعرها</span></button></section>`:'';
 }
 function homeUsedBlock(){
  const live=usedAll(),list=live.slice(0,12);
@@ -1929,7 +1930,7 @@ function market(){
   // An opened section with nothing in it yet: say so plainly.
   if(dataReady&&window.SouqRooms&&!q&&cat!=='all'&&!l.length&&filt.min===''&&filt.max===''&&(group||CATS.includes(cat))){
    const own=group||previewGroupFor(cat),name=leaf?.name||sectionLabel(cat);
-   $('#view').innerHTML='<section class="market-materials rm-page" data-category-results><div class="section-title"><h1>'+esc(name)+'</h1>'+mark+'</div>'+subcategories+(usedToo||window.SouqRooms.empty({symbol:leaf?.name||cat,parent:leaf&&!group?cat:leaf?.id||own[1][0],title:'هذا القسم فارغ حاليًا',note:vehicles?'ستظهر المركبات هنا فور أن تنشرها المتاجر أو أهالي الشطرة.':'ستظهر المنتجات هنا فور أن تنشرها المتاجر.',button:vehicles?{action:'usedSell',label:'بِع مركبتك'}:kind==='used'&&sellInvite},esc))+'</section>';
+   $('#view').innerHTML='<section class="market-materials rm-page" data-category-results><div class="section-title"><h1>'+esc(name)+'</h1>'+mark+'</div>'+subcategories+(usedToo||window.SouqRooms.empty({symbol:leaf?.name||cat,parent:leaf&&!group?cat:leaf?.id||own[1][0],title:'هذا القسم فارغ حاليًا',note:vehicles&&/^قطع غيار/.test(leaf?.name||'')?'ستظهر قطع الغيار هنا فور أن تنشرها المتاجر.':vehicles?'ستظهر الدراجات هنا فور أن تنشرها المتاجر أو أهالي الشطرة.':'ستظهر المنتجات هنا فور أن تنشرها المتاجر.',button:vehicles&&/^قطع غيار/.test(leaf?.name||'')?sellInvite:vehicles?{action:'usedSell',label:'بِع دراجتك'}:kind==='used'&&sellInvite},esc))+'</section>';
    return;
   }
   const storeResults=tab==='market'&&q?ui.searchStores(stores,filtered,q):[];
@@ -1952,7 +1953,7 @@ var homeFeedIO=null;
 const FEED_PHRASES=[
  [/تجميل|عطور|مكياج|عناية/,['مختار لك من المكياج','جمالك يستاهل','عطور تليق بك']],
  [/سيار|إطارات|بطاريات/,['تصلّح سيارتك؟','كل ما تحتاجه سيارتك','سيارتك جاهزة للطريق']],
- [/مركبات/,['اختر مركبتك القادمة','سيارات ودراجات','طريقك يبدأ من هنا']],
+ [/مركبات/,['اختر دراجتك القادمة','دراجات وقطع غيار','طريقك يبدأ من هنا']],
  [/دراج/,['لدراجتك','قطع ودراجات قريبة منك','طريقك أسهل على دراجة']],
  [/ملابس|أحذية|حقائب|ساعات|نظارات|مجوهرات|إكسسوار/,['إطلالة جديدة لك','على ذوقك','جهّز خزانتك']],
  [/أجهزة|حاسبات|تابلت|هواتف|إلكترون|تلفزيون/,['أجهزة تستاهل النظر','طوّر جهازك','كل جديد في التقنية']],
@@ -2015,7 +2016,7 @@ function storesPage(){
    if(condition!=='used')return false;
    if(usedSection)return usedStoreIn(category,section.id);
    if(section.id==='other')return category==='منزلية';
-   const vehicle=product.attributes?.vehicle||product.attributes?._selling?.vehicle||vehicleOfProduct(product)||vehicleNamed(product.name,VEHICLES.slice(2));
+   const vehicle=product.attributes?.vehicle||product.attributes?._selling?.vehicle||(isVehiclePart(product)?'':vehicleOfProduct(product)||vehicleNamed(product.name,VEHICLES.slice(2)));
    if(vehicle)return vehicle===section.id;
    const name=product.name||'';
    return section.id==='car'?/سيار/.test(name):section.id==='motorcycle'&&/دراج.*ناري|موتوسيكل|سكوتر/.test(name);
