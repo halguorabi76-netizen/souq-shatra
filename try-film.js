@@ -17,10 +17,12 @@ async function phone(k){
  const loops=[];for(const a of D.getAnimations()){if(a.effect.getComputedTiming().iterations===Infinity){a.pause();loops.push(a)}else try{a.finish()}catch{}}
  const mine=[],done={};
  const ptr=(el,type)=>el.dispatchEvent(new W.PointerEvent(type,{bubbles:true,pointerType:'touch'}));
- const grab=(at)=>{for(const a of D.getAnimations())if(!loops.includes(a)&&!mine.some(m=>m.a===a)){a.pause();mine.push({a,at})}};
+ const grab=(at)=>{for(const a of D.getAnimations())if(a.effect.getComputedTiming().iterations!==Infinity&&!mine.some(m=>m.a===a)){a.pause();mine.push({a,at})}};
  const set=t=>{for(const m of mine)if(m.a.playState!=='idle'){m.a.pause();m.a.currentTime=Math.max(0,(t-m.at)*1000)}};
  return {clip,seek(t){
-  for(const a of loops)a.currentTime=3000+t*1000;
+  for(const a of D.getAnimations())if(a.effect.getComputedTiming().iterations===Infinity){a.pause();
+   const el=a.effect.target,k=[...row.children].indexOf(el);
+   a.currentTime=a.animationName==='mf-shine'?a.effect.getTiming().delay+(k<0?-5000:t*1000+900-k*1300):3000+t*1000;}
   EV.forEach(([s,down,up],i)=>{const el=D.querySelector(s),e=done[i]??={};
    if(t>=down&&!e.d){e.d=1;ptr(el,'pointerdown');grab(down)}
    if(t>=up&&!e.u){e.u=1;set(up);ptr(el,'pointerup');grab(up)}});
@@ -34,6 +36,6 @@ async function phone(k){
  const phones=await Promise.all(Array.from({length:PER},(_,k)=>phone(k)));
  const n=document.getElementById('n'),bits=document.getElementById('bits');
  const paint=(v)=>{bits.innerHTML=[...Array(8)].map((_,i)=>`<div style="width:60px;height:60px;background:${v===null?'#f00':v>>i&1?'#000':'#fff'}"></div>`).join('')};
- for(let s=FROM;;s=s+1){if(s*PER>=TOTAL){if(V==='b'){s=0}else break}paint(null);phones.forEach((p,k)=>p.seek(Math.min(TOTAL-1,s*PER+k)/FPS));await w(120);n.textContent=s;paint(s);window.now=s;await w(Number(P.get('ms')||2600));}
+ for(let s=FROM;;s=s+1){if(s*PER>=TOTAL){if(V==='b'){s=0}else break}paint(null);phones.forEach((p,k)=>p.seek(Math.min(TOTAL-1,s*PER+k)/FPS));await w(60);phones.forEach((p,k)=>p.seek(Math.min(TOTAL-1,s*PER+k)/FPS));await w(60);n.textContent=s;paint(s);window.now=s;await w(Number(P.get('ms')||2600));}
  n.textContent='FILMEND';
 })();
