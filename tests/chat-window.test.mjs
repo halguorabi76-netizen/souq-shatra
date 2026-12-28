@@ -25,7 +25,7 @@ test('words in the blue bubbles are white and no shared text colour reaches them
 test('messages live inside the used item and the order only, and no conversation is left without a way in',()=>{
  const shop=read('index.html'),center=read('activity-center.js');
  assert.doesNotMatch(read('azure-storefront.js'),/azure-messages/);
- const account=shop.slice(shop.indexOf('أغراضي للبيع')-6000);assert.doesNotMatch(shop,/id="chatInbox"/,'the customer account has no list of conversations');assert.ok(account);
+ assert.doesNotMatch(shop,/id="chatInbox"/,'the customer account has no list of conversations');
  // A customer is told by the bell, and the notice opens the item (or order) it belongs to.
  assert.match(center,/get\(\)\.mode!=='buyer'/);assert.match(center,/souq-chat-closed/);
  const open=shop.slice(shop.indexOf('function openThread(value)'),shop.indexOf('// The name of someone who wrote'));
