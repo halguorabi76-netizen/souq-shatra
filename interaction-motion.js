@@ -40,7 +40,7 @@ function iconOf(el){
 }
 function press(el,card){
  if(!beats||reduced.matches)return;
- const own=el&&!el.matches(':disabled')?iconOf(el):null,icon=card&&(own!==el||el===card)?card:own;if(!icon?.animate)return;
+ const own=el&&!el.matches(':disabled')?iconOf(el):null,icon=card&&(!own||own!==el)?card:own;if(!icon?.animate)return;
  beat={icon,down:icon.animate([{scale:1},{scale:low(icon)}],{duration:130,easing:'ease-out',fill:'forwards'})};
 }
 // Cards shrink and rise less than small icons, so that a row never cuts their edge.
