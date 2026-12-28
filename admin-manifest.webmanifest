@@ -6,22 +6,28 @@
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./admin.html",
-  "scope": "./admin.html",
+  "scope": "./admin",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#00126e",
   "icons": [
     {
-      "src": "icons/admin-192-v97.png",
+      "src": "icons/shatra-admin-192-v205.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/admin-512-v97.png",
+      "src": "icons/shatra-admin-512-v205.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/shatra-admin-maskable-512-v205.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
