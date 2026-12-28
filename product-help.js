@@ -9,7 +9,7 @@
  const stem=w=>w.length>4?w.replace(/(ات|ين|ون|ه)$/,''):w.replace(/ه$/,'');
  const alike=(a,b)=>a===b||stem(a)===stem(b)?3:a.length>2&&b.length>2&&(a.startsWith(b)||b.startsWith(a))?2:a.length>3&&b.length>3&&oneLetterApart(a,b)?2:0;
  // Everyday words for sections that carry another name.
- const words={'تمور':'تمر رطب','مشروبات':'ماء عصير عصائر','رياضة':'بايسكل كره','أجهزة':'موبايل موبايلات هاتف هواتف تلفون تلفونات جوال جوالات ايفون شاحنه شاحنات سماعه سماعات','حاسبات وتابلت':'لابتوب لابتوبات حاسبه كمبيوتر كومبيوتر ايباد','ملابس':'هدوم بدله بدلات قميص قمصان دشداشه دشاديش عبايه عبايات فستان فساتين بنطلون','أحذية':'قندره قنادر نعال حذاء بوت','عطور وتجميل':'عطر مكياج كريم كريمات','منزلية':'قدور صحون مطبخ سجاد','قطع سيارات':'سياره سيارات غيار','مستلزمات حيوانات':'طيور قطط علف','كتب وقرطاسية':'كتاب دفاتر مدرسه','ألعاب أطفال':'لعبه العاب دميه','مواد غذائية':'اكل طعام رز بهارات','زراعة وحدائق':'بذور شتلات سماد','أثاث':'كراسي طاوله كنبه قنفه قنفات','مجوهرات وإكسسوارات':'ذهب خاتم اسواره'};
+ const words={'تمور':'تمر رطب','مشروبات':'ماء عصير عصائر','رياضة':'كره','سيارات':'تكسي بيكب','دراجات نارية':'ماطور ماطورات موتور موتوسيكل سكوتر ستوته','دراجات كهربائية':'سكوتر','دراجات هوائية':'بايسكل بايسكلات','أجهزة':'موبايل موبايلات هاتف هواتف تلفون تلفونات جوال جوالات ايفون شاحنه شاحنات سماعه سماعات','حاسبات وتابلت':'لابتوب لابتوبات حاسبه كمبيوتر كومبيوتر ايباد','ملابس':'هدوم بدله بدلات قميص قمصان دشداشه دشاديش عبايه عبايات فستان فساتين بنطلون','أحذية':'قندره قنادر نعال حذاء بوت','عطور وتجميل':'عطر مكياج كريم كريمات','منزلية':'قدور صحون مطبخ سجاد','قطع سيارات':'سياره سيارات غيار','مستلزمات حيوانات':'طيور قطط علف','كتب وقرطاسية':'كتاب دفاتر مدرسه','ألعاب أطفال':'لعبه العاب دميه','مواد غذائية':'اكل طعام رز بهارات','زراعة وحدائق':'بذور شتلات سماد','أثاث':'كراسي طاوله كنبه قنفه قنفات','مجوهرات وإكسسوارات':'ذهب خاتم اسواره'};
  // Existing sections close to what was typed, best first: [{id,root,name,parent}]
  function similar(typed,catalog,limit=4){
   const tokens=key(typed).split(' ').filter(Boolean);if(!tokens.length||key(typed).length<2)return [];
@@ -19,7 +19,7 @@
    const name=key(c.name),own=name.split(' ');let score=0;
    if(name===key(typed))score=100;
    else{const first=Math.max(...own.map(w=>alike(tokens[0],w)));if(first)score=first*10-(alike(tokens[0],own[0])?0:15)+tokens.slice(1).reduce((n,t)=>n+Math.max(...own.map(w=>alike(t,w))),0)*3-Math.max(0,own.length-tokens.length)*2;
-    else if(!parent&&(words[c.name]||'').split(' ').some(w=>w&&tokens.some(t=>stem(t)===stem(w))))score=12}
+    else if((words[c.name]||'').split(' ').some(w=>w&&tokens.some(t=>stem(t)===stem(w))))score=12}
    return score>7?{id:c.id,root:parent?.id||c.id,name:c.name,parent:parent?.name||'',score}:null;
   }).filter(Boolean).sort((a,b)=>b.score-a.score||Number(!!a.parent)-Number(!!b.parent)).slice(0,limit);
  }
