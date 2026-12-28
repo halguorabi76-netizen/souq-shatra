@@ -3,13 +3,13 @@ import {mountPreviewPromotion,loadPublishedPromotion} from "./preview-promotion.
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
-import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
-import {createSellerWorkspace} from "./seller-workspace.js?v=203";
+import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=112';
+import {createSellerWorkspace} from "./seller-workspace.js?v=204";
 import {showAlert} from "./alert-strip.js?v=1";
 import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=1";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=184";
 import {createChat} from "./chat.js?v=8";
-import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=203";
+import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=204";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
@@ -524,7 +524,7 @@ function postPage(){
   <section class="post-card"><label for="productCondition">حالة المادة</label><select id="productCondition"><option value="new" ${p?.attributes?._selling?.condition!=='used'?'selected':''}>جديد</option><option value="used" ${p?.attributes?._selling?.condition==='used'?'selected':''}>مستعمل</option></select><div id="productSaleBox" ${p?.attributes?._selling?.condition==='used'?'hidden':''}><label for="productSale">طريقة البيع</label><select id="productSale"><option value="retail" ${!p?.attributes?._selling?.sale_mode||p?.attributes?._selling?.sale_mode==='retail'?'selected':''}>مفرد</option><option value="wholesale" ${p?.attributes?._selling?.sale_mode==='wholesale'?'selected':''}>جملة</option><option value="both" ${p?.attributes?._selling?.sale_mode==='both'?'selected':''}>مفرد وجملة</option></select></div></section>
   <fieldset class="post-card pe-return" id="returnChoice"><legend>هل هذا المنتج قابل للإرجاع؟</legend><p class="note">يظهر جوابك للزبون قبل الشراء، ويُسمح له بطلب الإرجاع فقط إذا كان المنتج قابلاً للإرجاع.</p><div class="pe-return-options"><label><input type="radio" name="productReturnable" value="yes" ${p?.attributes?._returnable===true?'checked':''}><span>${flowIcon('undo')}نعم، قابل للإرجاع</span></label><label><input type="radio" name="productReturnable" value="no" ${p?.attributes?._returnable===false?'checked':''}><span>${flowIcon('close')}لا، غير قابل للإرجاع</span></label></div></fieldset>
   <section class="post-card" id="variantEditor"></section>
-  <section class="post-card">${field('fs','المخزون',p?.stock??0,'number','required min="0" max="2147483647" step="1" inputmode="numeric"')}<p class="note">عند تفعيل النسخ، تُدخل كمية كل نسخة أعلاه؛ هذا مجموع المتاح للبيع.</p></section>
+  <section class="post-card">${field('fs','الكمية الموجودة عندك *',p?.stock??0,'number','required min="0" max="2147483647" step="1" inputmode="numeric" aria-describedby="stockNote"')}<p class="note stock-note" id="stockNote" role="status"></p></section>
   <section class="post-card"><label class="va-check"><input id="advancedEnabled" type="checkbox">الخيارات المتقدمة</label><div id="productAdvanced" hidden>
   <div id="productSpecs"></div>
   ${field('fcCustom','مجموعة المنتج داخل متجرك',p?.store_category,'text','maxlength="80" list="sellerGroupNames"')}<datalist id="sellerGroupNames">${workspace.categoryNames().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
@@ -539,9 +539,20 @@ function postPage(){
   <footer class="post-actions pe-actions"><button class="buy" type="submit" data-a="psave">${p?'حفظ التعديلات':'إنشاء'}</button><button class="alt" type="button" data-a="tab" data-v="listings">إلغاء</button></footer></form></div>`;
   $('#productCreateForm').addEventListener('submit',e=>{e.preventDefault();A.psave()});
   productEditor.mount($('#variantEditor'),p);
+  $('#fs').onfocus=e=>e.target.select();stockNote();
   updatePostProgress();
 }
 function updatePostProgress(){const bar=$('#post-progress');if(!bar)return;const fields=['fn','fpr','fs','fd'].map(id=>val(id)),image=cur?.img||cur?.id&&prod(cur.id)?.img;bar.style.width=Math.round((fields.filter(Boolean).length+(image?1:0))/5*100)+'%'}
+// Under the quantity: what it means for customers. A product with none left is hidden from them.
+function stockNote(){
+ const box=$('#stockNote'),field=$('#fs');if(!box||!field)return;
+ const many=productEditor.hasVariants(),none=field.value!==''&&Number(field.value)===0;
+ box.classList.toggle('is-hidden-product',none);
+ box.textContent=many?(none?'كميات النسخ كلها صفر، فلن يظهر المنتج للزبائن.':'هذا مجموع كميات النسخ. تكتب كمية كل نسخة في مكانها أعلاه.')
+  :none?'بهذه الكمية لن يظهر المنتج للزبائن.'
+  :field.dataset.auto===field.value?'كتبنا '+field.value+' مؤقتا. غيّرها إلى العدد الموجود عندك، لأن المنتج يختفي عن الزبائن عندما تنتهي الكمية.'
+  :'ينقص العدد مع كل طلب، ويختفي المنتج عن الزبائن عندما يصل إلى الصفر.';
+}
 function searchPage(){
   $('#view').innerHTML=`<div class="search-page"><h2>البحث عن منتج أو متجر</h2><p class="note">اكتب في حقل البحث أعلى الصفحة، ثم عدّل خيارات البحث هنا.</p><div class="filter-group"><h3>القسم</h3><div class="filter-chips">${['all',...CATS].map(c=>`<button data-a="searchcat" data-v="${c}" aria-pressed="${cat===c}">${c==='all'?'الكل':c}</button>`).join('')}</div></div><div class="filter-group"><h3>الموقع</h3><select disabled aria-label="اختر المحافظة"><option>اختر المحافظة</option></select><p class="note">سيعمل هذا الخيار بعد إضافة موقع الإعلان.</p></div><div class="filter-group"><h3>السعر (د.ع)</h3><div class="filter-range"><label>من<input id="fmin" type="number" inputmode="numeric" min="0" placeholder="0" value="${esc(filt.min)}"></label><label>إلى<input id="fmax" type="number" inputmode="numeric" min="0" placeholder="بدون حد" value="${esc(filt.max)}"></label></div></div><div class="filter-group"><h3>الحالة</h3><div class="filter-chips"><button disabled>الكل</button><button disabled>جديد</button><button disabled>مستعمل</button></div><p class="note">سيعمل هذا الخيار بعد إضافة حالة المنتج إلى الإعلان.</p></div><div class="filter-group"><h3>الترتيب</h3><div class="filter-chips">${[['newest','الأحدث'],['oldest','الأقدم'],['cheap','السعر الأقل'],['expensive','السعر الأعلى']].map(([v,t])=>`<button data-a="searchsort" data-v="${v}" aria-pressed="${filt.sort===v}">${t}</button>`).join('')}</div></div><div class="filter-actions"><button class="buy" data-a="searchapply">عرض النتائج</button><button class="alt" data-a="searchclear">حذف الفلاتر</button></div></div>`;
 }
@@ -859,7 +870,7 @@ async function saveProduct(){
 mountPhotoGallery();
 function reviewBar(kind,id,held){
  const b=(decision,label,cls)=>`<button type="button" class="${cls}" data-a="reviewDo" data-v="${esc(kind+'|'+id+'|'+decision)}">${label}</button>`;
- return `<div class="admin-review-bar"><small>${held?'قيد الانتظار. ':''}هكذا يراه الزبون بعد موافقتك.</small><div>${b('approve','موافقة','go')}${b('reject','رفض','danger')}${b('hold','قيد الانتظار','hold')}</div></div>`;
+ return `<div class="admin-review-bar"><small>${held?'قيد الانتظار. ':''}${kind==='product'&&prod(id)?.stock===0?'الكمية صفر، فلن يراه الزبائن حتى يكتبها التاجر.':'هكذا يراه الزبون بعد موافقتك.'}</small><div>${b('approve','موافقة','go')}${b('reject','رفض','danger')}${b('hold','قيد الانتظار','hold')}</div></div>`;
 }
 // A waiting edit is shown as already made: that is what his approval publishes.
 function productAfterReview(p){
@@ -1281,7 +1292,7 @@ document.addEventListener('change',async e=>{
   const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cur.img=c.toDataURL('image/jpeg',.72);$('#pv').innerHTML=`<img src="${cur.img}" alt="">`;updatePostProgress()};
   im.src=URL.createObjectURL(e.target.files[0]);
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;publicStoreId=null;if(tab!=='stores')tab='catalog';clearTimeout(A.searchTimer);A.searchTimer=setTimeout(()=>render(),150);}if(['fn','fpr','fs','fd'].includes(e.target.id))updatePostProgress()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;publicStoreId=null;if(tab!=='stores')tab='catalog';clearTimeout(A.searchTimer);A.searchTimer=setTimeout(()=>render(),150);}if(['fn','fpr','fs','fd'].includes(e.target.id))updatePostProgress();if(e.target.id==='fs')stockNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'){e.preventDefault();A.searchapply();return}if(e.key==='Escape'){if(document.querySelector('.product-delete-confirm')){A.cancelProductDelete();return}closeAccountMenu();if(ADMIN_PORTAL)A.close();else A.back()}});
 document.addEventListener('submit',e=>{if(e.target.id==='customerPhoneForm'){e.preventDefault();A.saveCustomerPhone();return}if(e.target.id==='buyerSearch'){e.preventDefault();clearTimeout(A.searchTimer);A.searchapply();return}if(e.target.id==='authForm'){e.preventDefault();A.dologin(e.target.dataset.mode)}});
 function updateBanner(){const banner=$('.banner');if(!banner)return;banner.querySelector('img').src=BANNERS[bannerIndex][0];banner.querySelector('.banner-caption').textContent=BANNERS[bannerIndex][1];document.querySelectorAll('.banner-dots button').forEach((b,i)=>b.setAttribute('aria-current',String(i===bannerIndex)))}

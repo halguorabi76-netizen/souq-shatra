@@ -402,6 +402,14 @@
 .ph-refused .confirm-actions :is(button,a){flex:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-height:46px!important;margin:0!important;padding:0 14px!important;border-radius:999px!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important}
 .ph-refused .confirm-actions a{border:1.5px solid var(--mf-link)!important;background:#fff!important;color:var(--mf-link)!important}
 .driver-mode .dw-v2 .dw-chips button{padding-inline:12px!important}
+/* A product with none left is hidden from customers: the word under the quantity, the button on its card, the question on saving */
+.stock-note{margin:8px 0 0!important;font-size:14px!important;line-height:1.7!important}
+.stock-note.is-hidden-product{color:#B42318!important;font-weight:700!important}
+.seller-workspace .sw-hidden-alert{margin:0 0 14px!important}
+.seller-workspace :is(.sw-ptile-actions,.sw-product .sw-actions) button.sw-fill-stock:not(.sw-switch){flex:0 1 auto!important;min-height:44px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;font:700 14px Tajawal,system-ui,sans-serif!important}
+.zero-stock .zero-stock-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-top:16px!important}
+.zero-stock .confirm-no{border:1.5px solid var(--mf-soft)!important;background:#fff!important;color:var(--mf-ink)!important}
+.zero-stock input{width:100%!important;min-height:52px!important;font-size:18px!important}
 #view .rm-page>.azure-category-children+.rm-empty{margin-top:14px!important}
 @media(max-width:350px){#view.azure-home>.azure-categories .section-title{padding-inline:14px!important}#view.azure-home :is(.section-title,.sq-head){gap:8px!important}#view.azure-home :is(.section-title h2,.sq-title){font-size:15px!important;padding-inline:34px 11px!important}:is(#view,#sheet) :is(.figma-product-card .mp-discount,.used-card .used-tag,.figma-product-card .used-tag){inset:8px 8px auto auto!important;max-width:calc(100% - 52px)!important;padding:0 6px!important;font-size:10.5px!important}:is(#view,#sheet) .figma-product-card .mp-discount~.used-tag{top:33px!important}}
 }
