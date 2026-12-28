@@ -406,7 +406,8 @@
 .stock-note{margin:8px 0 0!important;font-size:14px!important;line-height:1.7!important}
 .stock-note.is-hidden-product{color:#B42318!important;font-weight:700!important}
 .seller-workspace .sw-hidden-alert{margin:0 0 14px!important}
-.seller-workspace :is(.sw-ptile-actions,.sw-product .sw-actions) button.sw-fill-stock:not(.sw-switch){flex:0 1 auto!important;min-height:44px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;font:700 14px Tajawal,system-ui,sans-serif!important}
+.seller-workspace .sw-status.sw-hidden{border-color:#F6C9C4!important;background:#FDECEA!important;color:#B42318!important}
+.seller-workspace :is(.sw-ptile-actions,.sw-product .sw-actions) button.sw-fill-stock:not(.sw-switch){display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;min-height:44px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#0878E8,#4F46E5)!important;color:#fff!important;font:700 14px/1.4 Tajawal,system-ui,sans-serif!important}
 .zero-stock .zero-stock-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-top:16px!important}
 .zero-stock .confirm-no{border:1.5px solid var(--mf-soft)!important;background:#fff!important;color:var(--mf-ink)!important}
 .zero-stock input{width:100%!important;min-height:52px!important;font-size:18px!important}
