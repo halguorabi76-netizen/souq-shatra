@@ -418,3 +418,55 @@ body.admin-portal #activityBell [data-notice-count][hidden]{display:none}
 .admin-place-picked span{display:grid;min-width:0}.admin-place-picked small{font-size:13px;opacity:.75}
 .admin-section-form .admin-wa-form .admin-place-picked button{flex:none;margin:0;padding:0 16px;background:#fff}
 .admin-place-or{display:flex;align-items:center;gap:12px;margin:6px 0 0;color:var(--ad-ink)}.admin-place-or::before,.admin-place-or::after{content:"";flex:1;height:1px;background:var(--ad-line)}
+
+/* Small print in the lists is dark and large enough to read. */
+html[lang][dir] body.admin-portal .admin-main :is(.admin-record,.admin-order,.admin-used-row,td) small{color:#39445f!important;opacity:1;font-size:14px;line-height:1.5}
+html[lang][dir] body.admin-portal .admin-main .admin-order :is(p,.admin-order-lines){font-size:15px}
+
+/* Filters side by side in one row that a finger moves, like the market's categories. */
+html[lang][dir] body.admin-portal .admin-list-filters{flex-wrap:nowrap;margin:0 -16px;padding:14px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.admin-list-filters::-webkit-scrollbar{display:none}
+html[lang][dir] body.admin-portal .admin-list-filters button{flex:none;min-height:44px;padding:0 18px;border-radius:999px!important;font-size:15px;font-weight:700;white-space:nowrap}
+
+/* Cards that open with a tap anywhere. */
+.admin-tap,.admin-queue-row[data-open]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.admin-card-photo{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:14px;object-fit:cover;background:#E3EBFF;color:#0034cc;font:700 24px 'Aref Ruqaa',serif}
+html[data-tech-azure][lang][dir] body.admin-portal .admin-main button.admin-card-name:not(#_):not(#_){display:block;min-height:0;margin:0;padding:0!important;border:0!important;border-radius:6px!important;background:none!important;box-shadow:none!important;color:#050a1c!important;font-size:16px;font-weight:800;line-height:1.5;text-align:start;white-space:normal;overflow-wrap:anywhere}
+.admin-tap .admin-card-name:focus-visible{outline:3px solid #0a52e6;outline-offset:3px}
+.admin-table-wrap .admin-tap td:first-child{display:flex;align-items:center;gap:12px;min-width:0}
+.admin-table-wrap .admin-tap td:first-child>div{min-width:0}
+.admin-record .admin-record-heading{align-items:center}.admin-record .admin-record-heading>div{flex:1;min-width:0}
+.admin-record .admin-record-heading>div>small{margin-top:2px}
+.admin-order-lines.has-photos>div{align-items:center;gap:10px}.admin-order-lines.has-photos>div>span:not(.admin-card-photo){flex:1;min-width:0}
+.admin-order-lines .admin-card-photo{width:44px;height:44px;border-radius:11px}
+.admin-order-lines .admin-card-photo svg{width:18px;height:18px}
+body.admin-portal .admin-table-wrap .admin-tap small.admin-card-store{display:none}
+@media (max-width:640px){
+ body.admin-portal .admin-table-wrap tr.admin-tap{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ body.admin-portal .admin-table-wrap tr.admin-tap td:first-child{grid-row:1/3}
+ body.admin-portal .admin-table-wrap .admin-tap small.admin-card-store{display:block}
+ body.admin-portal .admin-table-wrap tr.admin-tap td:nth-child(2){display:none}
+ body.admin-portal .admin-table-wrap tr.admin-tap td:nth-child(3):not(#_){font-size:15.5px;text-align:end;white-space:nowrap}
+ body.admin-portal .admin-table-wrap tr.admin-tap td:nth-child(5){grid-row:3;grid-column:1}
+ body.admin-portal .admin-table-wrap tr.admin-tap td:last-child{grid-row:3;grid-column:2;margin-top:6px}
+}
+
+/* Used items on show now: photo, name and price, with their two buttons under them and nothing off the screen. */
+html[lang][dir] body.admin-portal .admin-used-live{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;margin:0;padding:12px!important}
+.admin-used-live .admin-card-photo{width:76px;height:76px}
+.admin-used-live>div strong{display:block;color:#0034cc;font-size:15.5px}
+.admin-used-live .admin-used-acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[lang][dir] body.admin-portal .admin-used-live .admin-used-acts button{display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px;margin:0;padding:0 12px!important;font-size:15px;text-align:center!important;border-radius:12px!important}
+.admin-item-owner{margin:14px 0 0;font-size:15px}.admin-item-owner a{color:#0034cc;font-weight:700}
+.admin-review-bar>div:has(>button:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+
+/* White letters on the green button (they were blue on green). */
+html[lang][dir] body.admin-portal .admin-main a.admin-tell:not(#_){background:#0B6B4B!important;color:#fff!important}
+@media (min-width:641px){.admin-used-live{max-width:640px}}
+
+/* Sections and categories: the name gets the room, and its button stays small beside it. */
+html[lang][dir] body.admin-portal .admin-main .post-card>.row{display:flex;align-items:center;gap:12px;padding:12px 0}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row>div{flex:1;min-width:0}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row b{display:block;font-size:16px}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row small{color:#39445f!important;opacity:1;font-size:14px;line-height:1.5}
+html[lang][dir] body.admin-portal .admin-main .post-card>.row>button{flex:none!important;width:auto!important;min-height:44px;margin:0!important;padding:0 18px!important;font-size:15px}
