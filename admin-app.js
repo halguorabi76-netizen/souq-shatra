@@ -8,7 +8,7 @@ import {createSellerWorkspace} from "./seller-workspace.js?v=202";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=179";
 import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=198";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
-import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=1";
+import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
   const abort=()=>controller.abort();
