@@ -29,21 +29,25 @@ function animate(el,kind){
 }
 // An icon shrinks under the finger and springs back a little larger when it leaves. The admin portal keeps its own feel.
 const beats=!document.documentElement?.hasAttribute?.('data-portal');let beat=null;
+// A product, a section or a store moves as one card, unless the finger is on a small button of its own (the heart, the basket).
+const cards='.figma-product-card,.mp-product,.used-card,.sp-card,.sq-store,.category-card,.directory-category,.directory-store,.mp-store-card,.sx-card,.boutique-store-product,.sw-public-product';
 function iconOf(el){
- if(el.matches('.category-card,.directory-category,.header-icon,.figma-add'))return el;
+ if(el.matches('.header-icon,.figma-add'))return el;
  const icon=el.querySelector('.navicon,.sq-logo');if(icon)return icon;
  const box=el.getBoundingClientRect();
  if(box.width<=64&&box.height<=64&&el.querySelector('svg,img'))return el;
  return el.querySelector(':scope>svg,:scope>span>svg');
 }
-function press(el){
- const icon=beats&&!reduced.matches&&el.animate?iconOf(el):null;if(!icon)return;
- beat={icon,down:icon.animate([{scale:1},{scale:.86}],{duration:130,easing:'ease-out',fill:'forwards'})};
+function press(el,card){
+ if(!beats||reduced.matches)return;
+ const own=el&&!el.matches(':disabled')?iconOf(el):null,icon=card&&(own!==el||el===card)?card:own;if(!icon?.animate)return;
+ beat={icon,down:icon.animate([{scale:1},{scale:low(icon)}],{duration:130,easing:'ease-out',fill:'forwards'})};
 }
+// Cards shrink and rise less than small icons, so that a row never cuts their edge.
+function low(icon){return icon.offsetWidth>56?.9:.86;}
 function spring(icon,from=1){
- // Large circles rise less, so that a row never cuts their edge.
- const peak=icon.offsetWidth>56?1.05:1.13,rest=[{scale:peak},{scale:.98},{scale:1}];
- icon.animate(from>.92?[{scale:from},{scale:.86},...rest]:[{scale:from},...rest],{duration:from>.92?480:400,easing:'ease-out'});
+ const down=low(icon),rest=[{scale:icon.offsetWidth>56?1.03:1.13},{scale:.99},{scale:1}];
+ icon.animate(from>.95?[{scale:from},{scale:down},...rest]:[{scale:from},...rest],{duration:from>.95?480:400,easing:'ease-out'});
 }
 function letGo(){
  if(!beat)return;
@@ -56,7 +60,7 @@ document.addEventListener('click',e=>{
  requestAnimationFrame(()=>{if(tab.isConnected)return;const icon=document.querySelector('.tabs button[data-v="'+CSS.escape(tab.dataset.v)+'"] .navicon');if(icon)spring(icon,.86);});
 },true);
 function release(){pressed?.classList.remove('ui-pressed');pressed=null;letGo();}
-document.addEventListener('pointerdown',e=>{release();pressed=e.target.closest?.('button,a,[role="button"]');if(pressed&&!pressed.matches(':disabled')){pressed.classList.add('ui-pressed');press(pressed);}},{passive:true});
+document.addEventListener('pointerdown',e=>{release();pressed=e.target.closest?.('button,a,[role="button"]');if(pressed&&!pressed.matches(':disabled'))pressed.classList.add('ui-pressed');press(pressed,e.target.closest?.(cards));},{passive:true});
 for(const event of ['pointerup','pointercancel'])document.addEventListener(event,release,{passive:true});
 window.addEventListener('blur',release);
 document.addEventListener('click',()=>{inputAt=performance.now();},true);

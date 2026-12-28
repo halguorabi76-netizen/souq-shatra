@@ -257,8 +257,10 @@ function mountStoresRow(view) {
  let row=null, visible=false, held=false, focused=false, until=0, last=0, offset=0, way=1, step=0, room=0, set=0, frame=0, place=null;
  const measure=()=>{
   const first=row?.firstElementChild;if(!first)return;
-  step=first.offsetWidth+(parseFloat(getComputedStyle(row).columnGap)||0);
-  room=row.scrollWidth-row.clientWidth;
+  // From the cards' own widths: a card that waits at the edge is drawn smaller and would shorten scrollWidth.
+  const style=getComputedStyle(row),gap=parseFloat(style.columnGap)||0;
+  step=first.offsetWidth+gap;
+  room=row.children.length*step-gap+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)-row.clientWidth;
   row.toggleAttribute('data-sway',visible&&room<=2);
   wake();
  };
