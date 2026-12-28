@@ -1,3 +1,4 @@
+try{sessionStorage.removeItem('souq-fresh-tried')}catch{}
 const f=document.getElementById('f'),out=[],w=ms=>new Promise(r=>setTimeout(r,ms));f.src='try-admin.html?reset&more';
 const W=()=>f.contentWindow,d=()=>f.contentDocument,q=s=>d()?.querySelector(s),say=(t,ok)=>{out.push((ok?'ok   ':'FAIL ')+t);document.getElementById('out').textContent=out.join('\n')};
 const title=()=>q('.admin-page-title h1')?.textContent,sheetOpen=()=>!q('#shade').hidden,ready=async()=>{for(let i=0;i<120&&!(q('#adminBar')&&q('.admin-page-title'));i++)await w(100);await w(900)};
