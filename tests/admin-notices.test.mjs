@@ -38,3 +38,11 @@ test('the administration panel refreshes with an icon that keeps its name, and h
  // Opening the panel is what marks notices as seen.
  assert.match(source.slice(source.indexOf('async function show(')),/open=true[^}]*await markViewed\(\)/);
 });
+test('a notice strip says what it is and how long ago; one that can be accepted names who is asking',()=>{
+ const now=new Date(2026,11,28,15,0).getTime(),ago=h=>sandbox.noticeAge(now-h*3600e3,now);
+ assert.equal(ago(0),'الآن');assert.equal(ago(1/60),'منذ دقيقة');assert.equal(ago(5/60),'منذ 5 دقائق');assert.equal(ago(.5),'منذ 30 دقيقة');assert.equal(ago(1),'منذ ساعة');assert.equal(ago(2),'منذ ساعتين');assert.equal(ago(3),'منذ 3 ساعات');assert.equal(ago(20),'منذ 20 ساعة');assert.equal(ago(30),'منذ يوم');
+ assert.match(ago(72),/^منذ 25 .+[^\d]$/);assert.match(ago(24*400),/^منذ .*2025/);assert.equal(sandbox.noticeAge(null),'');
+ const title=sandbox.adminNoticeTitle,join={title:'طلب انضمام / تحديث بيانات بائع',event_key:'professional:seller:join:u',body:'الاسم: علي\nالبريد: a@b.c\nالمتجر: متجر النور\nالهاتف: 0770'};
+ assert.equal(title(join,true),'طلب انضمام بائع: علي، متجر النور');assert.equal(title(join),join.title);
+ assert.equal(title({event_key:'professional:driver:join:u',body:'الاسم: ع\nالاسم الكامل: علي حسن'},true),'طلب انضمام سائق توصيل: علي حسن');assert.equal(title({event_key:'professional:seller:join:u'},true),'طلب انضمام بائع');
+});

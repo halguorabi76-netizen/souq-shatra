@@ -9,7 +9,7 @@ import {createActivityCenter,bellIcon} from "./activity-center.js?v=183";
 import {createChat} from "./chat.js?v=7";
 import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=201";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
-import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=1";
+import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
   const abort=()=>controller.abort();

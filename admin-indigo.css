@@ -371,17 +371,17 @@ body.admin-portal #activityPanel h3{margin:8px 4px 5px;color:#0a2a8c;font-size:1
 .ac-card.is-report{--k:#B4142F;--k-bg:#FFE1E6}.ac-card.is-warning{--k:#8A4B00;--k-bg:#FFEBC7}.ac-card.is-order{--k:#0B6B4B;--k-bg:#D3F5E6}
 .ac-card.is-join{--k:#5B21B6;--k-bg:#ECE2FF}.ac-card.is-login{--k:#334155;--k-bg:#E5EAF2}.ac-card.is-section{--k:#4338CA;--k-bg:#E4E3FF}
 .ac-card.is-used{--k:#0B5F73;--k-bg:#D2F2FA}.ac-card.is-stock{--k:#8A4B00;--k-bg:#FFEBC7}.ac-card.is-pay{--k:#0B6B4B;--k-bg:#D3F5E6}
-body.admin-portal #activityPanel .ac-notice{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;margin:0;padding:5px 12px 5px 8px;border:0;border-radius:0;background:none;color:inherit;text-align:right}
+body.admin-portal #activityPanel .ac-notice{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:0;padding:4px 12px 4px 8px;border:0;border-radius:0;background:none;color:inherit;text-align:right}
 body.admin-portal #activityPanel button.ac-notice:active{background:#EDF3FF}
 .ac-kind-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--k-bg);color:var(--k)}
 .ac-notice-text{display:block;flex:1;min-width:0}
 .ac-notice-top{display:flex;align-items:center;gap:7px}
 body.admin-portal #activityPanel .ac-kind-icon svg{width:19px;height:19px}
 body.admin-portal #activityPanel .ac-new{flex:none;width:8px;height:8px;border-radius:50%;background:#0a52e6}
-body.admin-portal #activityPanel .ac-notice small{flex:none;margin-inline-start:auto;color:#39445f;font-size:12.5px;font-weight:500;white-space:nowrap}
+body.admin-portal #activityPanel .ac-notice small{display:block;color:#39445f;font-size:13px;font-weight:500;line-height:1.4}
 body.admin-portal #activityPanel .ac-notice b{min-width:0;margin-top:-3px;padding-top:3px;overflow:hidden;color:#050a1c;font-size:15.5px;font-weight:800;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
-body.admin-portal #activityPanel .ac-notice-body{display:block;overflow:hidden;color:#1f2a48;font-size:14px;font-weight:500;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
-body.admin-portal #activityPanel .is-whole b,body.admin-portal #activityPanel .is-whole .ac-notice-body{white-space:pre-line;overflow-wrap:anywhere}
+body.admin-portal #activityPanel .ac-notice-body{display:block;margin-top:4px;color:#1f2a48;font-size:14.5px;font-weight:500;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+body.admin-portal #activityPanel :is(.is-ask,.is-open) .ac-notice b{white-space:normal;overflow-wrap:anywhere}
 body.admin-portal #activityPanel svg.ac-go{flex:none;width:16px;height:16px;color:#0034cc}
 body.admin-portal #activityPanel .buy.ac-accept{width:calc(100% - 16px);height:40px;min-height:40px;margin:0 8px 8px;padding:0 12px;border-radius:10px;font-size:14.5px}
 body.admin-portal #activityPanel .ac-empty{margin:0;padding:48px 20px;color:#1f2a48;font-size:16px;text-align:center}
