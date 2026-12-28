@@ -48,3 +48,11 @@ test('messages are escaped, named once for each person in a row and dated once f
  assert.equal(chat.isOpen(),true);assert.match(box.innerHTML,/hi &lt;b>/);assert.equal(box.innerHTML.match(/<small>المتجر<\/small>/g).length,1);assert.ok(box.innerHTML.match(/chat-day/g).length<=2);
  assert.equal(box.innerHTML.match(/chat-msg mine/g).length,1);chat.close();assert.equal(chat.isOpen(),false);
 });
+
+test('the admin opens a conversation from a notice in the same window, without a report button',()=>{
+ const admin=read('admin.html'),app=read('admin-app.js'),chat=read('chat.js');
+ assert.ok(admin.indexOf('chat.css?v=')>admin.indexOf('neon-theme.css?v='));assert.doesNotMatch(read('admin-indigo.css'),/\.chat-/);
+ const v=read('index.html').match(/chat\.js\?v=(\d+)/)[1];assert.match(app,new RegExp('chat\\.js\\?v='+v+'"'));
+ assert.match(chat,/ctx\.report\?'<button type="button" data-chat-tool="report"/);assert.doesNotMatch(chat,/SouqFigmaUI/);
+ assert.match(app,/if\(chat\.isOpen\(\)\)chat\.close\(\)/);
+});
