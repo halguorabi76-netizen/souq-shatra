@@ -4,7 +4,7 @@ const P='try-index.html?as=';
 (async()=>{
  const y=(o,s,off=90)=>{const e=o.q(s);if(e)o.w.scrollTo(0,o.w.scrollY+e.getBoundingClientRect().top-off)};
  const a=await open('الزبون: تتبع طلبي',P+'buyer&reset',set==='x'?'body':'.tabs [data-v],.azure-nav button');
- const go=a.q('[data-a="tab"][data-v="orders"]')||a.q('[data-a="cart"]');go?.click();for(let i=0;i<40&&!a.q('.oc');i++)await w(200);y(a,'.customer-orders',70);
+ (a.q('.azure-nav [data-v="account"]')||[...a.d.querySelectorAll('nav button')].find(x=>x.textContent.includes('حسابي')))?.click();for(let i=0;i<40&&!a.q('#view [data-a="tab"][data-v="orders"]');i++)await w(200);a.q('#view [data-a="tab"][data-v="orders"]')?.click();for(let i=0;i<40&&!a.q('.oc');i++)await w(200);y(a,'.customer-orders',70);
  const b=await open('التاجر: الطلبات',P+'seller','#sellerNav [data-v="chats"]');b.q('#sellerNav [data-v="chats"]').click();await w(700);y(b,'.sw-order-group',70);
  const c=await open('المندوب',P+'driver','.dw-offers');y(c,'.dw-title',70);
  const d=await open('المندوب: طلبات جديدة',P+'driver','.dw-offers');y(d,'.dw-offers',70);
