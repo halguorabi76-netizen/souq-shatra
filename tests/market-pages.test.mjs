@@ -77,6 +77,35 @@ test("a shop's used item is found in the used section of its own group",()=>{
  for(const [cat,section] of [['أحذية','clothing'],['أثاث','furniture'],['تلفزيونات','electronics'],['مستلزمات أطفال','kids'],['إطارات وبطاريات','parts'],['رياضة','hobbies'],['دراجات كهربائية','cat:دراجات كهربائية']])assert.equal(has(cat,section),true,cat);
  assert.equal(has('أحذية','kids'),false);assert.equal(has('دراجات كهربائية','hobbies'),false);
 });
+// A section a seller typed, and the administration did not add, is named to nobody but the seller and the administration.
+const typedRules=html.slice(html.indexOf('const approvedSection='),html.indexOf("const CATS=['مواد غذائية'"));
+function typedMarket(tab,cat,own=null){
+ const page=mixedMarket(tab,cat);vm.runInContext('var ownStore=null;'+typedRules,page.context);
+ Object.assign(page.context,{ownStore:own});
+ page.context.D.catalog=[{id:'1',name:'ملابس',active:true},{id:'2',name:'مسابح',active:true},{id:'3',name:'أقلام',active:false}];
+ const p=(id,cat,condition='new')=>({id,mid:'a',cat,active:true,condition,price:5,img:''});
+ page.context.D.p=[p('shirt','ملابس'),p('beads','مسابح'),p('horn','دراجات'),p('plug','للدراجات الكهربائيه','used'),p('pen','أقلام')];
+ vm.runInContext('hideTypedSections()',page.context);return page;
+}
+test('customers never read a section name that is not on the list, and its products stay in the market',()=>{
+ const {context,view}=typedMarket();
+ assert.deepEqual([...context.D.p].map(p=>p.cat),['ملابس','مسابح','أخرى','أخرى','أخرى']);
+ vm.runInContext('market()',context);assert.doesNotMatch(view.innerHTML,/دراجات|أقلام/);for(const id of ['shirt','beads','horn','pen'])assert.match(view.innerHTML,new RegExp('\\['+id+'\\]'));
+ assert.match(view.innerHTML,/data-v="مسابح"/,'a main section the administration added keeps its own button');
+ assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify([customSections('new').map(c=>c.name),customSections('used').map(c=>c.name)])",context)),[['مسابح'],[]]);
+});
+test('an old link with such a name opens the sections page instead',()=>{
+ const {context,view}=typedMarket('catalog','للدراجات الكهربائيه');vm.runInContext('market()',context);
+ assert.match(view.innerHTML,/directory-categories/);assert.doesNotMatch(view.innerHTML,/للدراجات/);
+});
+test('the seller keeps the name they typed in their own products, so saving a product never changes it, and no button carries it',()=>{
+ const {context,view}=typedMarket('market','all',{id:'a'});assert.equal(context.D.p[2].cat,'دراجات');
+ vm.runInContext('market()',context);assert.doesNotMatch(view.innerHTML,/data-v="دراجات"/);
+});
+test('before the list of sections has loaded nothing is renamed',()=>{
+ const {context}=typedMarket();context.D.catalog=[];context.D.p=[{id:'x',mid:'a',cat:'دراجات'}];vm.runInContext('hideTypedSections()',context);assert.equal(context.D.p[0].cat,'دراجات');
+ assert.equal(html.match(/hideTypedSections\(\);/g).length,2,'both ways of loading the market use it');
+});
 test('neighbouring stores never wear the same blue, also where the moving row meets its own start',()=>{
  const {context}=ui();
  for(const count of [1,2,5,6,7,13,16]){

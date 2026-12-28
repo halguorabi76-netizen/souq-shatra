@@ -52,7 +52,9 @@ export function createActivityCenter(ctx){
  const E=ctx.esc;let owner=null,rows=[],offers=[],interactions=[],seen=new Set(),open=false,busy=false,generation=0,loaded=false,interactionVersion=0,orderVersion='';const reactionBusy=new Set(),dismissed=new Set();let returnFocus=null;
  // Conversations live beside the notices in the same panel: view = which of the two is showing.
  const fresh=new Set(),opened=new Set();let settling=false;
- let view='notices',threads=null,threadsFailed=false,backToList=false;const hasMessages=()=>!!ctx.messages&&!get().adminPortal;
+ let view='notices',threads=null,threadsFailed=false,backToList=false;
+ // A customer has no list here: a message is a notice like the others and opens its own item or order.
+ const hasMessages=()=>!!ctx.messages&&!get().adminPortal&&get().mode!=='buyer';
  const get=()=>ctx.get();
  function removePanel(){document.getElementById('activityPanel')?.remove();document.getElementById('activityShade')?.remove();fresh.clear();opened.clear();settling=false;}
  function reset(id){dismissed.clear();view='notices';threads=null;threadsFailed=false;backToList=false;document.getElementById('activityToasts')?.remove();orderVersion='';generation++;owner=id;rows=[];offers=[];interactions=[];seen=new Set();loaded=false;busy=false;open=false;removePanel();try{seen=new Set(JSON.parse(localStorage.getItem('souq-offers-read-'+id)||'[]'))}catch{}}
@@ -115,11 +117,11 @@ export function createActivityCenter(ctx){
  // A tap outside the panel closes it; the phone's back button never leaves it standing over another page.
  document.addEventListener('pointerdown',e=>{if(open&&!get().adminPortal&&!e.target.closest?.('#activityPanel,[data-a="notifications"],#activityToasts,#toast'))close();});
  globalThis.addEventListener?.('popstate',()=>{if(open&&!get().adminPortal)close();});
- // Going back from a conversation opened in the panel returns to the list of conversations.
- const shade=document.getElementById('shade');if(shade&&typeof MutationObserver==='function')new MutationObserver(()=>{if(shade.hidden&&backToList){backToList=false;if(get().user&&!open)show('messages').catch(ctx.error);}}).observe(shade,{attributes:true,attributeFilter:['hidden']});
+ // Going back (the phone's button) from a conversation opened in the panel returns to the list; leaving it any other way just closes it.
+ document.addEventListener('souq-chat-closed',e=>{const back=backToList&&e.detail?.back;backToList=false;if(back&&get().user&&!open)show('messages').catch(ctx.error);});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&get().user)poll().catch(ctx.error);});
  setInterval(()=>{if(get().user&&(!get().adminPortal||get().profile?.role==='admin'))poll().catch(()=>{});},20000);
  async function react(productId,kind,used=false){const g=get();if(!g.user||g.mode==='guest'){ctx.login();return false;}const key=productId+'|'+kind;if(g.profile?.disabled||!['favorite','like'].includes(kind)||reactionBusy.has(key))return false;reactionBusy.add(key);const active=interactions.some(r=>r.product_id===productId&&r.kind===kind);try{ctx.check(await (used?(active?ctx.db.from('used_favorites').delete().eq('user_id',g.user.id).eq('listing_id',productId):ctx.db.from('used_favorites').insert({user_id:g.user.id,listing_id:productId})):active?ctx.db.from('product_interactions').delete().eq('user_id',g.user.id).eq('product_id',productId).eq('kind',kind):ctx.db.from('product_interactions').insert({user_id:g.user.id,product_id:productId,kind})));if(get().user?.id!==g.user.id)return false;interactionVersion++;interactions=interactions.filter(r=>r.product_id!==productId||r.kind!==kind);if(!active)interactions.push({product_id:productId,kind});paint();return true;}finally{reactionBusy.delete(key);}}
- return {sync,show,close,poll,react,messages:()=>loadThreads(),controls:id=>interactionControls(id,interactions,E),favorites:()=>interactions.filter(r=>r.kind==='favorite').map(r=>r.product_id)};
+ return {sync,show,close,poll,react,messages:()=>loadThreads(),notice:key=>rows.find(n=>n.event_key===key),controls:id=>interactionControls(id,interactions,E),favorites:()=>interactions.filter(r=>r.kind==='favorite').map(r=>r.product_id)};
 }
 

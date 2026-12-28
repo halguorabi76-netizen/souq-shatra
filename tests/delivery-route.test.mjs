@@ -7,3 +7,14 @@ test('address guard covers Arabic, Persian and separated phone numbers but permi
 test('order reads use authorized API filters and preserve individual/multiple results',async()=>{let args;const db={rpc:async(name,params)=>{args={name,params};return {data:[{id:'one',buyer_id:'buyer'},{id:'two',buyer_id:'buyer'}],error:null}}};assert.equal((await readOrders(db).eq('buyer_id','buyer').in('id',['two'])).data[0].id,'two');assert.deepEqual(args,{name:'participant_orders',params:{p_buyer:'buyer'}});assert.equal((await readOrders(db).eq('id','one').single()).data.id,'one');});
 
 test('preparation is optional and accepts hours including half hours',()=>{assert.equal(prepMinutes(''),null);assert.equal(prepMinutes(null),null);assert.equal(prepMinutes('2','hours'),120);assert.equal(prepMinutes('1.5','hours'),90);assert.equal(prepMinutes('45'),45);assert.throws(()=>prepMinutes('-1'));assert.throws(()=>prepMinutes('25','hours'));assert.throws(()=>prepMinutes('abc'));});
+
+test('the checkout shows the delivery fee without the distance; drivers keep theirs',async()=>{
+ const {readFile}=await import('node:fs/promises'),read=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
+ const source=(await read('index.html')).match(/^function checkoutSummary\(.*$/m)[0];
+ const summary=new Function('fmt','flowIcon','esc','geoPoint','db','routeQuoteError',source+';return checkoutSummary')(n=>n+' د.ع',()=>'',String,{lat:1,lon:1},{},'');
+ const quote={ready:true,delivery:2000,total:37000,route:{route_km:2.4,delivery_fee:2000}};
+ const one=summary(quote,35000,1),two=summary(quote,35000,2),many=summary(quote,35000,3);
+ for(const html of [one,two,many]){assert.match(html,/رسم التوصيل<\/span><b>2000 د\.ع/);assert.match(html,/المبلغ الإجمالي<\/b><b>37000 د\.ع/);assert.doesNotMatch(html,/مسافة|كم|2\.4/);}
+ assert.doesNotMatch(one,/متاجر|متجر/);assert.match(two,/التوصيل من متجرين/);assert.match(many,/التوصيل من 3 متاجر/);
+ assert.match(await read('delivery-workspace.js'),/مسافة المسار/);
+});
