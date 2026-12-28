@@ -122,7 +122,7 @@ export function createPreviewModel(storage,uuid=()=>crypto.randomUUID(),clock=()
 }
 
 export function createPreviewClient(){
- let model;const safeStorage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};model=createPreviewModel(safeStorage);
+ let model;const memory=new Map(),safeStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};model=createPreviewModel(safeStorage);
  const client={from:model.from,rpc:model.rpc,auth:model.auth,storage:{from:()=>({
   getPublicUrl:path=>({data:{publicUrl:model.image(path)}}),
   upload:async(path,blob)=>{try{await model.saveImage(path,blob);return {data:{path},error:null}}catch{return {data:null,error:{message:'تعذّر حفظ الصورة محليًا'}}}}

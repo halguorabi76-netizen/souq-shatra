@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-account-boot="true" data-shatra-ui="figma-20261012">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-Q5aO+YKladuAykd0m8K/H4PPQHT0fWHV3kIE+j+AzeU=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-wHs3lKuU5qKzTtVG69Fb+oMJSGeF2ISBC4pimy0MxpY=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
 <script>if(self!==top){let own=false;try{own=top.location.origin===location.origin}catch{}if(!own){document.documentElement.style.display="none";top.location=self.location}}</script>
 <script>document.documentElement.setAttribute("data-tech-azure","")</script>
 <script>
@@ -1419,7 +1419,7 @@ const USED_EXTRA_SECTIONS=[
  ['hobbies','رياضة وهوايات','أخرى',['رياضة','دامبل','كرة قدم','كتاب','العاب','قيثارة']],
  ['parts','قطع سيارات وأدوات','قطع سيارات',['بطارية','تاير','اطارات','دريل','عدة','ادوات','قطع غيار']]
 ];
-const usedCategoryPhotos={car:'icons/used-category-car.webp',motorcycle:'icons/used-category-motorcycle.webp'};
+const usedCategoryPhotos={car:'try-img/used-category-car.png',motorcycle:'try-img/used-category-motorcycle.png'};
 // A shop's used item belongs to the used section that stands for its own group. A section a seller wrote is opened by its name.
 const usedStoreIn=(category,section)=>{const own=USED_EXTRA_SECTIONS.find(([id])=>id===section);return !!own&&PREVIEW_GROUPS.some(([,names])=>names.includes(own[2])&&names.includes(category))};
 function usedMatchesSection(listing,section){
@@ -1684,7 +1684,7 @@ const PREVIEW_GROUPS=[
  const sectionChildren=name=>{const root=(D.catalog||[]).find(c=>!c.parent_id&&c.active&&c.name===name);return root?D.catalog.filter(c=>c.active&&c.parent_id===root.id):[]};
  const inSectionChild=(p,child)=>p.catalog_category_id===child.id||p.attributes?.subcategory===child.name||p.attributes?._selling?.subcategory===child.name;
  const previewGroupFor=name=>PREVIEW_GROUPS.find(([,members])=>members.includes(name))||PREVIEW_GROUPS.find(([,members])=>members.includes('أخرى'));
- const previewGroupArt=i=>PREVIEW_GROUPS[i][0]==='المركبات'?'<img src="icons/category-vehicles-v1.webp" width="60" height="60" alt="">':'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
+ const previewGroupArt=i=>PREVIEW_GROUPS[i][0]==='المركبات'?'<img src="try-img/category-vehicles-v1.png" width="60" height="60" alt="">':'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
 // Sections that came from sellers and the admin added: shown beside the main sections with a product's photo, so they can be browsed and searched.
  const isUsed=p=>window.SouqCatalog.productType(p).condition==='used';
  const customSections=kind=>{
