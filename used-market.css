@@ -114,6 +114,19 @@ html[data-shatra-ui]:not([data-portal]) body .used-form .used-kind button[aria-p
 .used-mine .used-mine-actions .used-ok{color:var(--ok,#17745d);border-color:color-mix(in srgb,var(--ok,#17745d) 45%,transparent)}
 .used-mine .used-mine-actions .used-del{color:var(--danger,#c62828);border-color:color-mix(in srgb,var(--danger,#c62828) 45%,transparent)}
 
+/* Waiting for review: on the market page, right after sending, and in the list */
+.used-v2 .used-wait{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--laser-2,#3d7bff) 40%,var(--used-line));background:color-mix(in srgb,var(--laser-2,#3d7bff) 8%,var(--surface));color:var(--ink);text-align:start}
+.used-v2 .used-wait svg{flex:none;color:var(--used-accent)}
+.used-v2 .used-wait span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.used-v2 .used-wait b{font:800 15px/1.45 Tajawal,sans-serif;overflow-wrap:anywhere}
+.used-v2 .used-wait small{font:500 13px/1.55 Tajawal,sans-serif;color:var(--ink-soft)}
+.used-sent{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 4px 8px;text-align:center}
+.used-sent-icon{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;color:var(--used-accent);background:color-mix(in srgb,var(--laser-2,#3d7bff) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--laser-2,#3d7bff) 35%,var(--used-line))}
+.used-sent>b{font:800 19px/1.45 Tajawal,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.used-sent>p{margin:0 0 6px;max-width:34ch;font:500 15px/1.75 Tajawal,sans-serif;color:var(--ink-soft)}
+.used-sent>button{width:100%;margin:0}
+.used-mine .used-wait-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;font:800 12px/1.3 Tajawal,sans-serif;font-style:normal;color:var(--used-accent);background:color-mix(in srgb,var(--laser-2,#3d7bff) 12%,var(--surface))}
+
 /* Wide screens: the lead vehicle sits beside its facts instead of filling the screen */
 @media (min-width:768px){
  .used-v2 .used-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
