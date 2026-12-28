@@ -40,4 +40,4 @@ async function pulse({W,q,qa,ptr,frame}){
  const tab=q('.tabs button[data-v="stores"]');ptr(tab,'pointerdown');await w(60);ptr(tab,'pointerup');const t=performance.now();tab.click();log('page changed after click in '+(performance.now()-t).toFixed(0)+'ms, title '+q('#view h1,#view h2')?.textContent+' old button kept '+tab.isConnected);
  let top=0;while(performance.now()-t<600){await frame();const i=q('.tabs button[data-v="stores"] .navicon');if(i)top=Math.max(top,parseFloat(W.getComputedStyle(i).scale)||1)}log('new icon springs to '+top.toFixed(2));
 }
-(async()=>{await Promise.all([1,2,3,4,6].map(n=>motion(n).catch(e=>log('FAIL '+n+' '+e.stack))));log('ALLDONE')})();
+(async()=>{await w(4000);await Promise.all([1,2,3,4,6].map(n=>motion(n).catch(e=>log('FAIL '+n+' '+e.stack))));if(!P.has('keep'))box.remove();log('ALLDONE')})();
