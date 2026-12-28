@@ -677,7 +677,8 @@ function keepAdminPlace(){if(tab!=='admin'||!adminDrawn)return;try{sessionStorag
 // The phone's back button goes one step back inside the administration, and leaves it only on a second press at the first page.
 function backSteps(){
  const arm=()=>history.pushState({souqGuard:true},'',location.href);
- try{history.replaceState({souqBase:true},'',location.href);arm()}catch{return}
+ // Lists return to their own place; the phone's memory of the first page would pull them to the top.
+ try{history.scrollRestoration='manual';history.replaceState({souqBase:true},'',location.href);arm()}catch{return}
  let asked=0;
  addEventListener('popstate',e=>{
   if(e.state?.souqGuard)return;
