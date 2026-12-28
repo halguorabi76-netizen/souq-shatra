@@ -419,11 +419,7 @@ body.admin-portal #activityBell [data-notice-count][hidden]{display:none}
 .admin-section-form .admin-wa-form .admin-place-picked button{flex:none;margin:0;padding:0 16px;background:#fff}
 .admin-place-or{display:flex;align-items:center;gap:12px;margin:6px 0 0;color:var(--ad-ink)}.admin-place-or::before,.admin-place-or::after{content:"";flex:1;height:1px;background:var(--ad-line)}
 
-/* The market's own letters: Tajawal for text, Aref Ruqaa for titles (the panel was falling back to Cairo). */
-html[data-tech-azure][lang][dir] body.admin-portal{--az-font:'Tajawal','IBM Plex Sans Arabic',sans-serif}
-html[data-tech-azure][lang][dir] body.admin-portal :is(.admin-page-title h1,.admin-panel>h2,.admin-queue-head h2,.admin-more>h2):not(#_):not(#_):not(#_){font-family:'Aref Ruqaa','Tajawal',serif!important;line-height:1.5}
-html[data-tech-azure][lang][dir] body.admin-portal .admin-page-title h1:not(#_):not(#_):not(#_){font-size:28px!important}
-html[data-tech-azure][lang][dir] body.admin-portal :is(.admin-panel>h2,.admin-queue-head h2,.admin-more>h2):not(#_):not(#_):not(#_){font-size:23px!important}
+/* Small print in the lists is dark and large enough to read. */
 html[lang][dir] body.admin-portal .admin-main :is(.admin-record,.admin-order,.admin-used-row,td) small{color:#39445f!important;opacity:1;font-size:14px;line-height:1.5}
 html[lang][dir] body.admin-portal .admin-main .admin-order :is(p,.admin-order-lines){font-size:15px}
 
