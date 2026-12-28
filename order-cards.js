@@ -14,7 +14,7 @@ export function orderLines(lines,fmt){
 export function orderStep(o){return o.st===4?-1:o.st===3?3:o.st===2?2:o.driver_id?1:0;}
 export function orderSteps(o){
  const at=orderStep(o);if(at<0)return '';
- return `<ol class="oc-steps" aria-label="مراحل الطلب">${['أُرسل','قبله المندوب','في الطريق إليك','سُلّم'].map((label,i)=>`<li class="${i<at||at===3?'is-done':i===at?'is-now':''}"${i===at?' aria-current="step"':''}><i aria-hidden="true">${i<=at?TICK:''}</i><span>${label}</span></li>`).join('')}</ol>`;
+ return `<ol class="oc-steps" aria-label="مراحل الطلب">${['أُرسل','قُبل','في الطريق','سُلّم'].map((label,i)=>`<li class="${i<at||at===3?'is-done':i===at?'is-now':''}"${i===at?' aria-current="step"':''}><i aria-hidden="true">${i<=at?TICK:''}</i><span>${label}</span></li>`).join('')}</ol>`;
 }
 // «يصل خلال 20 إلى 30 دقيقة»: a span, never a promise to the minute. Nothing when the server has no time for it.
 export function etaText(o,now=Date.now()){
