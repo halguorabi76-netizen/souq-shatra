@@ -5,9 +5,12 @@ const type=(o,s,v)=>{const e=o.q(s);e.value=v;e.dispatchEvent(new Event('input',
 const form=async o=>{o.q('.sw-fab').click();await w(900);type(o,'#fn','ساعة حائط');type(o,'#fpr','12000');o.q('input[name=productReturnable][value=no]').click();type(o,'#vaRoot',o.q('#vaRoot').options[1].value);await w(300)};
 (async()=>{
  if(set==='1'){
-  const a=await open('منتجات البائع',S+'&reset',N);a.q(N).click();await w(900);a.q('.sw-shell').ownerDocument.defaultView.scrollTo(0,150);await w(900);
-  const b=await open('خانة الكمية',S,N);await form(b);type(b,'#fs','0');b.q('#fs').scrollIntoView({block:'center'});await w(300);
-  const c=await open('عند الحفظ بكمية صفر',S,N);await form(c);type(c,'#fs','0');c.q('#fs').scrollIntoView({block:'center'});c.q('[data-a=psave]').click();await w(900);c.d.activeElement.blur();
+  localStorage.setItem('souq-seller-form-'+'b0000000-0000-4000-8000-000000000003',JSON.stringify({returnable:'no',stock:7}));
+  const a=await open('منتج جديد: يبدأ بـ 1',S+'&reset',N);await form(a);a.q('#fs').scrollIntoView({block:'center'});await w(300);const one=a.q('#fs').value;
+  const b=await open('خيارات المنتج: كل خيار 1',S,N);await form(b);b.q('#vaEnabled').click();await w(300);b.q('[data-ve-axis=color]').click();await w(300);b.q('[data-ve=addRow]').click();await w(300);const two=[b.q('#veBaseStock').value,b.q('#vstock1').value,b.q('#fs').value];b.q('#vstock1').scrollIntoView({block:'center'});
+  const c=await open('بعد بيع آخر قطعة',S,N);c.q(N).click();await w(900);
+  const all=[];for(const x of [...c.d.querySelectorAll('.sw-ptile [data-a=pform]')].map(x=>x.dataset.v)){c.q(`.sw-ptile [data-v="${x}"][data-a=pform]`).click();await w(500);all.push(c.q('#fs').value);c.q(N).click();await w(500)}
+  c.d.defaultView.scrollTo(0,150);await w(900);document.title='new '+one+' options '+two+' edits '+all;
  }else if(set==='2'){
   const a=await open('home',S+'&reset',N);await w(500);
   const b=await open('stock',S,N);b.q(N).click();await w(700);b.q('.sw-hidden-alert').click();await w(900);

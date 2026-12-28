@@ -1733,7 +1733,7 @@ function postPage(){
   <section class="post-card"><label for="productCondition">حالة المادة</label><select id="productCondition"><option value="new" ${p?.attributes?._selling?.condition!=='used'?'selected':''}>جديد</option><option value="used" ${p?.attributes?._selling?.condition==='used'?'selected':''}>مستعمل</option></select><div id="productSaleBox" ${p?.attributes?._selling?.condition==='used'?'hidden':''}><label for="productSale">طريقة البيع</label><select id="productSale"><option value="retail" ${!p?.attributes?._selling?.sale_mode||p?.attributes?._selling?.sale_mode==='retail'?'selected':''}>مفرد</option><option value="wholesale" ${p?.attributes?._selling?.sale_mode==='wholesale'?'selected':''}>جملة</option><option value="both" ${p?.attributes?._selling?.sale_mode==='both'?'selected':''}>مفرد وجملة</option></select></div></section>
   <fieldset class="post-card pe-return" id="returnChoice"><legend>هل هذا المنتج قابل للإرجاع؟</legend><p class="note">يظهر جوابك للزبون قبل الشراء، ويُسمح له بطلب الإرجاع فقط إذا كان المنتج قابلاً للإرجاع.</p><div class="pe-return-options"><label><input type="radio" name="productReturnable" value="yes" ${p?.attributes?._returnable===true?'checked':''}><span>${flowIcon('undo')}نعم، قابل للإرجاع</span></label><label><input type="radio" name="productReturnable" value="no" ${p?.attributes?._returnable===false?'checked':''}><span>${flowIcon('close')}لا، غير قابل للإرجاع</span></label></div></fieldset>
   <section class="post-card" id="variantEditor"></section>
-  <section class="post-card">${field('fs','الكمية الموجودة عندك *',p?.stock??0,'number','required min="0" max="2147483647" step="1" inputmode="numeric" aria-describedby="stockNote"')}<p class="note stock-note" id="stockNote" role="status"></p></section>
+  <section class="post-card">${field('fs','الكمية الموجودة عندك *',p?.stock??1,'number',(p?'':'data-new="1" ')+'required min="0" max="2147483647" step="1" inputmode="numeric" aria-describedby="stockNote"')}<p class="note stock-note" id="stockNote" role="status"></p></section>
   <section class="post-card"><label class="va-check"><input id="advancedEnabled" type="checkbox">الخيارات المتقدمة</label><div id="productAdvanced" hidden>
   <div id="productSpecs"></div>
   ${field('fcCustom','مجموعة المنتج داخل متجرك',p?.store_category,'text','maxlength="80" list="sellerGroupNames"')}<datalist id="sellerGroupNames">${workspace.categoryNames().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
@@ -1759,8 +1759,8 @@ function stockNote(){
  box.classList.toggle('is-hidden-product',none);
  box.textContent=many?(none?'كميات النسخ كلها صفر، فلن يظهر المنتج للزبائن.':'هذا مجموع كميات النسخ. تكتب كمية كل نسخة في مكانها أعلاه.')
   :none?'بهذه الكمية لن يظهر المنتج للزبائن.'
-  :field.dataset.auto===field.value?'كتبنا '+field.value+' مؤقتا. غيّرها إلى العدد الموجود عندك، لأن المنتج يختفي عن الزبائن عندما تنتهي الكمية.'
-  :'ينقص العدد مع كل طلب، ويختفي المنتج عن الزبائن عندما يصل إلى الصفر.';
+  :field.dataset.new===field.value?'تبدأ بقطعة واحدة. غيّرها إذا كان عندك أكثر، لأن المنتج يختفي عن الزبائن بعد بيع آخر قطعة.'
+  :'ينقص العدد مع كل طلب، ويختفي المنتج عن الزبائن بعد بيع آخر قطعة.';
 }
 // Saving with none: the seller types the number here, or says it is sold out. Closing the window saves nothing.
 function askZeroStock(many){
@@ -1824,11 +1824,10 @@ function pickProductPhoto(kind){
  $('#pv').innerHTML=`<img src="${esc(cur.img)}" width="800" height="800" alt="" decoding="async">`;
  document.querySelectorAll('[data-photo-pick]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.photoPick===kind)));
 }
-// A new product starts from the seller's last answers, so most products need only a photo, a price and a tap.
+// A new product starts from the seller's last answer about returns, and always with a quantity of 1.
 function easeProductForm(){
  let last={};try{last=JSON.parse(localStorage.getItem('souq-seller-form-'+user?.id)||'{}')}catch{}
  const choice=document.querySelector(`input[name="productReturnable"][value="${last.returnable==='yes'?'yes':last.returnable==='no'?'no':''}"]`);if(choice)choice.checked=true;
- const stock=$('#fs');if(stock&&stock.value==='0'){stock.value=stock.dataset.auto=String(Number.isSafeInteger(last.stock)&&last.stock>0?last.stock:1);stockNote()}
 }
 function uploadProductImage(draft,storeId){
  if(draft.upload?.img===draft.img&&draft.upload.store===storeId)return draft.upload.done;
@@ -2268,7 +2267,7 @@ async function saveProduct(){
      if(seen.verdict==='block'){notAllowed(seen.reason);return}
      if(button)button.textContent='جارٍ حفظ المنتج…';
     }
-    const isEdit=!!draft.id;if(!isEdit)try{localStorage.setItem('souq-seller-form-'+user?.id,JSON.stringify({returnable:returnChoice,stock:productEditor.hasVariants()?undefined:stock}))}catch{}
+    const isEdit=!!draft.id;if(!isEdit)try{localStorage.setItem('souq-seller-form-'+user?.id,JSON.stringify({returnable:returnChoice}))}catch{}
     draft.id=check(await db.rpc('save_product_bundle',{p_id:draft.id||null,p_store:storeId,p_product:f,p_variants:bundle.variants}));
     if(draft.photos&&image_path!==draft.photos.originalPath)db.storage.from('products').remove([draft.photos.originalPath]).catch(()=>{});
     tab='listings';await refresh();A.close();render();toast(window.SouqProductHelp.saved(prod(draft.id),isEdit));
