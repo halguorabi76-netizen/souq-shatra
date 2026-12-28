@@ -209,9 +209,36 @@ html[lang][dir] body.admin-portal .admin-queue-acts button{min-height:38px;paddi
 .admin-queue-wa{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#22c55e;color:#fff;box-shadow:0 6px 14px -6px rgba(34,197,94,.8)}
 .admin-queue-wa svg{width:20px;height:20px}
 html[lang][dir] body.admin-portal .admin-queue-acts button.hold{background:rgba(234,179,8,.16)!important;color:#a16207!important;border:1px solid rgba(234,179,8,.4)!important}
-.admin-used-detail{display:grid;gap:10px}
-.admin-used-detail img{width:100%;max-height:360px;object-fit:contain;border-radius:14px;background:rgba(10,82,230,.06)}
-.admin-used-price{font-size:20px;font-weight:800}
+/* An item waiting for a decision opens on the customer's own page (used-detail.js, used-market.css).
+ * The storefront's colour names and base gallery rules do not reach this page, so they are given here. */
+body.admin-portal .used-detail.used-v2{--laser:#0034cc;--laser-2:#0a52e6;--used-accent:#0034cc;--used-line:#e3e8f5;--surface:#fff;--surface-2:#f1f5ff;--ink-soft:#39445f;--tile:#f1f5ff;--ok:#17745d;--glow:0 8px 22px rgba(0,52,204,.35);padding-top:14px}
+body.admin-portal .used-gallery{display:flex;gap:8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+body.admin-portal .used-gallery::-webkit-scrollbar{display:none}
+body.admin-portal .used-gallery img{flex:0 0 100%;scroll-snap-align:center;width:100%;height:auto;aspect-ratio:1;max-height:420px;object-fit:cover;border-radius:16px;background:var(--tile)}
+body.admin-portal .used-detail :is(p,section){margin:0}
+html[lang][dir] body.admin-portal .used-detail .used-gallery-count{color:#fff}
+html[lang][dir] body.admin-portal .used-detail .used-tag{color:#fff!important}
+html[lang][dir] body.admin-portal .admin-product-view h1{margin:0;font-size:24px;line-height:1.35}
+html[lang][dir] body.admin-portal .admin-product-view .used-detail-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+html[lang][dir] body.admin-portal .admin-product-view .used-detail-price .mp-price strong:not(#_){font-size:26px;font-weight:800!important;color:#0034cc!important}
+html[lang][dir] body.admin-portal .admin-product-view .used-detail-price small{font-size:14px;font-weight:500}
+html[lang][dir] body.admin-portal .admin-product-view .used-detail-price del{margin-inline-start:8px;font-size:16px;font-weight:500;opacity:.6}
+.admin-product-view .tile.big{border-radius:24px;overflow:hidden}
+.admin-product-view .va-choice fieldset{margin:0;padding:0;border:0}
+.admin-product-view .va-chip.va-swatch{height:auto!important;min-height:68px}
+.admin-product-view .va-swatch i{flex:none}
+.admin-product-view .va-swatch.va-selected i{outline:0}
+.admin-view-store{display:flex;align-items:center;gap:10px}
+.admin-view-store>:first-child{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden}
+.admin-view-store span{display:grid;min-width:0}
+.admin-view-specs summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.admin-review-bar{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));z-index:2;display:grid;gap:8px;margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--ad-line)}
+.admin-review-bar small{text-align:center;font-size:13px}
+.admin-review-bar>div{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:8px}
+html[lang][dir] body.admin-portal .admin-review-bar button{min-height:50px;padding:0 8px!important;border:0!important;border-radius:14px!important;font-weight:800;font-size:15px;white-space:nowrap}
+html[lang][dir] body.admin-portal .admin-review-bar .go{background:var(--ad-btn)!important;color:#fff!important;box-shadow:var(--ad-glow)!important}
+html[lang][dir] body.admin-portal .admin-review-bar .danger{background:var(--ad-red-bg)!important;color:var(--ad-red)!important}
+html[lang][dir] body.admin-portal .admin-review-bar .hold{background:rgba(234,179,8,.16)!important;color:#a16207!important;border:1px solid rgba(234,179,8,.4)!important}
 /* Admin notices: the same pill as the market, green / amber / red */
 html[lang][dir] body.admin-portal #toast:not(#_){position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:3000!important;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(92vw,460px);min-height:52px;margin:0!important;padding:10px 22px 10px 16px!important;border-radius:999px!important;background:rgba(20,21,40,.96)!important;color:#fff!important;border:1.5px solid rgba(61,123,255,.45)!important;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)!important;font:700 15px/1.4 Tajawal,system-ui,sans-serif;animation:adToast .4s cubic-bezier(.2,1.25,.4,1) both}
 html[lang][dir] body.admin-portal #toast[hidden]:not(#_){display:none!important}
@@ -384,3 +411,18 @@ body.admin-portal #activityBell [data-notice-count][hidden]{display:none}
 .chat-quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chat-quick button{flex:none;min-height:40px;padding:0 14px;border:1px solid #9DB8F2;border-radius:999px;background:#fff;color:#050a1c;font-size:14px}
 .chat-form{display:grid;grid-template-columns:1fr 50px;gap:8px}.chat-form input{height:50px;margin:0}
 .chat-form button{border-radius:14px;background:#0a52e6;color:#fff;font-size:20px;transform:scaleX(-1)}
+/* Where a typed section goes: one box, two choices, and a search among the existing sections. */
+#secPlace{display:grid;gap:10px}
+.admin-place-opt{display:flex;align-items:center;gap:12px;margin:0;min-height:60px;padding:10px 14px;border:1.5px solid var(--ad-line);border-radius:16px;color:var(--ad-ink);cursor:pointer}
+.admin-place-opt:has(input:checked){border-color:#0a52e6;background:rgba(10,82,230,.06)}
+.admin-place-opt input{flex:none;width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:#0a52e6}
+.admin-place-opt>span{display:grid;min-width:0}.admin-place-opt b{font-size:16px}.admin-place-opt small{font-size:13px;opacity:.75}
+.admin-place-body{padding:2px 4px 8px}.admin-place-body[hidden]{display:none}
+.admin-place-body .note{margin:0;font-size:13.5px}
+.admin-place-found{display:grid;gap:8px}
+.admin-section-form .admin-wa-form button.admin-place-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:8px 14px;border-color:var(--ad-line);color:var(--ad-ink);text-align:start}
+.admin-place-row small{flex:none;font-weight:500;font-size:13px;opacity:.75}
+.admin-place-picked{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:16px;background:rgba(10,82,230,.08)}
+.admin-place-picked span{display:grid;min-width:0}.admin-place-picked small{font-size:13px;opacity:.75}
+.admin-section-form .admin-wa-form .admin-place-picked button{flex:none;margin:0;padding:0 16px;background:#fff}
+.admin-place-or{display:flex;align-items:center;gap:12px;margin:6px 0 0;color:var(--ad-ink)}.admin-place-or::before,.admin-place-or::after{content:"";flex:1;height:1px;background:var(--ad-line)}
