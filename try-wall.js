@@ -5,7 +5,7 @@ const type=(o,s,v)=>{const e=o.q(s);e.value=v;e.dispatchEvent(new Event('input',
 const form=async o=>{o.q('.sw-fab').click();await w(900);type(o,'#fn','ساعة حائط');type(o,'#fpr','12000');o.q('input[name=productReturnable][value=no]').click();type(o,'#vaRoot',o.q('#vaRoot').options[1].value);await w(300)};
 (async()=>{
  if(set==='1'){
-  const a=await open('منتجات البائع',S+'&reset',N);a.q(N).click();await w(900);
+  const a=await open('منتجات البائع',S+'&reset',N);a.q(N).click();await w(900);a.q('.sw-shell').ownerDocument.defaultView.scrollTo(0,150);await w(900);
   const b=await open('خانة الكمية',S,N);await form(b);type(b,'#fs','0');b.q('#fs').scrollIntoView({block:'center'});await w(300);
   const c=await open('عند الحفظ بكمية صفر',S,N);await form(c);type(c,'#fs','0');c.q('#fs').scrollIntoView({block:'center'});c.q('[data-a=psave]').click();await w(900);c.d.activeElement.blur();
  }else if(set==='2'){
