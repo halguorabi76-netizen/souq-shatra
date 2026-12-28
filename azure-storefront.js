@@ -69,16 +69,12 @@ export function mountAzureStorefront() {
   favorite.dataset.a='favorites';favorite.setAttribute('aria-label','المفضلة');
   favorite.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
   headerActions.querySelector('.header-cart')?.before(favorite);
-  // Notices and conversations: always in this place; a visitor who taps one is led to sign in.
+  // Notices and messages: always in this place; a visitor who taps it is led to sign in.
   const bell=document.createElement('button');
   bell.type='button';bell.className='header-icon azure-bell';
-  bell.dataset.a='notifications';bell.setAttribute('aria-label','الإشعارات');
+  bell.dataset.a='notifications';bell.setAttribute('aria-label','الإشعارات والرسائل');
   bell.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span data-notice-count hidden></span>';
-  const messages=document.createElement('button');
-  messages.type='button';messages.className='header-icon azure-messages';
-  messages.dataset.a='messages';messages.setAttribute('aria-label','الرسائل');
-  messages.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.4A8 8 0 1 1 20 11.5Z"/><path d="M9 10h6M9 13.5h4"/></svg>';
-  favorite.before(bell,messages);
+  favorite.before(bell);
  }
  const search=document.getElementById('buyerSearch'), query=document.getElementById('q');
  if(search&&query) {

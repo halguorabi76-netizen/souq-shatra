@@ -24,9 +24,9 @@
 
 /* ---- Top bar and search ---- */
 .app:has(>.azure-nav:not([hidden]))>.top{box-shadow:none!important}
-.top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-messages,.azure-bell):not([hidden]){border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important;overflow:visible!important}
+.top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell):not([hidden]){border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important;overflow:visible!important}
 .top-count{position:absolute!important;top:-5px!important;right:-5px!important;min-width:22px!important;height:22px!important;padding:0 5px!important;border-radius:11px!important;box-shadow:0 0 0 2px #fff!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 12.5px/22px Cairo,system-ui,sans-serif!important;text-align:center!important}
-.azure-favorites .top-count{background:#E11D48!important}.azure-messages .top-count{background:#d7263d!important}.header-cart .top-count{background:#4F46E5!important}
+.azure-favorites .top-count{background:#E11D48!important}.header-cart .top-count{background:#4F46E5!important}
 .top-count[hidden],.figma-add-count[hidden]{display:none!important}
 .topline .header-page-back{border:var(--mf-quiet) solid var(--mf-soft)!important;border-radius:50%!important;background:#fff!important;color:var(--mf-link)!important}
 .topline .header-page-back svg{color:var(--mf-link)!important;stroke:currentColor!important}

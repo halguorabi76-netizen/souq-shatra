@@ -51,7 +51,7 @@ export function createChat(ctx){
   if(!ctx.user()){ctx.login();return;}
   const from=layer?opener:document.activeElement;stop();layer?.remove();current=t;opener=from;const info=ctx.thread(t)||{},about=info.about||info.subtitle;
   layer=document.createElement('div');layer.id='chatPop';layer.className='chat-pop';
-  layer.innerHTML=`<section class="chat-window" role="dialog" aria-modal="true" aria-labelledby="chatTitle" tabindex="-1"><header class="chat-head"><span class="chat-photo">${info.photo?`<img src="${E(info.photo)}" width="44" height="44" alt="">`:icon('chat')}</span><div class="chat-name"><h2 id="chatTitle">${E(info.name||info.title||'المحادثة')}</h2>${about?`<p>${E(about)}</p>`:''}</div><button type="button" data-chat-menu aria-label="خيارات المحادثة" aria-haspopup="true" aria-expanded="false" aria-controls="chatTools">${DOTS}</button><button type="button" data-chat-close aria-label="إغلاق المحادثة">${icon('close')}</button><div id="chatTools" class="chat-tools" hidden>${ctx.list?`<button type="button" data-chat-tool="list">كل المحادثات</button>`:''}<button type="button" data-chat-tool="report">إبلاغ عن هذا الشخص</button><button type="button" data-chat-tool="block" hidden>حظر</button></div></header><div id="chatLog" class="chat-log" aria-live="polite"><p class="chat-empty">جارٍ تحميل الرسائل…</p></div><div class="chat-quick">${(QUICK[role(t)]||[]).map(q=>`<button type="button" data-chat-quick="${E(q)}">${E(q)}</button>`).join('')}</div><p id="chatClosed" class="chat-closed" role="status" hidden></p><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="اكتب رسالتك…" aria-label="نص الرسالة"><button type="submit" aria-label="إرسال">${icon('send')||'➤'}</button></form></section>`;
+  layer.innerHTML=`<section class="chat-window" role="dialog" aria-modal="true" aria-labelledby="chatTitle" tabindex="-1"><header class="chat-head"><span class="chat-photo">${info.photo?`<img src="${E(info.photo)}" width="44" height="44" alt="">`:icon('chat')}</span><div class="chat-name"><h2 id="chatTitle">${E(info.name||info.title||'المحادثة')}</h2>${about?`<p>${E(about)}</p>`:''}</div><button type="button" data-chat-menu aria-label="خيارات المحادثة" aria-haspopup="true" aria-expanded="false" aria-controls="chatTools">${DOTS}</button><button type="button" data-chat-close aria-label="إغلاق المحادثة">${icon('close')}</button><div id="chatTools" class="chat-tools" hidden><button type="button" data-chat-tool="report">إبلاغ عن هذا الشخص</button><button type="button" data-chat-tool="block" hidden>حظر</button></div></header><div id="chatLog" class="chat-log" aria-live="polite"><p class="chat-empty">جارٍ تحميل الرسائل…</p></div><div class="chat-quick">${(QUICK[role(t)]||[]).map(q=>`<button type="button" data-chat-quick="${E(q)}">${E(q)}</button>`).join('')}</div><p id="chatClosed" class="chat-closed" role="status" hidden></p><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="اكتب رسالتك…" aria-label="نص الرسالة"><button type="submit" aria-label="إرسال">${icon('send')||'➤'}</button></form></section>`;
   document.body.append(layer);
   // Only a tap that starts and ends outside the window closes it, so selecting text never does.
   let outside=false;layer.addEventListener('pointerdown',e=>{outside=e.target===layer});
@@ -60,7 +60,7 @@ export function createChat(ctx){
    if(e.target.closest('[data-chat-close]')){close();return}
    if(e.target.closest('[data-chat-menu]')){toggleMenu(document.getElementById('chatTools').hidden);return}
    const tool=e.target.closest('[data-chat-tool]')?.dataset.chatTool;toggleMenu(false);
-   if(tool==='list'){close();ctx.list()}if(tool==='report'){close();ctx.report?.(t)}if(tool==='block')toggleBlock().catch(()=>{});
+   if(tool==='report'){close();ctx.report?.(t)}if(tool==='block')toggleBlock().catch(()=>{});
    const q=e.target.closest('[data-chat-quick]');if(q)send(q.dataset.chatQuick);
   });
   layer.addEventListener('keydown',onKey);
@@ -77,7 +77,7 @@ export function createChat(ctx){
    if(input&&input.value.trim()===body)input.value='';ctx.toast?.('تم إرسال الرسالة');await load();const box=document.getElementById('chatLog');if(box)box.scrollTop=box.scrollHeight;}
   finally{busy=false;}
  }
- // Threads the user takes part in, newest first: [{kind,ref,buyer,last}]
- async function threads(){const r=await ctx.db.from('chat_messages').select('kind,ref_id,buyer_id,sender_id,body,created_at').order('created_at',{ascending:false}).limit(400);if(r.error)return null;const seen=new Map();for(const m of r.data||[]){const t={kind:m.kind,ref:m.ref_id,buyer:m.buyer_id};if(!seen.has(key(t)))seen.set(key(t),{...t,last:m});}return [...seen.values()];}
+ // Threads the user takes part in, newest first: [{kind,ref,buyer,last,heard}]; heard = the last message from someone else
+ async function threads(){const r=await ctx.db.from('chat_messages').select('kind,ref_id,buyer_id,sender_id,body,created_at').order('created_at',{ascending:false}).limit(400);if(r.error)return null;const me=ctx.user()?.id,seen=new Map();for(const m of r.data||[]){const t={kind:m.kind,ref:m.ref_id,buyer:m.buyer_id};if(!seen.has(key(t)))seen.set(key(t),{...t,last:m});if(m.sender_id!==me)seen.get(key(t)).heard||=m;}return [...seen.values()];}
  return {open,close,isOpen,threads,key,parse};
 }

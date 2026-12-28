@@ -22,12 +22,18 @@ test('words in the blue bubbles are white and no shared text colour reaches them
  assert.match(read('sw.js'),/\.\/chat\.css\?v=/);assert.doesNotMatch(read('ui-polish.css'),/\.chat-log/);
 });
 
-test('the messages button leads to the one list of conversations and shows how many are unread',()=>{
- const shop=read('index.html'),front=read('azure-storefront.js'),center=read('activity-center.js');
- assert.match(front,/messages\.dataset\.a='messages'/);assert.match(shop,/messages:\(\)=>act\(\(\)=>activity\.show\('messages'\)\)/);
- assert.match(shop,/'\.top \.azure-messages'\),'top-count',[^;]*activity\.unread\(\)/);
- assert.match(center,/closest\?\.\('\.azure-bell'\)\?noticeCount\(\):count/,'a message is not counted twice, on the bell and on its own button');
- assert.match(center,/souq-chat-closed/);
+test('messages live inside the used item and the order only, and no conversation is left without a way in',()=>{
+ const shop=read('index.html'),center=read('activity-center.js');
+ assert.doesNotMatch(read('azure-storefront.js'),/azure-messages/);
+ const account=shop.slice(shop.indexOf('أغراضي للبيع')-6000);assert.doesNotMatch(shop,/id="chatInbox"/,'the customer account has no list of conversations');assert.ok(account);
+ // A customer is told by the bell, and the notice opens the item (or order) it belongs to.
+ assert.match(center,/get\(\)\.mode!=='buyer'/);assert.match(center,/souq-chat-closed/);
+ const open=shop.slice(shop.indexOf('function openThread(value)'),shop.indexOf('// The name of someone who wrote'));
+ assert.ok(open.indexOf('usedOpenSheet(t.ref)')<open.indexOf('chat.open(t)'));assert.match(shop,/chat:v=>openThread\(v\)/);
+ // The owner sees every buyer on the item's own page, and opens that page from «أغراضي للبيع» even after it is sold.
+ assert.match(shop,/<section id="itemChats"/);assert.match(shop,/class="used-mine-open" data-a="usedOpen"/);
+ // An order keeps the way to its store and driver conversations after delivery.
+ for(const kind of ['driver','store','order'])assert.ok(shop.includes("orderChats.has('"+kind+":'+o.id)"),kind);
 });
 
 test('messages are escaped, named once for each person in a row and dated once for each day',async()=>{
