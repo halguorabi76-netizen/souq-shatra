@@ -5,6 +5,7 @@ import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=202";
+import {showAlert} from "./alert-strip.js?v=1";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=183";
 import {createChat} from "./chat.js?v=7";
 import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=201";
@@ -278,7 +279,7 @@ function resumePurchaseAfterLogin(){
 }
 function openCatalog(){const url=new URL('catalog.html',location.href);if(cat!=='all')url.searchParams.set('category',cat);if(q)url.searchParams.set('q',q);for(const k of ['min','max'])if(filt[k]!=='')url.searchParams.set(k,filt[k]);url.searchParams.set('sort',filt.sort);location.assign(url.href)}
 
-function toast(t,kind){const e=$('#toast');e.textContent=t;e.dataset.kind=kind||(/تعذّر|تعذر|فشل|خطأ|اكتب|اختر|يجب/.test(String(t))?'error':'ok');e.hidden=true;void e.offsetWidth;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2800)}
+function toast(t,kind){showAlert(t,kind)}
 const pageNav=window.SouqPageNavigation?.create()||null;
 const backIcon='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7M16 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function trackPage(){if(!ADMIN_PORTAL&&!db.preview)pageNav?.track({tab,dt,publicStoreId,cat,q,filt:{...filt},url:location.href,scroll:window.scrollY||0},(user?.id||'guest')+':'+viewMode);}
