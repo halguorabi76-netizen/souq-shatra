@@ -27,8 +27,36 @@ function animate(el,kind){
  ],{duration:panel?210:170,easing:'cubic-bezier(.22,.61,.36,1)'});
  animations.set(el,animation);animation.finished.then(()=>{if(animations.get(el)===animation)animations.delete(el);},()=>{});
 }
-function release(){pressed?.classList.remove('ui-pressed');pressed=null;}
-document.addEventListener('pointerdown',e=>{release();pressed=e.target.closest?.('button,a,[role="button"]');if(pressed&&!pressed.matches(':disabled'))pressed.classList.add('ui-pressed');},{passive:true});
+// An icon shrinks under the finger and springs back a little larger when it leaves. The admin portal keeps its own feel.
+const beats=!document.documentElement?.hasAttribute?.('data-portal');let beat=null;
+function iconOf(el){
+ if(el.matches('.category-card,.directory-category,.header-icon,.figma-add'))return el;
+ const icon=el.querySelector('.navicon,.sq-logo');if(icon)return icon;
+ const box=el.getBoundingClientRect();
+ if(box.width<=64&&box.height<=64&&el.querySelector('svg,img'))return el;
+ return el.querySelector(':scope>svg,:scope>span>svg');
+}
+function press(el){
+ const icon=beats&&!reduced.matches&&el.animate?iconOf(el):null;if(!icon)return;
+ beat={icon,down:icon.animate([{scale:1},{scale:.86}],{duration:130,easing:'ease-out',fill:'forwards'})};
+}
+function spring(icon,from=1){
+ // Large circles rise less, so that a row never cuts their edge.
+ const peak=icon.offsetWidth>56?1.05:1.13,rest=[{scale:peak},{scale:.98},{scale:1}];
+ icon.animate(from>.92?[{scale:from},{scale:.86},...rest]:[{scale:from},...rest],{duration:from>.92?480:400,easing:'ease-out'});
+}
+function letGo(){
+ if(!beat)return;
+ const {icon,down}=beat,now=parseFloat(getComputedStyle(icon).scale)||1;beat=null;
+ down.cancel();spring(icon,now);
+}
+// A tap on the bottom bar draws the bar again: the new icon carries on the spring.
+document.addEventListener('click',e=>{
+ const tab=e.target.closest?.('.tabs button[data-v]');if(!beats||!tab||reduced.matches)return;
+ requestAnimationFrame(()=>{if(tab.isConnected)return;const icon=document.querySelector('.tabs button[data-v="'+CSS.escape(tab.dataset.v)+'"] .navicon');if(icon)spring(icon,.86);});
+},true);
+function release(){pressed?.classList.remove('ui-pressed');pressed=null;letGo();}
+document.addEventListener('pointerdown',e=>{release();pressed=e.target.closest?.('button,a,[role="button"]');if(pressed&&!pressed.matches(':disabled')){pressed.classList.add('ui-pressed');press(pressed);}},{passive:true});
 for(const event of ['pointerup','pointercancel'])document.addEventListener(event,release,{passive:true});
 window.addEventListener('blur',release);
 document.addEventListener('click',()=>{inputAt=performance.now();},true);
