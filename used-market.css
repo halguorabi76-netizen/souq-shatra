@@ -185,3 +185,18 @@ html[data-theme=light] .sq-bargain{background:linear-gradient(120deg,#e3e5ff,#f6
 html[data-theme=light] .sq-bargain-text b,html[data-theme=light] .sq-bargain-go{color:#0034cc!important}
 .used-bargain{background:linear-gradient(135deg,#3d7bff,#0034cc)!important;color:#fff!important;box-shadow:0 0 12px -2px rgba(10,82,230,.9)!important}
 .used-kinds button[data-v="bargain"][aria-pressed="true"]{background:linear-gradient(135deg,#3d7bff,#0034cc)!important;color:#fff!important}
+
+/* «المركبات»: the used vehicles under the shops' new ones, and a sell form that asks a bicycle for less. */
+#view .used-vehicles{margin:22px 0 0;padding:0 0 12px;border:0;background:none}
+#view .used-vehicles .sq-head{align-items:center}
+/* Its categories side by side in one row that swipes, out to the edge of the screen. */
+#view .azure-category-children.one-row{flex-wrap:nowrap;margin:6px -16px 10px;padding:4px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+#view .azure-category-children.one-row::-webkit-scrollbar{display:none}
+#view .azure-category-children.one-row{gap:6px}
+#view .azure-category-children.one-row>button{flex:none;white-space:nowrap}
+/* Narrow enough that a part of the fifth always shows at the edge of a phone. In the layer of market-frames.css, whose padding would win otherwise. */
+@layer market-frames{
+#view .azure-category-children.one-row>button{padding:0 12px!important}
+#view .azure-category-children.one-row>button[aria-pressed="true"]{padding:0 13.5px!important}
+}
+.used-vehicle [data-used-for][hidden]{display:none!important}

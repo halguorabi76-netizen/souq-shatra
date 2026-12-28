@@ -16,7 +16,7 @@ test('the sections page lists the new sections only, with no kind switch and no 
  const {context,view}=ui('catalog');vm.runInContext('market()',context);
  assert.match(view.innerHTML,/directory-categories/);
  assert.match(view.innerHTML,/data-a="newCategory" data-v="الإلكترونيات"/);
- assert.equal((view.innerHTML.match(/class="directory-category"/g)||[]).length,8);
+ assert.equal((view.innerHTML.match(/class="directory-category"/g)||[]).length,9);
  assert.doesNotMatch(view.innerHTML,/directory-tabs|usedCategory|مستعمل|سيارات<|دراجات نارية|product-cards|store-cards/);
 });
 test('stores use the shared categories and list only the stores for the selected section',()=>{
@@ -59,7 +59,7 @@ test('the home shows one row of new sections, and the used market keeps its own 
  assert.ok(order.every((n,i)=>n>(order[i-1]??-1)),order.join());
  assert.doesNotMatch(home,/أقسام المستعمل|من المستعمل<|usedCategory|used-category-|data-kind="used"/);
  const rows=home.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0]);
- assert.deepEqual(rows.map(row=>[...row.matchAll(/class="category-card[^"]*" data-a="newCategory"/g)].length),[8,4]);
+ assert.deepEqual(rows.map(row=>[...row.matchAll(/class="category-card[^"]*" data-a="newCategory"/g)].length),[9,4]);
  // Every kind of used item is still a button on the used page.
  assert.match(code('usedPage'),/USED_KINDS\.slice\(1\),\.\.\.USED_EXTRA_SECTIONS.*customSections\('used'\)/);
 });
