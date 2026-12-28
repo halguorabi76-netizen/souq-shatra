@@ -28,3 +28,11 @@ test('an item waiting for review is said on the sheet after sending, on the mark
  assert.match(notice,/when \(old\.status='pending' and new\.status='active'\)/);
  assert.match(notice,/revoke all on function private\.used_published_notice\(\) from public,anon,authenticated/);
 });
+test('sending a used item uploads its photos together, asks the check only when it can answer, and shows the review message before the lists are read again',()=>{
+ const save=html.slice(html.indexOf('  usedSave:()=>'),html.indexOf('  usedPhoneNotice:'));
+ assert.match(save,/Promise\.allSettled\(photos\.map\(ph=>usedUpload\(ph\)/);
+ assert.match(save,/if\(usedCheckReady\)\{[\s\S]*verdict==='block'\)\{notAllowed/);
+ assert.match(save,/waits=!clean&&profile\?\.role!=='admin'/);
+ assert.ok(save.indexOf('usedSentSheet(sent)')<save.indexOf('if(waits)loadUsed()'));
+ assert.match(html,/if\(!r\.error&&r\.data===false\)usedCheckReady=false/);
+});

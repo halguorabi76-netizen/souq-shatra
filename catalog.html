@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-account-boot="true" data-shatra-ui="figma-20261012">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-ZG6W+Yt34Or1MBUklHtob/t4wZKb3J0qahHwqhrf4Zg=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-EySXwJFJjswDAoIfV0iEM6uje6fjci5sgdq5fch6z8Q=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
 <script>if(self!==top){let own=false;try{own=top.location.origin===location.origin}catch{}if(!own){document.documentElement.style.display="none";top.location=self.location}}</script>
 <script>document.documentElement.setAttribute("data-tech-azure","")</script>
 <script>
@@ -1522,12 +1522,26 @@ function usedOpenSheet(id){
  const chips=[usedZone(l.zone_id),l.created_at?'نُشر '+usedAgo(l.created_at):'',usedLive(l)?'ينتهي بعد '+usedDaysLeft(l)+' يوم':''].filter(Boolean);
  sheet(head(esc(l.title))+`<div class="used-detail used-v2">${photos.length?`<div class="used-gallery-wrap"><div class="used-gallery" data-no-pull>${photos.map((u,i)=>`<img src="${esc(u)}" width="800" height="800" alt="${esc(l.title)} ${i+1}" loading="${i?'lazy':'eager'}" decoding="async">`).join('')}</div>${photos.length>1?`<span class="used-gallery-count">${photos.length} صور، اسحب للمزيد</span>`:''}</div>${photos.length>1?`<div class="used-thumbs" role="group" aria-label="صور الغرض">${photos.map((u,i)=>`<button type="button" data-used-shot="${i}" aria-label="الصورة ${i+1}" aria-pressed="${i===0}"><img src="${esc(u)}" width="120" height="120" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`:''}<div class="used-detail-top"><em class="used-tag">${usedTag(l)}</em><p class="used-detail-price">${esc(usedPriceText(l))}${l.details?.negotiable&&l.price?' <i class="used-nego">قابل للتفاوض</i>':''}</p><div class="used-meta">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>${facts?`<section class="used-facts"><h3>${d.vehicle==='motorcycle'?'تفاصيل الدراجة':'تفاصيل السيارة'}</h3><div>${facts}</div></section>`:''}${l.description?`<section class="used-about"><h3>الوصف</h3><p class="used-detail-desc">${esc(l.description)}</p></section>`:''}${own?`<p class="note">هذا غرضك. يمكنك إدارته من صفحة حسابي.</p>`:`<p class="used-safety">${usedSvg('M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',22)}<span>الاتفاق والدفع يتمّان بينك وبين صاحب الغرض مباشرة. قابل البائع في مكان عام، وعاين الغرض قبل الدفع.</span></p><div class="used-contact"><button class="buy" data-a="usedDirect" data-v="${esc(l.id)}">${usedSvg('M5 12l5 5L20 7',20)} طلب مباشر</button></div>${chatButton('used',l.id,user?.id,'راسل صاحب الغرض داخل التطبيق')}<button type="button" class="report-link" data-a="reportUsed" data-v="${esc(l.id)}">إبلاغ عن هذا الإعلان</button>`}</div>`);
 }
-var usedPhotos=[];
+var usedPhotos=[],usedPrepared=Promise.resolve(),usedCheckReady=true;
+// Each chosen photo is made small at once, one after another, so sending only has to upload it.
+function usedPhoto(file){
+ const ph={file,url:URL.createObjectURL(file)};
+ ph.small=usedPrepared=usedPrepared.then(()=>usedPhotos.includes(ph)?prepareStoreImage(file):null).catch(()=>null);
+ return ph;
+}
+// A photo that reached the server keeps its place there, so trying again sends only what is missing.
+async function usedUpload(ph){
+ if(ph.path)return ph.path;
+ const path=`${user.id}/${uid()}.jpg`;check(await db.storage.from('used-items').upload(path,await ph.small||await prepareStoreImage(ph.file),{contentType:'image/jpeg'}));
+ return ph.path=path;
+}
 function usedSellSheet(){
  if(!user){toast('سجّل الدخول أولًا لتعرض غرضك');waAccountSheet('new');return}
  const q=usedQuota;
  if(q&&q.used>=q.limit){sheet(head('بِع غرضك')+`<div class="used-limit"><p><b>وصلت حدك الشهري (${q.limit} أغراض).</b></p><p>يتجدد الحد أول الشهر القادم.</p><p>تبيع كثيرًا؟ افتح متجرك في سوق الشطرة واعرض منتجات بلا حد مع التوصيل.</p><a class="buy" href="${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">تواصل مع الدعم لفتح متجر</a></div>`);return}
- usedPhotos=[];
+ usedPhotos=[];usedPrepared=Promise.resolve();usedCheckReady=true;
+ // No answer, or a database without this function: the check is made as before.
+ Promise.resolve(db.rpc('product_check_ready')).then(r=>{if(!r.error&&r.data===false)usedCheckReady=false},()=>{});
  sheet(head('بِع غرضك')+`<form id="usedForm" class="used-form used-simple" novalidate><p class="used-free">النشر <b>${usedQuota?.price?'بـ '+usedPriceLabel():usedPriceLabel()}</b>${q?` · بقي لك ${Math.max(0,q.limit-q.used)} من ${q.limit} هذا الشهر`:''}</p>
  <div class="used-photos" id="usedPhotos"></div>
  <label for="usedDesc" class="used-label">صِف غرضك</label><textarea id="usedDesc" maxlength="1500" rows="6"></textarea><small class="used-tip">اكتب كل شيء هنا: ماذا تبيع، حالته، ولماذا تبيعه. السطر الأول يصبح عنوان الإعلان.</small>
@@ -1535,7 +1549,7 @@ function usedSellSheet(){
  <div class="used-kind" role="group" aria-label="نوع الغرض"><button type="button" data-used-kind="" aria-pressed="true">${usedSvg(USED_KINDS[3][2],22)}غرض عادي</button><button type="button" data-used-kind="car" aria-pressed="false">${usedSvg(USED_KINDS[1][2],22)}سيارة</button><button type="button" data-used-kind="motorcycle" aria-pressed="false">${usedSvg(USED_KINDS[2][2],22)}دراجة نارية</button></div>
  <div id="usedVehicle" class="used-vehicle" hidden><label for="usedMake">الشركة والموديل</label><input id="usedMake" maxlength="60"><div class="used-two"><div><label for="usedYear">سنة الصنع</label><input id="usedYear" inputmode="numeric" maxlength="4"></div><div><label for="usedKm">العدّاد (كم)</label><input id="usedKm" inputmode="numeric" maxlength="9"></div></div><div class="used-two"><div><label for="usedGear">ناقل الحركة</label><select id="usedGear"><option value="">—</option><option>عادي</option><option>أوتوماتيك</option></select></div><div><label for="usedFuel">الوقود</label><select id="usedFuel"><option value="">—</option><option>بنزين</option><option>ديزل</option><option>كهرباء</option><option>هجين</option><option>غاز</option></select></div></div><label for="usedColor">اللون</label><input id="usedColor" maxlength="30"></div>
  <p class="note">يظهر غرضك ${q?.days||15} يومًا، ويراسلك المشتري داخل التطبيق، ولا يظهر رقمك.</p><p id="usedNote" class="wa-msg" role="alert" hidden></p><button class="buy" type="submit">انشر الغرض</button></form>`);
- const paintPhotos=()=>{const box=$('#usedPhotos');if(!box)return;box.innerHTML=usedPhotos.map((f,i)=>`<span class="used-ph"><img src="${f.url}" width="200" height="200" alt="صورة ${i+1}" decoding="async">${i===0?'<em>الغلاف</em>':''}<button type="button" data-used-drop="${i}" aria-label="حذف الصورة">${flowIcon('close')}</button></span>`).join('')+(usedPhotos.length<8?`<label class="used-ph-add" for="usedPhoto"><b>${flowIcon('camera')}</b><span>${usedPhotos.length?'أضف صورة':'أضف صور الغرض'}</span><small>${usedPhotos.length}/8</small><input id="usedPhoto" type="file" accept="image/*" multiple hidden></label>`:'');$('#usedPhoto')?.addEventListener('change',e=>{for(const f of [...(e.target.files||[])].slice(0,8-usedPhotos.length))usedPhotos.push({file:f,url:URL.createObjectURL(f)});paintPhotos()})};
+ const paintPhotos=()=>{const box=$('#usedPhotos');if(!box)return;box.innerHTML=usedPhotos.map((f,i)=>`<span class="used-ph"><img src="${f.url}" width="200" height="200" alt="صورة ${i+1}" decoding="async">${i===0?'<em>الغلاف</em>':''}<button type="button" data-used-drop="${i}" aria-label="حذف الصورة">${flowIcon('close')}</button></span>`).join('')+(usedPhotos.length<8?`<label class="used-ph-add" for="usedPhoto"><b>${flowIcon('camera')}</b><span>${usedPhotos.length?'أضف صورة':'أضف صور الغرض'}</span><small>${usedPhotos.length}/8</small><input id="usedPhoto" type="file" accept="image/*" multiple hidden></label>`:'');$('#usedPhoto')?.addEventListener('change',e=>{for(const f of [...(e.target.files||[])].slice(0,8-usedPhotos.length))usedPhotos.push(usedPhoto(f));paintPhotos()})};
  paintPhotos();
  $('#usedForm').addEventListener('click',e=>{const drop=e.target.closest('[data-used-drop]'),kind=e.target.closest('[data-used-kind]'),free=e.target.closest('[data-used-free]');if(free){const on=free.getAttribute('aria-pressed')!=='true',input=$('#usedPrice');free.setAttribute('aria-pressed',String(on));if(input){input.value=on?'0':'';input.disabled=on}}if(drop){usedPhotos.splice(Number(drop.dataset.usedDrop),1);paintPhotos()}if(kind){$('#usedForm').querySelectorAll('[data-used-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b===kind)));$('#usedVehicle').hidden=!kind.dataset.usedKind;$('#usedForm').dataset.kind=kind.dataset.usedKind}});
  $('#usedForm').addEventListener('submit',e=>{e.preventDefault();A.usedSave()});
@@ -2818,12 +2832,23 @@ const A={
     const details=kind?{vehicle:kind,make:val('usedMake'),year:digits(val('usedYear')),km:digits(val('usedKm')),gear:val('usedGear'),fuel:val('usedFuel'),color:val('usedColor')}:{};if($('#usedNego')?.checked&&price)details.negotiable=true;
     const button=$('#usedForm button[type="submit"]');if(button?.disabled)return;if(button){button.disabled=true;button.textContent='جارٍ رفع الصور…'}
     try{
-      const paths=[];for(const ph of usedPhotos){const path=`${user.id}/${uid()}.jpg`;check(await db.storage.from('used-items').upload(path,await prepareStoreImage(ph.file),{contentType:'image/jpeg'}));paths.push(path)}
-      if(button)button.textContent='نفحص الإعلان قبل نشره…';
-      const seen=await window.SouqProductHelp.check(db,{bucket:'used-items',paths,description:desc.trim()});if(seen.verdict==='block'){notAllowed(seen.reason,'هذا الغرض');return}
+      const photos=[...usedPhotos];let sentPhotos=0;const say=text=>{if(button)button.textContent=text};
+      if(photos.length>1)say(`جارٍ رفع الصور… 0 من ${photos.length}`);
+      const results=await Promise.allSettled(photos.map(ph=>usedUpload(ph).then(path=>{sentPhotos++;if(photos.length>1)say(`جارٍ رفع الصور… ${sentPhotos} من ${photos.length}`);return path})));
+      const failed=results.find(x=>x.status==='rejected');if(failed)throw failed.reason;
+      const paths=results.map(x=>x.value);let clean=false;
+      if(usedCheckReady){say('نفحص الإعلان قبل إرساله…');
+       const seen=await window.SouqProductHelp.check(db,{bucket:'used-items',paths,description:desc.trim()});if(seen.verdict==='block'){notAllowed(seen.reason,'هذا الغرض');return}clean=seen.verdict==='clean'}
+      say('نحفظ غرضك…');
       const r=await db.rpc('create_used_listing_simple',{p_description:desc,p_price:price,p_images:paths,p_details:details});
       if(r.error){const reason=window.SouqProductHelp.refused(r.error);if(reason!==null){notAllowed(reason,'هذا الغرض');return}if(/monthly_limit/.test(r.error.message)){await loadUsed();usedSellSheet();return}throw r.error}
-      usedPhotos=[];await loadUsed();A.close();tab='usedPage';render();scrollTo(0,0);const sent=(D.used||[]).find(l=>l.id===r.data);if(sent?.status==='active')toast('نُشر غرضك في السوق');else usedSentSheet(sent);
+      usedPhotos=[];
+      // Only a clean check or the admin's own account can publish at once; anything else is waiting, and is said before the lists are read again.
+      const waits=!clean&&profile?.role!=='admin';
+      if(waits){const text=desc.trim();D.used=[{id:r.data,owner_id:user.id,title:text.split('\n')[0].trim().slice(0,60),description:text,price,image_path:paths[0],image_paths:paths,details,status:'pending',created_at:new Date().toISOString()},...(D.used||[])];if(usedQuota)usedQuota={...usedQuota,used:usedQuota.used+1}}
+      else await loadUsed();
+      A.close();tab='usedPage';render();scrollTo(0,0);const sent=(D.used||[]).find(l=>l.id===r.data);if(sent?.status==='active')toast('نُشر غرضك في السوق');else usedSentSheet(sent);
+      if(waits)loadUsed().catch(()=>{});
     }finally{if(button?.isConnected){button.disabled=false;button.textContent='انشر الغرض'}}
   }),
   usedPhoneNotice:(v,button)=>act(async()=>{await A.pushToggle();if(push.on())button?.remove()}),
