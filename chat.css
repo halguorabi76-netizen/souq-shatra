@@ -57,7 +57,16 @@ body:has(#chatPop){overflow:hidden}
 .chat-form button:active{background:#0638b8}
 .chat-pop .chat-closed{flex:none;margin:12px;padding:12px 14px;border-radius:16px;background:#eaf1fd;color:#0b1a38;font-size:15px;font-weight:500;line-height:1.7;text-align:center}
 
-/* The list of conversations, in the panel beside the notices, in the same letters as the window */
+/* Inside my own used item: everyone who wrote about it */
+.item-chats{--az-font:Tajawal,'IBM Plex Sans Arabic',sans-serif;margin-top:18px;padding:14px 16px 6px;border:1px solid #d3dff2;border-radius:18px;background:#f7faff}
+#sheet .item-chats h3{margin:0 0 4px;font-size:17px}
+.item-chats .chat-thread{padding:12px 0}
+.item-chats .chat-thread:first-of-type{border-top:0}
+.item-chats .chat-thread b{font-size:16px;font-weight:700}
+#sheet .item-chats .chat-thread small{font-size:14.5px}
+.item-chats .chat-thread time{font-size:12.5px}
+
+/* The seller's and driver's list of conversations, in the panel beside the notices, in the same letters as the window */
 :root:not([data-portal]) #activityPanel.ac-corner{--az-font:Tajawal,'IBM Plex Sans Arabic',sans-serif}
 #activityPanel .ac-threads .chat-thread{padding:12px 4px}
 #activityPanel .ac-threads .chat-thread:first-child{border-top:0}
