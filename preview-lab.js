@@ -1,4 +1,4 @@
-import {CATALOG_SEEDS} from './category-seeds.js?v=63';
+import {CATALOG_SEEDS} from './category-seeds.js?v=64';
 /* Completely local adapter. This module never imports Supabase or calls fetch. */
 export const PREVIEW_KEY='souq-shatra-interface-preview-v1';
 export const IDS={buyer:'a1000000-0000-4000-8000-000000000001',seller:'a1000000-0000-4000-8000-000000000002',driver:'a1000000-0000-4000-8000-000000000003',admin:'a1000000-0000-4000-8000-000000000004',store:'a2000000-0000-4000-8000-000000000001'};
