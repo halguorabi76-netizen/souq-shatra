@@ -1419,7 +1419,7 @@ const USED_EXTRA_SECTIONS=[
  ['hobbies','رياضة وهوايات','أخرى',['رياضة','دامبل','كرة قدم','كتاب','العاب','قيثارة']],
  ['parts','قطع سيارات وأدوات','قطع سيارات',['بطارية','تاير','اطارات','دريل','عدة','ادوات','قطع غيار']]
 ];
-const usedCategoryPhotos={car:'icons/used-category-car.webp',motorcycle:'icons/used-category-motorcycle.webp'};
+const usedCategoryPhotos={car:'try-img/used-category-car.png',motorcycle:'try-img/used-category-motorcycle.png'};
 // A shop's used item belongs to the used section that stands for its own group. A section a seller wrote is opened by its name.
 const usedStoreIn=(category,section)=>{const own=USED_EXTRA_SECTIONS.find(([id])=>id===section);return !!own&&PREVIEW_GROUPS.some(([,names])=>names.includes(own[2])&&names.includes(category))};
 function usedMatchesSection(listing,section){
@@ -1684,7 +1684,7 @@ const PREVIEW_GROUPS=[
  const sectionChildren=name=>{const root=(D.catalog||[]).find(c=>!c.parent_id&&c.active&&c.name===name);return root?D.catalog.filter(c=>c.active&&c.parent_id===root.id):[]};
  const inSectionChild=(p,child)=>p.catalog_category_id===child.id||p.attributes?.subcategory===child.name||p.attributes?._selling?.subcategory===child.name;
  const previewGroupFor=name=>PREVIEW_GROUPS.find(([,members])=>members.includes(name))||PREVIEW_GROUPS.find(([,members])=>members.includes('أخرى'));
- const previewGroupArt=i=>PREVIEW_GROUPS[i][0]==='المركبات'?'<img src="icons/category-vehicles-v1.webp" width="60" height="60" alt="">':'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
+ const previewGroupArt=i=>PREVIEW_GROUPS[i][0]==='المركبات'?'<img src="try-img/category-vehicles-v1.png" width="60" height="60" alt="">':'<span aria-hidden="true"><span class="azure-category-story" style="--story-x:'+((i%4)*100/3)+'%;--story-y:'+(i<4?0:100)+'%"></span></span>';
 // Sections that came from sellers and the admin added: shown beside the main sections with a product's photo, so they can be browsed and searched.
  const isUsed=p=>window.SouqCatalog.productType(p).condition==='used';
  const customSections=kind=>{

@@ -3,7 +3,7 @@ const w=ms=>new Promise(r=>setTimeout(r,ms)),log=x=>{out.textContent+=x+'\n'};
 let f,W,D;const q=s=>D.querySelector(s),qa=s=>[...D.querySelectorAll(s)],row=()=>q('.azure-home .sq-stores'),x=()=>Math.abs(row().scrollLeft);
 async function open(n){
  f?.remove();await w(100);localStorage.clear();sessionStorage.clear();
- f=document.createElement('iframe');f.style.cssText='flex:none;width:384px;height:832px;border:0;background:#fff';f.src='preview.html?role=buyer&n='+n;box.append(f);
+ f=document.createElement('iframe');f.inert=true;f.style.cssText='flex:none;width:384px;height:832px;border:0;background:#fff';f.src='preview.html?role=buyer&n='+n;box.append(f);
  await w(500);for(let i=0;i<80&&!f.contentDocument?.querySelector('.azure-home .sq-store');i++)await w(200);
  W=f.contentWindow;D=f.contentDocument;W.addEventListener('error',e=>log('ERR '+e.message));await w(1500);
  // No page scrollbar inside the frame, as on a phone.
@@ -40,4 +40,4 @@ async function pulse(){
  const tab=q('.tabs button[data-v="stores"]');ptr(tab,'pointerdown');await w(60);ptr(tab,'pointerup');const t=performance.now();tab.click();log('page changed after click in '+(performance.now()-t).toFixed(0)+'ms, title '+q('#view h1,#view h2')?.textContent+' old button kept '+tab.isConnected);
  let top=0;while(performance.now()-t<600){await new Promise(W.requestAnimationFrame);const i=q('.tabs button[data-v="stores"] .navicon');if(i)top=Math.max(top,parseFloat(W.getComputedStyle(i).scale)||1)}log('new icon springs to '+top.toFixed(2));
 }
-(async()=>{try{if(P.get('t')==='pulse')await pulse();else await motion()}catch(e){log('FAIL '+e.stack)}log('END')})();
+(async()=>{try{if(P.get('t')==='pulse')await pulse();else await motion()}catch(e){log('FAIL '+e.stack)}log('ALLDONE')})();
