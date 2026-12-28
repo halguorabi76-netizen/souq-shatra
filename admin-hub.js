@@ -47,5 +47,5 @@ export async function bootAdminHub(){
   const [{mountAzureBloom}]=await Promise.all([import('./azure-bloom.js?v=9'),ready]);
   mountAzureBloom();
  }
- await import('./admin-app.js?v=236');
+ await import('./admin-app.js?v=237');
 }
