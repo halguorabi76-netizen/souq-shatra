@@ -5,6 +5,8 @@
  position:fixed;z-index:400;top:var(--chat-top,0);left:0;right:0;height:var(--chat-height,100dvh);box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;direction:rtl;
  padding:calc(56px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(6,18,46,.55);font-family:var(--az-font);animation:chatShade .18s ease-out}
 body:has(#chatPop){overflow:hidden}
+/* Focus goes to the window itself when it opens; it needs no ring of its own. */
+#chatPop#chatPop .chat-window:focus{outline:0!important}
 .chat-window{position:relative;display:flex;flex-direction:column;width:100%;max-width:460px;height:100%;max-height:640px;min-height:0;overflow:hidden;border-radius:26px;background:#fff;color:#0b1a38;box-shadow:0 24px 70px rgba(3,14,44,.45);outline:0;animation:chatRise .24s cubic-bezier(.2,.75,.25,1)}
 @keyframes chatShade{from{opacity:0}}
 @keyframes chatRise{from{transform:translateY(28px) scale(.98);opacity:0}}
