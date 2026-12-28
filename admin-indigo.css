@@ -226,7 +226,7 @@ html[lang][dir] body.admin-portal .admin-product-view .used-detail-price del{mar
 .admin-view-store>:first-child{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden}
 .admin-view-store span{display:grid;min-width:0}
 .admin-view-specs summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
-.admin-review-bar{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--ad-line)}
+.admin-review-bar{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));z-index:2;display:grid;gap:8px;margin:0 -16px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--ad-line)}
 .admin-review-bar small{text-align:center;font-size:13px}
 .admin-review-bar>div{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:8px}
 html[lang][dir] body.admin-portal .admin-review-bar button{min-height:50px;padding:0 8px!important;border:0!important;border-radius:14px!important;font-weight:800;font-size:15px;white-space:nowrap}
