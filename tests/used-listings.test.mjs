@@ -17,3 +17,22 @@ test('used items have no call or WhatsApp button, only a direct request in the a
  assert.match(sql,/used_monthly_limit integer not null default 3/);
  assert.match(sql,/raise exception 'monthly_limit'/);
 });
+test('an item waiting for review is said on the sheet after sending, on the market page and in the list, and its approval opens the item',()=>{
+ assert.match(html,/if\(sent\?\.status==='active'\)toast\('نُشر غرضك في السوق'\);else usedSentSheet\(sent\)/);
+ assert.match(html,/سننشره في السوق بعد الموافقة عليه، ويصلك إشعار فور نشره\./);
+ assert.match(html,/<\/header>\$\{usedWaitStrip\(\)\}/);
+ assert.match(html,/l\.owner_id===user\.id&&l\.status==='pending'/);
+ assert.match(html,/used:async id=>\{await loadUsed\(\);usedOpenSheet\(id\)\}/);
+ const notice=readFileSync(new URL('../supabase/migrations/20261228120000_used_published_notice.sql',import.meta.url),'utf8');
+ assert.match(notice,/'used:published:'\|\|new\.id,'approval'/);
+ assert.match(notice,/when \(old\.status='pending' and new\.status='active'\)/);
+ assert.match(notice,/revoke all on function private\.used_published_notice\(\) from public,anon,authenticated/);
+});
+test('sending a used item uploads its photos together, asks the check only when it can answer, and shows the review message before the lists are read again',()=>{
+ const save=html.slice(html.indexOf('  usedSave:()=>'),html.indexOf('  usedPhoneNotice:'));
+ assert.match(save,/Promise\.allSettled\(photos\.map\(ph=>usedUpload\(ph\)/);
+ assert.match(save,/if\(usedCheckReady\)\{[\s\S]*verdict==='block'\)\{notAllowed/);
+ assert.match(save,/waits=!clean&&profile\?\.role!=='admin'/);
+ assert.ok(save.indexOf('usedSentSheet(sent)')<save.indexOf('if(waits)loadUsed()'));
+ assert.match(html,/if\(!r\.error&&r\.data===false\)usedCheckReady=false/);
+});

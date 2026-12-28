@@ -6,23 +6,23 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>n+' د.ع',image=p=>'https://img.invalid/'+p;
 const item={id:'x',title:'غرض <b>',description:'وصف',price:5000,image_paths:['1.jpg','2.jpg','3.jpg'],details:{negotiable:true}};
 
-test('the counter says which photo is on screen and out of how many',()=>{
+test('the spoken counter says which photo is on screen and out of how many',()=>{
  assert.equal(photoCount(0,3),'الصورة الأولى من أصل 3');assert.equal(photoCount(1,3),'الصورة الثانية من أصل 3');assert.equal(photoCount(2,3),'الصورة الثالثة من أصل 3');
  assert.equal(photoCount(11,12),'الصورة 12 من أصل 12');
 });
 test('photos sit in one sideways gallery; a single photo has no counter and no small photos',()=>{
  const html=usedDetail(item,{esc,fmt,image});
  assert.equal((html.match(/class="used-gallery"/g)||[]).length,1);assert.equal((html.match(/data-used-shot=/g)||[]).length,3);
- assert.match(html,/used-gallery-count[^>]*>الصورة الأولى من أصل 3</);assert.match(html,/5000 د\.ع/);assert.match(html,/قابل للتفاوض/);assert.doesNotMatch(html,/غرض <b>/);
+ assert.match(html,/used-gallery-count[^>]*><bdi dir="ltr" aria-hidden="true">1\/3<\/bdi><i>الصورة الأولى من أصل 3</);assert.match(html,/5000 د\.ع/);assert.match(html,/قابل للتفاوض/);assert.doesNotMatch(html,/غرض <b>/);
  assert.doesNotMatch(photoGallery(['a'],'t',esc),/used-gallery-count|used-thumbs/);assert.equal(photoGallery([],'t',esc),'');
 });
 test('swiping moves the counter and the highlighted small photo, with the negative positions of right-to-left pages',()=>{
  const on={};mountPhotoGallery({addEventListener:(type,fn)=>{on[type]=fn}});
- const thumbs=[0,1,2].map(()=>({value:'',setAttribute(_,v){this.value=v}})),label={textContent:''};
+ const thumbs=[0,1,2].map(()=>({value:'',setAttribute(_,v){this.value=v}})),label={innerHTML:'',dataset:{shot:'0'}};
  const root={querySelectorAll:()=>thumbs,querySelector:()=>label};
  const gallery={classList:{contains:c=>c==='used-gallery'},clientWidth:358,scrollLeft:0,querySelectorAll:()=>[1,2,3],closest:()=>root};
- for(const [left,text,index] of [[-366,'الصورة الثانية من أصل 3',1],[-732,'الصورة الثالثة من أصل 3',2],[0,'الصورة الأولى من أصل 3',0],[366,'الصورة الثانية من أصل 3',1]]){
-  gallery.scrollLeft=left;on.scroll({target:gallery});assert.equal(label.textContent,text);assert.deepEqual(thumbs.map(t=>t.value),[0,1,2].map(i=>String(i===index)));
+ for(const [left,text,index] of [[-366,'2/3',1],[-732,'3/3',2],[0,'1/3',0],[366,'2/3',1]]){
+  gallery.scrollLeft=left;on.scroll({target:gallery});assert.ok(label.innerHTML.includes('>'+text+'</bdi>'));assert.deepEqual(thumbs.map(t=>t.value),[0,1,2].map(i=>String(i===index)));
  }
 });
 test('the storefront and the administration draw the item with the same page, and only the tail differs',()=>{
@@ -50,4 +50,10 @@ test('the message button carries the site\'s small outline message icon, never a
  // authIcon draws a person when it does not know the name, and gives no size.
  const drawn=shop.slice(shop.indexOf('function authIcon('),shop.indexOf('function authField('));
  for(const [,name] of shop.matchAll(/authIcon\('(\w+)'\)/g))assert.ok(drawn.includes(name+":'"),'authIcon has no drawing for '+name);
+});
+test('the item page shows no publishing or ending time; the seller still sees the days left in his own list',()=>{
+ const shop=read('index.html'),admin=read('admin-app.js'),page=shop.slice(shop.indexOf('function usedOpenSheet('),shop.indexOf('var usedPhotos='));
+ assert.match(page,/chips=\[usedZone\(l\.zone_id\)\]/);assert.doesNotMatch(page,/usedAgo|usedDaysLeft/);
+ assert.doesNotMatch(admin.slice(admin.indexOf('reviewUsedOpen:'),admin.indexOf('usedAdminBargain:')),/created_at/);
+ assert.match(shop.slice(shop.indexOf('function usedMine('),shop.indexOf('function usedOpenSheet(')),/ينتهي بعد/);
 });
