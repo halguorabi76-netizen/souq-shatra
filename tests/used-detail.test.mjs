@@ -10,20 +10,28 @@ test('the spoken counter says which photo is on screen and out of how many',()=>
  assert.equal(photoCount(0,3),'الصورة الأولى من أصل 3');assert.equal(photoCount(1,3),'الصورة الثانية من أصل 3');assert.equal(photoCount(2,3),'الصورة الثالثة من أصل 3');
  assert.equal(photoCount(11,12),'الصورة 12 من أصل 12');
 });
-test('photos sit in one sideways gallery; a single photo has no counter and no small photos',()=>{
+test('photos sit in one sideways gallery; no small photos under it, and a single photo has no counter',()=>{
  const html=usedDetail(item,{esc,fmt,image});
- assert.equal((html.match(/class="used-gallery"/g)||[]).length,1);assert.equal((html.match(/data-used-shot=/g)||[]).length,3);
+ assert.equal((html.match(/class="used-gallery"/g)||[]).length,1);assert.equal((html.match(/<img /g)||[]).length,3);assert.doesNotMatch(html+read('used-market.css'),/used-thumbs|data-used-shot/);
  assert.match(html,/used-gallery-count[^>]*><bdi dir="ltr" aria-hidden="true">1\/3<\/bdi><i>الصورة الأولى من أصل 3</);assert.match(html,/5000 د\.ع/);assert.match(html,/قابل للتفاوض/);assert.doesNotMatch(html,/غرض <b>/);
- assert.doesNotMatch(photoGallery(['a'],'t',esc),/used-gallery-count|used-thumbs/);assert.equal(photoGallery([],'t',esc),'');
+ assert.doesNotMatch(photoGallery(['a'],'t',esc),/used-gallery-count/);assert.equal(photoGallery([],'t',esc),'');
 });
-test('swiping moves the counter and the highlighted small photo, with the negative positions of right-to-left pages',()=>{
+test('swiping moves the counter, with the negative positions of right-to-left pages',()=>{
  const on={};mountPhotoGallery({addEventListener:(type,fn)=>{on[type]=fn}});
- const thumbs=[0,1,2].map(()=>({value:'',setAttribute(_,v){this.value=v}})),label={innerHTML:'',dataset:{shot:'0'}};
- const root={querySelectorAll:()=>thumbs,querySelector:()=>label};
+ const label={innerHTML:'',dataset:{shot:'0'}};
+ const root={querySelector:()=>label};
  const gallery={classList:{contains:c=>c==='used-gallery'},clientWidth:358,scrollLeft:0,querySelectorAll:()=>[1,2,3],closest:()=>root};
- for(const [left,text,index] of [[-366,'2/3',1],[-732,'3/3',2],[0,'1/3',0],[366,'2/3',1]]){
-  gallery.scrollLeft=left;on.scroll({target:gallery});assert.ok(label.innerHTML.includes('>'+text+'</bdi>'));assert.deepEqual(thumbs.map(t=>t.value),[0,1,2].map(i=>String(i===index)));
+ for(const [left,text] of [[-366,'2/3'],[-732,'3/3'],[0,'1/3'],[366,'2/3']]){
+  gallery.scrollLeft=left;on.scroll({target:gallery});assert.ok(label.innerHTML.includes('>'+text+'</bdi>'));
  }
+});
+test('with a mouse, a click on the photo brings the next one and goes round; on a phone a tap does nothing',t=>{
+ const on={},moves=[];mountPhotoGallery({addEventListener:(type,fn)=>{on[type]=fn}});
+ const label={dataset:{shot:'0'}},shots=[0,1,2].map(i=>({getBoundingClientRect:()=>({left:-i*366})})),root={querySelector:s=>s==='.used-gallery'?gallery:label};
+ const gallery={querySelectorAll:()=>shots,getBoundingClientRect:()=>({left:0}),scrollBy:o=>moves.push(o.left),closest:()=>root},target={closest:()=>gallery};
+ const before=globalThis.matchMedia;t.after(()=>{globalThis.matchMedia=before});
+ globalThis.matchMedia=()=>({matches:false});on.click({target});assert.deepEqual(moves,[]);
+ globalThis.matchMedia=()=>({matches:true});on.click({target});label.dataset.shot='2';on.click({target});assert.deepEqual(moves.map(Math.abs),[366,0]);
 });
 test('the storefront and the administration draw the item with the same page, and only the tail differs',()=>{
  const shop=read('index.html'),admin=read('admin-app.js'),version=/from "(\.\/used-detail\.js\?v=\d+)"/;
