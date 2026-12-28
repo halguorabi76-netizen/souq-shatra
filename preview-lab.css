@@ -202,7 +202,7 @@ html[data-shatra-ui][data-theme][lang][dir] body :is(.hb-wrap,.banner-wrap) {bor
 @media(prefers-reduced-motion:reduce) {
  :is(.directory-page,.az-account) > .section-title > h1::after,:is(:is(.se-section,.sw-cat-head,.dw-trips-head) h2,.sw-header:not(.sw-store-card) h1,.pe-header h1,.dw-title)::after,.azure-home :is(.section-title h2,.sq-title)::after,.azure-home .sq-store::after,#view :is(.category-card,.figma-product-card,.sq-store,.used-card,.sp-card,.section-title,.sp-head),.figma-product-hero>img {animation:none!important}
 }
-.azure-favorites{display:none}
+.azure-favorites,.azure-messages{display:none}
 .azure-home .sq-hint[hidden] {display:none!important}
 .hb-dots i.on {overflow:hidden}
 .hb-dots i.on::after {
@@ -249,7 +249,7 @@ html[data-shatra-ui] body:is(.preview-lab,.azure-live) .app:has(>.azure-nav:not(
 }
 /* Override the legacy white icon colors and hidden cart in both themes. */
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
- .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell:not([hidden])):not(.driver-mode *):not(#_):not(#_),
+ .app:has(>.azure-nav:not([hidden])) > .top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-messages,.azure-bell:not([hidden])):not(.driver-mode *):not(#_):not(#_),
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
  :is(.sw-sitebar .sw-icon:not([data-s=toggleMode]),.topline #activityBell,.driver-mode .topline .header-page-back):not(#_):not(#_) {
  display:grid!important;place-items:center;visibility:visible;flex:0 0 44px;
@@ -259,7 +259,7 @@ html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-li
  background:var(--az-tint)!important;color:var(--az-link)!important;box-shadow:none!important;
 }
 html[data-tech-azure][data-shatra-ui][data-theme] body:is(.preview-lab,.azure-live)
- :is(.top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-bell),.sw-sitebar .sw-icon,.topline #activityBell,.driver-mode .topline .header-page-back) > svg:not(#_) {
+ :is(.top .figma-header-actions :is(.header-cart,.azure-favorites,.azure-messages,.azure-bell),.sw-sitebar .sw-icon,.topline #activityBell,.driver-mode .topline .header-page-back) > svg:not(#_) {
  display:block!important;width:22px;height:22px;opacity:1;visibility:visible;
  fill:none;stroke:var(--az-link)!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
