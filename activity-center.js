@@ -62,10 +62,11 @@ export function createActivityCenter(ctx){
  // The administration panel. Every card names its kind and opens its own place; what was new when the panel opened stays marked until it closes.
  function dayOf(t){const d=new Date(t),today=new Date();today.setHours(0,0,0,0);const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);return isNaN(d)?'أقدم':d>=today?'اليوم':d>=yesterday?'أمس':'أقدم';}
  function clock(t){const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString('ar-IQ-u-nu-latn',{hour:'numeric',minute:'2-digit'});}
+ function shortDay(t){const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('ar-IQ-u-nu-latn',{day:'numeric',month:'long',...(d.getFullYear()===new Date().getFullYear()?{}:{year:'numeric'})});}
  function adminCard(n){
   const kind=adminNoticeKind(n),[label,path]=ADMIN_KINDS[kind],target=adminNoticeTarget(n),isNew=!n.read_at||fresh.has(n.id),parts=(n.event_key||'').split(':'),can=n.event_kind==='professional_join'&&ctx.canApproveProfessional?.(parts[1],parts[3]);
   // One slim strip: title and time on the first line, the details on one cut line under it. A notice that opens nothing shows its whole text.
-  const inside=`<span class="ac-kind-icon" role="img" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></span><span class="ac-notice-text"><span class="ac-notice-top"><b>${E(n.title)}</b>${isNew?'<i class="ac-new" role="img" aria-label="جديد"></i>':''}<small>${dayOf(n.created_at)==='أقدم'?ctx.when(n.created_at):clock(n.created_at)}</small></span>${n.body?`<span class="ac-notice-body">${E(n.body)}</span>`:''}</span>`;
+  const inside=`<span class="ac-kind-icon" role="img" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></span><span class="ac-notice-text"><span class="ac-notice-top"><b>${E(n.title)}</b>${isNew?'<i class="ac-new" role="img" aria-label="جديد"></i>':''}<small>${dayOf(n.created_at)==='أقدم'?shortDay(n.created_at):clock(n.created_at)}</small></span>${n.body?`<span class="ac-notice-body">${E(n.body)}</span>`:''}</span>`;
   return `<article class="ac-card is-${kind}${isNew?' is-new':''}">${target?`<button class="ac-notice" data-n="notice" data-v="${E(n.id)}">${inside}<svg class="ac-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>`:`<div class="ac-notice is-whole">${inside}</div>`}${can?`<button class="buy ac-accept" data-n="approve" data-v="${E(n.id)}">قبول الطلب مباشرة</button>`:''}</article>`;
  }
  function paintAdminPanel(){

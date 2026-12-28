@@ -379,11 +379,11 @@ body.admin-portal #activityPanel button.ac-notice:active{background:#EDF3FF}
 body.admin-portal #activityPanel .ac-kind-icon svg{width:19px;height:19px}
 body.admin-portal #activityPanel .ac-new{flex:none;width:8px;height:8px;border-radius:50%;background:#0a52e6}
 body.admin-portal #activityPanel .ac-notice small{flex:none;margin-inline-start:auto;color:#39445f;font-size:12.5px;font-weight:500;white-space:nowrap}
-body.admin-portal #activityPanel .ac-notice b{min-width:0;overflow:hidden;color:#050a1c;font-size:15.5px;font-weight:800;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
+body.admin-portal #activityPanel .ac-notice b{min-width:0;margin-top:-3px;padding-top:3px;overflow:hidden;color:#050a1c;font-size:15.5px;font-weight:800;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
 body.admin-portal #activityPanel .ac-notice-body{display:block;overflow:hidden;color:#1f2a48;font-size:14px;font-weight:500;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
 body.admin-portal #activityPanel .is-whole b,body.admin-portal #activityPanel .is-whole .ac-notice-body{white-space:pre-line;overflow-wrap:anywhere}
 body.admin-portal #activityPanel svg.ac-go{flex:none;width:16px;height:16px;color:#0034cc}
-body.admin-portal #activityPanel .ac-accept{width:calc(100% - 28px);margin:2px 14px 10px;min-height:44px}
+body.admin-portal #activityPanel .buy.ac-accept{width:calc(100% - 16px);height:40px;min-height:40px;margin:0 8px 8px;padding:0 12px;border-radius:10px;font-size:14.5px}
 body.admin-portal #activityPanel .ac-empty{margin:0;padding:48px 20px;color:#1f2a48;font-size:16px;text-align:center}
 body.admin-portal:has(#activityPanel){overflow:hidden}
 @media (min-width:700px){body.admin-portal #activityPanel{inset:84px auto auto 20px;height:min(720px,calc(100dvh - 110px))}}
