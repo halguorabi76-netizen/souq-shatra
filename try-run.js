@@ -3,12 +3,12 @@ const d=()=>f.contentDocument,q=s=>d()?.querySelector(s),all=s=>[...d().querySel
 const until=async(t,n=100)=>{for(let i=0;i<n;i++){try{if(t())return true}catch{}await w(100)}return false};
 const type=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
 const toast=()=>q('#toast')?.textContent.trim(),note=()=>q('#stockNote')?.textContent+(q('#stockNote')?.classList.contains('is-hidden-product')?' [red]':'');
-const market=async()=>{f.src='try-index.html?as=buyer';await w(800);await until(()=>q('.market-materials'),200);await w(1200);return all('.market-materials h3').map(x=>x.textContent).join(' | ')||q('.market-materials .empty')?.textContent};
+const market=async()=>{f.src='try-index.html?as=buyer';await w(800);await until(()=>q('.market-materials h3,.market-materials .empty'),400);await w(1200);return all('.market-materials h3').map(x=>x.textContent).join(' | ')||q('.market-materials .empty')?.textContent};
 const seller=async()=>{f.src='try-index.html?as=seller';await w(800);await until(()=>q('.sw-shell'),200);await w(1200)};
 (async()=>{
- f.src='try-index.html?as=seller&reset';await until(()=>q('.sw-shell'),300);await w(1500);
+ f.src='try-index.html?as=seller&reset';await until(()=>q('#sellerNav [data-v="listings"]')&&q('.se-alert,.sw-dashboard'),400);await w(1500);
  say('home alert: '+all('.se-alert').map(x=>x.innerText.replace(/\s+/g,' ')).join(' || '));
- q('[data-v="listings"]').click();await w(700);say('list alert: '+q('.sw-hidden-alert')?.innerText.replace(/\s+/g,' '));
+ q('#sellerNav [data-v="listings"]').click();await w(700);say('list alert: '+q('.sw-hidden-alert')?.innerText.replace(/\s+/g,' '));
  say('tiles: '+all('.sw-ptile').map(x=>x.innerText.replace(/\s+/g,' ')).join(' || '));
  q('.sw-hidden-alert').click();await w(700);say('after alert: '+all('.sw-product').length+' cards: '+q('.sw-product')?.innerText.replace(/\s+/g,' '));
  q('.sw-product .sw-fill-stock').click();await w(500);say('dialog focus '+(d().activeElement.id)+' value "'+q('#swStockCount').value+'"');type('#swStockCount','4');q('[data-s=saveStock]').click();await w(900);say('toast: '+toast()+' | zero cards now '+all('.sw-product').length);
