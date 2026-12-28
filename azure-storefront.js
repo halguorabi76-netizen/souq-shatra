@@ -303,7 +303,7 @@ function mountStoresRow(view) {
   if(place){
    const first=[...row.children].findIndex(store=>store.dataset.v===place.store);
    if(first>0)row.append(...[...row.children].slice(0,first));
-   if(first>=0)row.scrollLeft=-place.offset;
+   if(first>=0){set=place.offset;row.scrollLeft=-set;}
   }
   seen.observe(row);size.observe(row);
  };
