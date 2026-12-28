@@ -5,8 +5,9 @@ import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=202";
-import {createActivityCenter,bellIcon} from "./activity-center.js?v=179";
-import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=198";
+import {createActivityCenter,bellIcon} from "./activity-center.js?v=183";
+import {createChat} from "./chat.js?v=7";
+import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=201";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
@@ -547,10 +548,10 @@ async function loadInvites(){
  if(tab==='admin')admin(true);
 }
 // «بِع غرضك»: settings and live listings for the admin.
-let contentReports=null,contentReportsLoading=false;
+let contentReports=null,contentReportsLoading=false,contentReportsFailed=false;
 async function loadContentReports(){
  if(contentReportsLoading)return;contentReportsLoading=true;
- try{const r=await db.rpc('admin_reports');contentReports=r.error?[]:(r.data||[])}catch{contentReports=[]}finally{contentReportsLoading=false}
+ try{const r=await db.rpc('admin_reports');contentReportsFailed=!!r.error;contentReports=r.error?[]:(r.data||[])}catch{contentReportsFailed=true;contentReports=[]}finally{contentReportsLoading=false}
  if(tab==='admin'&&adminTab==='overview')admin(true);
 }
 // The check before publishing: its state, the list of what is not allowed, typed sections and what was said about waiting items.
@@ -580,7 +581,7 @@ async function loadUsedAdmin(){
  catch{usedAdmin={error:'تعذّر الاتصال. تحقق من الإنترنت.'}}finally{usedAdminLoading=false}
  if(tab==='admin')admin(true);
 }
-let adminDrawn='';
+let adminDrawn='',placeNow=null;
 // The bottom bar stays in place while the sections change under it.
 function adminBar(){
  let bar=document.getElementById('adminBar');const pending=D.loading?0:D.m.filter(m=>!m.ok&&!m.removed).length+D.p.filter(p=>p.review_status==='pending'||p.pending_changes).length+(usedReview||[]).length+(contentReports||[]).length+(checksAdmin?.sections||[]).length;
@@ -604,7 +605,7 @@ function admin(){
  const next=renderAdminWorkspace({usedReview:usedReview||[],reports:contentReports||[],checks:checksAdmin,productImg:p=>p?db.storage.from('products').getPublicUrl(p).data.publicUrl:'',usedImg:p=>p?db.storage.from('used-items').getPublicUrl(p).data.publicUrl:'',audit:auditAdmin,used:usedAdmin,invites:inviteAdmin,data:D,esc,fmt,when,sid,status:ST,storeName:mname,payments:deliveryPayments,settings:deliverySettings,catalog:()=>catalogAdmin(D.catalog||[]),inventoryVariants:p=>inventoryVariants(p,fmt),whatsapp:waAdmin,webhookUrl:SUPABASE_URL+'/functions/v1/whatsapp-login',state:{tab:adminTab,search:adminSearch,filter:adminFilter,detail:adminDetail}});
  // Data that arrives in the background and changes nothing on screen must not redraw the page under his finger.
  if(quiet&&next===adminDrawn&&$('#view .admin-layout'))return;
- adminDrawn=next;$('#view').innerHTML=next;
+ adminDrawn=next;$('#view').innerHTML=next;markPlace();
  adminBar();
  $('#waAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.waAdminSave()});
  $('#usedAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.usedAdminSave()});
@@ -1137,7 +1138,25 @@ const A={
 const productEditor=createProductEditor({categories:()=>D.catalog||[],getProduct:prod,toast,base:()=>({price:Number(val('fpr'))||0,compare_at_price:$('#baseDiscount')?.checked?Number(val('fcompare')):null}),upload:async file=>{const blob=await prepareStoreImage(file),path=`${ownStore.id}/${uid()}.jpg`;check(await db.storage.from('products').upload(path,blob,{contentType:'image/jpeg'}));return path;}});
 const catalogManager=createCatalogAdmin({categories:()=>D.catalog||[],db,check,sheet,head,toast,refresh,render});
 const workspace=createSellerWorkspace({db,esc,fmt,when,thumb,status:ST,bell:bellIcon,editProduct:fsheet,inventoryVariants:p=>inventoryVariants(p,fmt),stockMovements:()=>D.stockMovements||[],driverContact:c=>driverContact(c,esc),check,sheet,head,toast,refresh,render,run:act,close:()=>A.close(),tab:v=>{tab=v;render();scrollTo(0,0)},buyerAccount:buyerAccountLogin,get:()=>({store:ownStore,data:D,dataReady,profile,mode:viewMode,canSell:canSell()}),publicStore:id=>{publicStoreId=id;tab=id?'market':viewMode==='seller'?'account':'stores';const url=new URL('./',location.href);if(id)url.searchParams.set('store',id);else if(tab==='stores')url.searchParams.set('view','stores');history.pushState(null,'',url);render();scrollTo(0,0)}});
-const activity=createActivityCenter({contentReports:()=>{adminTab='overview';adminDetail=null;contentReports=null;admin();scrollTo(0,0)},joinRequests:()=>{adminTab='invites';adminDetail=null;inviteAdmin=null;admin();scrollTo(0,0)},db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>A.prod(id),order:showOrderNotice,canApproveProfessional:(role,id)=>profile?.role==='admin'&&!profile.disabled&&(role==='seller'?D.m.some(m=>m.owner_id===id&&!m.ok&&!m.removed):role==='driver'&&D.drivers.some(w=>w.user_id===id&&!w.approved)&&D.driverProfiles.some(p=>p.user_id===id)),approveProfessional:async(role,id)=>{if(profile?.role!=='admin'||profile.disabled)return;await refresh();if(role==='seller'){const store=D.m.find(m=>m.owner_id===id&&!m.ok&&!m.removed);if(!store)return;check(await db.rpc('approve_store',{p_store:store.id,p_approved:true}));}else if(role==='driver'){check(await db.rpc('admin_approve_driver',{p_driver:id,p_approved:true}));}else return;await refresh();toast('تم قبول الطلب');},professional:(role,id)=>{if(profile?.role!=='admin')return;const store=D.m.find(m=>m.owner_id===id);adminDetail={kind:role==='seller'&&store?'seller':role==='driver'&&D.driverProfiles.some(p=>p.user_id===id)?'driver':'customer',id:role==='seller'&&store?store.id:id};adminTab=role==='seller'?'sellers':'drivers';admin();}});
+// A tap on a notice brings the admin to the very thing it is about and lights it up for a moment.
+function markPlace(scroll){
+ if(!placeNow||Date.now()>placeNow.until)return false;
+ const el=document.querySelector(`[data-place="${CSS.escape(placeNow.name)}"]`);if(!el)return false;
+ el.classList.add('is-target');if(scroll)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return true;
+}
+// ready() says the list has arrived; only then does a missing item mean it was already dealt with.
+function openPlace(name,ready,gone){
+ const mine=placeNow={name,until:Date.now()+12000};let tries=0;
+ const look=()=>{if(placeNow!==mine)return;if(markPlace(true)){mine.until=Date.now()+3500;return;}const r=ready();if(r==='failed'){placeNow=null;toast('تعذّر التحميل. تحقق من الإنترنت.');return;}if(r){placeNow=null;toast(gone,'ok');return;}if(++tries<60)setTimeout(look,200);};look();
+}
+function adminGo(name){adminTab=name;adminFilter='all';adminSearch='';adminDetail=null;A.close();admin();scrollTo(0,0);}
+const chatTitles=new Map();
+const chat=createChat({db,esc,when,toast,sheet,head,user:()=>user,login:()=>{},confirm:confirmBox,thread:t=>({title:chatTitles.get(t.kind+':'+t.ref+':'+t.buyer)||'محادثة',subtitle:'',names:Object.fromEntries(D.people.map(p=>[p.id,p.full_name]).filter(x=>x[1]))})});
+const activity=createActivityCenter({contentReports:id=>{contentReports=null;adminGo('overview');openPlace('report-'+id,()=>contentReportsFailed?'failed':!!contentReports&&!contentReportsLoading,'عولج هذا البلاغ من قبل')},joinRequests:id=>{inviteAdmin=null;adminGo('invites');openPlace('join-'+id,()=>inviteAdmin?.error||inviteAdmin&&!inviteAdmin.requests?'failed':!!inviteAdmin,'حُسم هذا الطلب من قبل')},
+ sectionRequest:id=>{checksAdmin=null;adminGo('overview');let tries=0;const look=()=>{if(checksAdmin?.error||++tries>60){toast('تعذّر التحميل. تحقق من الإنترنت.');return;}if(!checksAdmin){setTimeout(look,200);return;}if(checksAdmin.sections?.some(x=>x.id===id))A.sectionOpen(id);else toast('حُسم أمر هذا القسم من قبل','ok');};look();},
+ used:id=>{usedAdmin=null;adminGo('used');openPlace('used-'+id,()=>usedAdmin?.error?'failed':!!usedAdmin,'لم يعد هذا الغرض معروضًا')},payments:()=>adminGo('notifications'),
+ chat:(value,n)=>{chatTitles.set(value,String(n?.title||'').replace(/^رسالة/,'محادثة'));chat.open(value)},
+ db,esc,fmt,when,check,error,ordersChanged:syncNotifiedOrders,run:act,login:()=>A.enter('buyer'),get:()=>({user,profile,mode:viewMode,driver:driverAccount,adminPortal:ADMIN_PORTAL}),offers:rows=>{deliveryOffers=rows},driverOrders:()=>driverWorkspace.available(),product:id=>{if(D.p.some(p=>p.id===id))A.prod(id);else toast('لم يعد هذا المنتج موجودًا','ok')},order:async id=>{if(!D.o.some(o=>o.id===id))await refresh();if(!D.o.some(o=>o.id===id)){toast('لم يعد هذا الطلب موجودًا','ok');return}adminGo('activity');adminDetail={kind:'order',id};admin()},canApproveProfessional:(role,id)=>profile?.role==='admin'&&!profile.disabled&&(role==='seller'?D.m.some(m=>m.owner_id===id&&!m.ok&&!m.removed):role==='driver'&&D.drivers.some(w=>w.user_id===id&&!w.approved)&&D.driverProfiles.some(p=>p.user_id===id)),approveProfessional:async(role,id)=>{if(profile?.role!=='admin'||profile.disabled)return;await refresh();if(role==='seller'){const store=D.m.find(m=>m.owner_id===id&&!m.ok&&!m.removed);if(!store)return;check(await db.rpc('approve_store',{p_store:store.id,p_approved:true}));}else if(role==='driver'){check(await db.rpc('admin_approve_driver',{p_driver:id,p_approved:true}));}else return;await refresh();toast('تم قبول الطلب');},professional:(role,id)=>{if(profile?.role!=='admin')return;if(!D.people.some(p=>p.id===id)){toast('لم يعد هذا الحساب موجودًا','ok');return}const store=D.m.find(m=>m.owner_id===id);adminDetail={kind:role==='seller'&&store?'seller':role==='driver'&&D.driverProfiles.some(p=>p.user_id===id)?'driver':'customer',id:role==='seller'&&store?store.id:id};adminTab=role==='seller'?'sellers':'drivers';A.close();admin();scrollTo(0,0);}});
 const driverWorkspace=createDriverWorkspace({db,esc,fmt,when,status:ST,bell:bellIcon,check,sheet,head,toast,refresh,run:act,noticeSync:()=>activity.sync(),tab:v=>{tab=v;render()},get:()=>({user,profile,driver:driverAccount,driverProfile,data:D,offers:deliveryOffers,payments:deliveryPayments})});
 const deliveryOps=createDeliveryOperations({db,esc,fmt,check,sheet,head,toast,refresh,error,reloadOrders:refresh,get:()=>({user,profile,store:ownStore,data:D})});
 db.preview?.init({sheet,close:()=>A.close(),role:role=>{refreshId++;dataReady=false;user=null;profile=null;ownStore=null;driverAccount=null;driverProfile=null;D.cart=[];D.o=[];activity.close();viewMode=role||'guest';rememberMode(viewMode);publicStoreId=null;tab=role==='buyer'?'market':'account';history.replaceState(null,'',new URL('preview.html',location.href));A.close();render();refresh().catch(error);},navigate:url=>{publicStoreId=url.searchParams.get('store');tab=publicStoreId?'market':url.searchParams.get('view')==='stores'?'stores':'market';cat=url.searchParams.get('category')||'all';q=url.searchParams.get('q')||'';const route=new URL('preview.html',location.href);route.search=url.search;history.pushState(null,'',route);A.close();render();scrollTo(0,0);}});

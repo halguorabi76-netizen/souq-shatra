@@ -184,10 +184,10 @@ body.admin-gated>*:not(#adminGate){display:none!important}
 @media (prefers-reduced-motion:reduce){#adminGate .gate-mark.tap{animation:none}}
 
 /* «بانتظار قرارك»: full-width strips, one under the other, decision buttons beside each */
-html[lang][dir] body.admin-portal .admin-queue{display:grid;gap:10px;margin:0 0 18px;padding:16px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--ad-primary,#0a52e6) 45%,transparent);background:var(--ad-card);box-shadow:var(--ad-glow,none)}
+html[lang][dir] body.admin-portal .admin-queue{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 18px;padding:16px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--ad-primary,#0a52e6) 45%,transparent);background:var(--ad-card);box-shadow:var(--ad-glow,none)}
 .admin-queue-head{display:flex;align-items:center;gap:10px}
 .admin-queue-head h2{margin:0;font-size:19px}
-.admin-queue-head span{min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:#0a52e6;color:#fff;font-weight:800;font-size:13px;line-height:26px;text-align:center}
+.admin-queue-head span{min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:#FFC247;color:#3A2400;font-weight:800;font-size:13px;line-height:26px;text-align:center}
 .admin-queue-note{margin:0;font-size:13px;opacity:.75}
 .admin-queue-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid var(--ad-line);background:var(--ad-soft,rgba(10,82,230,.06))}
 html[lang][dir] body.admin-portal .admin-queue-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0!important;border:0!important;background:none!important;color:inherit!important;text-align:start;font:inherit;cursor:pointer;box-shadow:none!important}
@@ -222,7 +222,8 @@ html[lang][dir] body.admin-portal #toast[data-kind=error]:not(#_)::before{backgr
 @media (prefers-reduced-motion:reduce){html[lang][dir] body.admin-portal #toast:not(#_){animation:none}}
 html[lang][dir] body.admin-portal .admin-queue-acts button{white-space:nowrap;font-size:14px}
 
-.admin-report{display:grid;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--ad-line);background:var(--ad-soft,rgba(10,82,230,.06))}
+.admin-report{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding:12px;border-radius:16px;border:1px solid var(--ad-line);background:var(--ad-soft,rgba(10,82,230,.06))}
+.admin-report .admin-queue-acts{flex-wrap:wrap}.admin-report .admin-queue-acts button{flex:1 1 auto;white-space:nowrap}
 .admin-report p{margin:0;font-size:14px;overflow-wrap:anywhere}
 .admin-report-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-report-top small{margin-inline-start:auto;opacity:.7}
@@ -263,7 +264,8 @@ html[data-tech-azure][lang][dir] body.admin-portal .admin-queue-main small{white
  #adminBar .admin-bar-icon svg{width:22px;height:22px}
  html[data-tech-azure][lang][dir] body.admin-portal #adminBar button[aria-current=page]:not(#_):not(#_){color:#0667CA!important}
  #adminBar button[aria-current=page] .admin-bar-icon{width:46px;height:46px;margin-top:-18px;border-radius:50%;background:#0878E8;color:#fff;box-shadow:0 0 0 5px #D6E9FC}
- #adminBar button i{position:absolute;top:-2px;inset-inline-end:calc(50% - 26px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E0245E;color:#fff;font:700 11.5px/20px var(--az-font);text-align:center}
+ /* Amber, like the count beside «بانتظار قرارك»: work that waits for a decision, not an unread notice (those are red, on the bell). */
+ #adminBar button i{position:absolute;top:-2px;inset-inline-end:calc(50% - 26px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#FFC247;color:#3A2400;box-shadow:0 0 0 2px #fff;font:700 12px/20px var(--az-font);text-align:center}
  #adminBar button i[hidden]{display:none}
  html[lang][dir] body.admin-portal #toast:not(#_){top:calc(env(safe-area-inset-top,0px) + 14px)!important}
  body.admin-portal:has(#shade:not([hidden])) #adminBar{display:none}
@@ -323,3 +325,62 @@ html[data-tech-azure][lang][dir] body.admin-portal .admin-soft{display:grid;plac
 .admin-rule.is-off{opacity:.6}.admin-rule.is-off em{color:inherit}
 .admin-section-form{display:grid;gap:14px}.admin-section-form>.danger{min-height:46px}
 .admin-section-form .admin-wa-form button:not(.buy){min-height:46px;border:1.5px solid #0a52e6;border-radius:14px;color:#0a52e6;font-weight:700}
+
+/* ---- Notifications panel. The only place that styles it for the administration.
+ * Neon-blue head, light blue ground, white cards with a clear blue frame, one colour per kind of notice. ---- */
+#activityShade{position:fixed;inset:0;z-index:205;background:rgba(0,6,42,.55)}
+body.admin-portal #activityPanel{--az-font:'Tajawal','IBM Plex Sans Arabic',sans-serif;position:fixed;inset:calc(12px + env(safe-area-inset-top,0px)) auto calc(12px + env(safe-area-inset-bottom,0px)) 12px;width:min(440px,calc(100vw - 24px));height:auto;max-height:820px;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:24px;background:#DFE9FF;color:#050a1c;box-shadow:0 24px 70px rgba(0,6,42,.45);line-height:1.6}
+body.admin-portal #activityPanel header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:0;background:var(--nx-bar);color:#fff}
+body.admin-portal #activityPanel header>div{display:flex;align-items:center;gap:12px;min-width:0}
+body.admin-portal #activityPanel h2{--az-font:'Aref Ruqaa',serif;margin:0;color:#fff;font-size:30px;font-weight:700;line-height:1.5}
+body.admin-portal #activityPanel .ac-unread-label{margin:0;padding:6px 12px 2px;line-height:1.5;border-radius:999px;background:#fff;color:#0034cc;font-size:14px;font-weight:800}
+body.admin-portal #activityPanel header button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff}
+body.admin-portal #activityPanel svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.admin-portal #activityPanel .ac-panel-tools{flex:none;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:0;border-bottom:1px solid #B5C9F5;background:#fff}
+body.admin-portal #activityPanel .ac-panel-tools button{min-height:44px;padding:4px 16px 0;border:1.5px solid #9DB8F2;border-radius:12px;background:#fff;color:#0034cc;font-size:15px;font-weight:700}
+body.admin-portal #activityPanel .ac-feed{flex:1;min-height:0;padding:4px 12px 16px;overflow-y:auto;overscroll-behavior:contain}
+body.admin-portal #activityPanel h3{margin:12px 4px 8px;color:#0a2a8c;font-size:16px;font-weight:800}
+.ac-card{--k:#0034cc;--k-bg:#E3EBFF;margin:0 0 10px;border:1.5px solid #9DB8F2;border-radius:18px;background:#fff;overflow:hidden}
+.ac-card.is-new{border:2.5px solid #0a52e6}
+.ac-card.is-report{--k:#B4142F;--k-bg:#FFE1E6}.ac-card.is-warning{--k:#8A4B00;--k-bg:#FFEBC7}.ac-card.is-order{--k:#0B6B4B;--k-bg:#D3F5E6}
+.ac-card.is-join{--k:#5B21B6;--k-bg:#ECE2FF}.ac-card.is-login{--k:#334155;--k-bg:#E5EAF2}.ac-card.is-section{--k:#4338CA;--k-bg:#E4E3FF}
+.ac-card.is-used{--k:#0B5F73;--k-bg:#D2F2FA}.ac-card.is-stock{--k:#8A4B00;--k-bg:#FFEBC7}.ac-card.is-pay{--k:#0B6B4B;--k-bg:#D3F5E6}
+body.admin-portal #activityPanel .ac-notice{display:flex;align-items:flex-start;gap:12px;width:100%;margin:0;padding:14px;border:0;border-radius:0;background:none;color:inherit;text-align:right}
+body.admin-portal #activityPanel button.ac-notice:active{background:#EDF3FF}
+.ac-kind-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--k-bg);color:var(--k)}
+.ac-notice-text{display:block;flex:1;min-width:0}
+.ac-notice-top{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+body.admin-portal #activityPanel .ac-notice-kind{color:var(--k);font-size:14px;font-weight:800}
+body.admin-portal #activityPanel .ac-new{padding:4px 9px 1px;line-height:1.4;border-radius:999px;background:#0a52e6;color:#fff;font-size:12.5px;font-weight:800}
+body.admin-portal #activityPanel .ac-notice small{margin-inline-start:auto;color:#39445f;font-size:13.5px;font-weight:500;white-space:nowrap}
+body.admin-portal #activityPanel .ac-notice b{display:block;color:#050a1c;font-size:17.5px;font-weight:800;line-height:1.5}
+body.admin-portal #activityPanel .ac-notice-body{display:block;color:#1f2a48;font-size:16px;font-weight:500;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+body.admin-portal #activityPanel svg.ac-go{flex:none;align-self:center;width:20px;height:20px;color:#0034cc}
+body.admin-portal #activityPanel .ac-accept{width:calc(100% - 28px);margin:0 14px 14px;min-height:46px}
+body.admin-portal #activityPanel .ac-empty{margin:0;padding:48px 20px;color:#1f2a48;font-size:16px;text-align:center}
+body.admin-portal:has(#activityPanel){overflow:hidden}
+@media (min-width:700px){body.admin-portal #activityPanel{inset:84px auto auto 20px;height:min(720px,calc(100dvh - 110px))}}
+
+/* The bell's number: white on red, readable (it was dark blue on red). */
+body.admin-portal #activityBell [data-notice-count]{top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#D0132F;color:#fff;-webkit-text-fill-color:#fff;box-shadow:0 0 0 2px #fff;font:700 12.5px/21px var(--az-font,Tajawal,sans-serif);text-align:center}
+body.admin-portal #activityBell [data-notice-count][hidden]{display:none}
+
+/* The item a notice brought him to glows for a moment. */
+[data-place].is-target{animation:place-glow 3s ease-out}
+@keyframes place-glow{0%,60%{box-shadow:0 0 0 3px #0a52e6,0 0 0 9px rgba(10,82,230,.22)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){[data-place].is-target{animation:none;outline:3px solid #0a52e6}}
+
+/* Conversation opened from a notice */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:56vh}
+.chat-tools{display:flex;justify-content:flex-end}.chat-tools [data-chat-tool=report],.chat-tools:not(:has([data-chat-tool=block]:not([hidden]))),.chat [hidden]{display:none!important}
+.chat-tools button{min-height:40px;padding:0 16px;border:1px solid #cfd9f3;border-radius:12px;background:#fff;color:#b4233d;font-weight:700}
+.chat-log{flex:1;display:flex;flex-direction:column;gap:8px;min-height:240px;max-height:52vh;padding:12px;overflow-y:auto;overscroll-behavior:contain;border-radius:16px;background:#EDF3FF}
+.chat-msg{align-self:flex-end;max-width:82%;padding:8px 12px;border:1px solid #cfd9f3;border-radius:16px 16px 16px 4px;background:#fff;color:#050a1c}
+.chat-msg.mine{align-self:flex-start;border-color:transparent;border-radius:16px 16px 4px 16px;background:#0a52e6;color:#fff}
+.chat-msg p{margin:0;font-size:15.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg small{display:block;color:#0a52e6;font-size:12.5px;font-weight:800}.chat-msg time{display:block;margin-top:2px;font-size:11.5px;opacity:.8}
+.chat-ticks{margin-inline-start:6px;font-style:normal;letter-spacing:-4px}.chat-ticks.is-read{color:#7cf0b0}
+.chat-empty{margin:auto;padding:16px;color:#39445f;text-align:center}.chat-closed{margin:0;padding:12px;border-radius:12px;background:#EDF3FF;text-align:center}
+.chat-quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chat-quick button{flex:none;min-height:40px;padding:0 14px;border:1px solid #9DB8F2;border-radius:999px;background:#fff;color:#050a1c;font-size:14px}
+.chat-form{display:grid;grid-template-columns:1fr 50px;gap:8px}.chat-form input{height:50px;margin:0}
+.chat-form button{border-radius:14px;background:#0a52e6;color:#fff;font-size:20px;transform:scaleX(-1)}
