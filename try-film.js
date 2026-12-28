@@ -3,7 +3,7 @@ const w=ms=>new Promise(r=>setTimeout(r,ms));
 const EV=V==='a'?[['.header-cart',.2,.42],['.azure-favorites',.75,.97],['.category-card:nth-child(2)',1.3,1.52],['.tabs button[data-v="stores"]',1.9,2.12]]:[];
 const TOTAL=V==='a'?42:V==='b'?72:1;
 async function phone(k){
- const clip=document.createElement('div');clip.style.cssText=`position:absolute;overflow:hidden;width:576px;height:${V==='b'?390:992}px;left:${k%3*576}px;top:${Math.floor(k/3)*400}px`;
+ const clip=document.createElement('div');clip.style.cssText=`position:absolute;overflow:clip;width:576px;height:${V==='b'?390:992}px;left:${k%3*576}px;top:${Math.floor(k/3)*400}px`;
  const f=document.createElement('iframe');f.inert=true;f.style.cssText=`position:absolute;left:0;top:0;width:384px;height:661px;border:0;background:#fff;transform:scale(${Z});transform-origin:0 0`;f.src='preview.html?role=buyer&n=6';clip.append(f);box.append(clip);
  for(let i=0;i<100&&!f.contentDocument?.querySelector('.azure-home .sq-store');i++)await w(200);
  const W=f.contentWindow,D=f.contentDocument,st=D.createElement('style');st.textContent='::-webkit-scrollbar{display:none}nav:has(>[data-preview]),.preview-toolbar,[data-preview]{display:none!important}#dot{position:fixed;z-index:99999;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#0b1f3a55;border:2px solid #ffffffcc;box-shadow:0 2px 8px #0005;pointer-events:none;display:none}';D.head.append(st);
@@ -30,7 +30,7 @@ async function phone(k){
   if(V==='b')f.style.top=-(row.closest('section').getBoundingClientRect().top*Z-8)+'px';
  }};
 }
-(async()=>{
+(async()=>{await w(6000);
  const phones=await Promise.all(Array.from({length:PER},(_,k)=>phone(k)));
  const n=document.getElementById('n'),bits=document.getElementById('bits');
  const paint=(v)=>{bits.innerHTML=[...Array(8)].map((_,i)=>`<div style="width:60px;height:60px;background:${v===null?'#f00':v>>i&1?'#000':'#fff'}"></div>`).join('')};
