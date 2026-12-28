@@ -7,9 +7,9 @@ const bloom = {
 };
 // A gentler version for the cards that repeat, with no blur so that it stays light on a weak phone.
 const soft = {duration: 480, stagger: 35, maxDelay: 140, fromScale: .88, peakScale: 1.015, rise: 11, peakRise: -1, fromOpacity: 0, blur: 0, easing: 'cubic-bezier(0.3, 0.6, 0.3, 1)'};
-const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip';
+const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip,.admin-tap';
 
-const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip';
+const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip,.admin-tap';
 const groups = [
   '.section-title,.used-hero,.used-kinds,.sq-head,.sp-head,.flow-heading,.buyer-cart-heading,.mc-head,.dh',
   '.header-brand,.header-logo,#buyerSearch,.figma-header-actions > button,.azure-search-back,.preview-promotion,[data-azure-header-action]',
