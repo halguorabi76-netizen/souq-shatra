@@ -1,5 +1,6 @@
 // Entrance motion is tracked per visit and restarts when the destination changes.
-// Product, used-item, store, order and trip cards play it again each time they come back into view.
+// Product, used-item, section, store, order and trip cards play it again each time they come back into view.
+// In a row that is swiped sideways a card waits at the screen's edge, small and faint, and plays it once a fifth of it shows.
 const bloom = {
   duration: 450, stagger: 45,
   fromScale: .72, peakScale: 1.045, rise: 18, peakRise: -3,
@@ -7,7 +8,7 @@ const bloom = {
 };
 // A gentler version for the cards that repeat, with no blur so that it stays light on a weak phone.
 const soft = {duration: 480, stagger: 35, maxDelay: 140, fromScale: .88, peakScale: 1.015, rise: 11, peakRise: -1, fromOpacity: 0, blur: 0, easing: 'cubic-bezier(0.3, 0.6, 0.3, 1)'};
-const repeating = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip';
+const repeating = '.category-card,.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.sm-card,.sw-public-product,.boutique-store-product,.sw-ptile,.sw-product,.sw-order,.dw-order,.dw-trip';
 
 const cards = '.mp-product,.figma-product-card,.used-card,.sp-card,.sq-store,.mp-store-card,.mp-search-store,.rm-tile,.rm-kind,.sx-card,.category-card,.sm-card,.sw-ptile,.sw-product,.sw-public-product,.boutique-store-product,.cart-line,.ord,.sw-order,.dw-order,.dw-trip';
 const groups = [
@@ -40,16 +41,39 @@ export function mountAzureBloom() {
   const seen = new WeakMap();
   const pending = new Set();
   const repeats = new Map(); // card -> true once it has fully left the screen
+  const waiting = new Map(); // card in a sideways row -> the timer that starts it even if it only peeks in
   let scheduled = false;
   let screen = '';
   let screenVisit = 0;
   let panel = '';
   let panelVisit = 0;
 
-  function animate(element, index) {
-    const again = element.matches(repeating), motion = again ? soft : bloom;
+  // The waiting look is the motion's own first frame (market-frames.css), so nothing jumps when it starts.
+  function wait(elements) {
+    if (!elements.length || reduced.matches) return;
+    // Every row is measured before any card changes, so the phone lays the page out once.
+    const rows = new Map();
+    for (const {parentElement:row} of elements) if (row && !rows.has(row))
+      rows.set(row, row.scrollWidth > row.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(row).overflowX));
+    for (const element of elements) {
+      if (!rows.get(element.parentElement)) continue;
+      waiting.set(element, 0);
+      element.setAttribute('data-bloom-wait', '');
+    }
+  }
+  function endWait(element) {
+    if (!waiting.has(element)) return false;
+    clearTimeout(waiting.get(element));
+    waiting.delete(element);
+    element.removeAttribute('data-bloom-wait');
+    return true;
+  }
+
+  function animate(element, index, first) {
+    const inRow = endWait(element);
+    const again = element.matches(repeating) && !(first && !inRow && element.matches('.category-card')), motion = again ? soft : bloom;
     const keyframes = [
-      {offset:0, translate:`0 ${motion.rise}px`, scale:motion.fromScale, opacity:motion.fromOpacity},
+      {offset:0, translate:`0 ${inRow ? 6 : motion.rise}px`, scale:motion.fromScale, opacity:inRow ? .45 : motion.fromOpacity},
       {offset:.7, translate:`0 ${motion.peakRise}px`, scale:motion.peakScale, opacity:1},
       {offset:1, translate:'0 0', scale:1, opacity:1}
     ];
@@ -73,11 +97,27 @@ export function mountAzureBloom() {
   }
 
   const observer = new IntersectionObserver(entries => {
+    const left = [];
     for (const entry of entries) {
-      if (!entry.isIntersecting && repeats.has(entry.target) && !running.has(entry.target)) repeats.set(entry.target, true);
+      const element = entry.target;
+      if (entry.isIntersecting) continue;
+      if (repeats.has(element) && !running.has(element)) repeats.set(element, true);
+      if (waiting.has(element)) { clearTimeout(waiting.get(element)); waiting.set(element, 0); }
+      else if (element.isConnected && (repeats.get(element) || pending.has(element) && element.matches(repeating))) left.push(element);
     }
-    const visible = entries.filter(entry => entry.isIntersecting && entry.intersectionRatio >= .05)
-      .map(entry => entry.target).filter(element => element.isConnected && (pending.has(element) || repeats.get(element)));
+    wait(left);
+    play(entries.filter(entry => {
+      const element = entry.target;
+      if (!entry.isIntersecting) return false;
+      if (!waiting.has(element)) return entry.intersectionRatio >= .05;
+      if (entry.intersectionRatio >= .2) return true;
+      if (!waiting.get(element)) waiting.set(element, setTimeout(() => play([element]), 220));
+      return false;
+    }).map(entry => entry.target));
+  }, {threshold:[0, .05, .2]});
+
+  function play(elements) {
+    const visible = elements.filter(element => element.isConnected && (pending.has(element) || repeats.get(element)));
     if (!visible.length) return;
     const rectangles = new Map(visible.map(element => [element, element.getBoundingClientRect()]));
     visible.sort((a,b) => {
@@ -89,6 +129,7 @@ export function mountAzureBloom() {
       if (repeats.get(element)) {
         repeats.set(element, false);
         if (!reduced.matches && !document.hidden && !element.contains(document.activeElement)) animate(element, index++);
+        else endWait(element);
         return;
       }
       pending.delete(element);
@@ -97,13 +138,13 @@ export function mountAzureBloom() {
       const key = element.dataset.bloomIdentity;
       if (!shown.has(scope)) shown.set(scope, new Set());
       const keys = shown.get(scope);
-      if (key && keys.has(key)) return;
+      if (key && keys.has(key) && !waiting.has(element)) return;
       if (key) keys.add(key);
       seen.set(element, scope);
-      if (reduced.matches || document.hidden || element.contains(document.activeElement)) return;
-      animate(element, index++);
+      if (reduced.matches || document.hidden || element.contains(document.activeElement)) { endWait(element); return; }
+      animate(element, index++, true);
     });
-  }, {threshold:[0, .05]});
+  }
 
   function resetScope(scope) {
     shown.delete(scope);
@@ -111,6 +152,7 @@ export function mountAzureBloom() {
       if (scopeOf(element) !== scope) continue;
       observer.unobserve(element);
       pending.delete(element);
+      endWait(element);
     }
     for (const [element, animation] of running) {
       if (scopeOf(element) === scope) animation.cancel();
@@ -123,12 +165,14 @@ export function mountAzureBloom() {
       if (!element.isConnected) {
         observer.unobserve(element);
         pending.delete(element);
+        endWait(element);
       }
     }
     for (const element of repeats.keys()) {
       if (!element.isConnected) {
         observer.unobserve(element);
         repeats.delete(element);
+        endWait(element);
       }
     }
     const view = document.querySelector('#view');
@@ -191,7 +235,9 @@ export function mountAzureBloom() {
     schedule();
   });
   reduced.addEventListener('change', () => {
-    if (reduced.matches) for (const animation of running.values()) animation.cancel();
+    if (!reduced.matches) return;
+    for (const animation of running.values()) animation.cancel();
+    for (const element of [...waiting.keys()]) endWait(element);
   });
   scan();
 }
