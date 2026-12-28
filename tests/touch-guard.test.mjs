@@ -52,3 +52,11 @@ test('products and used items can be reported, never your own, and the admin can
  ctx.ownStore={id:'s1'};assert.equal(ctx.held(el('prod','p1')),null,'my own store');ctx.ownStore=null;ctx.viewMode='driver';assert.equal(ctx.held(el('prod','p1')),null);
  const admin=read('admin-workspace.js');assert.match(admin,/منتج متجر/);assert.match(admin,/remove_listing','إخفاء المنتج'/);
 });
+test('the admin sees which product and store a report is about, with a button that hides it',async()=>{
+ const {renderAdminWorkspace}=await import('../admin-workspace.js'),esc=v=>String(v??'').replaceAll('<','&lt;');
+ const report=(kind,evidence)=>({id:'r-'+kind,kind,reason:'fraud',note:'',reported_id:'x',reported_name:'بائع',reported_role:'seller',reporter_name:'زبون',reported_total:1,created_at:'2026-12-28',evidence});
+ const html=renderAdminWorkspace({data:{people:[],m:[],p:[],o:[],drivers:[],driverProfiles:[]},esc,fmt:String,when:String,sid:()=>'#1',status:['جديد'],storeName:()=>'',usedImg:p=>'used/'+p,productImg:p=>'products/'+p,payments:[],settings:{},reports:[report('product',{title:'ساعة <b>',image:'p.jpg',store:'متجر النور',code:1007,description:'وصف'}),report('used',{title:'كرسي',image:'u.jpg'}),report('chat',{messages:[{mine:true,body:'مرحبا'}]})],state:{tab:'overview',search:'',filter:'all',detail:null}});
+ const [product,used,chat]=html.split('<article class="admin-report"').slice(1);
+ assert.match(product,/منتج متجر/);assert.match(product,/ساعة &lt;b>/);assert.match(product,/متجر النور · الرمز 1007 · وصف/);assert.match(product,/src="products\/p\.jpg"/);assert.match(product,/r-product\|remove_listing"[^>]*>إخفاء المنتج/);
+ assert.match(used,/إعلان مستعمل/);assert.match(used,/used\/u\.jpg/);assert.match(used,/إزالة الإعلان/);assert.match(chat,/مرحبا/);assert.doesNotMatch(chat.split('</article>')[0],/remove_listing/);
+});

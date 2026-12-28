@@ -55,7 +55,7 @@ function open(item,x,y){
  button.addEventListener('click',()=>{close();item.run()});
  card.append(head,button);layer.append(card);document.body.append(layer);
  // Beside the finger, never under it and never outside the screen.
- const w=card.offsetWidth,h=card.offsetHeight,W=innerWidth,H=innerHeight,above=y-h-26;
+ const w=card.offsetWidth,h=card.offsetHeight,W=document.documentElement.clientWidth||innerWidth,H=innerHeight,above=y-h-26;
  card.style.left=Math.max(12,Math.min(W-w-12,x-w/2))+'px';
  card.style.top=Math.max(12,Math.min(H-h-12,above>=12?above:y+30))+'px';
  button.focus({preventScroll:true});
