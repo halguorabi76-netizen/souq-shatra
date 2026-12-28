@@ -23,6 +23,6 @@ test('offers and suggestions leave out used items, which carry their mark where 
 });
 test('an opened empty section says that it is empty and invites people to sell; a search or a price filter keeps the plain message',()=>{
  assert.match(rooms.empty({symbol:'تمور',title:'هذا القسم فارغ حاليًا',note:'x',button:{action:'usedSell',label:'بِع غرضك'}},esc),/data-a="usedSell"/);
- assert.match(html,/!q&&cat!=='all'&&!l\.length&&filt\.min===''&&filt\.max===''/);
+ assert.match(html,/!q&&cat!=='all'&&!l\.length&&!shopUsed\.length&&filt\.min===''&&filt\.max===''/);
  assert.match(html,/لا توجد مواد مطابقة متوفرة حاليًا\./);
 });

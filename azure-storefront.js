@@ -195,7 +195,7 @@ export function mountAzureStorefront() {
   view.dataset.azureTone=title?tone(title.textContent):'';
   if(isHome) {
    const intro=view.querySelector('.sq-used .sq-head p');
-   if(intro)intro.textContent='منتجات مستعملة من أهالي الشطرة ومتاجرها';
+   if(intro)intro.textContent='أغراض مستعملة من بيوت أهل الشطرة';
    const empty=view.querySelector('.sq-used .sq-empty');
    if(empty)empty.textContent='لا توجد إعلانات مستعملة حالياً.';
    const stores=view.querySelector(':scope > .market-stores');
