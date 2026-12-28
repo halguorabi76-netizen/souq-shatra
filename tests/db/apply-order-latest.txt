@@ -15,3 +15,4 @@ supabase/migrations/20261228150000_vehicles_section.sql
 supabase/migrations/20261228160000_bike_parts_category.sql
 supabase/migrations/20261228170000_vehicles_five_categories.sql
 supabase/migrations/20261228180000_product_codes.sql
+supabase/migrations/20261228200000_report_products.sql

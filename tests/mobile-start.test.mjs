@@ -27,23 +27,25 @@ test('pinned local browser SDK exposes the unchanged client/session/storage API 
 });
 
 
-test('opening animation starts once the page is loaded, a tap skips it, and it always hands over to the site',async()=>{
+test('the opening animation is short, a tap leaves at once, and it always hands over to the site',async()=>{
  const t=await readFile('index.html','utf8'),start=t.indexOf('<script>',t.indexOf('id="startupSplash"'))+8,source=t.slice(start,t.indexOf('</script>',start));
  assert.ok(t.includes('class="ss-logo"')&&t.includes('class="ss-name"'),'animated Shatra logo and name are in the splash');
- assert.match(t,/#startupSplash\.play \.ss-river\{animation:ssFlow 1\.2s \.6s/);assert.match(t,/#startupSplash\.play \.ss-pin\{animation:ssDrop \.7s 1\.9s/);assert.match(t,/#startupSplash\.play \.ss-name\{animation:ssWrite 1\.4s 1\.9s/);
- const run=(ready=true,now=null)=>{const dataset=ready?{appReady:'true'}:{};const timers=[],events={},splashEvents={},classes=new Set(),cls=new Set();
+ // Every part has finished when the page follows, 1.4s after the start.
+ const parts=[...t.matchAll(/#startupSplash\.play \.ss-\w+\{animation:ss\w+ ([\d.]+)s ([\d.]+)s/g)];assert.equal(parts.length,4);for(const [,long,wait] of parts)assert.ok(+long + +wait<=1.4);
+ const run=(ready=true,now=()=>1000)=>{const dataset=ready?{appReady:'true'}:{};const timers=[],events={},page={},splashEvents={},classes=new Set(),cls=new Set();
   const splash={hidden:true,offsetWidth:1,classList:{add:(...k)=>k.forEach(x=>cls.add(x)),remove:(...k)=>k.forEach(x=>cls.delete(x)),contains:k=>cls.has(k)},addEventListener:(k,f)=>splashEvents[k]=f};
-  const c={document:{getElementById:()=>splash,documentElement:{dataset},visibilityState:'visible',addEventListener(){},body:{classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}}},window:{addEventListener:(k,f)=>events[k]=f},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},...(now?{Date:{now}}:{})};
-  vm.runInNewContext(source,c);return {timers,events,splashEvents,classes,cls,splash,dataset};};
- let r=run();assert.equal(r.splash.hidden,false);assert.ok(r.classes.has('starting'));assert.ok(r.cls.has('open'),'the map itself shows at once');assert.equal(r.cls.has('play'),false,'waits for the page before playing');
- r.events.load();assert.ok(r.cls.has('play'));
- r.timers.filter(x=>x.ms===4000).at(-1).fn();assert.ok(r.cls.has('leaving'));r.timers.find(x=>x.ms===350).fn();assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);
- r=run(false);r.events.load();r.timers.filter(x=>x.ms===4000).at(-1).fn();assert.equal(r.cls.has('leaving'),false,'the splash waits while the account is still loading');r.dataset.appReady='true';r.timers.filter(x=>x.ms===120).at(-1).fn();assert.ok(r.cls.has('leaving'),'then hands straight over to the ready screen');
- r=run();r.events.load();r.splashEvents.click();assert.ok(r.cls.has('leaving'),'a tap skips the animation');r.timers.find(x=>x.ms===180).fn();assert.equal(r.splash.hidden,true,'site opens right after the tap');assert.equal(r.classes.has('starting'),false);
- // Merchant or driver data still loading: a tap still ends the splash within half a second.
- {let t=1000;r=run(false,()=>t);r.events.load();r.splashEvents.pointerdown();assert.equal(r.cls.has('leaving'),false);t+=600;r.timers.filter(x=>x.ms===120).at(-1).fn();assert.ok(r.cls.has('leaving'),'a tap ends the splash even before the workspace is ready');}
- r=run();r.timers.find(x=>x.ms===2500).fn();assert.ok(r.cls.has('play'),'starts after 2.5s even if load is slow');
- r=run();r.timers.find(x=>x.ms===24000).fn();assert.equal(r.splash.hidden,true,'never traps the user');
+  const c={document:{getElementById:()=>splash,documentElement:{dataset},visibilityState:'visible',addEventListener:(k,f)=>page[k]=f,body:{classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}}},window:{addEventListener:(k,f)=>events[k]=f},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},Date:{now}};
+  vm.runInNewContext(source,c);const fire=ms=>timers.filter(x=>x.ms===ms).at(-1).fn();return {timers,fire,events,page,splashEvents,classes,cls,splash,dataset};};
+ let r=run();assert.equal(r.splash.hidden,false);assert.ok(r.classes.has('starting'));assert.ok(r.cls.has('open'),'the map itself shows at once');assert.equal(r.cls.has('play'),false,'waits for the page scripts before playing');
+ r.page.DOMContentLoaded();assert.ok(r.cls.has('play'),'does not wait for pictures and fonts');
+ r.fire(1400);assert.ok(r.cls.has('leaving'));r.fire(160);assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);
+ r=run();r.fire(900);assert.ok(r.cls.has('play'),'starts by itself on a slow connection');
+ {let now=1000;r=run(false,()=>now);r.page.DOMContentLoaded();r.fire(1400);assert.equal(r.cls.has('leaving'),false,'waits while the first screen is loading');r.dataset.appReady='true';r.fire(60);assert.ok(r.cls.has('leaving'),'then hands straight over to the ready screen');
+  r=run(false,()=>now);r.page.DOMContentLoaded();r.fire(1400);now+=4100;r.fire(60);assert.ok(r.cls.has('leaving'),'never later than about 4 seconds');}
+ // A tap leaves at once, before the animation has started and even while the account is still loading.
+ for(const type of ['pointerdown','click']){r=run(false);r.splashEvents[type]();assert.ok(r.cls.has('leaving'),type);r.fire(100);assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);}
+ assert.match(t,/#startupSplash\.leaving\{[^}]*pointer-events:none/,'a second tap already reaches the page');
+ r=run();r.fire(8000);assert.equal(r.splash.hidden,true,'never traps the user');
  r=run();r.events.pageshow({persisted:true});assert.equal(r.splash.hidden,true);
 });
 test('the map screen comes before every stylesheet, on the phone launch colour, so nothing shows before it',async()=>{

@@ -6,10 +6,10 @@ import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=203";
 import {showAlert} from "./alert-strip.js?v=1";
-import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=1";
+import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=2";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=184";
 import {createChat} from "./chat.js?v=8";
-import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=203";
+import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=204";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
@@ -1121,8 +1121,8 @@ const A={
   sectionApprove:v=>{const {mode,target}=sectionPlace,name=sectionPlace.name.trim();if(name.length<2){toast('اكتب اسم القسم');return}if(mode==='inside'&&(!target||target.parent)){toast('اختر القسم');return}A.sectionDecide(v,'approve',{name,parent:mode==='inside'?target.id:''})},
   sectionMerge:v=>{const {mode,target}=sectionPlace;if(mode!=='inside'||!target){toast('اختر القسم');return}A.sectionDecide(v,'merge',{target:target.id})},
   sectionReject:v=>confirmBox('رفض القسم؟','لن يُضاف القسم، ويبقى المنتج معروضا مكانه.','ارفضه',()=>A.sectionDecide(v,'reject'),true),
-  reportClose:v=>{const [id,action]=String(v).split('|'),run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account')await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?'أُزيل الإعلان':action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
-   if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
+  reportClose:v=>{const [id,action]=String(v).split('|'),product=(contentReports||[]).find(r=>r.id===id)?.kind==='product',run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account'||product)await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?(product?'أُخفي المنتج':'أُزيل الإعلان'):action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
+   if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?product?'سيُوقف حساب البائع ويختفي متجره من السوق. تستطيع إعادة تفعيله لاحقًا.':'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':product?'سيختفي هذا المنتج من السوق. تستطيع إظهاره لاحقًا من صفحة المنتجات.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
   reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;
    sheet(head(esc(l.title))+usedDetail(l,{esc,fmt,image:p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,chips:[deliveryZones.find(z=>z.id===l.zone_id)?.name],tail:usedSafety+reviewBar('used',l.id,l.review_hold)}))},
   usedLiveOpen:v=>{const l=(usedAdmin?.list||[]).find(x=>x.id===v);if(!l)return;const p=D.people.find(x=>x.id===l.owner_id),on=!!l.details?.bargain;
