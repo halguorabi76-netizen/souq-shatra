@@ -27,6 +27,7 @@ async function phone(k){
   set(t);dot.style.display='none';
   EV.forEach(([s,down,up])=>{if(t>=down-.09&&t<=up+.03){const b=(D.querySelector(s+' .navicon')||D.querySelector(s+'>span')||D.querySelector(s)).getBoundingClientRect();dot.style.left=b.left+b.width/2+'px';dot.style.top=b.top+b.height*.62+'px';dot.style.display='block'}});
   row.scrollLeft=-(10+22*t);
+  if(V==='b')f.style.top=-(row.closest('section').getBoundingClientRect().top*Z-8)+'px';
  }};
 }
 (async()=>{
