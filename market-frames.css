@@ -193,9 +193,12 @@
 @media(min-width:720px){#sheet .azure-favorites-page .mp-products{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 #sheet .azure-favorites-heading h2 svg{color:#E11D48!important;fill:#E11D48!important}
 #sheet .azure-favorites-heading button{width:44px!important;height:44px!important;border:var(--mf-quiet) solid var(--mf-soft)!important;background:#fff!important}
-#toast[data-icon="heart"]{top:auto!important;bottom:calc(var(--tabs-h,72px) + 18px + env(safe-area-inset-bottom,0px))!important;width:calc(100% - 24px)!important;max-width:460px!important;min-height:60px!important;gap:10px!important;padding:8px 18px 8px 8px!important;border:0!important;border-radius:20px!important;background:#10294A!important;color:#fff!important;font:700 15px/1.4 Cairo,system-ui,sans-serif!important;text-align:start!important}
-#toast[data-icon="heart"]::before{width:24px!important;height:24px!important;background:#FF6B8A!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important}
-#toast button{min-height:44px!important;margin-inline-start:auto!important;padding:0 18px!important;border:0!important;border-radius:14px!important;background:#fff!important;color:#0B4FA3!important;font:800 15px/1 Cairo,system-ui,sans-serif!important}
+#toast[data-icon="heart"]{top:auto!important;bottom:calc(var(--tabs-h,72px) + 14px + env(safe-area-inset-bottom,0px))!important;background:#10294A!important;color:#fff!important}
+#toast[data-icon="heart"]::before{background:#FF6B8A!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+#toast.has-action{gap:10px!important;padding-inline-end:5px!important;border-radius:20px!important}
+#toast button{position:relative!important;min-height:30px!important;margin-inline-start:4px!important;padding:0 14px!important;border:0!important;border-radius:15px!important;background:#fff!important;color:#0B4FA3!important;font:700 13px/1 Tajawal,system-ui,sans-serif!important}
+/* Small to look at, still a full finger wide to press */
+#toast button::after{content:"";position:absolute;inset:-8px -6px}
 
 /* ---- The frame lines move: blues run along inside every framed line ----
  * The line is a strip of blues wider than its element, under a white face. Only the strip slides, so the phone does not redraw anything.
@@ -389,7 +392,7 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .boutique-favorite[aria-pressed="true"] svg{animation:mf-heart .42s cubic-bezier(.3,1.6,.5,1)}
- #toast[data-icon="heart"]:not(#_):not(#_){animation:mf-up .32s cubic-bezier(.2,.9,.3,1.1)}
+ #toast[data-icon="heart"]:not(.is-held):not(.is-leaving):not(#_):not(#_){animation:mf-up .32s cubic-bezier(.2,.9,.3,1.1)}
  @keyframes mf-flow{to{translate:240px 0}}
  /* Resting place of the shine: outside the card. Plain on purpose, an important rule would hold it still. */
  :is(.figma-product-media,.used-thumb,.sq-store,.sw-ptile-img,.sw-product-image)::after{translate:200% -37%}
