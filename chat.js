@@ -27,6 +27,7 @@ export function createChat(ctx){
   const me=ctx.user()?.id,reads=await ctx.db.from('chat_reads').select('user_id,read_at').eq('kind',t.kind).eq('ref_id',t.ref).eq('buyer_id',t.buyer).then(x=>x,()=>({data:null}));if(current!==t)return;
   seenBy=Math.max(0,...(reads?.data||[]).filter(x=>x.user_id!==me).map(x=>new Date(x.read_at).getTime()));
   const last=[...messages].reverse().find(m=>m.sender_id!==me),key=last?last.id:'';if(key&&key!==marked&&!document.hidden){marked=key;ctx.db.rpc('mark_chat_read',{p_kind:t.kind,p_ref:t.ref,p_buyer:t.buyer}).then(()=>{},()=>{})}
+  if(first&&last&&ctx.heard){ctx.heard({...t,heard:last});const line=layer?.querySelector('.chat-name p'),info=ctx.thread(t)||{};if(line)line.textContent=info.about||info.subtitle||''}
   if(first||messages.length!==before||seenBy!==seenBefore)paint();}
  // A block closes the conversation for both sides; an order still on its way always stays open.
  async function loadState(){const t=current;if(!t||ctx.db.preview)return;const r=await ctx.db.rpc('chat_block_state',{p_kind:t.kind,p_ref:t.ref,p_buyer:t.buyer}).then(x=>x,()=>({error:true}));if(current!==t||r.error||!r.data)return;state=r.data;paintState();}
