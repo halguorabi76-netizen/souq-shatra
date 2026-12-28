@@ -2,13 +2,17 @@
  * so the owner decides on exactly what customers will see. Only the tail differs:
  * the buyer gets the contact buttons, the owner gets the decision buttons. */
 const ORDINALS=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة'];
+// Spoken by screen readers; the eye sees numbers only, always read left to right: 1/3.
 export const photoCount=(index,total)=>`الصورة ${ORDINALS[index]||index+1} من أصل ${total}`;
+const photoLabel=(index,total)=>`<bdi dir="ltr" aria-hidden="true">${index+1}/${total}</bdi><i>${photoCount(index,total)}</i>`;
+// The row of small photos under the big one. Set to false to leave only swiping and the counter.
+const SMALL_PHOTOS=true;
 
-// Photos side by side: swipe them, or tap a small one below. The label says which one is on screen.
+// Photos side by side: swipe them, or tap a small one below. The counter says which one is on screen.
 export function photoGallery(photos,title,esc){
  if(!photos.length)return '';
  const many=photos.length>1;
- return `<div class="used-gallery-wrap"><div class="used-gallery" data-no-pull>${photos.map((u,i)=>`<img src="${esc(u)}" width="800" height="800" alt="${esc(title)} ${i+1}" loading="${i?'lazy':'eager'}" decoding="async">`).join('')}</div>${many?`<span class="used-gallery-count" aria-live="polite">${photoCount(0,photos.length)}</span>`:''}</div>${many?`<div class="used-thumbs" role="group" aria-label="الصور">${photos.map((u,i)=>`<button type="button" data-used-shot="${i}" aria-label="${photoCount(i,photos.length)}" aria-pressed="${i===0}"><img src="${esc(u)}" width="120" height="120" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`;
+ return `<div class="used-gallery-wrap"><div class="used-gallery" data-no-pull>${photos.map((u,i)=>`<img src="${esc(u)}" width="800" height="800" alt="${esc(title)} ${i+1}" loading="${i?'lazy':'eager'}" decoding="async">`).join('')}</div>${many?`<span class="used-gallery-count" data-shot="0" aria-live="polite">${photoLabel(0,photos.length)}</span>`:''}</div>${many&&SMALL_PHOTOS?`<div class="used-thumbs" role="group" aria-label="الصور">${photos.map((u,i)=>`<button type="button" data-used-shot="${i}" aria-label="${photoCount(i,photos.length)}" aria-pressed="${i===0}"><img src="${esc(u)}" width="120" height="120" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`;
 }
 export function showPhoto(root,index,behavior='smooth'){
  const gallery=root?.querySelector('.used-gallery'),shot=gallery?.querySelectorAll('img')[index];
@@ -23,7 +27,7 @@ export function mountPhotoGallery(doc=document){
   // Right-to-left pages count sideways scrolling in negative numbers.
   const total=g.querySelectorAll('img').length,n=Math.min(total-1,Math.round(Math.abs(g.scrollLeft)/Math.max(1,g.clientWidth))),root=g.closest('.used-detail');
   root?.querySelectorAll('[data-used-shot]').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===n)));
-  const label=root?.querySelector('.used-gallery-count'),text=photoCount(n,total);if(label&&label.textContent!==text)label.textContent=text;
+  const label=root?.querySelector('.used-gallery-count');if(label&&label.dataset.shot!==String(n)){label.dataset.shot=String(n);label.innerHTML=photoLabel(n,total)}
  },true);
 }
 

@@ -9,3 +9,5 @@ supabase/migrations/20261109140000_review_queue.sql
 supabase/migrations/20261223160000_product_check.sql
 supabase/migrations/20261223170000_photo_clean.sql
 supabase/migrations/20261224100000_account_order_storage_guards.sql
+supabase/migrations/20261228120000_used_published_notice.sql
+supabase/migrations/20261228130000_product_check_ready.sql
