@@ -3067,7 +3067,7 @@ function chatThread(t){
  if(t.kind==='driver')return {title:(mine?'مراسلة سائق التوصيل':'مراسلة الزبون')+' · الطلب '+no,name:mine?'سائق التوصيل':'الزبون',about:'الطلب '+no,subtitle:'الموقع، وقت الوصول، وتسليم الطلب',driver:o?.driver_id,names:Object.fromEntries([[o?.buyer_id,'الزبون'],[o?.driver_id,'السائق']].filter(x=>x[0]))};
  return {title:'محادثة الطلب '+(o?sid(o):'#'+String(t.ref).slice(-6).toUpperCase()),subtitle:store?'المتجر: '+store.name+(o?.driver_id?' · السائق مشارك في المحادثة':''):'',driver:o?.driver_id,names:Object.fromEntries([[o?.buyer_id,'الزبون'],[store?.owner_id,store?.name||'المتجر'],[o?.driver_id,'السائق']].filter(x=>x[0]))};
 }
-const chat=createChat({db,esc,when,toast,sheet,head,user:()=>user,login:()=>{toast('سجّل الدخول أولًا لبدء المحادثة');waAccountSheet('new')},thread:chatThread,confirm:confirmBox,report:t=>reportSheet({p_kind:'chat',p_chat_kind:t.kind,p_ref:t.ref,p_buyer:t.buyer},'إبلاغ عن هذا الشخص')});
+const chat=createChat({db,esc,when,toast,sheet,head,user:()=>user,login:()=>{toast('سجّل الدخول أولًا لبدء المحادثة');waAccountSheet('new')},thread:chatThread,heard:t=>{if(t.kind==='used'&&user?.id!==t.buyer)learnBuyer(t)},confirm:confirmBox,report:t=>reportSheet({p_kind:'chat',p_chat_kind:t.kind,p_ref:t.ref,p_buyer:t.buyer},'إبلاغ عن هذا الشخص')});
 const push=createPush({db,url:db.preview?'':SUPABASE_URL,user:()=>user});
 // «إبلاغ»: about a used ad or the other person in a conversation. The admin sees it with its evidence.
 const REPORT_REASONS=[['fraud','احتيال أو طلب تحويل مال'],['banned','شيء ممنوع بيعه'],['abuse','كلام مسيء أو تهديد'],['wrong','معلومات أو صور غير صحيحة'],['spam','إزعاج أو إعلان مكرر'],['other','سبب آخر']];
