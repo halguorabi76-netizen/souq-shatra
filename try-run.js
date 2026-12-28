@@ -1,0 +1,21 @@
+const w=ms=>new Promise(r=>setTimeout(r,ms)),f=document.getElementById('f'),out=[],P=new URLSearchParams(location.search),admin=P.has('admin');
+const say=(n,ok,x='')=>{out.push((ok?'ok   ':'FAIL ')+n+' '+x);document.getElementById('out').textContent=out.join('\n')};
+f.src=admin?'try-admin.html?reset':'preview.html';
+(async()=>{const W=()=>f.contentWindow,D=()=>f.contentDocument,q=s=>D()?.querySelector(s);
+ if(admin){for(let i=0;i<80&&!(q('#adminReports')&&W().tryAlert);i++)await w(200)}else{for(let i=0;i<80&&!W()?.SouqToast;i++)await w(200);await w(1500);[...D().querySelectorAll('button')].find(x=>/زبون/.test(x.textContent))?.click()}
+ await w(3000);const show=admin?W().tryAlert:W().SouqToast,t=()=>q('#toast'),up=()=>!t().hidden&&!t().classList.contains('is-leaving');
+ const pe=(el,type,x,y)=>el.dispatchEvent(new(W().PointerEvent)(type,{bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:x,clientY:y,button:type==='pointermove'?-1:0}));
+ async function swipe(dx,o={}){const r=t().getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,el=o.el||t();pe(el,'pointerdown',x,y);for(let i=1;i<=8;i++){pe(t(),'pointermove',x+dx*i/8,y+(o.dy||0)*i/8);await w(o.step||16)}const mid=W().getComputedStyle(t()).translate+' op '+W().getComputedStyle(t()).opacity;pe(t(),o.end||'pointerup',x+dx,y+(o.dy||0));return mid}
+ const tap=el=>{const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;pe(el,'pointerdown',x,y);pe(el,'pointerup',x,y);el.click()};
+ for(const s of ['تم تحديث الصفحة','تعذّر تحميل الصور. تحقق من الاتصال بالإنترنت ثم أعد المحاولة بعد قليل','أضيف إلى المفضلة']){const h=s.startsWith('أضيف');show(s,{ms:9e6,...(h&&!admin?{icon:'heart',action:{label:'عرضها',run(){}}}:{})});await w(800);const r=t().getBoundingClientRect(),c=W().getComputedStyle(t());say('size',r.height<=62,Math.round(r.width)+'x'+Math.round(r.height)+' '+c.fontSize+'/'+c.fontWeight+' '+c.fontFamily.slice(0,20)+' centre '+Math.round(r.left+r.width/2)+' role '+t().getAttribute('role'))}
+ for(const dx of [80,-80]){show('تم الحفظ',{ms:9e6});await w(700);const m=await swipe(dx);await w(350);say('swipe '+dx,t().hidden,m)}
+ show('تم الحفظ',{ms:9e6});await w(100);const m=await swipe(70);await w(350);say('swipe during entrance',t().hidden,m);
+ show('تم الحفظ',{ms:9e6});await w(700);await swipe(25,{step:60});await w(300);say('small move returns',up(),W().getComputedStyle(t()).translate+' '+Math.round(t().getBoundingClientRect().left+t().getBoundingClientRect().width/2));await w(1900);say('then leaves',t().hidden);
+ show('تم الحفظ',{ms:9e6});await w(700);let hits=0;const btn=q(admin?'#adminBar [data-v=products]':'.tabs button:nth-child(2)');btn.addEventListener('click',()=>hits++,{once:true});const before=q('#view').innerHTML.length;tap(btn);await w(900);say('tap elsewhere hides and works',t().hidden&&hits===1&&q('#view').innerHTML.length!==before);
+ btn.addEventListener('click',()=>show('ظهر من الضغط',{ms:9e6}),{once:true});tap(btn);await w(700);say('causing tap keeps it',up());
+ show('تعذّر الحفظ',{ms:9e6});await w(250);pe(D().body,'pointerdown',5,400);await w(400);say('double tap keeps an error',up());await w(300);pe(D().body,'pointerdown',5,400);await w(300);say('later tap hides an error',t().hidden);
+ let opened=0;show('وصلك إشعار جديد',{ms:9e6,tap:()=>opened++});await w(500);await swipe(90);t().click();await w(300);say('swipe on a notice does not open it',opened===0&&t().hidden,opened);show('وصلك إشعار جديد',{ms:9e6,tap:()=>opened++});await w(500);tap(t());await w(300);say('tap on a notice opens it',opened===1&&t().hidden);
+ let ran=0;show('أضيف',{ms:9e6,icon:'heart',action:{label:'عرضها',run:()=>ran++}});await w(500);const b=t().querySelector('button');say('button on top at its middle',D().elementFromPoint(b.getBoundingClientRect().left+5,b.getBoundingClientRect().top+5)===b);tap(b);await w(300);say('button works',ran===1&&t().hidden);
+ show('تم الحفظ');await w(3400);say('leaves alone after 3s',t().hidden);show('تعذّر الحفظ');await w(4500);const still=up();await w(900);say('error stays 5s',still&&t().hidden);
+ out.push('DONE');say('all',!out.some(x=>x.startsWith('FAIL')));document.title='READY';
+})().catch(e=>{out.push('ERR '+e.stack);say('',false);document.title='READY'});
