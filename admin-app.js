@@ -6,8 +6,8 @@ import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=202";
 import {showAlert} from "./alert-strip.js?v=1";
-import {createActivityCenter,bellIcon} from "./activity-center.js?v=183";
-import {createChat} from "./chat.js?v=7";
+import {createActivityCenter,bellIcon} from "./activity-center.js?v=184";
+import {createChat} from "./chat.js?v=8";
 import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=201";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
@@ -1264,7 +1264,7 @@ function connectDeliveryLive(){
 setInterval(()=>{connectDeliveryLive();if(!document.hidden&&user&&dataReady&&['orders','cartPage','chats','account'].includes(tab)&&!document.querySelector('input:focus,textarea:focus'))syncNotifiedOrders(D.o.map(o=>o.id)).catch(()=>{});},15000);
 db.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')setTimeout(recoverySheet,0)});
 if(!ADMIN_PORTAL)window.SouqDemo?.init(render);
-window.addEventListener('popstate',()=>{const params=new URLSearchParams(location.search);publicStoreId=params.get('store');if(!/^[0-9a-f-]{36}$/i.test(publicStoreId||''))publicStoreId=null;tab=publicStoreId?'market':params.get('view')==='stores'?'stores':params.get('view')==='materials'||location.pathname.endsWith('/catalog.html')?'catalog':'market';cat=params.get('category')||'all';q=params.get('q')||'';A.close();render()});
+window.addEventListener('popstate',()=>{if(chat.isOpen())chat.close();const params=new URLSearchParams(location.search);publicStoreId=params.get('store');if(!/^[0-9a-f-]{36}$/i.test(publicStoreId||''))publicStoreId=null;tab=publicStoreId?'market':params.get('view')==='stores'?'stores':params.get('view')==='materials'||location.pathname.endsWith('/catalog.html')?'catalog':'market';cat=params.get('category')||'all';q=params.get('q')||'';A.close();render()});
 render();
 refresh().catch(e=>{
   if(!dataReady&&!window.SouqDemo?.isActive()){
