@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-account-boot="true" data-shatra-ui="figma-20261012">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-olY3BJ+YcAMg6cSXBI7+SPLYm4idOzIFa9kmK9sPQZM=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-0Dzlb3dcFSZrWZx764llFLIgAo86zjWnNhQLdvcKRSU=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
 <script>if(self!==top){let own=false;try{own=top.location.origin===location.origin}catch{}if(!own){document.documentElement.style.display="none";top.location=self.location}}</script>
 <script>document.documentElement.setAttribute("data-tech-azure","")</script>
 <script>
@@ -1141,7 +1141,7 @@ function goBack(){
  }
  captureCheckout();
  const previous=pageNav?.backRoute();
- if(previous){({tab,dt,publicStoreId,cat,q}=previous);Object.assign(filt,previous.filt);history.replaceState(null,'',previous.url);render();scrollTo(0,previous.scroll||0);return;}
+ if(previous){({tab,dt,publicStoreId,cat,q}=previous);Object.assign(filt,previous.filt);history.replaceState(null,'',previous.url);render();const back=()=>{if(tab==='market')fillHomeFeed(previous.scroll||0);scrollTo(0,previous.scroll||0)};back();if(tab==='market')requestAnimationFrame(()=>{back();requestAnimationFrame(back)});return;}
  publicStoreId=null;tab=viewMode==='seller'?'account':'market';render();scrollTo(0,0);
 }
 
@@ -1700,7 +1700,7 @@ const PREVIEW_GROUPS=[
  const sectionCards=entries=>entries.map(sectionCard).join('');
  const sectionRow=()=>'<section class="figma-section azure-categories" data-kind="new"><div class="section-title"><div><h2>الأقسام</h2></div><button data-a="marketSection" data-v="materials">الكل ‹</button></div><div class="category-cards azure-general-categories" role="group" aria-label="الأقسام">'+sectionCards(sectionEntries())+'</div></section>';
 // Under the stores the sections come again with the same photos: the four that wait past the edge of the row above.
- const sectionPicks=()=>'<section class="figma-section azure-categories home-picks" data-kind="new"><div class="section-title"><div><h2>لبيتك وعائلتك</h2></div></div><div class="category-cards azure-general-categories" role="group" aria-label="لبيتك وعائلتك">'+sectionCards(sectionEntries().filter(e=>!e.custom).slice(-4))+'</div></section>';
+ const sectionPicks=()=>'<section class="figma-section azure-categories home-picks" data-kind="new"><div class="section-title"><div><h2><span role="link" tabindex="0" data-a="marketSection" data-v="materials">لبيتك وعائلتك</span></h2></div></div><div class="category-cards azure-general-categories" role="group" aria-label="لبيتك وعائلتك">'+sectionCards(sectionEntries().filter(e=>!e.custom).slice(-4))+'</div></section>';
  const sectionLabel=name=>name==='أجهزة'?'الهواتف والأجهزة الذكية':name;
  const sellInvite={action:'usedSell',label:'عندك شيء تبيعه؟ بِع غرضك'};
 function categories(){
@@ -1966,24 +1966,28 @@ const FEED_PHRASES=[
 ];
 const FEED_COMMON=['مختار لك من «X»','تصفّح أكثر في «X»','ربما تبحث عن هذا في «X»','جديد «X» في الشطرة'];
 function feedTitle(name,round){const own=FEED_PHRASES.find(([re])=>re.test(name))?.[1]||[],all=[...own,...FEED_COMMON];return all[round%all.length].replace('X',name)}
-var homeFeedCount=0;
+var homeFeedCount=0,homeFeedMore=null;
+// Going back to a place far down the home page: the sections that were there are added again first.
+function fillHomeFeed(y){for(let i=0;i<60&&homeFeedMore&&$('#homeFeed')&&document.documentElement.scrollHeight<y+innerHeight;i++)homeFeedMore()}
 function startHomeFeed(products,cards){
+ homeFeedMore=null;
  if(homeFeedIO){homeFeedIO.disconnect();homeFeedIO=null}
  const host=$('#homeFeed'),end=$('#homeFeedEnd'),used=usedAll();// Few items would only repeat what is just above.
  if(!host||!end||products.length+used.length<4||!('IntersectionObserver' in window))return;
  const by={};products.forEach(p=>{const c=String(p.cat||'').trim();if(c)(by[c]=by[c]||[]).push(p)});
  const offers=products.filter(p=>p.compare_at_price>p.price),newest=products.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
- const turn=(titles,list,kind)=>({title:n=>titles[n%titles.length],sub:'',list,kind});
- const sections=Object.entries(by).sort((x,y)=>y[1].length-x[1].length).map(([c,list])=>({title:n=>feedTitle(c,n),sub:'من قسم '+c,list}));
- const usedPlan={...turn(['مستعمل بحالة جيدة','غراض من بيوت الشطرة','وفّر واشترِ مستعملًا','فرصة لا تتكرر'],used,'used'),sub:'من سوق المستعمل'};
- const plan=[{...turn(['عروض لا تفوّت','وفّر اليوم','أسعار نزلت'],offers),sub:'أسعار أقل من المعتاد'},...sections.slice(0,2),usedPlan,{...turn(['وصل حديثًا','شاهد الجديد','أحدث ما في السوق'],newest),sub:'أحدث ما أضافه التجار'},...sections.slice(2),{...turn(['قد يعجبك','اخترنا لك','جولة في السوق','على ذوق أهل الشطرة'],products),sub:'اختيارات متنوعة من الشطرة'}].filter(x=>x.list.length);
+ const turn=(titles,list,kind)=>({title:n=>titles[n%titles.length],sub:'',list,kind,go:['marketSection','materials']});
+ const sections=Object.entries(by).sort((x,y)=>y[1].length-x[1].length).map(([c,list])=>({title:n=>feedTitle(c,n),sub:'من قسم '+c,list,go:['pickcat',c]}));
+ const usedPlan={...turn(['مستعمل بحالة جيدة','غراض من بيوت الشطرة','وفّر واشترِ مستعملًا','فرصة لا تتكرر'],used,'used'),sub:'من سوق المستعمل',go:['tab','usedPage']};
+ const plan=[{...turn(['عروض لا تفوّت','وفّر اليوم','أسعار نزلت'],offers),sub:'أسعار أقل من المعتاد',go:['offers','']},...sections.slice(0,2),usedPlan,{...turn(['وصل حديثًا','شاهد الجديد','أحدث ما في السوق'],newest),sub:'أحدث ما أضافه التجار'},...sections.slice(2),{...turn(['قد يعجبك','اخترنا لك','جولة في السوق','على ذوق أهل الشطرة'],products),sub:'اختيارات متنوعة من الشطرة'}].filter(x=>x.list.length);
  let n=0;const size=8;
  const add=()=>{
-  const {title,sub,list,kind}=plan[n%plan.length],round=Math.floor(n/plan.length),start=(round*size)%list.length;
+  const {title,sub,list,kind,go}=plan[n%plan.length],round=Math.floor(n/plan.length),start=(round*size)%list.length;
   const items=Array.from({length:Math.min(size,list.length)},(_,k)=>list[(start+k)%list.length]);
-  host.insertAdjacentHTML('beforeend','<section class="market-materials home-feed-chunk"><div class="section-title"><div><h2 class="sq-title">'+esc(title(round))+'</h2><p>'+esc(sub)+'</p></div></div>'+(kind==='used'?'<div class="sq-row used-v2">'+items.map(usedCard).join('')+'</div>':cards(items))+'</section>');
+  host.insertAdjacentHTML('beforeend','<section class="market-materials home-feed-chunk"><div class="section-title"><div><h2 class="sq-title"><span role="link" tabindex="0" data-a="'+go[0]+'" data-v="'+esc(go[1])+'">'+esc(title(round))+'</span></h2><p>'+esc(sub)+'</p></div></div>'+(kind==='used'?'<div class="sq-row used-v2">'+items.map(usedCard).join('')+'</div>':cards(items))+'</section>');
   homeFeedCount=++n;
  };
+ homeFeedMore=add;
  // No last page: each time the end comes near, another section is added.
  homeFeedIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){add();homeFeedIO.unobserve(end);homeFeedIO.observe(end)}},{rootMargin:'700px 0px'});
  homeFeedIO.observe(end);
@@ -3114,11 +3118,26 @@ async function showOrderNotice(id){
 document.addEventListener('change',e=>{if(e.target.id==='filterCondition'){$('#filterSaleBox').hidden=e.target.value!=='new';return}if(e.target.id==='productCondition'){$('#productSaleBox').hidden=e.target.value==='used';if(e.target.value==='used'){if(cur?.photos)pickProductPhoto('original');$('#photoPick')?.remove()}else if(cur?.img?.startsWith?.('data:image/')&&!$('#photoPick'))cleanProductPhoto(cur);return}if(e.target.id==='baseDiscount'){$('#baseDiscountFields').hidden=!e.target.checked;return;}if(e.target.dataset.variantType==='true'){A.chooseVariantOption(null,{disabled:false,dataset:{axis:e.target.dataset.axis,option:e.target.value}});return;}if(e.target.id==='funit'){$('#customUnitBox').hidden=e.target.value!=='أخرى';return;}if(e.target.id==='advancedEnabled'){$('#productAdvanced').hidden=!e.target.checked;return;}if(e.target.id==='buyerVariant'){cur.vid=e.target.value||null;cur.n=1;updateProductDetail();return}const prefix=e.target.dataset.location;if(!prefix)return;const online=!!e.target.value&&e.target.value!=='physical';document.getElementById(prefix+'LocationLabel').textContent=online?'عنوان استلام البضاعة للسائق':'عنوان المحل أو المتجر';document.getElementById(prefix+'LocationNote').textContent=online?'عنوان الاستلام خاص بك وبالسائق المكلّف، ولا يظهر للزبائن.':'عنوان المحل إلزامي ويظهر للزبائن والسائق.';});
 {let sx=null;document.addEventListener('touchstart',e=>{sx=e.target.closest?.('#productPhoto')?e.touches[0].clientX:null},{passive:true});document.addEventListener('touchend',e=>{if(sx===null||!cur?.p)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;const photos=productPhotos(cur.p),now=photos.indexOf(cur.photo||selectedProduct(cur.p,cur.vid)?.img||cur.p.img);if(photos.length<2)return;A.productPhoto((now+(dx<0?1:-1)+photos.length)%photos.length)},{passive:true});}
 document.addEventListener('input',e=>{const f=e.target.closest?.('.auth-field');if(f)f.classList.toggle('has-value',!!e.target.value)});
+// Home page: a tap on any empty place of a panel (its title, its background, the gap between two items) opens the page its title leads to;
+// on an item's own card it opens the item. A swipe, a drag, or a tap that only closes something open over the page does neither.
+const HOME_PANELS='#view.azure-home>section,#view.azure-home .home-feed-chunk';
+let panelPress=null;
+document.addEventListener('pointerdown',e=>{
+ const busy=!e.isPrimary||e.button||document.querySelector('#activityPanel,#chatPop,#accountMenu:not([hidden]),.live-suggest,.azure-search-mode,.confirm-modal')||document.activeElement?.matches?.('input,textarea,select')||String(getSelection()||'');
+ panelPress=busy?null:{panel:e.target.closest?.(HOME_PANELS),x:e.clientX,y:e.clientY};
+},true);
+function openHomePanel(e){
+ const press=panelPress,panel=e.target.closest?.(HOME_PANELS);panelPress=null;
+ if(!panel||press?.panel!==panel||Math.hypot(e.clientX-press.x,e.clientY-press.y)>10||e.target.closest('button,a,input,[role="button"]'))return;
+ const item=e.target.closest('article'),link=item?item.querySelector('[data-a="prod"],[data-a="usedOpen"]'):panel.querySelector('.section-title [data-a],.sq-head [data-a]');
+ if(link)A[link.dataset.a]?.(link.dataset.v,link);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[role="link"][data-a]'))e.target.click()});
 document.addEventListener('click',e=>{
  {const a=e.target.closest?.('[data-a]')?.dataset.a;if(a)setTimeout(()=>{try{checkScreen(a)}catch{}},1500);}
   if(e.target.id==='shade'){A.close();return}
   if(!e.target.closest('#accountMenu')&&!e.target.closest('#accountTrigger'))closeAccountMenu();
-  const t=e.target.closest('[data-a]');if(t?.dataset.a==='visitStore'){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();}if(t?.matches('#authForm [type="submit"],#sellerJoinForm [type="submit"],#productCreateForm [type="submit"]'))return;if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t);
+  const t=e.target.closest('[data-a]');if(t?.dataset.a==='visitStore'){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();}if(t?.matches('#authForm [type="submit"],#sellerJoinForm [type="submit"],#productCreateForm [type="submit"]'))return;if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t);else if(!t)openHomePanel(e);
 });
 document.addEventListener('change',async e=>{
   if(e.target.id==='avatarInput'&&e.target.files[0]){
