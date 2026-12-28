@@ -9,14 +9,14 @@ const page=read('index.html'),part=(from,to)=>page.slice(page.indexOf(from),page
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function note(value,{auto,many=false}={}){
- const box={classes:new Set(),classList:{toggle(c,on){on?box.classes.add(c):box.classes.delete(c)}},textContent:''},field={value,dataset:auto?{auto}:{}};
+ const box={classes:new Set(),classList:{toggle(c,on){on?box.classes.add(c):box.classes.delete(c)}},textContent:''},field={value,dataset:auto?{new:auto}:{}};
  const c=vm.createContext({$:s=>s==='#stockNote'?box:field,productEditor:{hasVariants:()=>many}});
  vm.runInContext(part('function stockNote(){','// Saving with none')+';stockNote()',c);return {text:box.textContent,red:box.classes.has('is-hidden-product')};
 }
 test('the words under the quantity say when the product will be hidden, and that a number was filled in for him',()=>{
  assert.deepEqual(note('0'),{text:'بهذه الكمية لن يظهر المنتج للزبائن.',red:true});
- assert.match(note('1',{auto:'1'}).text,/كتبنا 1 مؤقتا/);assert.equal(note('1',{auto:'1'}).red,false);
- assert.doesNotMatch(note('5',{auto:'1'}).text,/مؤقتا/);assert.equal(note('').red,false);
+ assert.match(note('1',{auto:'1'}).text,/تبدأ بقطعة واحدة/);assert.equal(note('1',{auto:'1'}).red,false);
+ assert.doesNotMatch(note('5',{auto:'1'}).text,/تبدأ بقطعة/);assert.equal(note('').red,false);
  assert.match(note('0',{many:true}).text,/النسخ كلها صفر/);assert.equal(note('0',{many:true}).red,true);
 });
 
@@ -42,8 +42,8 @@ test('the question comes before anything is sent, and only for a published produ
  assert.ok(at>0&&at<save.indexOf('uploadProductImage(')&&at<save.indexOf("db.rpc('save_product_bundle'"));
  assert.match(save,/if\(stock===0&&\$\('#factive'\)\.value==='true'\)/);assert.match(save,/answer===null\|\|cur!==draft\)return/);
 });
-test('a new option starts with an empty quantity, never a silent 0',()=>{
- const editor=read('product-editor.js');assert.match(editor,/s\.rows\.push\(fresh\(''\)\)/);assert.doesNotMatch(editor,/fresh\(0\)/);assert.match(editor,/!v\.archived&&v\.stock===''\)throw Error\('اكتب كمية كل نسخة/);
+test('every new product and every new option starts with one piece; an edit keeps the real number',()=>{
+ const editor=read('product-editor.js');assert.match(editor,/s\.rows\.push\(fresh\(1\)\)/);assert.doesNotMatch(editor,/fresh\(0\)/);for(const f of ['index.html','admin-app.js'])assert.match(read(f),/'الكمية الموجودة عندك \*',p\?\.stock\?\?1,/);assert.doesNotMatch(page,/last\.stock/);assert.match(editor,/!v\.archived&&v\.stock===''\)throw Error\('اكتب كمية كل نسخة/);
 });
 test('what is read after saving does not promise that customers see it',()=>{
  const c={window:{},setTimeout,clearTimeout};vm.runInNewContext(read('product-help.js'),c);const {saved}=c.window.SouqProductHelp;
