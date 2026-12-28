@@ -71,12 +71,14 @@ async function readProducts(filters) {
 export async function searchPublished(query,read=readProducts,stores=filters=>readCatalog('stores',filters).then(r=>r.rows)) {
  const code=productCode(query),words=searchPatterns(query);
  if(!words.length)return query.trim()?[]:read({});
- const all=field=>'and('+words.map(w=>field+'.ilike.'+w).join(',')+')';
  const [exact,shops]=await Promise.all([
   code?read({code:'eq.'+code}):[],
-  stores({select:'id',and:'('+words.map(w=>'name.ilike.'+w).join(',')+')',limit:'20'})
+  stores({select:'id,name',or:'('+words.map(w=>'name.ilike.'+w).join(',')+')',limit:'40'})
  ]);
- const found=await read({or:'('+[all('name'),all('sku'),...(shops.length?['store_id.in.('+shops.map(s=>s.id).join(',')+')']:[])].join(',')+')'});
+ // Every word is in the product's name, its SKU or its store's name: «معرض حسين هورن» finds that store's horn.
+ const like=(w,name)=>new RegExp(w.replace(/\*/g,'.*').replace(/_/g,'.'),'iu').test(name);
+ const each=words.map(w=>{const ids=shops.filter(s=>like(w,s.name)).map(s=>s.id);return 'or('+['name.ilike.'+w,'sku.ilike.'+w,...(ids.length?['store_id.in.('+ids.join(',')+')']:[])].join(',')+')'});
+ const found=await read({and:'('+each.join(',')+')'});
  return [...new Map([...exact,...found].map(p=>[p.id,p])).values()].slice(0,RESULTS);
 }
 function stage(slide,products,editing=false) {
@@ -290,7 +292,9 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
   }
   if(d.pick!==undefined){
    pickedSlot=Number(d.pick);dialog.querySelector('.promo-picker').hidden=false;
-   const input=dialog.querySelector('input[type="search"]');input.value='';input.focus();found=[];void search();
+   const input=dialog.querySelector('input[type="search"]');input.value='';input.focus({preventScroll:true});found=[];void search();
+   // On a phone the keyboard takes the lower half: the search box goes to the top, its results under it.
+   dialog.querySelector('.promo-picker').scrollIntoView({block:'start'});
   }
   if(d.product&&pickedSlot>=0){
    slides[editorSlide].slots[pickedSlot].id=d.product;persist();closePicker();drawEditor();
