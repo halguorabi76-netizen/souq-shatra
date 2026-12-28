@@ -326,6 +326,35 @@ function sheet(h){
  const c=$('#sheet [data-a="back"],#sheet [data-a="close"]');c&&c.focus();
 }
 const head=t=>`<div class="sh"><h2>${t}</h2><button class="x" data-a="${ADMIN_PORTAL?'close':'back'}" aria-label="${ADMIN_PORTAL?'إغلاق':'الرجوع إلى الواجهة السابقة'}">${ADMIN_PORTAL?'✕':backIcon}</button></div>`;
+// Where a typed section goes (sectionOpen): what the admin chose so far, the search, and the two bodies of the box.
+let sectionPlace=null;
+function sectionEntry(catalog,id){const c=id&&(catalog||[]).find(x=>x.id===id&&x.active!==false);if(!c)return null;if(!c.parent_id)return {id:c.id,name:c.name,parent:''};const p=catalog.find(x=>x.id===c.parent_id&&x.active!==false);return p?{id:c.id,name:c.name,parent:p.name}:null}
+// Names that hold what was typed, then close spellings, then what sits inside a section with that name.
+function findSections(typed,catalog,limit=8){
+ const {key,similar}=window.SouqProductHelp,t=key(typed);if(!t)return [];
+ const all=(catalog||[]).map(c=>sectionEntry(catalog,c.id)).filter(Boolean),at=e=>(' '+key(e.name)).indexOf(' '+t)>=0?0:key(e.name).includes(t)?1:9;
+ const named=all.filter(e=>at(e)<9).sort((a,b)=>at(a)-at(b)||Number(!!a.parent)-Number(!!b.parent));
+ const found=[...named,...similar(typed,catalog,limit).map(e=>sectionEntry(catalog,e.id)),...all.filter(e=>e.parent&&key(e.parent).includes(t))];
+ return found.filter((e,i)=>e&&found.findIndex(x=>x?.id===e.id)===i).slice(0,limit);
+}
+function sectionFoundHtml(s,catalog){
+ const typed=s.find.trim(),list=typed?findSections(typed,catalog):window.SouqProductHelp.similar(s.name,catalog,4).map(e=>sectionEntry(catalog,e.id)).filter(Boolean);
+ if(!list.length)return `<p class="note">${typed?'لا يوجد قسم بهذا الاسم. جرّب كلمة أخرى.':'اكتب أول حروف القسم ليظهر هنا.'}</p>`;
+ return `<p class="note">${typed?'اضغط على القسم لاختياره':'أقرب الأقسام إلى الاسم المكتوب'}</p>`+list.map(e=>`<button type="button" class="admin-place-row" data-a="sectionPick" data-v="${esc(e.id)}"><b>${esc(e.name)}</b><small>${e.parent?'داخل '+esc(e.parent):'قسم رئيسي'}</small></button>`).join('');
+}
+const sectionNameField=s=>`<label for="secName">اسم القسم كما يراه الزبائن</label><input id="secName" maxlength="80" autocomplete="off" value="${esc(s.name)}">`;
+function sectionInsideHtml(s,catalog){
+ const t=s.target,id=esc(s.q.id),goods=Number(s.q.products)>1?'المنتجات':'المنتج';
+ if(!t)return `<label for="secFind">ابحث عن القسم</label><input id="secFind" type="search" enterkeyhint="search" autocomplete="off" placeholder="مثال: ملابس" value="${esc(s.find)}"><div id="secFound" class="admin-place-found" aria-live="polite">${sectionFoundHtml(s,catalog)}</div>`;
+ const move=main=>`<button type="button" ${main?'class="buy" ':''}data-a="sectionMerge" data-v="${id}">انقل ${goods} إلى «${esc(t.name)}» فقط</button><p class="note">لا يُضاف قسم جديد.</p>`;
+ return `<div class="admin-place-picked"><span><small>${t.parent?'داخل '+esc(t.parent):'قسم رئيسي'}</small><b>${esc(t.name)}</b></span><button type="button" data-a="sectionUnpick">تغيير</button></div>`
+  +(t.parent?move(true):`${sectionNameField(s)}<button type="button" class="buy" data-a="sectionApprove" data-v="${id}">أضفه قسما داخل «${esc(t.name)}»</button><p class="note">يظهر قسم فرعي جديد، وينتقل إليه ${goods}.</p><p class="admin-place-or">أو</p>${move(false)}`);
+}
+function paintSectionPlace(){
+ const s=sectionPlace,main=$('#secMain'),inside=$('#secInside');if(!s||!main||!inside)return;const on=s.mode==='main';main.hidden=!on;inside.hidden=on;
+ main.innerHTML=on?`${sectionNameField(s)}<button type="button" class="buy" data-a="sectionApprove" data-v="${esc(s.q.id)}">أضفه قسما رئيسيا</button>`:'';
+ inside.innerHTML=on?'':sectionInsideHtml(s,D.catalog);
+}
 const val=id=>($('#'+id)||{}).value?.trim()||'';
 // Confirmations are a small centred box, never a full page.
 function confirmBox(title,msg,ok,onOk,danger=false,no='تراجع'){
@@ -1033,14 +1062,20 @@ const A={
    sheet(head(r.id?'تعديل الممنوع':'إضافة شيء ممنوع')+`<form id="ruleForm" class="admin-wa-form" data-id="${esc(r.id)}"><label for="ruleLabel">الاسم</label><input id="ruleLabel" maxlength="80" value="${esc(r.label)}"><label for="ruleDetails">توضيح يساعد الفحص <small>(اختياري)</small></label><textarea id="ruleDetails" rows="3" maxlength="300">${esc(r.details)}</textarea><label for="ruleAction">عند العثور عليه</label><select id="ruleAction"><option value="block" ${r.action==='block'?'selected':''}>يُرفض ويُخبر البائع بالسبب</option><option value="review" ${r.action==='review'?'selected':''}>ينتظر قرارك</option></select><label class="va-check"><input id="ruleActive" type="checkbox" ${r.active?'checked':''}>مفعّل</label><button class="buy" type="submit">حفظ</button></form>`);
    $('#ruleForm').addEventListener('submit',e=>{e.preventDefault();A.ruleSave()})},
   ruleSave:()=>act(async()=>{const id=$('#ruleForm')?.dataset.id||null,label=val('ruleLabel').trim();if(label.length<2){toast('اكتب الاسم');return}check(await db.rpc('admin_save_rule',{p_id:id,p_label:label,p_details:val('ruleDetails'),p_action:val('ruleAction'),p_active:$('#ruleActive').checked}));checksAdmin=null;await loadChecks();A.close();toast('حُفظت القائمة')}),
-  sectionOpen:v=>{const q=(checksAdmin?.sections||[]).find(x=>x.id===v);if(!q)return;const roots=(D.catalog||[]).filter(c=>c.active&&!c.parent_id),name=c=>{const p=(D.catalog||[]).find(x=>x.id===c.parent_id);return (p?p.name+' / ':'')+c.name};
+  // One box decides where a typed section goes: a main section, or among the ones that exist, found by searching.
+  sectionOpen:v=>{const q=(checksAdmin?.sections||[]).find(x=>x.id===v);if(!q)return;const inside=sectionEntry(D.catalog,q.parent_id);sectionPlace={q,mode:inside?'inside':'main',name:q.name,find:'',target:inside};
    sheet(head('قسم جديد: '+esc(q.name))+`<div class="admin-section-form"><p class="note">كتبه ${esc(q.store||'تاجر')}. منتجه معروض الآن تحت «${esc(q.parent||'أخرى')}»، وينتقل وحده بعد قرارك.</p>
-    <section class="admin-panel"><h2>أضفه قسما جديدا</h2><div class="admin-wa-form"><label for="secName">اسم القسم كما يراه الزبائن</label><input id="secName" maxlength="80" value="${esc(q.name)}"><label for="secParent">مكانه</label><select id="secParent"><option value="">قسم رئيسي</option>${roots.map(c=>`<option value="${esc(c.id)}" ${c.id===q.parent_id?'selected':''}>داخل ${esc(c.name)}</option>`).join('')}</select><button type="button" class="buy" data-a="sectionApprove" data-v="${esc(q.id)}">أضف القسم</button></div></section>
-    <section class="admin-panel"><h2>أو ضع المنتج في قسم موجود</h2><div class="admin-wa-form"><label for="secTarget">القسم</label><select id="secTarget"><option value="">اختر القسم</option>${roots.flatMap(c=>[c,...D.catalog.filter(x=>x.active&&x.parent_id===c.id)]).map(c=>`<option value="${esc(c.id)}">${esc(name(c))}</option>`).join('')}</select><button type="button" data-a="sectionMerge" data-v="${esc(q.id)}">انقل المنتج إليه</button></div></section>
-    <button type="button" class="danger" data-a="sectionReject" data-v="${esc(q.id)}">رفض القسم وإبقاء المنتج تحت «${esc(q.parent||'أخرى')}»</button></div>`)},
+    <section class="admin-panel"><h2>أين تريد هذا القسم؟</h2><div id="secPlace">
+     <label class="admin-place-opt"><input type="radio" name="secMode" value="main" ${inside?'':'checked'}><span><b>قسم رئيسي</b><small>يظهر مع الأقسام الرئيسية في السوق</small></span></label><div id="secMain" class="admin-wa-form admin-place-body"></div>
+     <label class="admin-place-opt"><input type="radio" name="secMode" value="inside" ${inside?'checked':''}><span><b>ضمن الأقسام الموجودة</b><small>ابحث عن القسم ثم اختره</small></span></label><div id="secInside" class="admin-wa-form admin-place-body"></div></div></section>
+    <button type="button" class="danger" data-a="sectionReject" data-v="${esc(q.id)}">رفض القسم وإبقاء المنتج تحت «${esc(q.parent||'أخرى')}»</button></div>`);
+   $('#secPlace').addEventListener('input',e=>{const t=e.target;if(t.name==='secMode'){sectionPlace.mode=t.value;paintSectionPlace()}else if(t.id==='secName'){sectionPlace.name=t.value}else if(t.id==='secFind'){sectionPlace.find=t.value;$('#secFound').innerHTML=sectionFoundHtml(sectionPlace,D.catalog)}});
+   paintSectionPlace()},
+  sectionPick:v=>{sectionPlace.target=sectionEntry(D.catalog,v);paintSectionPlace()},
+  sectionUnpick:()=>{sectionPlace.target=null;sectionPlace.find='';paintSectionPlace();$('#secFind')?.focus()},
   sectionDecide:(id,decision,args={})=>act(async()=>{const r=check(await db.rpc('review_section',{p_id:id,p_decision:decision,p_name:args.name||null,p_parent:args.parent||null,p_target:args.target||null}));A.close();checksAdmin=null;await refresh();await loadChecks();toast(decision==='reject'?'رُفض القسم، وبقي المنتج مكانه':(decision==='merge'?'نُقل المنتج إلى قسمه':'أُضيف القسم إلى السوق')+(r?.moved>1?' ومعه '+r.moved+' منتجات':''),'ok')}),
-  sectionApprove:v=>{const name=val('secName').trim();if(name.length<2){toast('اكتب اسم القسم');return}A.sectionDecide(v,'approve',{name,parent:val('secParent')})},
-  sectionMerge:v=>{const target=val('secTarget');if(!target){toast('اختر القسم');return}A.sectionDecide(v,'merge',{target})},
+  sectionApprove:v=>{const {mode,target}=sectionPlace,name=sectionPlace.name.trim();if(name.length<2){toast('اكتب اسم القسم');return}if(mode==='inside'&&(!target||target.parent)){toast('اختر القسم');return}A.sectionDecide(v,'approve',{name,parent:mode==='inside'?target.id:''})},
+  sectionMerge:v=>{const {mode,target}=sectionPlace;if(mode!=='inside'||!target){toast('اختر القسم');return}A.sectionDecide(v,'merge',{target:target.id})},
   sectionReject:v=>confirmBox('رفض القسم؟','لن يُضاف القسم، ويبقى المنتج معروضا مكانه.','ارفضه',()=>A.sectionDecide(v,'reject'),true),
   reportClose:v=>{const [id,action]=String(v).split('|'),run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account')await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?'أُزيل الإعلان':action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
    if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
