@@ -12,3 +12,4 @@ supabase/migrations/20261224100000_account_order_storage_guards.sql
 supabase/migrations/20261228120000_used_published_notice.sql
 supabase/migrations/20261228130000_product_check_ready.sql
 supabase/migrations/20261228150000_vehicles_section.sql
+supabase/migrations/20261228170000_product_codes.sql

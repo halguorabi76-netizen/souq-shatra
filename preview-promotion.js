@@ -36,25 +36,48 @@ export async function loadPublishedPromotion(db) {
  return data?.slides||null;
 }
 
-let publicProducts;
-export function promotionProduct(id){return publicProducts?.find(p=>p.id===id)}
-async function fetchProducts() {
+// Products read from the published catalogue so far: what is on the banner, and what a search found.
+const known=new Map();
+const RESULTS=30;
+const digits=text=>String(text??'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+// «1001», «١٠٠١», «#1001» and «رمز 1001» all mean the same product.
+export function productCode(query) {
+ const code=digits(query).trim().match(/^(?:رمز\s*(?:المنتج)?\s*:?)?\s*#?\s*(\d{1,9})$/)?.[1];
+ return code?Number(code):null;
+}
+// The words of a search as database patterns. Letters people write in more than one way
+// (أ/ا، ة/ه، ى/ي) match any letter; signs that mean something to the server are dropped.
+export function searchPatterns(query) {
+ return digits(query).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/\s+/).filter(Boolean).slice(0,6)
+  .map(word=>'*'+word.replace(/[اأإآٱةهىيئ]/g,'_')+'*');
+}
+async function readCatalog(table,filters) {
  const {SUPABASE_URL:url,SUPABASE_ANON_KEY:key}=await import('./config.js');
- const endpoint=new URL('/rest/v1/products',url);
- endpoint.search=new URLSearchParams({
-  select:'id,store_id,name,sku,image_path,price,compare_at_price,description,category,stock,catalog_category_id,has_variants',
-  active:'eq.true',blocked:'eq.false',review_status:'eq.approved',order:'id'
+ const endpoint=new URL('/rest/v1/'+table,url);
+ endpoint.search=new URLSearchParams(filters);
+ const response=await fetch(endpoint,{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw new Error('Catalog unavailable');
+ return {url,rows:await response.json()};
+}
+async function readProducts(filters) {
+ const {url,rows}=await readCatalog('products',{
+  select:'id,code,store_id,name,sku,image_path,price,compare_at_price,description,category,stock,catalog_category_id,has_variants,store:stores!store_id(name)',
+  active:'eq.true',blocked:'eq.false',review_status:'eq.approved',order:'created_at.desc',limit:String(RESULTS),...filters
  });
- const products=[];
- for(let offset=0;;offset+=300){
-  endpoint.searchParams.set('limit','300');endpoint.searchParams.set('offset',String(offset));
-  const response=await fetch(endpoint,{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(12000)});
-  if(!response.ok)throw new Error('Catalog unavailable');
-  const rows=await response.json();
-  products.push(...rows.map(p=>({...p,mid:p.store_id,desc:p.description,cat:p.category,active:true,variants:[],
-   img:p.image_path?new URL('/storage/v1/object/public/products/'+p.image_path.split('/').map(encodeURIComponent).join('/'),url).href:''})));
-  if(rows.length<300)return products;
- }
+ return rows.map(p=>({...p,mid:p.store_id,store:p.store?.name||'',desc:p.description,cat:p.category,active:true,variants:[],
+  img:p.image_path?new URL('/storage/v1/object/public/products/'+p.image_path.split('/').map(encodeURIComponent).join('/'),url).href:''}));
+}
+// The database does the searching, so thousands of products cost the phone no more than thirty.
+export async function searchPublished(query,read=readProducts,stores=filters=>readCatalog('stores',filters).then(r=>r.rows)) {
+ const code=productCode(query),words=searchPatterns(query);
+ if(!words.length)return query.trim()?[]:read({});
+ const all=field=>'and('+words.map(w=>field+'.ilike.'+w).join(',')+')';
+ const [exact,shops]=await Promise.all([
+  code?read({code:'eq.'+code}):[],
+  stores({select:'id',and:'('+words.map(w=>'name.ilike.'+w).join(',')+')',limit:'20'})
+ ]);
+ const found=await read({or:'('+[all('name'),all('sku'),...(shops.length?['store_id.in.('+shops.map(s=>s.id).join(',')+')']:[])].join(',')+')'});
+ return [...new Map([...exact,...found].map(p=>[p.id,p])).values()].slice(0,RESULTS);
 }
 function stage(slide,products,editing=false) {
  const copy=['title','description','cta'].map((key,i)=>{
@@ -79,9 +102,9 @@ export function previewPromotionMarkup(){return '<section class="preview-promoti
 
 export function mountPreviewPromotion({products,format,openProduct,preview=true,published,editor}) {
  let slides=preview||editor?read():defaults(),active=0,editorSlide=0,pickedSlot=-1,host,elapsed=0,last=0,timer=0,hover=false,pointer=null,suppressUntil=0;
- let loading=false,failed=false,dialog=null;
+ let loading=false,failed=false,dialog=null,found=[],searchId=0,searchTimer=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const catalog=()=>[...new Map([...products(),...(publicProducts||[])].map(p=>[p.id,p])).values()];
+ const catalog=()=>[...new Map([...products(),...known.values()].map(p=>[p.id,p])).values()];
  const available=()=>slides.flatMap((s,i)=>s.enabled?[i]:[]);
  function draw(direction=0,drag=0) {
   const previous=direction&&!reduced.matches?host?.querySelector('.promo-stage:not(.promo-outgoing)')?.cloneNode(true):null;
@@ -123,13 +146,20 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
   host.style.setProperty('--progress',String(elapsed/DURATION));
   timer=requestAnimationFrame(tick);
  }
+ // The products already on the banner, whatever their age.
  async function loadCatalog() {
-  if(publicProducts||loading)return;
-  loading=true;failed=false;renderResults();
-  try{publicProducts=await fetchProducts();draw();if(dialog.open)drawEditor()}
-  catch{failed=true}
-  finally{loading=false;renderResults()}
+  const have=new Set(catalog().map(p=>p.id)),missing=[...new Set(slides.flatMap(s=>s.slots.map(slot=>slot.id)))].filter(id=>/^[0-9a-f-]{36}$/i.test(id)&&!have.has(id));
+  if(!missing.length)return;
+  try{(await readProducts({id:'in.('+missing.join(',')+')'})).forEach(p=>known.set(p.id,p));draw();if(dialog?.open)drawEditor()}catch{}
  }
+ async function search() {
+  const id=++searchId,q=dialog.querySelector('input[type="search"]').value;
+  loading=true;failed=false;renderResults();
+  try{const rows=await searchPublished(q);if(id!==searchId)return;rows.forEach(p=>known.set(p.id,p));found=rows}
+  catch{if(id!==searchId)return;found=[];failed=true}
+  loading=false;renderResults();
+ }
+ function searchSoon(){clearTimeout(searchTimer);searchId++;loading=true;failed=false;renderResults();searchTimer=setTimeout(search,250)}
  function bindHost() {
   const next=document.querySelector('.preview-promotion');
   if(!next||next===host)return;
@@ -200,7 +230,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
  <div class="promo-editor-tabs" role="group" aria-label="اختيار الشريحة"></div>
  <div class="promo-editor-grid"><div><div class="promo-editor-stage"></div><div class="promo-editor-actions"><button type="button" data-editor="phone" aria-pressed="false">معاينة الهاتف</button><button type="button" data-editor="replay">إعادة الحركة</button><button type="button" data-editor="text" aria-expanded="false" aria-controls="promo-copy-settings">✎ تعديل النص</button></div></div>
  <div class="promo-settings"></div></div>
- <section class="promo-picker" hidden><div class="promo-picker-head"><label for="promo-product-search">اختيار منتج</label><button type="button" data-editor="cancel-pick">إغلاق الاختيار</button></div><input id="promo-product-search" type="search" placeholder="ابحث باسم المنتج أو رمزه"><div class="promo-results" aria-live="polite"></div></section>`;
+ <section class="promo-picker" hidden><div class="promo-picker-head"><label for="promo-product-search">اختيار منتج</label><button type="button" data-editor="cancel-pick">إغلاق الاختيار</button></div><input id="promo-product-search" type="search" placeholder="اكتب رمز المنتج أو اسمه أو اسم المتجر" autocomplete="off" enterkeyhint="search"><div class="promo-results" aria-live="polite"></div></section>`;
  document.body.append(dialog);
  function drawEditorStage(){dialog.querySelector('.promo-editor-stage').innerHTML=stage(slides[editorSlide],catalog(),true)}
  function drawEditor() {
@@ -216,7 +246,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
   ${[['size','حجم العنوان',14,20],['x','الموضع الأفقي',-8,8],['y','الموضع الرأسي',-12,12]].map(([k,label,min,max])=>'<label>'+label+'<input data-setting="'+k+'" type="range" min="'+min+'" max="'+max+'" value="'+slide[k]+'"></label>').join('')}</div>
   <div class="promo-slot-settings">${slide.slots.map((slot,i)=>{
    const p=catalog().find(p=>p.id===slot.id);
-   return '<div><label><input type="checkbox" data-visible="'+i+'" '+(slot.visible?'checked':'')+'>اللوح '+(i+1)+'</label><span>'+esc(p?.name||(slot.id?'منتج مرتبط':'فارغ'))+'</span><button type="button" data-pick="'+i+'">'+(slot.id?'استبدال':'إضافة')+'</button>'+(slot.id?'<button type="button" data-remove="'+i+'">إزالة</button>':'')+'</div>'
+   return '<div><label><input type="checkbox" data-visible="'+i+'" '+(slot.visible?'checked':'')+'>اللوح '+(i+1)+'</label><span>'+esc(p?.name||(slot.id?'منتج مرتبط':'فارغ'))+(p?.code?' <small>رمز '+esc(p.code)+'</small>':'')+'</span><button type="button" data-pick="'+i+'">'+(slot.id?'استبدال':'إضافة')+'</button>'+(slot.id?'<button type="button" data-remove="'+i+'">إزالة</button>':'')+'</div>'
   }).join('')}</div>`;
  }
  function persist() {
@@ -227,19 +257,26 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
  }
  function renderResults() {
   if(pickedSlot<0)return;
-  const q=dialog.querySelector('input[type="search"]').value.trim().toLocaleLowerCase();
-  const matches=catalog().filter(p=>[p.name,p.sku,p.id].some(v=>String(v||'').toLocaleLowerCase().includes(q)));
-  dialog.querySelector('.promo-results').innerHTML=(loading?'<p>جارٍ تحميل المنتجات المنشورة…</p>':failed?'<p>تعذّر تحميل الكتالوج المنشور. <button type="button" data-editor="retry">إعادة المحاولة</button></p>':'')+
-  (matches.length?matches.slice(0,30).map(p=>'<button type="button" data-product="'+esc(p.id)+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'')+'<span><b>'+esc(p.name)+'</b><small>'+esc(p.sku||p.id)+' · '+esc(format(p.price))+'</small></span></button>').join(''):
-   loading?'':q?'<p>لا توجد منتجات مطابقة.</p>':failed?'':'<p>لا توجد منتجات منشورة متاحة للربط حاليًا.</p>');
+  const q=dialog.querySelector('input[type="search"]').value.trim(),low=digits(q).toLocaleLowerCase();
+  // The preview's own sample products are not in the published catalogue: look through them here.
+  const samples=editor?[]:products().filter(p=>[p.name,p.sku,p.code].some(v=>String(v||'').toLocaleLowerCase().includes(low)));
+  const matches=[...new Map([...samples,...found].map(p=>[p.id,p])).values()].slice(0,RESULTS);
+  const line=p=>'<button type="button" data-product="'+esc(p.id)+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<i class="promo-no-photo" aria-hidden="true"></i>')+'<span><b>'+esc(p.name)+'</b><small>'+[p.store&&esc(p.store),esc(format(p.price))].filter(Boolean).join(' · ')+'</small>'+
+   (!p.has_variants&&p.stock===0?'<small class="promo-out">الكمية صفر، لا يظهر للزبائن حتى يزيدها البائع</small>':'')+'</span>'+(p.code?'<em class="promo-code" aria-label="رمز المنتج '+esc(p.code)+'">'+esc(p.code)+'</em>':'')+'</button>';
+  const box=dialog.querySelector('.promo-results');
+  box.setAttribute('aria-busy',String(loading));
+  box.innerHTML=failed?'<p>تعذّر البحث في المنتجات. <button type="button" data-editor="retry">إعادة المحاولة</button></p>':
+   loading&&!matches.length?'<p>جارٍ البحث…</p>':
+   matches.length?'<p>'+(loading?'جارٍ البحث…':q?matches.length===RESULTS?'أول '+RESULTS+' نتيجة. اكتب الرمز أو اسما أدق.':'النتائج':'أحدث المنتجات المنشورة')+'</p>'+matches.map(line).join(''):
+   q?'<p>لا يوجد منتج منشور بهذا الرمز أو الاسم.</p>':'<p>لا توجد منتجات منشورة متاحة للربط حاليًا.</p>';
  }
- function closePicker(){pickedSlot=-1;dialog.querySelector('.promo-picker').hidden=true}
+ function closePicker(){pickedSlot=-1;clearTimeout(searchTimer);searchId++;dialog.querySelector('.promo-picker').hidden=true}
  dialog.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
   if(d.editor==='close')dialog.close();
   if(d.editor==='cancel-pick')closePicker();
-  if(d.editor==='retry')void loadCatalog();
+  if(d.editor==='retry')void search();
   if(d.editor==='replay')drawEditorStage();
   if(d.editor==='phone'){
    const phone=dialog.classList.toggle('promo-phone');
@@ -253,7 +290,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
   }
   if(d.pick!==undefined){
    pickedSlot=Number(d.pick);dialog.querySelector('.promo-picker').hidden=false;
-   const search=dialog.querySelector('input[type="search"]');search.value='';search.focus();renderResults();void loadCatalog();
+   const input=dialog.querySelector('input[type="search"]');input.value='';input.focus();found=[];void search();
   }
   if(d.product&&pickedSlot>=0){
    slides[editorSlide].slots[pickedSlot].id=d.product;persist();closePicker();drawEditor();
@@ -262,7 +299,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
  });
  dialog.addEventListener('input',e=>{
   const el=e.target,k=el.dataset.setting,slide=slides[editorSlide];
-  if(el.type==='search'){renderResults();return}
+  if(el.type==='search'){searchSoon();return}
   if(el.dataset.visible!==undefined)slide.slots[Number(el.dataset.visible)].visible=el.checked;
   else if(k)slide[k]=el.type==='checkbox'?el.checked:el.type==='range'?Number(el.value):el.value;
   else return;
@@ -277,7 +314,7 @@ export function mountPreviewPromotion({products,format,openProduct,preview=true,
   if(editor){
    const publish=dialog.querySelector('[data-editor="publish"]');
    publish.disabled=true;
-   try{const saved=await editor.load();if(saved){slides=normalizeSlides(saved);drawEditor()}publish.disabled=false}
+   try{const saved=await editor.load();if(saved){slides=normalizeSlides(saved);drawEditor();void loadCatalog()}publish.disabled=false}
    catch{dialog.querySelector('header p').textContent='تعذّر تحميل إعدادات النشر. تحقّق من تثبيت جدول البنر ثم أعد فتح المحرر.'}
   }
  }
