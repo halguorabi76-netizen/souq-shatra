@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-account-boot="true" data-shatra-ui="figma-20261012">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-YOaoEfqSWk6whwASSwlYOaZejNt/ktfkrKC62t910f4=' 'sha256-6pMHZG7cS2ohSfU3MrO1e5vfwYd2LTzLXmDNmwEGC8Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-Tkh2eQxmRuksb6BHE2jwy5yu3e+DBa4J1p28Lvb47Go=' 'sha256-SQpBY2VAOhxDgrP2lktD6GTXWf0zl/pUzeHJIJSbKbU=' 'sha256-L92+vCuWK3/Htf8xlj6EkOv9BdQ417lbKWd2+h6sSV8=' 'sha256-TZM9cbYqEpJIbB/Z7Ch3q8E6xsAFGAgVUQgupNUI5vs=' 'sha256-qfRxYffmlQavO+wdmvmZ2T9TyzgPxXUds5U7DfTlKs0=' 'sha256-wCnOZXbH5qsvXmdmh3K2MUFdHAm4BgvYhgKEl0GwEIU=' 'sha256-UnHI9WGx/eEouqnm3lMm/UBl2CObEtS44ZWrDg9xoRM=' 'sha256-pe7yJSF7TOZJlc4S3xl4nkAT9PDOwaU+XRD9HTCtP40='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://nbktyynshqldyerqtjrd.supabase.co https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://nbktyynshqldyerqtjrd.supabase.co wss://nbktyynshqldyerqtjrd.supabase.co https://souq-shatra.halguorabi76.workers.dev; frame-src 'self' https://www.openstreetmap.org; worker-src 'self'; manifest-src 'self'">
 <script>if(self!==top){let own=false;try{own=top.location.origin===location.origin}catch{}if(!own){document.documentElement.style.display="none";top.location=self.location}}</script>
 <script>document.documentElement.setAttribute("data-tech-azure","")</script>
 <script>
@@ -18,6 +18,7 @@
 
 <style>:root[data-account-boot] .app>.top,:root[data-account-boot] .app>.tabs{display:none!important}:root[data-account-boot] .account-preflight{display:block}:root[data-account-boot][data-seller-resume] .account-preflight{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="site-build" content="souq-shatra-design-v374">
 <!-- Advertise both authored palettes (including to Samsung Internet).
       Only the storefront setting selects the palette used by the page. -->
 <meta name="color-scheme" content="light">
@@ -722,8 +723,9 @@ import {startWhatsappLogin,claimWhatsappLogin,whatsappLink,deleteMyAccount} from
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=202";
 import {showAlert} from "./alert-strip.js?v=1";
+import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=1";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=184";
-import {renderAdminWorkspace} from "./admin-workspace.js?v=201";
+import {renderAdminWorkspace} from "./admin-workspace.js?v=202";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {createAvatars} from "./avatars.js?v=1";
 import {createChat} from "./chat.js?v=8";
@@ -744,7 +746,7 @@ const accountSession=window.SouqAccountAccess?.createStorage(localStorage,sessio
 const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:accountSession?.storage},global:{fetch:apiFetch}});
 const avatars=createAvatars({db,esc:s=>esc(s)});
 // Error reports: a short technical note (no personal data) when the page breaks or the screen stops answering taps.
-const reportProblem=(()=>{let sent=0;const seen=new Set();return (kind,message,detail='')=>{try{const key=kind+'|'+message;if(seen.has(key)||sent>=12||db.preview)return;seen.add(key);sent++;db.rpc('log_client_error',{p_kind:kind,p_message:String(message||'').slice(0,500),p_detail:String(detail||'').slice(0,2000),p_page:String(typeof tab==='undefined'?'':tab)+(document.getElementById('shade')?.hidden===false?' +sheet':''),p_build:typeof buildSeen==='undefined'?'':buildSeen||'',p_agent:navigator.userAgent.slice(0,300)}).then(()=>{},()=>{})}catch{}}})();
+const reportProblem=(()=>{let sent=0;const seen=new Set();return (kind,message,detail='')=>{try{const key=kind+'|'+message;if(seen.has(key)||sent>=12||db.preview)return;seen.add(key);sent++;db.rpc('log_client_error',{p_kind:kind,p_message:String(message||'').slice(0,500),p_detail:String(detail||'').slice(0,2000),p_page:String(typeof tab==='undefined'?'':tab)+(document.getElementById('shade')?.hidden===false?' +sheet':''),p_build:document.querySelector('meta[name="site-build"]')?.content||'',p_agent:navigator.userAgent.slice(0,300)}).then(()=>{},()=>{})}catch{}}})();
 addEventListener('error',e=>reportProblem('error',e.message||'error',(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||'')+'\n'+(e.error?.stack||'')));
 addEventListener('unhandledrejection',e=>reportProblem('rejection',e.reason?.message||String(e.reason),e.reason?.stack||''));
 // The browser refused something the page rules do not allow: only the kind of thing and its site are noted.
@@ -961,7 +963,8 @@ async function refresh(){
   finishAccountEntry();restoreRoute();loadUsed().catch(()=>{});if(typeof loadBanners==='function')loadBanners().catch(()=>{});loadReset().catch(()=>{});loadRatings().then(()=>{if(['orders','market','stores','explorer'].includes(tab)||publicStoreId)render()}).catch(()=>{});
   }catch(e){if(id===refreshId){if(viewMode==='driver')D.driverError='تعذّر تحميل حساب التوصيل. أعد المحاولة.';if(!dataReady)D.accountError='تعذّر التحقق من الحساب. أعد المحاولة.';render();}throw e;}finally{if(id===refreshId)$('#loading').hidden=true}
 }
-async function act(f){const token=window.SouqLoading?.begin();try{await f()}catch(e){error(e)}finally{window.SouqLoading?.end(token)}}
+let acting=0;
+async function act(f){const token=window.SouqLoading?.begin();acting++;try{await f()}catch(e){error(e)}finally{acting--;window.SouqLoading?.end(token)}}
 const $=s=>document.querySelector(s),fmt=n=>(+n||0).toLocaleString('en-US')+' د.ع';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID();
@@ -1072,10 +1075,8 @@ const ROUTE_TABS=['explorer','market','catalog','stores','offers','usedPage','or
 let routeRestored=false;
 // New code published? A data refresh alone would keep the old screens, so load the new version
 // (the page and scroll position come back through restoreRoute, without the opening animation).
-let buildSeen=null;
-async function liveBuild(){try{const r=await fetch('./sw.js',{cache:'no-store'});return r.ok?((await r.text()).match(/souq-shatra-design-v\d+/)||[])[0]||null:null}catch{return null}}
-async function newBuildReady(){const v=await liveBuild();if(!v)return false;if(!buildSeen){buildSeen=v;return false}return v!==buildSeen}
-if(!ADMIN_PORTAL&&!db.preview){liveBuild().then(v=>{buildSeen||=v});document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!$('#shade')?.hidden||document.querySelector('.confirm-modal,#chatPop,input:focus,textarea:focus'))return;if(await newBuildReady()){saveRoute();location.reload()}})}
+const fresh=createFreshVersion({busy:()=>acting>0||tab==='postPage',save:()=>saveRoute()});
+if(!ADMIN_PORTAL&&!db.preview)fresh.watch();
 // Pull down at the top of a page to refresh its data only (the app is not restarted).
 (()=>{
  if(typeof document==='undefined'||!document.addEventListener)return;
@@ -1087,7 +1088,7 @@ if(!ADMIN_PORTAL&&!db.preview){liveBuild().then(v=>{buildSeen||=v});document.add
  document.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0||(window.scrollY||0)>2){pull=0;paint();return}pull=dy*.55;paint()},{passive:true});
  document.addEventListener('touchend',()=>{if(y0==null)return;y0=null;if(pull<70){pull=0;paint();return}
   busy=true;el.classList.add('spinning');pull=70;paint();const keep=window.scrollY||0;
-  act(async()=>{if(await newBuildReady()){saveRoute();toast('جارٍ تحميل النسخة الجديدة…');location.reload();return}await refresh();if(typeof loadUsed==='function')await loadUsed().catch(()=>{});render();scrollTo(0,keep);toast('تم تحديث الصفحة')}).finally(()=>{busy=false;pull=0;el.classList.remove('spinning','armed');paint()});
+  act(async()=>{if(!db.preview&&await fresh.newer()){toast('جارٍ تحميل النسخة الجديدة…');fresh.load();return}await refresh();if(typeof loadUsed==='function')await loadUsed().catch(()=>{});render();scrollTo(0,keep);toast('تم تحديث الصفحة')}).finally(()=>{busy=false;pull=0;el.classList.remove('spinning','armed');paint()});
  },{passive:true});
 })();
 function saveRoute(){if(!dataReady||!routeRestored)return;try{sessionStorage.setItem('souq-route',JSON.stringify({who:(user?.id||'guest')+':'+viewMode,tab,dt,cat,scroll:Math.round(window.scrollY||0),at:Date.now()}))}catch{}}
@@ -3313,11 +3314,9 @@ refresh().catch(e=>{
   error(e);
 });
 setInterval(()=>{if(!document.hidden&&user&&dataReady&&((viewMode==='driver'&&['chats','account'].includes(tab))||(profile?.role==='admin'&&ADMIN_PORTAL)||(ownStore&&!ownStore.ok&&!ownStore.removed)))refresh().catch(()=>{})},60000);
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=185',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {}));
-}
+keepSavedCopies();
 </script>
 
-<script src="interaction-motion.js?v=141"></script><script type="module">import {mountAzureBloom,mountFrameMotion} from "./azure-bloom.js?v=7";mountAzureBloom();mountFrameMotion();</script><script src="market-drawer.js?v=139"></script>
+<script src="interaction-motion.js?v=141"></script><script type="module">import {mountAzureBloom,mountFrameMotion} from "./azure-bloom.js?v=8";mountAzureBloom();mountFrameMotion();</script><script src="market-drawer.js?v=139"></script>
 </body>
 </html>

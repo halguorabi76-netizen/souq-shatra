@@ -6,9 +6,10 @@ import {createAdminSession} from "./admin-session.js?v=154";
 import {createProductEditor,createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,variantPrice,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {createSellerWorkspace} from "./seller-workspace.js?v=202";
 import {showAlert} from "./alert-strip.js?v=1";
+import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=1";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=184";
 import {createChat} from "./chat.js?v=8";
-import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=201";
+import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=202";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
 import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
@@ -211,7 +212,8 @@ async function refresh(){
     throw e;
   }finally{if(id===refreshId)$('#loading').hidden=true}
 }
-async function act(f){const token=window.SouqLoading?.begin();try{await f();window.SouqLoading?.recovered?.()}catch(e){error(e)}finally{window.SouqLoading?.end(token)}}
+let acting=0;
+async function act(f){const token=window.SouqLoading?.begin();acting++;try{await f();window.SouqLoading?.recovered?.()}catch(e){error(e)}finally{acting--;window.SouqLoading?.end(token)}}
 const $=s=>document.querySelector(s),fmt=n=>(+n||0).toLocaleString('en-US')+' د.ع';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID();
@@ -637,6 +639,9 @@ function admin(){
  // Data that arrives in the background and changes nothing on screen must not redraw the page under his finger.
  if(quiet&&next===adminDrawn&&$('#view .admin-layout'))return;
  adminDrawn=next;$('#view').innerHTML=next;markPlace();
+ const row=$('#view .admin-list-filters'),on=row?.querySelector('[aria-pressed="true"]');
+ if(on){const a=row.getBoundingClientRect(),b=on.getBoundingClientRect();row.scrollBy({left:b.left+b.width/2-a.left-a.width/2,behavior:'instant'})}
+ if(adminScroll&&!D.loading){const y=adminScroll;adminScroll=0;requestAnimationFrame(()=>scrollTo(0,y))}
  adminBar();
  $('#waAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.waAdminSave()});
  $('#usedAdminForm')?.addEventListener('submit',e=>{e.preventDefault();A.usedAdminSave()});
@@ -658,6 +663,42 @@ function admin(){
  $('#adminAccountSearch')?.addEventListener('submit',e=>{e.preventDefault();adminSearch=val('adminQuery');admin()});
 }
 
+// The section, its filter and the scroll place survive a reload (a new version, or a pull down), and only that.
+const ADMIN_PLACE='souq-admin-place';let adminScroll=0,adminListAt=0;
+function keepAdminPlace(){if(tab!=='admin'||!adminDrawn)return;try{sessionStorage.setItem(ADMIN_PLACE,JSON.stringify({tab:adminTab,filter:adminFilter,search:adminSearch,detail:adminDetail,scroll:Math.round(window.scrollY||0),at:Date.now()}))}catch{}}
+(()=>{
+ if(!ADMIN_PORTAL)return;
+ try{
+  const p=JSON.parse(sessionStorage.getItem(ADMIN_PLACE)||'null');sessionStorage.removeItem(ADMIN_PLACE);
+  if(!p||performance.getEntriesByType('navigation')[0]?.type!=='reload'||Date.now()-p.at>6*3600e3||![...ADMIN_SECTIONS,['more']].some(([k])=>k===p.tab))return;
+  adminTab=p.tab;adminFilter=p.filter||'all';adminSearch=p.search||'';adminDetail=p.detail||null;adminScroll=p.scroll||0;
+ }catch{}
+})();
+// The phone's back button goes one step back inside the administration, and leaves it only on a second press at the first page.
+function backSteps(){
+ const arm=()=>history.pushState({souqGuard:true},'',location.href);
+ try{history.replaceState({souqBase:true},'',location.href);arm()}catch{return}
+ let asked=0;
+ addEventListener('popstate',e=>{
+  if(e.state?.souqGuard)return;
+  const modal=document.querySelector('.confirm-modal'),dialog=document.querySelector('dialog[open]');
+  if(modal)modal.remove();else if(chat.isOpen())chat.close({back:true});else if(dialog)dialog.querySelector('[data-editor="close"]')?.click();
+  else if(document.getElementById('activityPanel'))activity.close();else if(!$('#shade').hidden)A.close();
+  else if(adminDetail)A.adminBack();else if(tab==='admin'&&adminTab!=='overview'&&adminDrawn)A.adminTab(ADMIN_TABS.some(([k])=>k===adminTab)?'overview':'more');
+  else if(Date.now()-asked<2000){history.back();return}
+  else{asked=Date.now();toast('ارجع مرة أخرى للخروج من الإدارة')}
+  arm();
+ });
+}
+// A tap on an empty place of a card opens what the card is about; its own buttons and links keep their work,
+// and so does a finger that moved or a text being selected.
+let cardPress=null;
+document.addEventListener('pointerdown',e=>{cardPress=e.isPrimary&&e.button===0?{card:e.target.closest?.('[data-open]')||null,x:e.clientX,y:e.clientY}:null},{passive:true});
+function openCard(e){
+ const card=e.target.closest?.('[data-open]');if(!card||e.target.closest('a,button,input,select,textarea,label,summary'))return;
+ if(cardPress?.card!==card||Math.hypot(e.clientX-cardPress.x,e.clientY-cardPress.y)>10||String(getSelection?.()||''))return;
+ const at=card.dataset.open.indexOf(':');A[card.dataset.open.slice(0,at)]?.(card.dataset.open.slice(at+1));
+}
 function materialCategories(){
  return '<div class="section-title"><h2>أقسام المواد</h2></div><div class="category-cards">'+CATS.map((c,i)=>'<button class="category-card" data-a="pickcat" data-v="'+esc(c)+'"><span aria-hidden="true">'+catIcon(i)+'</span>'+esc(c)+'</button>').join('')+'</div>';
 }
@@ -1031,8 +1072,8 @@ const A={
   catalogEdit:v=>catalogManager.show(v),
   adminTab:v=>{if(profile?.role!=='admin'||profile?.disabled)return;adminTab=v;adminFilter='all';adminSearch='';adminDetail=null;admin();scrollTo(0,0)},
   adminVerifyStore:v=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const m=mrec(v);if(!m)return;check(await db.from('stores').update({verified:!m.verified}).eq('id',v).select('id').single());await refresh();toast('تم تحديث حالة توثيق المتجر')}),
-  adminDetail:v=>{if(profile?.role!=='admin'||profile?.disabled)return;const [kind,id]=v.split('|');adminDetail={kind,id};admin();scrollTo(0,0)},
-  adminBack:()=>{adminDetail=null;admin();scrollTo(0,0)},
+  adminDetail:v=>{if(profile?.role!=='admin'||profile?.disabled)return;const [kind,id]=v.split('|');if(!adminDetail)adminListAt=window.scrollY||0;adminDetail={kind,id};admin();scrollTo(0,0)},
+  adminBack:()=>{adminDetail=null;admin();scrollTo(0,adminListAt);adminListAt=0},
   waAdminReload:()=>{waAdmin=null;admin()},
   waAdminCopy:v=>{navigator.clipboard?.writeText(v).then(()=>toast('تم النسخ'),()=>toast('انسخه يدويًا'))||toast('انسخه يدويًا')},
   joinDecide:v=>{const [id,ok]=String(v).split('|');const run=()=>act(async()=>{check(await db.rpc('admin_decide_join_request',{p_id:id,p_approve:ok==='1'}));inviteAdmin=null;await loadInvites();toast(ok==='1'?'تمت الموافقة؛ أبلغه أن يفتح «حساب جديد» ويكمل التسجيل':'رُفض الطلب')});if(ok==='1')run();else confirmBox('تأكيد','رفض طلب الانضمام هذا؟','رفض',run,true)},
@@ -1083,8 +1124,10 @@ const A={
    if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
   reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;
    sheet(head(esc(l.title))+usedDetail(l,{esc,fmt,image:p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,chips:[deliveryZones.find(z=>z.id===l.zone_id)?.name],tail:usedSafety+reviewBar('used',l.id,l.review_hold)}))},
-  usedAdminBargain:v=>act(async()=>{const [id,on]=String(v).split(':');check(await db.rpc('set_used_bargain',{p_id:id,p_on:on==='1'}));usedAdmin=null;await loadUsedAdmin();toast(on==='1'?'أُضيف إلى «لگطة»':'أُزيل من «لگطة»')}),
-  usedAdminRemove:v=>{confirmBox('تأكيد','إزالة هذا الغرض من السوق؟','نعم',()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:v,p_action:'delete'}));usedAdmin=null;await loadUsedAdmin();toast('أُزيل الغرض')}),true)},
+  usedLiveOpen:v=>{const l=(usedAdmin?.list||[]).find(x=>x.id===v);if(!l)return;const p=D.people.find(x=>x.id===l.owner_id),on=!!l.details?.bargain;
+   sheet(head(esc(l.title))+usedDetail(l,{esc,fmt,image:p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,chips:[deliveryZones.find(z=>z.id===l.zone_id)?.name],tail:`<p class="admin-item-owner">صاحب الغرض: <b>${esc(p?.full_name||'زبون')}</b>${p?.phone?` <a href="tel:${esc(p.phone)}" dir="ltr">${esc(p.phone)}</a>`:''}</p><div class="admin-review-bar"><p>معروض الآن في السوق.</p><div><button type="button" class="hold" data-a="usedAdminBargain" data-v="${esc(l.id)}:${on?'0':'1'}">${on?'إلغاء لگطة':'لگطة'}</button><button type="button" class="danger" data-a="usedAdminRemove" data-v="${esc(l.id)}">إزالة</button></div></div>`}))},
+  usedAdminBargain:v=>act(async()=>{const [id,on]=String(v).split(':');check(await db.rpc('set_used_bargain',{p_id:id,p_on:on==='1'}));A.close();usedAdmin=null;await loadUsedAdmin();toast(on==='1'?'أُضيف إلى «لگطة»':'أُزيل من «لگطة»')}),
+  usedAdminRemove:v=>{confirmBox('تأكيد','إزالة هذا الغرض من السوق؟','نعم',()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:v,p_action:'delete'}));A.close();usedAdmin=null;await loadUsedAdmin();toast('أُزيل الغرض')}),true)},
   waAdminSave:()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const number=val('waNumber'),secret=val('waSecret').trim(),token=val('waToken').trim(),digits=number.replace(/\D/g,'');if(token&&(token.length<40||/[•●*\s]/.test(token))){toast('رمز الإرسال غير صحيح؛ انسخه كاملًا من Meta (يبدأ بـ EAA)');$('#waToken')?.focus();return}if(digits&&digits.length<10){toast('رقم واتساب غير مكتمل؛ اكتبه مثل 07xxxxxxxxx أو اتركه فارغًا الآن');$('#waNumber')?.focus();return}if(/[•●*]/.test(secret)){toast('هذه نقاط الإخفاء وليست المفتاح؛ اضغط «إظهار» في Meta أولًا ثم انسخ النص الطويل');$('#waSecret')?.focus();return}if(secret&&secret.length<16){toast('المفتاح السري قصير؛ اضغط «إظهار» في Meta ثم انسخه كاملًا (حوالي 32 حرفًا)');$('#waSecret')?.focus();return}if(!digits&&!secret&&!token){toast('الصق App secret أو اكتب رقم واتساب ثم اضغط حفظ');$('#waSecret')?.focus();return}waAdmin=check(await db.rpc('admin_save_whatsapp_login',{p_number:number,p_app_secret:secret||null,...(token?{p_access_token:token}:{})}));admin();toast(waAdmin.enabled?'تم الحفظ — الدخول عبر واتساب مفعّل':waAdmin.has_secret&&!waAdmin.number?'تم حفظ المفتاح السري ✓ — أضف رقم واتساب بعد تسجيله في Meta':'تم الحفظ')}),
   adminRefresh:()=>act(async()=>{await refresh();toast('تم تحديث البيانات')}),
   adminOrder:v=>{if(profile?.role!=='admin'||profile?.disabled)return;adminDetail={kind:'order',id:v};admin();scrollTo(0,0)},
@@ -1226,7 +1269,7 @@ document.addEventListener('change',e=>{if(e.target.id==='productCondition'){docu
 document.addEventListener('click',e=>{
   if(e.target.id==='shade'){A.close();return}
   if(!e.target.closest('#accountMenu')&&!e.target.closest('#accountTrigger'))closeAccountMenu();
-  const t=e.target.closest('[data-a]');if(t?.dataset.a==='visitStore'){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();}if(t?.matches('#authForm [type="submit"],#sellerJoinForm [type="submit"],#productCreateForm [type="submit"]'))return;if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t);
+  const t=e.target.closest('[data-a]');if(t?.dataset.a==='visitStore'){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();}if(t?.matches('#authForm [type="submit"],#sellerJoinForm [type="submit"],#productCreateForm [type="submit"]'))return;if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t);else if(ADMIN_PORTAL)openCard(e);
 });
 document.addEventListener('change',async e=>{
   if(e.target.id==='avatarInput'&&e.target.files[0]){
@@ -1264,7 +1307,7 @@ function connectDeliveryLive(){
 setInterval(()=>{connectDeliveryLive();if(!document.hidden&&user&&dataReady&&['orders','cartPage','chats','account'].includes(tab)&&!document.querySelector('input:focus,textarea:focus'))syncNotifiedOrders(D.o.map(o=>o.id)).catch(()=>{});},15000);
 db.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')setTimeout(recoverySheet,0)});
 if(!ADMIN_PORTAL)window.SouqDemo?.init(render);
-window.addEventListener('popstate',()=>{if(chat.isOpen())chat.close();const params=new URLSearchParams(location.search);publicStoreId=params.get('store');if(!/^[0-9a-f-]{36}$/i.test(publicStoreId||''))publicStoreId=null;tab=publicStoreId?'market':params.get('view')==='stores'?'stores':params.get('view')==='materials'||location.pathname.endsWith('/catalog.html')?'catalog':'market';cat=params.get('category')||'all';q=params.get('q')||'';A.close();render()});
+if(!ADMIN_PORTAL)window.addEventListener('popstate',()=>{if(chat.isOpen())chat.close();const params=new URLSearchParams(location.search);publicStoreId=params.get('store');if(!/^[0-9a-f-]{36}$/i.test(publicStoreId||''))publicStoreId=null;tab=publicStoreId?'market':params.get('view')==='stores'?'stores':params.get('view')==='materials'||location.pathname.endsWith('/catalog.html')?'catalog':'market';cat=params.get('category')||'all';q=params.get('q')||'';A.close();render()});
 render();
 refresh().catch(e=>{
   if(!dataReady&&!window.SouqDemo?.isActive()){
@@ -1273,8 +1316,7 @@ refresh().catch(e=>{
   error(e);
 });
 setInterval(()=>{if(!document.hidden&&user&&dataReady&&((viewMode==='driver'&&['chats','account'].includes(tab))||(profile?.role==='admin'&&ADMIN_PORTAL)||(ownStore&&!ownStore.ok&&!ownStore.removed)))refresh().catch(()=>{})},60000);
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(() => {}));
-}
-
-
+// This file is loaded by the page after it has opened, so waiting for the page's own load would mean never.
+keepSavedCopies();
+const fresh=createFreshVersion({busy:()=>acting>0});
+if(ADMIN_PORTAL&&!db.preview){fresh.watch();addEventListener('pagehide',keepAdminPlace);backSteps()}
