@@ -223,6 +223,7 @@ html[lang][dir] body.admin-portal #toast[data-kind=error]:not(#_)::before{backgr
 html[lang][dir] body.admin-portal .admin-queue-acts button{white-space:nowrap;font-size:14px}
 
 .admin-report{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding:12px;border-radius:16px;border:1px solid var(--ad-line);background:var(--ad-soft,rgba(10,82,230,.06))}
+.admin-report .admin-queue-acts{flex-wrap:wrap}.admin-report .admin-queue-acts button{flex:1 1 auto;white-space:nowrap}
 .admin-report p{margin:0;font-size:14px;overflow-wrap:anywhere}
 .admin-report-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-report-top small{margin-inline-start:auto;opacity:.7}
