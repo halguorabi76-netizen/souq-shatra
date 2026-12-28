@@ -5,4 +5,4 @@ const d=f.contentDocument,W=f.contentWindow,tap=s=>{const e=[...d.querySelectorA
 const st=d.createElement('style');st.textContent='*{scrollbar-width:none!important}';d.head.append(st);
 tap('.tabs [data-v=market]');await w(4500);for(const s of want.getAll('tap')){tap(s);await w(1200)}
 const to=want.get('to');if(to){const e=d.querySelector(to);if(e)W.scrollTo(0,e.getBoundingClientRect().top+W.scrollY-(+want.get('off')||120))}
-await w(600);out.textContent+=f.id+' ready ';document.title='ready '+out.textContent})();
+if(want.get('y'))W.scrollTo(0,+want.get('y'));await w(1800);out.textContent+=f.id+' ready ';document.title='ready '+out.textContent})();

@@ -1,3 +1,5 @@
+(()=>{const r=window.fetch.bind(window);window.fetch=(u,i)=>/supabase\.co/.test(typeof u==='string'?u:u.url||String(u))?Promise.reject(new TypeError('test page: no real server')):r(u,i)})();
+const MEM={};
 try{sessionStorage.clear()}catch{}
 /* Throwaway test page: answers every server request from this browser only, with invented data. */
 (()=>{
@@ -26,20 +28,20 @@ const fresh=()=>({
  ['status','order:status:'+id('d',99)+':delivered','اكتمل توصيل الطلب','طلب قديم حُذف',4,id('d',99)],
  ['professional_login','professional:seller:login:'+id('b',2)+':x','دخول حساب بائع','الاسم: صاحب متجر الأناقة',5],['app_update','app:1','صدر تحديث للموقع','أُضيف قسم المركبات، ويمكن الآن نشر السيارات والدراجات فيه.',1.3]
  ].map(([k,key,title,body,d,o],i)=>({id:id('8',20+i),recipient_id:id('b',1),event_kind:k,event_key:key,title,body,order_id:o||null,product_id:null,read_at:i<3?null:iso(0),created_at:iso(d)})),{id:id('8',1),recipient_id:id('b',4),event_kind:'order',event_key:'order:1',title:'طلبك في الطريق',body:'خرج السائق بطلبك من معرض البيت',order_id:null,read_at:null,created_at:iso(.03)},{id:id('8',2),recipient_id:id('b',4),event_kind:'message',event_key:'chat:used:'+id('f',1)+':'+id('b',4),title:'رسالة جديدة',body:'نعم، ما زال متوفرًا',read_at:null,created_at:iso(.01)}],product_interactions:[],catalog_categories:[],delivery_settings:[{platform_fee:0,delivery_fee:2000,qi_number:''}],platform_settings:[{used_monthly_limit:5,used_listing_days:30,used_listing_price:0}],admin_audit:[],product_variants:[['أسود','q-bag.jpg',25000],['أبيض','q-shirt.jpg',27000]].map(([c,f,p],i)=>({id:id('6',i+1),product_id:id('a',7),store_id:id('c',2),label:c,attributes:{color:c},price:p,sale_price:null,stock:3,available:true,archived:false,image_path:f}))});
-let db;try{db=JSON.parse(localStorage.getItem(K))}catch{}if(!db||/reset/.test(location.search)){db=fresh();if(/as=new/.test(location.search)){db.chat_messages=[];db.account_notifications=[]}localStorage.setItem(K,JSON.stringify(db))}
-if(/[?&]check/.test(location.search)&&!db.checkRows){db.checkRows=1;db.catalog_categories=window.TRY_CATS||[];db.stores.forEach(x=>x.approved=true);db.profiles=db.profiles;const b=db.products[0];db.products.push({...b,id:id('a',91),name:'حذاء رياضي',price:25000,image_path:'q-shoes.jpg',review_status:'pending',check_id:'k1'},{...b,id:id('a',92),name:'حقيبة يد',price:28000,image_path:'q-bag.jpg',review_status:'pending',check_id:'k2'});localStorage.setItem(K,JSON.stringify(db))}
+let db;try{db=JSON.parse((MEM[K]||null))}catch{}if(!db||/reset/.test(location.search)){db=fresh();if(/as=new/.test(location.search)){db.chat_messages=[];db.account_notifications=[]}(MEM[K]=JSON.stringify(db))}
+if(/[?&]check/.test(location.search)&&!db.checkRows){db.checkRows=1;db.catalog_categories=window.TRY_CATS||[];db.stores.forEach(x=>x.approved=true);db.profiles=db.profiles;const b=db.products[0];db.products.push({...b,id:id('a',91),name:'حذاء رياضي',price:25000,image_path:'q-shoes.jpg',review_status:'pending',check_id:'k1'},{...b,id:id('a',92),name:'حقيبة يد',price:28000,image_path:'q-bag.jpg',review_status:'pending',check_id:'k2'});(MEM[K]=JSON.stringify(db))}
 if(!db.mine){db.mine=1;db.catalog_categories=window.TRY_CATS||[];const cid=n=>(db.catalog_categories.find(c=>c.name===n&&c.parent_id)||{}).id||null,used={_selling:{condition:'used'}},news={_selling:{condition:'new',sale_mode:'retail'}};
 db.stores=db.stores.slice(0,2);let c=1001;
 const P=[['قميص رجالي','ملابس',25000,'q-shirt',0],['حذاء رياضي','ملابس',38000,'q-shoes',0],['حقيبة يد مستعملة','ملابس',12000,'q-bag',1],['غلاية ماء','منزلية',22000,'q-kettle',0],['كرسي مكتب مستعمل','منزلية',45000,'q-chair',1],['مثقاب كهربائي','عدد وأدوات',55000,'q-drill',0],['شاشة مستعملة','أجهزة',140000,'q-tv',1],['دراجة هوائية','المركبات',90000,'p7',0,'دراجات هوائية'],['قاعة شحن مستعملة','المركبات',5000,'p8',1,'قطع غيار دراجات'],['قاعة شحن','أخرى',7000,'p5',1]];
 db.products=P.map(([n,cat,p,img,u,sub],i)=>prod(1+i,n,cat,p,5,1,{image_path:img+'.jpg',code:c++,created_at:iso(u?.1+i/50:3+i),attributes:u?used:news,catalog_category_id:sub?cid(sub):null}));
 const U=(n,t,p,img,d={})=>({id:id('f',20+n),owner_id:id('b',5),title:t,description:'وصف تجريبي',price:p,image_path:img+'.jpg',image_paths:[img+'.jpg'],status:'active',details:d,created_at:iso(.2*n+.3),expires_at:iso(-20)});
 db.used_listings=[U(1,'دب للأطفال',5000,'q-teddy',{bargain:true}),U(2,'تلفزيون بحالة جيدة',90000,'q-tv'),U(3,'عطر لم يُفتح',15000,'q-perfume'),U(4,'ألعاب أطفال',8000,'q-blocks',{negotiable:true}),...(/veh/.test(location.search)?[U(5,'دراجة هوائية للأولاد',60000,'p7',{vehicle:'bicycle'})]:[])];db.home_banners=[];db.product_variants=[];
-localStorage.setItem(K,JSON.stringify(db))}
+(MEM[K]=JSON.stringify(db))}
 const LIKE=(p,v)=>new RegExp('^'+p.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/_/g,'.')+'$','iu').test(String(v??''));
 const SPLIT=s=>{const o=[];let d=0,c='';for(const x of s){if(x==='(')d++;if(x===')')d--;if(x===','&&!d){o.push(c);c=''}else c+=x}o.push(c);return o};
 const TREE=s=>{const g=s.match(/^(or|and)\((.*)\)$/s);if(g){const k=SPLIT(g[2]).map(TREE);return r=>g[1]==='or'?k.some(f=>f(r)):k.every(f=>f(r))}
  const [,f,op,w]=s.match(/^(\w+)\.(\w+)\.(.*)$/s);return r=>op==='ilike'?LIKE(w,r[f]):op==='in'?w.slice(1,-1).split(',').includes(String(r[f])):String(r[f])===w};
-const save=()=>localStorage.setItem(K,JSON.stringify(db)),load=()=>{db=JSON.parse(localStorage.getItem(K))||db};
+const save=()=>(MEM[K]=JSON.stringify(db)),load=()=>{db=JSON.parse((MEM[K]||null))||db};
 const AS=(/as=(buyer|seller|driver|new)/.exec(location.search)||[])[1]||'',BUYER=!!AS;const user={id:id('b',{buyer:4,new:7,seller:3,driver:6}[AS]||1),aud:'authenticated',role:'authenticated',email:'admin@example.invalid',user_metadata:{}};
 const ADMIN=document.documentElement.dataset.portal==='admin';
 if(ADMIN){localStorage.setItem('sb-nbktyynshqldyerqtjrd-auth-token',JSON.stringify({access_token:'try',refresh_token:'try',token_type:'bearer',expires_at:Math.floor(now/1000)+36000,user}));localStorage.setItem('souq-admin-gate','1')}
