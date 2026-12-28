@@ -6,9 +6,11 @@
  const perfume='<path d="M10 3h4v3h-4zM9 6h6v3H9zM9 15h6"/><rect x="5" y="9" width="14" height="12" rx="3"/>';
  const wheels='<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/>';
  const car='<path d="M3 16v-3.5l2.2-1L7.5 7h8l3 4.5 2.5 1V16h-2.2M14.8 16H9.2M5.2 16H3M5.2 11.5h13.3M12 7v4.5"/><circle cx="7.2" cy="16.5" r="2"/><circle cx="16.8" cy="16.5" r="2"/>';
+ const motorcycle=wheels+'<path d="M5.5 16.5 9 11h6l3.5 5.5M9 16.5h5.5M15 11l-2-4h3M4.5 10H9l1.5 1"/>';
  const paths={
-  'المركبات':car,'سيارات':car,
-  'دراجات نارية':wheels+'<path d="M5.5 16.5 9 11h6l3.5 5.5M9 16.5h5.5M15 11l-2-4h3M4.5 10H9l1.5 1"/>',
+  'المركبات':motorcycle,'سيارات':car,'قطع غيار سيارات':car,
+  'دراجات نارية':motorcycle,
+  'قطع غيار دراجات':'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/>',
   'دراجات كهربائية':wheels+'<path d="M5.5 16.5h7L15.5 7h2l1 9.5M14 7h2M9.5 3.5 7 8h3.5L8.5 12"/>',
   'دراجات هوائية':wheels+'<path d="M5.5 16.5 9 9.5h6l3.5 7M9 9.5l3 7H5.5M12 16.5l3-7-.8-3H17M7.5 7.5h3"/>',
   'مواد غذائية':'<path d="M8 3h8v3H8zM7.5 6h9A1.5 1.5 0 0 1 18 7.5V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7.5A1.5 1.5 0 0 1 7.5 6ZM6 11h12M6 17h12"/>',

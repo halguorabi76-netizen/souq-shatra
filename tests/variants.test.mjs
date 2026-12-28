@@ -5,7 +5,7 @@ import {categoryDefinitions,combinations,variantKey,selectedProduct,cartKey,crea
 import {createPreviewModel,IDS} from '../preview-lab.js';
 const defs=name=>{const c=CATALOG_SEEDS.find(c=>c.name===name);return categoryDefinitions(CATALOG_SEEDS,c.id);};
 test('category definitions inherit applicable fields, keep specifications separate from axes, cover all catalog families',()=>{
- assert.equal(CATALOG_SEEDS.filter(c=>!c.parent_id).length,29);assert.equal(CATALOG_SEEDS.filter(c=>c.parent_id).length,105);
+ assert.equal(CATALOG_SEEDS.filter(c=>!c.parent_id).length,29);assert.equal(CATALOG_SEEDS.filter(c=>c.parent_id).length,107);
  for(const c of CATALOG_SEEDS){const d=categoryDefinitions(CATALOG_SEEDS,c.id);assert.equal(new Set(d.map(d=>d.key)).size,d.length,c.name);}
  const clothes=defs('قمصان وتيشيرتات');assert(clothes.some(d=>d.key==='size'&&d.variant));assert(clothes.some(d=>d.key==='material'&&!d.variant));assert(!clothes.some(d=>d.key==='ram'));
  assert(defs('هواتف').some(d=>d.key==='storage'&&d.variant));assert(!defs('خضار').some(d=>d.key==='size'));assert(defs('الحلويات').some(d=>d.key==='expiry'&&!d.variant));assert(!defs('عطور').some(d=>d.key==='skin'));
