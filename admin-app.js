@@ -9,6 +9,7 @@ import {createActivityCenter,bellIcon} from "./activity-center.js?v=183";
 import {createChat} from "./chat.js?v=7";
 import {renderAdminWorkspace,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=201";
 import {createDriverWorkspace,driverContact} from "./delivery-workspace.js?v=190";
+import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=1";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
   const abort=()=>controller.abort();
@@ -326,6 +327,35 @@ function sheet(h){
  const c=$('#sheet [data-a="back"],#sheet [data-a="close"]');c&&c.focus();
 }
 const head=t=>`<div class="sh"><h2>${t}</h2><button class="x" data-a="${ADMIN_PORTAL?'close':'back'}" aria-label="${ADMIN_PORTAL?'إغلاق':'الرجوع إلى الواجهة السابقة'}">${ADMIN_PORTAL?'✕':backIcon}</button></div>`;
+// Where a typed section goes (sectionOpen): what the admin chose so far, the search, and the two bodies of the box.
+let sectionPlace=null;
+function sectionEntry(catalog,id){const c=id&&(catalog||[]).find(x=>x.id===id&&x.active!==false);if(!c)return null;if(!c.parent_id)return {id:c.id,name:c.name,parent:''};const p=catalog.find(x=>x.id===c.parent_id&&x.active!==false);return p?{id:c.id,name:c.name,parent:p.name}:null}
+// Names that hold what was typed, then close spellings, then what sits inside a section with that name.
+function findSections(typed,catalog,limit=8){
+ const {key,similar}=window.SouqProductHelp,t=key(typed);if(!t)return [];
+ const all=(catalog||[]).map(c=>sectionEntry(catalog,c.id)).filter(Boolean),at=e=>(' '+key(e.name)).indexOf(' '+t)>=0?0:key(e.name).includes(t)?1:9;
+ const named=all.filter(e=>at(e)<9).sort((a,b)=>at(a)-at(b)||Number(!!a.parent)-Number(!!b.parent));
+ const found=[...named,...similar(typed,catalog,limit).map(e=>sectionEntry(catalog,e.id)),...all.filter(e=>e.parent&&key(e.parent).includes(t))];
+ return found.filter((e,i)=>e&&found.findIndex(x=>x?.id===e.id)===i).slice(0,limit);
+}
+function sectionFoundHtml(s,catalog){
+ const typed=s.find.trim(),list=typed?findSections(typed,catalog):window.SouqProductHelp.similar(s.name,catalog,4).map(e=>sectionEntry(catalog,e.id)).filter(Boolean);
+ if(!list.length)return `<p class="note">${typed?'لا يوجد قسم بهذا الاسم. جرّب كلمة أخرى.':'اكتب أول حروف القسم ليظهر هنا.'}</p>`;
+ return `<p class="note">${typed?'اضغط على القسم لاختياره':'أقرب الأقسام إلى الاسم المكتوب'}</p>`+list.map(e=>`<button type="button" class="admin-place-row" data-a="sectionPick" data-v="${esc(e.id)}"><b>${esc(e.name)}</b><small>${e.parent?'داخل '+esc(e.parent):'قسم رئيسي'}</small></button>`).join('');
+}
+const sectionNameField=s=>`<label for="secName">اسم القسم كما يراه الزبائن</label><input id="secName" maxlength="80" autocomplete="off" value="${esc(s.name)}">`;
+function sectionInsideHtml(s,catalog){
+ const t=s.target,id=esc(s.q.id),goods=Number(s.q.products)>1?'المنتجات':'المنتج';
+ if(!t)return `<label for="secFind">ابحث عن القسم</label><input id="secFind" type="search" enterkeyhint="search" autocomplete="off" placeholder="مثال: ملابس" value="${esc(s.find)}"><div id="secFound" class="admin-place-found" aria-live="polite">${sectionFoundHtml(s,catalog)}</div>`;
+ const move=main=>`<button type="button" ${main?'class="buy" ':''}data-a="sectionMerge" data-v="${id}">انقل ${goods} إلى «${esc(t.name)}» فقط</button><p class="note">لا يُضاف قسم جديد.</p>`;
+ return `<div class="admin-place-picked"><span><small>${t.parent?'داخل '+esc(t.parent):'قسم رئيسي'}</small><b>${esc(t.name)}</b></span><button type="button" data-a="sectionUnpick">تغيير</button></div>`
+  +(t.parent?move(true):`${sectionNameField(s)}<button type="button" class="buy" data-a="sectionApprove" data-v="${id}">أضفه قسما داخل «${esc(t.name)}»</button><p class="note">يظهر قسم فرعي جديد، وينتقل إليه ${goods}.</p><p class="admin-place-or">أو</p>${move(false)}`);
+}
+function paintSectionPlace(){
+ const s=sectionPlace,main=$('#secMain'),inside=$('#secInside');if(!s||!main||!inside)return;const on=s.mode==='main';main.hidden=!on;inside.hidden=on;
+ main.innerHTML=on?`${sectionNameField(s)}<button type="button" class="buy" data-a="sectionApprove" data-v="${esc(s.q.id)}">أضفه قسما رئيسيا</button>`:'';
+ inside.innerHTML=on?'':sectionInsideHtml(s,D.catalog);
+}
 const val=id=>($('#'+id)||{}).value?.trim()||'';
 // Confirmations are a small centred box, never a full page.
 function confirmBox(title,msg,ok,onOk,danger=false,no='تراجع'){
@@ -782,16 +812,33 @@ async function saveProduct(){
     }finally{productSaveBusy=false;if(button?.isConnected){button.disabled=false;button.textContent=cur?.id?'حفظ التعديلات':'إنشاء'}}
 }
 
-function productDetailBody(){
- const {p,n}=cur,chosen=selectedProduct(p,cur.vid),display=chosen||p,m=mrec(p.mid),owner=canSell()&&ownStore?.id===p.mid;
- const defs=[...categoryDefinitions(D.catalog||[],p.catalog_category_id),...(p.attributes?._custom_options||[])],vs=(p.variants||[]).filter(v=>!v.archived),axes=[...new Set(vs.flatMap(v=>Object.keys(v.attributes)))];
- const selected=cur.options||{},unit=p.attributes?._selling?.unit||p.attributes?.sale_unit||'قطعة';
- return `<div class="product-detail"><div class="tile big" id="productPhoto">${thumb(display)}</div><h1>${esc(p.name)}</h1><div id="productPrice">${window.SouqMarketplace.price(display,fmt)} <small>/ ${esc(unit)}</small></div>${p.has_variants?`<section class="va-choice" aria-label="خيارات المنتج">${variantChoices(p,defs,selected)}<p role="status">${chosen?esc(chosen.selectedVariant.label):'اختر خصائص النسخة المطلوبة؛ الخيارات غير المتوفرة معطلة.'}</p></section>`:''}
- ${owner?`<section class="item owner-product"><h2>إدارة منتجي</h2><div class="acts"><button data-a="pform" data-v="${p.id}">تعديل</button><button data-a="archiveProduct" data-v="${p.id}">${p.active?'أرشفة':'إعادة نشر'}</button><button data-a="pdel" data-v="${p.id}">حذف</button></div>${inventoryVariants(p,fmt)}</section>`:`<div class="row"><span>الكمية</span><div class="qty"><button type="button" data-a="pq" data-v="-1" aria-label="تقليل الكمية">−</button><b id="productQuantity">${n}</b><button type="button" data-a="pq" data-v="1" aria-label="زيادة الكمية">+</button></div></div><button type="button" class="buy" data-a="add" ${!chosen||chosen.stock<1?'disabled':''}>${!chosen?'اختر النسخة أولًا':chosen.stock<1?'غير متوفرة حاليًا':'أضف للسلة · '+fmt(chosen.price*n)}</button>`}
- ${p.desc?`<section><h2>معلومات المنتج</h2><p class="product-description">${esc(p.desc)}</p></section>`:''}${specifications(p,D.catalog||[])?`<details><summary>مواصفات المنتج</summary>${specifications(p,D.catalog||[])}</details>`:''}${m?`<a class="product-seller-card" href="./?store=${encodeURIComponent(m.id)}" data-a="visitStore" data-v="${esc(m.id)}">${window.SouqMarketplace.avatar(m,esc)}<div><b>${esc(m.name)}</b>${m.username?`<small dir="ltr">@${esc(m.username)}</small>`:''}<small>${esc(m.description||m.address||'عرض معلومات المتجر ومنتجاته')}</small>${m.verified?'<small class="seller-verified">✓ بائع موثّق</small>':''}</div><span>←</span></a>`:''}</div>`;
+// The decision stays under his thumb while he looks at the item the way a customer will see it.
+mountPhotoGallery();
+function reviewBar(kind,id,held){
+ const b=(decision,label,cls)=>`<button type="button" class="${cls}" data-a="reviewDo" data-v="${esc(kind+'|'+id+'|'+decision)}">${label}</button>`;
+ return `<div class="admin-review-bar"><small>${held?'قيد الانتظار. ':''}هكذا يراه الزبون بعد موافقتك.</small><div>${b('approve','موافقة','go')}${b('reject','رفض','danger')}${b('hold','قيد الانتظار','hold')}</div></div>`;
 }
-function psheet(){if(cur?.vid&&!cur.options)cur.options={...(cur.p.variants||[]).find(v=>v.id===cur.vid)?.attributes};if(!cur?.p){toast('المنتج غير متاح');return;}sheet(head(esc(cur.p.name))+'<div id="productDetailBody">'+productDetailBody()+'</div>');}
-function updateProductDetail(){const el=$('#productDetailBody');if(el)el.innerHTML=productDetailBody();}
+// A waiting edit is shown as already made: that is what his approval publishes.
+function productAfterReview(p){
+ const c=p.pending_changes;if(!c)return p;
+ return {...p,name:c.name??p.name,price:c.price??p.price,desc:'description' in c?c.description:p.desc,cat:c.category??p.cat,compare_at_price:'compare_at_price' in c?c.compare_at_price:p.compare_at_price,img:c.image_path?db.storage.from('products').getPublicUrl(c.image_path).data.publicUrl:p.img};
+}
+function productPhotos(p){
+ const held=(checksAdmin?.variant_photos||[]).filter(v=>v.product_id===p.id).map(v=>db.storage.from('products').getPublicUrl(v.image_path).data.publicUrl);
+ return [...new Set([p.img,...(p.variants||[]).filter(v=>!v.archived).map(v=>v.img),...held].filter(Boolean))];
+}
+function productDetailBody(){
+ const p=productAfterReview(cur.p),chosen=selectedProduct(p,cur.vid),display=chosen||p,m=mrec(p.mid),owner=canSell()&&ownStore?.id===p.mid;
+ const defs=[...categoryDefinitions(D.catalog||[],p.catalog_category_id),...(p.attributes?._custom_options||[])],photos=productPhotos(p),specs=specifications(p,D.catalog||[]);
+ const unit=p.attributes?._selling?.unit||p.attributes?.sale_unit||'قطعة',cat=(D.catalog||[]).find(c=>c.id===p.catalog_category_id)?.name||p.cat||'',back=p.attributes?._returnable;
+ const chips=[window.SouqCatalog.productType(p).condition==='used'?'مستعمل':'',typeof back==='boolean'?(back?'قابل للإرجاع':'غير قابل للإرجاع'):'',display.stock<1&&!p.has_variants?'غير متوفر':''].filter(Boolean);
+ return `<div class="used-detail used-v2 admin-product-view">${photos.length?photoGallery(photos,p.name,esc):`<div class="tile big" id="productPhoto">${thumb(display)}</div>`}<div class="used-detail-top">${cat?`<small>${esc(cat)}</small>`:''}<h1>${esc(p.name)}</h1><div id="productPrice" class="used-detail-price">${window.SouqMarketplace.price(display,fmt)} <small>/ ${esc(unit)}</small></div>${chips.length?`<div class="used-meta">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div>${m.id?`<div class="admin-view-store">${window.SouqMarketplace.avatar(m,esc)}<span><b>${esc(m.name)}</b><small>${esc(m.verified?'متجر موثّق':m.address||'متجر في الشطرة')}</small></span></div>`:''}${p.has_variants?`<section class="va-choice" aria-label="خيارات المنتج">${variantChoices(p,defs,cur.options||{})}<p role="status">${chosen?esc(chosen.selectedVariant.label):'اختر النوع المطلوب'}</p></section>`:''}${owner?`<section class="item owner-product"><h2>إدارة منتجي</h2><div class="acts"><button data-a="pform" data-v="${p.id}">تعديل</button><button data-a="archiveProduct" data-v="${p.id}">${p.active?'أرشفة':'إعادة نشر'}</button><button data-a="pdel" data-v="${p.id}">حذف</button></div>${inventoryVariants(p,fmt)}</section>`:''}${p.desc?`<section class="used-about"><h3>الوصف</h3><p class="used-detail-desc">${esc(p.desc)}</p></section>`:''}${specs?`<details class="admin-view-specs"><summary>المواصفات</summary>${specs}</details>`:''}${p.review_status==='pending'||p.pending_changes?reviewBar('product',p.id,p.review_hold):''}</div>`;
+}
+function psheet(){if(cur?.vid&&!cur.options)cur.options={...(cur.p.variants||[]).find(v=>v.id===cur.vid)?.attributes};if(!cur?.p){toast('المنتج غير متاح');return;}sheet(head('تفاصيل المنتج')+'<div id="productDetailBody">'+productDetailBody()+'</div>');}
+function updateProductDetail(){
+ const el=$('#productDetailBody');if(!el)return;el.innerHTML=productDetailBody();
+ const p=productAfterReview(cur.p),chosen=selectedProduct(p,cur.vid);if(chosen)showPhoto(el,productPhotos(p).indexOf(chosen.img),'instant');
+}
 function updateProductQuantity(){const chosen=selectedProduct(cur.p,cur.vid),el=$('#productQuantity'),add=$('#sheet [data-a="add"]');if(el)el.textContent=cur.n;if(add&&chosen)add.textContent='أضف للسلة · '+fmt(chosen.price*cur.n);}
 function cartRows(){return D.cart.map(c=>({c,p:selectedProduct(prod(c.pid),c.vid)}));}
 function captureCheckout(){if(tab!=='cartPage'||!$('#cn'))return;D.cust={name:val('cn'),phone:val('cp'),addr:val('ca')};checkoutNote=val('cno');save()}
@@ -1006,6 +1053,7 @@ const A={
    else if(decision==='hold')check(await db.rpc('set_review_hold',{p_kind:kind,p_id:id,p_on:true}));
    else if(kind==='store'){if(decision==='approve')check(await db.rpc('approve_store',{p_store:id,p_approved:true}));else{A.storeRemoveAsk(id);return}}
    else if(kind==='driver'){if(decision==='approve'){A.adminDriverAsk(id);return}A.driverReject(id);return}
+   if($('#sheet .admin-review-bar')&&!$('#shade').hidden)A.close();
    await refresh();if(!usedReview)await loadUsedReview();checksAdmin=null;await loadChecks();
    toast(decision==='approve'?'تمت الموافقة':decision==='hold'?'وُضع قيد الانتظار':'تم الرفض',decision==='approve'?'ok':decision==='hold'?'warn':'error')}),
   checksReload:()=>{checksAdmin=null;loadChecks()},
@@ -1015,18 +1063,25 @@ const A={
    sheet(head(r.id?'تعديل الممنوع':'إضافة شيء ممنوع')+`<form id="ruleForm" class="admin-wa-form" data-id="${esc(r.id)}"><label for="ruleLabel">الاسم</label><input id="ruleLabel" maxlength="80" value="${esc(r.label)}"><label for="ruleDetails">توضيح يساعد الفحص <small>(اختياري)</small></label><textarea id="ruleDetails" rows="3" maxlength="300">${esc(r.details)}</textarea><label for="ruleAction">عند العثور عليه</label><select id="ruleAction"><option value="block" ${r.action==='block'?'selected':''}>يُرفض ويُخبر البائع بالسبب</option><option value="review" ${r.action==='review'?'selected':''}>ينتظر قرارك</option></select><label class="va-check"><input id="ruleActive" type="checkbox" ${r.active?'checked':''}>مفعّل</label><button class="buy" type="submit">حفظ</button></form>`);
    $('#ruleForm').addEventListener('submit',e=>{e.preventDefault();A.ruleSave()})},
   ruleSave:()=>act(async()=>{const id=$('#ruleForm')?.dataset.id||null,label=val('ruleLabel').trim();if(label.length<2){toast('اكتب الاسم');return}check(await db.rpc('admin_save_rule',{p_id:id,p_label:label,p_details:val('ruleDetails'),p_action:val('ruleAction'),p_active:$('#ruleActive').checked}));checksAdmin=null;await loadChecks();A.close();toast('حُفظت القائمة')}),
-  sectionOpen:v=>{const q=(checksAdmin?.sections||[]).find(x=>x.id===v);if(!q)return;const roots=(D.catalog||[]).filter(c=>c.active&&!c.parent_id),name=c=>{const p=(D.catalog||[]).find(x=>x.id===c.parent_id);return (p?p.name+' / ':'')+c.name};
+  // One box decides where a typed section goes: a main section, or among the ones that exist, found by searching.
+  sectionOpen:v=>{const q=(checksAdmin?.sections||[]).find(x=>x.id===v);if(!q)return;const inside=sectionEntry(D.catalog,q.parent_id);sectionPlace={q,mode:inside?'inside':'main',name:q.name,find:'',target:inside};
    sheet(head('قسم جديد: '+esc(q.name))+`<div class="admin-section-form"><p class="note">كتبه ${esc(q.store||'تاجر')}. منتجه معروض الآن تحت «${esc(q.parent||'أخرى')}»، وينتقل وحده بعد قرارك.</p>
-    <section class="admin-panel"><h2>أضفه قسما جديدا</h2><div class="admin-wa-form"><label for="secName">اسم القسم كما يراه الزبائن</label><input id="secName" maxlength="80" value="${esc(q.name)}"><label for="secParent">مكانه</label><select id="secParent"><option value="">قسم رئيسي</option>${roots.map(c=>`<option value="${esc(c.id)}" ${c.id===q.parent_id?'selected':''}>داخل ${esc(c.name)}</option>`).join('')}</select><button type="button" class="buy" data-a="sectionApprove" data-v="${esc(q.id)}">أضف القسم</button></div></section>
-    <section class="admin-panel"><h2>أو ضع المنتج في قسم موجود</h2><div class="admin-wa-form"><label for="secTarget">القسم</label><select id="secTarget"><option value="">اختر القسم</option>${roots.flatMap(c=>[c,...D.catalog.filter(x=>x.active&&x.parent_id===c.id)]).map(c=>`<option value="${esc(c.id)}">${esc(name(c))}</option>`).join('')}</select><button type="button" data-a="sectionMerge" data-v="${esc(q.id)}">انقل المنتج إليه</button></div></section>
-    <button type="button" class="danger" data-a="sectionReject" data-v="${esc(q.id)}">رفض القسم وإبقاء المنتج تحت «${esc(q.parent||'أخرى')}»</button></div>`)},
+    <section class="admin-panel"><h2>أين تريد هذا القسم؟</h2><div id="secPlace">
+     <label class="admin-place-opt"><input type="radio" name="secMode" value="main" ${inside?'':'checked'}><span><b>قسم رئيسي</b><small>يظهر مع الأقسام الرئيسية في السوق</small></span></label><div id="secMain" class="admin-wa-form admin-place-body"></div>
+     <label class="admin-place-opt"><input type="radio" name="secMode" value="inside" ${inside?'checked':''}><span><b>ضمن الأقسام الموجودة</b><small>ابحث عن القسم ثم اختره</small></span></label><div id="secInside" class="admin-wa-form admin-place-body"></div></div></section>
+    <button type="button" class="danger" data-a="sectionReject" data-v="${esc(q.id)}">رفض القسم وإبقاء المنتج تحت «${esc(q.parent||'أخرى')}»</button></div>`);
+   $('#secPlace').addEventListener('input',e=>{const t=e.target;if(t.name==='secMode'){sectionPlace.mode=t.value;paintSectionPlace()}else if(t.id==='secName'){sectionPlace.name=t.value}else if(t.id==='secFind'){sectionPlace.find=t.value;$('#secFound').innerHTML=sectionFoundHtml(sectionPlace,D.catalog)}});
+   paintSectionPlace()},
+  sectionPick:v=>{sectionPlace.target=sectionEntry(D.catalog,v);paintSectionPlace()},
+  sectionUnpick:()=>{sectionPlace.target=null;sectionPlace.find='';paintSectionPlace();$('#secFind')?.focus()},
   sectionDecide:(id,decision,args={})=>act(async()=>{const r=check(await db.rpc('review_section',{p_id:id,p_decision:decision,p_name:args.name||null,p_parent:args.parent||null,p_target:args.target||null}));A.close();checksAdmin=null;await refresh();await loadChecks();toast(decision==='reject'?'رُفض القسم، وبقي المنتج مكانه':(decision==='merge'?'نُقل المنتج إلى قسمه':'أُضيف القسم إلى السوق')+(r?.moved>1?' ومعه '+r.moved+' منتجات':''),'ok')}),
-  sectionApprove:v=>{const name=val('secName').trim();if(name.length<2){toast('اكتب اسم القسم');return}A.sectionDecide(v,'approve',{name,parent:val('secParent')})},
-  sectionMerge:v=>{const target=val('secTarget');if(!target){toast('اختر القسم');return}A.sectionDecide(v,'merge',{target})},
+  sectionApprove:v=>{const {mode,target}=sectionPlace,name=sectionPlace.name.trim();if(name.length<2){toast('اكتب اسم القسم');return}if(mode==='inside'&&(!target||target.parent)){toast('اختر القسم');return}A.sectionDecide(v,'approve',{name,parent:mode==='inside'?target.id:''})},
+  sectionMerge:v=>{const {mode,target}=sectionPlace;if(mode!=='inside'||!target){toast('اختر القسم');return}A.sectionDecide(v,'merge',{target:target.id})},
   sectionReject:v=>confirmBox('رفض القسم؟','لن يُضاف القسم، ويبقى المنتج معروضا مكانه.','ارفضه',()=>A.sectionDecide(v,'reject'),true),
   reportClose:v=>{const [id,action]=String(v).split('|'),run=()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const r=await db.rpc('admin_close_report',{p_id:id,p_action:action});if(r.error&&!/report closed/.test(r.error.message))throw r.error;contentReports=null;usedReview=null;await loadContentReports();if(action==='disable_account')await refresh();toast(action==='dismiss'?'أُغلق البلاغ بلا مخالفة':action==='remove_listing'?'أُزيل الإعلان':action==='disable_account'?'أُوقف الحساب':'أُغلق البلاغ')});
    if(['disable_account','remove_listing'].includes(action))confirmBox('تأكيد',action==='disable_account'?'سيُوقف هذا الحساب وتختفي إعلاناته المستعملة. تستطيع إعادة تفعيله لاحقًا.':'سيختفي هذا الإعلان من السوق.','نعم',run,true);else run()},
-  reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;const url=p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,photos=(l.image_paths?.length?l.image_paths:[l.image_path]).filter(Boolean);sheet(head(esc(l.title))+`<div class="admin-used-detail">${photos.map(p=>`<img src="${esc(url(p))}" alt="" loading="lazy">`).join('')}<p class="admin-used-price">${l.price==null?'السعر عند التواصل':l.price===0?'مجاناً':fmt(l.price)}${l.details?.negotiable?' · قابل للتفاوض':''}</p><p>${esc(l.description||'')}</p></div>`)},
+  reviewUsedOpen:v=>{const l=(usedReview||[]).find(x=>x.id===v);if(!l)return;
+   sheet(head(esc(l.title))+usedDetail(l,{esc,fmt,image:p=>db.storage.from('used-items').getPublicUrl(p).data.publicUrl,chips:[deliveryZones.find(z=>z.id===l.zone_id)?.name],tail:usedSafety+reviewBar('used',l.id,l.review_hold)}))},
   usedAdminBargain:v=>act(async()=>{const [id,on]=String(v).split(':');check(await db.rpc('set_used_bargain',{p_id:id,p_on:on==='1'}));usedAdmin=null;await loadUsedAdmin();toast(on==='1'?'أُضيف إلى «لگطة»':'أُزيل من «لگطة»')}),
   usedAdminRemove:v=>{confirmBox('تأكيد','إزالة هذا الغرض من السوق؟','نعم',()=>act(async()=>{check(await db.rpc('used_listing_action',{p_id:v,p_action:'delete'}));usedAdmin=null;await loadUsedAdmin();toast('أُزيل الغرض')}),true)},
   waAdminSave:()=>act(async()=>{if(profile?.role!=='admin'||profile?.disabled)return;const number=val('waNumber'),secret=val('waSecret').trim(),token=val('waToken').trim(),digits=number.replace(/\D/g,'');if(token&&(token.length<40||/[•●*\s]/.test(token))){toast('رمز الإرسال غير صحيح؛ انسخه كاملًا من Meta (يبدأ بـ EAA)');$('#waToken')?.focus();return}if(digits&&digits.length<10){toast('رقم واتساب غير مكتمل؛ اكتبه مثل 07xxxxxxxxx أو اتركه فارغًا الآن');$('#waNumber')?.focus();return}if(/[•●*]/.test(secret)){toast('هذه نقاط الإخفاء وليست المفتاح؛ اضغط «إظهار» في Meta أولًا ثم انسخ النص الطويل');$('#waSecret')?.focus();return}if(secret&&secret.length<16){toast('المفتاح السري قصير؛ اضغط «إظهار» في Meta ثم انسخه كاملًا (حوالي 32 حرفًا)');$('#waSecret')?.focus();return}if(!digits&&!secret&&!token){toast('الصق App secret أو اكتب رقم واتساب ثم اضغط حفظ');$('#waSecret')?.focus();return}waAdmin=check(await db.rpc('admin_save_whatsapp_login',{p_number:number,p_app_secret:secret||null,...(token?{p_access_token:token}:{})}));admin();toast(waAdmin.enabled?'تم الحفظ — الدخول عبر واتساب مفعّل':waAdmin.has_secret&&!waAdmin.number?'تم حفظ المفتاح السري ✓ — أضف رقم واتساب بعد تسجيله في Meta':'تم الحفظ')}),
