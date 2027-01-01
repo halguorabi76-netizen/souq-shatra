@@ -41,6 +41,8 @@
  const refused=error=>/not_allowed:\s*(.*)$/s.exec(String(error?.message||error||''))?.[1]?.trim()??null;
  // What the seller reads after saving.
  function saved(p,isEdit){
+  // None left: customers do not see it, whatever else is true.
+  if(p?.active!==false&&p?.stock===0)return 'حُفظ المنتج، وهو مخفي عن الزبائن حتى تكتب كميته';
   if(p?.section_request_id)return p.review_status==='approved'?'نُشر منتجك تحت «أخرى»، وقسمك الجديد عند الإدارة':'وصل منتجك وقسمك الجديد إلى الإدارة';
   if(p?.review_status==='pending')return 'وصل منتجك إلى الإدارة، ويظهر للزبائن بعد موافقتها';
   if(p?.pending_changes)return 'حُفظ التعديل، وما يحتاج موافقة وصل إلى الإدارة';

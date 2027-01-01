@@ -3,12 +3,12 @@ import {mountPreviewPromotion,loadPublishedPromotion} from "./preview-promotion.
 const {createClient}=window.supabase;
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";
 import {createAdminSession} from "./admin-session.js?v=154";
-import {createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
+import {createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=112';
 import {showAlert} from "./alert-strip.js?v=1";
 import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=2";
 import {createActivityCenter,bellIcon} from "./activity-center.js?v=185";
 import {createChat} from "./chat.js?v=8";
-import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon,tellApproved,driverApprovedText,joinApprovedText} from "./admin-workspace.js?v=206";
+import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon,tellApproved,driverApprovedText,joinApprovedText} from "./admin-workspace.js?v=207";
 import {createDriverWorkspace} from "./delivery-workspace.js?v=192";
 import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
@@ -519,7 +519,7 @@ function orders(){
 mountPhotoGallery();
 function reviewBar(kind,id,held){
  const b=(decision,label,cls)=>`<button type="button" class="${cls}" data-a="reviewDo" data-v="${esc(kind+'|'+id+'|'+decision)}">${label}</button>`;
- return `<div class="admin-review-bar"><small>${held?'قيد الانتظار. ':''}هكذا يراه الزبون بعد موافقتك.</small><div>${b('approve','موافقة','go')}${b('reject','رفض','danger')}${b('hold','قيد الانتظار','hold')}</div></div>`;
+ return `<div class="admin-review-bar"><small>${held?'قيد الانتظار. ':''}${kind==='product'&&prod(id)?.stock===0?'الكمية صفر، فلن يراه الزبائن حتى يكتبها التاجر.':'هكذا يراه الزبون بعد موافقتك.'}</small><div>${b('approve','موافقة','go')}${b('reject','رفض','danger')}${b('hold','قيد الانتظار','hold')}</div></div>`;
 }
 // A waiting edit is shown as already made: that is what his approval publishes.
 function productAfterReview(p){
