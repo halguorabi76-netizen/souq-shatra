@@ -18,7 +18,7 @@
 :is(.admin-page-title h1,.admin-panel>h2,.admin-queue-head h2,.admin-more>h2)::after,.admin-page-title h1::before{display:none!important}
 :is(.admin-panel>h2,.admin-queue-head h2,.admin-more>h2){margin:0!important;padding:0!important;font-size:17px!important;font-weight:800!important;color:var(--od-ink)!important}
 .admin-queue :is(.warn,.is-ok,[data-a*=Keep],[data-a*=keep]){background:var(--od-tint)!important;color:var(--od-link)!important;border:0!important}
-:is(.sh,.flow-heading){display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 14px!important;padding:14px 0 6px!important;border:0!important;background:none!important;max-width:none!important}
+:is(.sh,.flow-heading){display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important;margin:0 0 14px!important;padding:14px 0 6px!important;border:0!important;background:none!important;max-width:none!important}
 .sh .x{order:-1!important;margin:0!important}
 :is(.sh .x,.flow-heading button,.pe-header button){flex:none!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;border:1.5px solid #C6D9EE!important;border-radius:50%!important;background:#fff!important;color:var(--od-link)!important;box-shadow:none!important;outline-offset:2px}
 .flow-heading button:last-child{margin-inline-start:auto!important}
@@ -32,13 +32,13 @@
 /* ---- 4. Card ---- */
 :is(.post-card,.cart-store,.pd-store,.dw-balance,.admin-panel,.admin-record,.admin-queue,.profile-card,.st-list){border:1.5px solid var(--od-line)!important;border-radius:var(--od-card)!important;background:#fff!important;box-shadow:none!important}
 /* ---- Product page ---- */
-.pd2 .tile.big{padding:2.5px!important;border:2.5px solid transparent!important;border-radius:28px!important;background:linear-gradient(#f2f4f7,#f2f4f7) padding-box,var(--mf-grad) border-box!important;overflow:hidden!important}
+.pd2 .tile.big{padding:0!important;outline:0!important;box-shadow:none!important;border:2.5px solid transparent!important;border-radius:28px!important;background:linear-gradient(#f2f4f7,#f2f4f7) padding-box,var(--mf-grad) border-box!important;overflow:hidden!important}
 .pd2 .tile.big img{border-radius:23px!important}
 .pd2 .pd-head h1{color:var(--od-ink)!important;font-size:20px!important}
 .pd2 .pd-fav{width:44px!important;height:44px!important;border:1.5px solid #C6D9EE!important;background:#fff!important;box-shadow:none!important;color:var(--od-link)!important}
 .pd2 .pd-store{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:10px 12px!important;margin:12px 0!important}
 .pd2 .product-seller-card{flex:1!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-.pd2 .pd-visit{min-height:40px!important;padding:0 14px!important;border-radius:20px!important;font-size:13px!important;white-space:nowrap!important}
+.pd2 .pd-visit{display:inline-flex!important;align-items:center!important;min-height:40px!important;padding:0 14px!important;border-radius:20px!important;font-size:13px!important;white-space:nowrap!important}
 .pd2 .pd-pick{display:flex!important;justify-content:space-between!important;align-items:center!important}
 .pd2 .pd-qty{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px!important}
 .pd2 .pd-qty small,.pd2 .pd-desc small{font-size:14px!important;font-weight:800!important;color:var(--od-ink)!important}
@@ -68,6 +68,7 @@
 .pe-form .pe-upload svg{width:34px!important;height:34px!important;stroke:var(--od-blue)!important;color:var(--od-blue)!important}
 .pe-form #pv:not(:has(img)){display:none!important}
 .pe-form .pe-pair{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;align-items:end!important}
+.pe-form .pe-pair{margin:12px 0 14px!important}.pe-form .pe-field{margin:0!important}
 .pe-form textarea{min-height:88px!important}
 .pe-form .pe-actions{position:sticky!important;bottom:0!important;z-index:4!important;display:flex!important;gap:10px!important;margin:0 -16px!important;padding:12px 16px!important;border:0!important;border-top:1.5px solid var(--od-line)!important;border-radius:24px 24px 0 0!important;background:#fff!important}
 .pe-form .pe-actions .buy{flex:1 1 auto!important;width:auto!important}
