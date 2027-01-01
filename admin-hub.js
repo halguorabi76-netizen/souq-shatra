@@ -41,11 +41,11 @@ export async function bootAdminHub(){
   window.SouqTheme?.set('light',false);
   root.setAttribute('data-tech-azure','');
   const stylesheet=document.createElement('link');
-  stylesheet.rel='stylesheet';stylesheet.href='tech-azure.css?v=5';
+  stylesheet.rel='stylesheet';stylesheet.href='tech-azure.css?v=6';
   const ready=new Promise(resolve=>{stylesheet.onload=resolve;stylesheet.onerror=resolve;});
   document.head.append(stylesheet);
   const [{mountAzureBloom}]=await Promise.all([import('./azure-bloom.js?v=9'),ready]);
   mountAzureBloom();
  }
- await import('./admin-app.js?v=237');
+ await import('./admin-app.js?v=238');
 }
