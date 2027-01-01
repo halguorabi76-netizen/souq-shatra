@@ -1,5 +1,7 @@
 # Pinned browser client
 
+Every page loads 2.117.3. The older 2.57.0 below is no longer shipped: it stays in `tests/` only, for the checks that compare the two.
+
 Supabase JavaScript 2.57.0, MIT license, copied from the package's `dist/umd/supabase.js` at https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js.
 
 Upstream SHA-256: `14998cfa794c1fab3f8b3c45cbaa60ca3721af53b8acabfa27658f453e52b267`. Repository SHA-256: `ac53454710a0cf1b5fa3a731f146f26ef1d2cc6f6b73e8b6530ddd0729c423c1`. Only a terminal newline was added. LICENSE is retained unchanged in this directory.

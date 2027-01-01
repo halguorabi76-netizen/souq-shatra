@@ -43,7 +43,9 @@ test('the section opens on its categories, and one of them shows its own only',(
 test("people's used vehicles show under the shops' new ones, by the chosen category",()=>{
  const used=[{id:'u1',title:'x',details:{vehicle:'motorcycle'}},{id:'u2',title:'بايسكل اطفال',details:{}},{id:'u3',title:'شاحن دراجة كهربائية',details:{}},{id:'u4',title:'دراجة كهربائية نظيفة',details:{}}];
  const all=market({used}).html;assert.match(all,/\(u1\)\(u2\)\(u4\)/);assert.doesNotMatch(all,/u3|rm-empty/);
- const bikes=market({used,sub:child('دراجات هوائية').id}).html;assert.match(bikes,/\(u2\)/);assert.doesNotMatch(bikes,/u1|u4/);assert.match(bikes,/data-a="usedVehiclesAll" data-v="bicycle"/);
+ const bikes=market({used,sub:child('دراجات هوائية').id}).html;assert.match(bikes,/\(u2\)/);assert.doesNotMatch(bikes,/u1|u4/);assert.match(bikes,/data-a="usedVehiclesAll">سوق المستعمل/);
+ const worn={attributes:{_selling:{condition:'used'}}},both=market({used,products:[item('n1','دراجات هوائية'),item('s1','دراجات هوائية',worn),item('s2','دراجات نارية',worn)],sub:child('دراجات هوائية').id}).html;
+ assert.match(both,/\[n1\].*مستعمل من المتاجر.*\[s1\].*مستعمل من أهالي الشطرة.*\(u2\)/);assert.doesNotMatch(both,/s2/);
  const cars=market({used:[...used,{id:'u5',title:'سيارة',details:{vehicle:'car'}}]}).html;assert.match(cars,/\(u1\)/);assert.doesNotMatch(cars,/u5/);
  const ebikes=market({sub:child('دراجات كهربائية').id}).html;assert.match(ebikes,/rm-empty/);assert.match(ebikes,/بِع دراجتك/);
  const parts=market({used,sub:child('قطع غيار سيارات').id}).html;assert.match(parts,/ستظهر قطع الغيار هنا/);assert.doesNotMatch(parts,/دراجتك|u1/);
@@ -73,5 +75,5 @@ test('a part is never taken for a whole vehicle, whatever its name says',()=>{
  assert.match(page,/\[horn\]/);assert.doesNotMatch(page,/\[door\]/);
  const {context}=market();for(const p of products){context.p=p;assert.equal(vm.runInContext('isVehiclePart(p)',context),true)}
  context.p=item('b','دراجات هوائية');assert.equal(vm.runInContext('isVehiclePart(p)',context),false);
- assert.equal(html.match(/isVehiclePart\((p|product)\)\?'':/g).length,2);
+ assert.equal(html.match(/isVehiclePart\((p|product)\)\?'':/g).length,1);
 });

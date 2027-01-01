@@ -13,13 +13,10 @@ html[data-tech-azure][lang][dir]:not(#_) {
   --az-caption: 12px;
   --az-price: 15px;
   --az-icon: 22px;
-  --az-space-1: 4px;
   --az-space-2: 8px;
   --az-space-3: 12px;
   --az-space-4: 16px;
-  --az-space-5: 20px;
   --az-space-6: 24px;
-  --az-space-8: 32px;
   --az-radius-small: 9px;
   --az-radius-control: 13px;
   --az-radius-card: 16px;
@@ -68,37 +65,12 @@ html[data-tech-azure][lang][dir]:not(#_) {
   --az-used: #F0D9C0;
   --az-new: #DCEBFF;
   --az-stores: #E9DEFF;
-  --az-picks: #FFE1E7;
   --az-gradient: linear-gradient(90deg, var(--az-action), var(--az-cyan), var(--az-blue), var(--az-indigo), var(--az-action), var(--az-cyan), var(--az-blue), var(--az-indigo), var(--az-action));
   --az-hero: linear-gradient(125deg, #2563eb, #0878e8 63%, #00a9f5);
   --az-bloom-duration: 450ms;
   --az-bloom-stagger: 45ms;
   --az-bloom-easing: cubic-bezier(0.2, 0.75, 0.25, 1);
   color-scheme: only light;
-}
-
-html[data-tech-azure][data-theme=dark][lang][dir]:not(#_) {
-  color-scheme: only dark;
-  --az-background: #000000;
-  --az-surface: #080A0F;
-  --az-subtle: #090F1C;
-  --az-tint: #071929;
-  --az-border: #234B73;
-  --az-text: #EDF7FF;
-  --az-secondary: #BED8F1;
-  --az-link: #4DB9FF;
-  --az-focus: #329BFF;
-  --az-shadow: 0 1px 8px #0006;
-  --az-success: #75e2bc;
-  --az-success-surface: #102e25;
-  --az-warning: #ffce7e;
-  --az-warning-surface: #372810;
-  --az-danger: #ffa4a8;
-  --az-danger-surface: #381921;
-  --az-used: #583C18;
-  --az-new: #183D73;
-  --az-stores: #48236D;
-  --az-picks: #542642;
 }
 
 html[data-tech-azure][lang][dir] body:is(.preview-lab,.azure-live,.admin-portal) {
@@ -279,11 +251,7 @@ html[data-tech-azure] [data-azure-tone="amber"] {--az-category-accent:#FFCB66;--
 html[data-tech-azure] [data-azure-tone="floral"] {--az-category-accent:#FFBAD8;--az-category-surface:#FFE3EC}
 html[data-tech-azure] [data-azure-tone="kids"] {--az-category-accent:#83E9FD;--az-category-surface:#F0E9FF}
 html[data-tech-azure] [data-azure-tone="paper"] {--az-category-accent:#FFE381;--az-category-surface:#FFF2D8}
-html[data-tech-azure][data-theme="dark"] [data-azure-tone] {--az-category-surface:color-mix(in srgb,var(--az-category-accent,var(--az-link)) 18%,var(--az-surface))}
 
 html[data-tech-azure][lang][dir] body.admin-portal #adminTop :is(.admin-hub-tab,.admin-icon-btn):not(#_):not(#_) {
  color:var(--az-text)!important;background:var(--az-tint)!important;border-color:var(--az-border)!important;
-}
-html[data-tech-azure][lang][dir] body.admin-portal #adminTop .admin-hub-tab[aria-current=page]:not(#_):not(#_) {
- color:var(--az-on-action)!important;background:var(--az-action)!important;
 }
