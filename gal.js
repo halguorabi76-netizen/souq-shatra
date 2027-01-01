@@ -7,7 +7,8 @@ s1:['home','home~scroll=700','tab:orders','tab:chats','tab:listings','pform','pf
 s2:['s:notifications','tab:sales','tab:market','s:arrange','tab:returns','tab:stock','tap=[data-a=pdel]','tab:listings~tap=[data-a=pform]'],
 d1:['home','home~scroll=600','tab:orders','tab:trips','tab:wallet','tab:chats','tab:account','tab:profilePage','sendPayment'],
 a1:['home','home~scroll=700','adminTab:products','adminTab:products~tap=[data-open]','adminTab:used','adminTab:used~tap=[data-open]','adminTab:orders','adminTab:sellers','adminTab:drivers','adminTab:customers','adminTab:sections','adminTab:banner','adminTab:settings','adminTab:activity','adminTab:payments','adminTab:delivery','adminTab:reports','adminTab:rules'],
-a2:['adminTab:stock','adminTab:categories','adminTab:notices','adminTab:invites','adminTab:audit','adminTab:stores','adminTab:approvals','notifications','op:config','op:admin']};
+a2:['adminTab:activity','adminTab:activity~tap=[data-open]','adminTab:invites','adminTab:catalog','adminTab:inventory','adminTab:notifications','adminTab:whatsapp','adminTab:checks','adminTab:banners','adminTab:audit','adminTab:more','op:config','adminTab:used~scroll=900','notifications','support','favorites','filters','login:m'],
+m1:['tap=[data-a=chatOpen]','tab:chats~tap=[data-a=chatOpen]','tap=.azure-home [data-a=prod]~cq:1~add~tab:market~cart~checkoutAddresses:1','cartMenu','claimAsk','tab:usedPage~tap=[data-a=usedOpen]~scroll=500','tab:profilePage~scroll=1100','changePassword','shareApp']};
 const P=new URLSearchParams(location.search),W=+(P.get('w')||384),H=+(P.get('h')||800),w=ms=>new Promise(r=>setTimeout(r,ms)),out=document.getElementById('out'),log=x=>out.textContent+=x+'\n';
 const act=(d,a,v)=>{const b=d.createElement('button');if(/^[sdo]p?$/.test(a)&&v){b.dataset[a]=v}else{b.dataset.a=a;if(v!==undefined)b.dataset.v=v}b.hidden=true;(d.querySelector('.app')||d.body).append(b);b.click();b.remove()};
 let zoom=+(P.get('z')||1);
