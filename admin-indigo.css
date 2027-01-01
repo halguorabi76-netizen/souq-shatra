@@ -437,7 +437,7 @@ html[lang][dir] body.admin-portal .admin-used-live .admin-used-acts button{displ
 .admin-review-bar>div:has(>button:nth-child(2):last-child){grid-template-columns:1fr 1fr}
 
 /* White letters on the green button (they were blue on green). */
-html[lang][dir] body.admin-portal .admin-main a.admin-tell:not(#_){background:#0B6B4B!important;color:#fff!important}
+html[lang][dir] body.admin-portal :is(.admin-main,.admin-tell-box) a.admin-tell:not(#_){background:#0B6B4B!important;color:#fff!important}
 @media (min-width:641px){.admin-used-live{max-width:640px}}
 
 /* Sections and categories: the name gets the room, and its button stays small beside it. */
@@ -446,3 +446,4 @@ html[lang][dir] body.admin-portal .admin-main .post-card>.row>div{flex:1;min-wid
 html[lang][dir] body.admin-portal .admin-main .post-card>.row b{display:block;font-size:16px}
 html[lang][dir] body.admin-portal .admin-main .post-card>.row small{color:#39445f!important;opacity:1;font-size:14px;line-height:1.5}
 html[lang][dir] body.admin-portal .admin-main .post-card>.row>button{flex:none!important;width:auto!important;min-height:44px;margin:0!important;padding:0 18px!important;font-size:15px}
+html[lang][dir] body.admin-portal .admin-tell-box a.admin-tell:not(#_){display:flex;justify-content:center;min-height:52px;align-items:center;margin:12px 0;font-size:16px}

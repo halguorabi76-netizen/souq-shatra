@@ -1,7 +1,7 @@
 export const bellIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>';
 export function visibleNotices(notices,mode,adminPortal=false){return notices.filter(n=>adminPortal?!['like','favorite'].includes(n.event_kind):['order','status','assigned','delivery_offer','app_update','site_update','warning','approval','message'].includes(n.event_kind));}
 export function unreadCount(notices,offers,seen){return notices.filter(n=>!['like','favorite'].includes(n.event_kind)&&!n.read_at).length+offers.filter(o=>!seen.has(o.order_id)).length;}
-export function noticeTone(n){return n.event_kind==='warning'?'warning':/إلغاء|ملغي|أُلغي/.test(n.title||'')?'error':/اكتمل|تم التسليم|تمت الموافقة|تم اعتمادك|نُشر غرضك/.test(n.title||'')?'success':'info';}
+export function noticeTone(n){return n.event_kind==='warning'?'warning':/إلغاء|ملغي|أُلغي/.test(n.title||'')?'error':/اكتمل|تم التسليم|تم تسليم|تم قبول|قادم إليك|في طريقه إليك|تمت الموافقة|تم اعتمادك|نُشر غرضك/.test(n.title||'')?'success':'info';}
 const noticeIcon=t=>`<svg viewBox="0 0 24 24" aria-hidden="true">${t==='warning'?'<path d="m12 3 10 18H2Z"/><path d="M12 9v5M12 17h.01"/>':`<circle cx="12" cy="12" r="9"/>${t==='success'?'<path d="m7 12 3 3 7-7"/>':'<path d="M12 7v6M12 17h.01"/>'}`}</svg>`;
 // What an administration notice is about: its label, its colour (CSS class) and its line icon.
 const ADMIN_KINDS={
@@ -51,7 +51,7 @@ export function interactionControls(productId,rows,E){return `<div class="ac-rea
 export function createActivityCenter(ctx){
  const E=ctx.esc;let owner=null,rows=[],offers=[],interactions=[],seen=new Set(),open=false,busy=false,generation=0,loaded=false,interactionVersion=0,orderVersion='';const reactionBusy=new Set(),dismissed=new Set();let returnFocus=null;
  // Conversations live beside the notices in the same panel: view = which of the two is showing.
- const fresh=new Set(),opened=new Set();let settling=false;
+ const fresh=new Set(),opened=new Set();let settling=false,again=false;
  let view='notices',threads=null,threadsFailed=false,backToList=false;
  // A customer has no list here: a message is a notice like the others and opens its own item or order.
  const hasMessages=()=>!!ctx.messages&&!get().adminPortal&&get().mode!=='buyer';
@@ -68,12 +68,12 @@ export function createActivityCenter(ctx){
  async function loadThreads(){if(!hasMessages()||!get().user)return;const gen=generation,list=await ctx.messages.list().catch(()=>null);if(gen!==generation)return;threadsFailed=!list;if(list)threads=list;paint();}
  // Opening the panel is seeing the notices: the red number goes at once, and comes back only if saving that failed.
  function paint(){const count=(open&&settling?0:noticeCount())+messageCount();document.querySelectorAll('[data-notice-count]').forEach(el=>{el.hidden=!count;el.textContent=count>99?'99+':count});document.getElementById('activityBell')?.setAttribute('aria-expanded',String(open));if(open)paintPanel();ctx.painted?.();}
- async function poll(){const g=get();if(!g.user||g.profile?.disabled||busy||document.hidden)return;loadThreads();const id=g.user.id;if(owner!==id)reset(id);const gen=generation,version=interactionVersion;busy=true;try{
+ async function poll(){const g=get();if(!g.user||g.profile?.disabled||document.hidden)return;if(busy){again=true;return;}again=false;loadThreads();const id=g.user.id;if(owner!==id)reset(id);const gen=generation,version=interactionVersion;busy=true;try{
   const results=await Promise.all([(g.adminPortal?ctx.db.from('account_notifications').select('*').eq('recipient_id',id).not('event_kind','in','(like,favorite)'):ctx.db.from('account_notifications').select('*').eq('recipient_id',id).in('event_kind',['order','status','assigned','delivery_offer','app_update','site_update','warning','approval','message'])).order('created_at',{ascending:false}).limit(100),ctx.db.from('product_interactions').select('product_id,kind').eq('user_id',id),g.mode==='driver'&&g.driver?.approved?ctx.db.rpc('delivery_offer_details'):Promise.resolve({data:[]})]);
   // Saved used ads live in their own table; a site opened before that table exists simply has none.
   const savedUsed=g.adminPortal?[]:await Promise.resolve(ctx.db.from('used_favorites').select('listing_id').eq('user_id',id)).then(r=>r?.error?[]:r?.data||[],()=>[]);
   const values=results.map(ctx.check);if(gen!==generation||get().user?.id!==id)return;const previous=new Set(rows.map(n=>n.id)),wasLoaded=loaded;rows=visibleNotices(values[0]||[],g.mode,g.adminPortal);if(wasLoaded&&!g.adminPortal){const fresh=rows.filter(n=>!n.read_at&&!previous.has(n.id));if(!open)showToasts(fresh);if(fresh.some(n=>n.event_key?.startsWith('used:')))ctx.usedChanged?.();}if(g.adminPortal)rows=rows.filter(n=>n.event_kind!=='professional_login'||!rows.some(join=>join.event_kind==='professional_join'&&join.event_key.split(':').slice(1,4).filter((_,i)=>i!==1).join(':')===n.event_key.split(':').slice(1,4).filter((_,i)=>i!==1).join(':')&&new Date(join.created_at)>=new Date(n.created_at)));if(version===interactionVersion)interactions=[...(values[1]||[]),...savedUsed.map(r=>({product_id:r.listing_id,kind:'favorite'}))];offers=values[2]||[];loaded=true;ctx.offers?.(offers);paint();const nextOrderVersion=rows.filter(n=>n.order_id).map(n=>n.id+'|'+n.event_key).join(',');if(nextOrderVersion!==orderVersion){await ctx.ordersChanged?.([...new Set(rows.filter(n=>n.order_id).map(n=>n.order_id))]);if(gen!==generation||get().user?.id!==id)return;orderVersion=nextOrderVersion;}if(open&&!document.hidden)await markViewed();
- }finally{if(gen===generation)busy=false;}}
+ }finally{if(gen===generation){busy=false;/* Something arrived while this look was on its way. */if(again){again=false;poll().catch(()=>{});}}}}
  function close(){open=false;removePanel();paint();if(returnFocus?.isConnected)returnFocus.focus();else document.getElementById('activityBell')?.focus();}
  // The administration panel. Every card names its kind and opens its own place; what was new when the panel opened stays marked until it closes.
  function dayOf(t){const d=new Date(t),today=new Date();today.setHours(0,0,0,0);const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);return isNaN(d)?'أقدم':d>=today?'اليوم':d>=yesterday?'أمس':'أقدم';}
@@ -120,7 +120,9 @@ export function createActivityCenter(ctx){
  // Going back (the phone's button) from a conversation opened in the panel returns to the list; leaving it any other way just closes it.
  document.addEventListener('souq-chat-closed',e=>{const back=backToList&&e.detail?.back;backToList=false;if(back&&get().user&&!open)show('messages').catch(ctx.error);});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&get().user)poll().catch(ctx.error);});
- setInterval(()=>{if(get().user&&(!get().adminPortal||get().profile?.role==='admin'))poll().catch(()=>{});},20000);
+ let beat=0;
+ // The live line brings news at once; this is the net under it, closer for a driver, who races others for an order.
+ setInterval(()=>{const g=get(),racing=g.mode==='driver'&&g.driver?.approved;if(++beat%(racing?1:3)===0&&g.user&&(!g.adminPortal||g.profile?.role==='admin'))poll().catch(()=>{});},7000);
  async function react(productId,kind,used=false){const g=get();if(!g.user||g.mode==='guest'){ctx.login();return false;}const key=productId+'|'+kind;if(g.profile?.disabled||!['favorite','like'].includes(kind)||reactionBusy.has(key))return false;reactionBusy.add(key);const active=interactions.some(r=>r.product_id===productId&&r.kind===kind);try{ctx.check(await (used?(active?ctx.db.from('used_favorites').delete().eq('user_id',g.user.id).eq('listing_id',productId):ctx.db.from('used_favorites').insert({user_id:g.user.id,listing_id:productId})):active?ctx.db.from('product_interactions').delete().eq('user_id',g.user.id).eq('product_id',productId).eq('kind',kind):ctx.db.from('product_interactions').insert({user_id:g.user.id,product_id:productId,kind})));if(get().user?.id!==g.user.id)return false;interactionVersion++;interactions=interactions.filter(r=>r.product_id!==productId||r.kind!==kind);if(!active)interactions.push({product_id:productId,kind});paint();return true;}finally{reactionBusy.delete(key);}}
  return {sync,show,close,poll,react,messages:()=>loadThreads(),notice:key=>rows.find(n=>n.event_key===key),controls:id=>interactionControls(id,interactions,E),favorites:()=>interactions.filter(r=>r.kind==='favorite').map(r=>r.product_id)};
 }
