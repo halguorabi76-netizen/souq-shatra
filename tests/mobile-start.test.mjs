@@ -27,26 +27,38 @@ test('pinned local browser SDK exposes the unchanged client/session/storage API 
 });
 
 
-test('the opening animation is short, a tap leaves at once, and it always hands over to the site',async()=>{
+test('the whole opening animation is seen, even on a slow phone; a tap leaves at once; it always hands over to the site',async()=>{
  const t=await readFile('index.html','utf8'),start=t.indexOf('<script>',t.indexOf('id="startupSplash"'))+8,source=t.slice(start,t.indexOf('</script>',start));
  assert.ok(t.includes('class="ss-logo"')&&t.includes('class="ss-name"'),'animated Shatra logo and name are in the splash');
- // Every part has finished when the page follows, 1.4s after the start.
- const parts=[...t.matchAll(/#startupSplash\.play \.ss-\w+\{animation:ss\w+ ([\d.]+)s ([\d.]+)s/g)];assert.equal(parts.length,4);for(const [,long,wait] of parts)assert.ok(+long + +wait<=1.4);
- const run=(ready=true,now=()=>1000)=>{const dataset=ready?{appReady:'true'}:{};const timers=[],events={},page={},splashEvents={},classes=new Set(),cls=new Set();
-  const splash={hidden:true,offsetWidth:1,classList:{add:(...k)=>k.forEach(x=>cls.add(x)),remove:(...k)=>k.forEach(x=>cls.delete(x)),contains:k=>cls.has(k)},addEventListener:(k,f)=>splashEvents[k]=f};
-  const c={document:{getElementById:()=>splash,documentElement:{dataset},visibilityState:'visible',addEventListener:(k,f)=>page[k]=f,body:{classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}}},window:{addEventListener:(k,f)=>events[k]=f},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},Date:{now}};
-  vm.runInNewContext(source,c);const fire=ms=>timers.filter(x=>x.ms===ms).at(-1).fn();return {timers,fire,events,page,splashEvents,classes,cls,splash,dataset};};
+ // Haider's own pace, and the page follows only when the last part has ended.
+ const parts=Object.fromEntries([...t.matchAll(/#startupSplash\.play \.ss-\w+\{animation:(ss\w+) ([\d.]+)s ([\d.]+)s/g)].map(([,n,long,wait])=>[n,[+long,+wait]]));
+ assert.deepEqual(parts,{ssFlow:[1.2,.6],ssDrop:[.7,1.9],ssShadow:[.7,1.9],ssWrite:[1.4,1.9]});
+ const length=+/LENGTH=(\d+)/.exec(source)[1];assert.equal(length,Math.round(1000*Math.max(...Object.values(parts).map(([a,b])=>a+b))));
+ const run=(ready=true)=>{const dataset=ready?{appReady:'true'}:{},timers=[],events={},page={},splashEvents={},classes=new Set(),cls=new Set(),sent=[],anims=[{animationName:'ssPop',currentTime:0},{animationName:'ssWrite',currentTime:0}];let now=1000,next=null;
+  const splash={hidden:true,offsetWidth:1,getAnimations:()=>anims,classList:{add:(...k)=>k.forEach(x=>cls.add(x)),remove:(...k)=>k.forEach(x=>cls.delete(x)),contains:k=>cls.has(k)},addEventListener:(k,f)=>splashEvents[k]=f};
+  const c={document:{getElementById:()=>splash,documentElement:{dataset},visibilityState:'visible',addEventListener:(k,f)=>page[k]=f,dispatchEvent:e=>sent.push(e.type),body:{classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}}},window:{addEventListener:(k,f)=>events[k]=f},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},Date:{now:()=>now},requestAnimationFrame:f=>{next=f},Event:class{constructor(type){this.type=type}}};
+  vm.runInNewContext(source,c);const fire=ms=>timers.filter(x=>x.ms===ms).at(-1).fn();
+  // One frame after `gap` ms: the browser moves every running part by the whole gap first, then calls the page.
+  const frame=gap=>{now+=gap;for(const a of anims)a.currentTime+=gap;const f=next;next=null;f?.(now)},play=(ms,step=16)=>{for(let at=0;at<ms;at+=step)frame(step)};
+  return {timers,fire,frame,play,events,page,splashEvents,classes,cls,splash,dataset,sent,anims};};
  let r=run();assert.equal(r.splash.hidden,false);assert.ok(r.classes.has('starting'));assert.ok(r.cls.has('open'),'the map itself shows at once');assert.equal(r.cls.has('play'),false,'waits for the page scripts before playing');
  r.page.DOMContentLoaded();assert.ok(r.cls.has('play'),'does not wait for pictures and fonts');
- r.fire(1400);assert.ok(r.cls.has('leaving'));r.fire(160);assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);
+ r.play(3200);assert.equal(r.cls.has('leaving'),false,'the name is still being written');r.play(200);assert.ok(r.cls.has('leaving'),'no idle wait after it');
+ r.fire(350);assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);assert.deepEqual(r.sent,['souq:opened']);
  r=run();r.fire(900);assert.ok(r.cls.has('play'),'starts by itself on a slow connection');
- {let now=1000;r=run(false,()=>now);r.page.DOMContentLoaded();r.fire(1400);assert.equal(r.cls.has('leaving'),false,'waits while the first screen is loading');r.dataset.appReady='true';r.fire(60);assert.ok(r.cls.has('leaving'),'then hands straight over to the ready screen');
-  r=run(false,()=>now);r.page.DOMContentLoaded();r.fire(1400);now+=4100;r.fire(60);assert.ok(r.cls.has('leaving'),'never later than about 4 seconds');}
+ // A phone that freezes for two seconds while the river is running goes on from the same place.
+ r=run();r.page.DOMContentLoaded();r.play(1008);r.frame(2000);assert.ok(r.anims[1].currentTime<1200,'nothing is jumped over');assert.ok(r.anims[0].currentTime>=3000,'the map itself is left alone');r.play(2000);assert.equal(r.cls.has('leaving'),false);r.play(300);assert.ok(r.cls.has('leaving'));
+ // Ten frames a second is slow, not frozen: the animation keeps its own pace.
+ r=run();r.page.DOMContentLoaded();r.play(3200,100);assert.equal(r.cls.has('leaving'),false);r.play(300,100);assert.ok(r.cls.has('leaving'));
+ r=run(false);r.page.DOMContentLoaded();r.play(3400);assert.equal(r.cls.has('leaving'),false,'waits while the first screen is loading');r.dataset.appReady='true';r.fire(60);assert.ok(r.cls.has('leaving'),'then hands straight over to the ready screen');
+ r=run(false);r.page.DOMContentLoaded();r.play(3400);r.frame(700);r.fire(60);assert.ok(r.cls.has('leaving'),'past 4 seconds the page shows its own loading');
  // A tap leaves at once, before the animation has started and even while the account is still loading.
- for(const type of ['pointerdown','click']){r=run(false);r.splashEvents[type]();assert.ok(r.cls.has('leaving'),type);r.fire(100);assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);}
+ for(const type of ['pointerdown','click']){r=run(false);r.splashEvents[type]();assert.ok(r.cls.has('leaving')&&r.cls.has('skipped'),type);r.fire(100);assert.equal(r.splash.hidden,true);assert.equal(r.classes.has('starting'),false);}
  assert.match(t,/#startupSplash\.leaving\{[^}]*pointer-events:none/,'a second tap already reaches the page');
- r=run();r.fire(8000);assert.equal(r.splash.hidden,true,'never traps the user');
+ r=run();r.fire(20000);assert.equal(r.splash.hidden,true,'never traps the user');
  r=run();r.events.pageshow({persisted:true});assert.equal(r.splash.hidden,true);
+ // A new version of the site reloads the page by itself: never in the middle of the animation.
+ assert.match(t,/createFreshVersion\(\{busy:[^}]*classList\.contains\('starting'\)/);assert.match(t,/addEventListener\('souq:opened',\(\)=>fresh\.attempt\(\)\)/);
 });
 test('the map screen comes before every stylesheet, on the phone launch colour, so nothing shows before it',async()=>{
  const launch=JSON.parse(await readFile('manifest.webmanifest','utf8')).background_color;

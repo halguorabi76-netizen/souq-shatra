@@ -1,4 +1,4 @@
-const CACHE = 'souq-shatra-design-v386';
+const CACHE = 'souq-shatra-design-v387';
 // What the market itself opens with (customers, sellers, drivers). tests/saved-copies.test.mjs keeps this list equal to what index.html loads,
 // so a phone never downloads the administration, the preview lab or a file nobody uses.
 const FIGMA_CORE=['./delivery-zones.js?v=165','./figma-ui.css?v=165','./monochrome.css?v=22','./ui-polish.css?v=16','./laser-theme.css?v=3','./used-market.css?v=13','./used-detail.js?v=2','./brand-unify.css?v=32','./checkout-review.css?v=3','./returns.css?v=2','./people.css?v=3','./settings.css?v=5','./seller-dashboard.css?v=7','./figma-ui.js?v=170','./section-rooms.js?v=5','./product-help.js?v=4','./photo-clean.js?v=1'];
