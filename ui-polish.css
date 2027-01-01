@@ -6,8 +6,6 @@
  --ui-touch:44px;
  --ui-rail:96px;
  --ui-text-xs:12px;
- --ui-text-sm:13px;
- --ui-quiet:color-mix(in srgb,var(--ink,#1d2a5a) 70%,var(--paper,#fff));
 }
 
 /* ---- Touch targets: 44px for everything the customer taps ----
@@ -26,13 +24,10 @@ html:root body .pd2 .pd-dots button[aria-pressed="true"]::before{width:26px;back
 /* ---- Bottom bar: readable labels (12px, contrast above 4.5:1) ---- */
 html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button{font-size:var(--ui-text-xs)!important;color:var(--ui-quiet)!important}
 html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button[aria-current=page]{color:var(--warm-2,var(--ink))!important}
-html[data-shatra-ui][data-theme=dark]:not([data-portal]) body .tabs button:not([aria-current=page]){color:var(--ui-quiet,#c3c8e6)!important}
-html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart{display:none!important}
 
 /* ---- Icons that replaced emoji ---- */
 html[data-shatra-ui]:not([data-portal]) body :is(.mk-icon,.picon,.profile-edit,.profile-gps,.profile-photo button,.used-ph-add b) svg{width:22px;height:22px;display:block;margin:auto}
 html[data-shatra-ui]:not([data-portal]) body :is(.profile-link,.profile-role-actions button,.profile-logout,[data-a=usedSell]) svg{width:20px;height:20px;vertical-align:-4px;margin-inline-end:4px;flex:none}
-html[data-shatra-ui]:not([data-portal]) body .profile-logout{color:var(--danger,#c62828)!important}
 
 /* ---- Product page below 1024px: the home button shares the purchase bar's row, so it never covers the heart or the store card ---- */
 @media (max-width:1023px){
@@ -63,9 +58,6 @@ html[data-shatra-ui]:not([data-portal]) body .profile-logout{color:var(--danger,
  html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs .navicon:not(#_){margin:0!important;padding:0!important;display:grid!important;place-items:center!important;min-height:0!important;line-height:1!important}
  html[data-shatra-ui][data-theme]:not([data-portal]) body .tabs button:not(#_){padding:8px 4px!important;margin:0!important;top:auto!important;translate:none!important}
  /* The cart lives in the rail on wide screens, so the floating button is not needed. */
- html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart{display:flex!important;position:relative!important;margin-top:auto!important;order:-1}
- html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart i{position:absolute;top:6px;inset-inline-end:16px;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:800;background:var(--warm-btn,var(--ink));color:#fff}
- html[data-shatra-ui]:not([data-portal]) body .tabs .tabs-cart i[hidden]{display:none}
  html[data-shatra-ui][data-theme]:not([data-portal]) body:not(.seller-workspace):not(.driver-workspace) #buyerFloating{display:none!important}
  /* The product page is a full-screen sheet with its own back button, so it keeps the whole width. */
  html:root body .pd2 .detail-home{display:none!important}

@@ -1,6 +1,5 @@
 /* الإعدادات: grouped rows like a phone's own settings, in the site's indigo. Follows day and night mode. */
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-page{--st-card:var(--surface,var(--card,#fff));--st-soft:var(--surface-2,var(--tile,#edf2f8));--st-ink:var(--ink,#0d1834);--st-mut:var(--ink-soft,var(--mut,#4e5d78));--st-line:var(--line,#dce3ee);--st-accent:#001a8c;--st-danger:#c0283f;display:flex;flex-direction:column;gap:18px;max-width:640px;margin:0 auto;padding:8px 16px 120px;color:var(--st-ink)}
-:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .st-page{--st-accent:#9cacfa;--st-danger:#ff8c9e}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-title h1{margin:4px 0 0;font-size:28px;font-weight:800;color:var(--st-ink)}
 /* Who you are */
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .st-profile{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:16px;border-radius:22px;border:1px solid var(--st-line);background:radial-gradient(120% 140% at 100% 0%,rgba(91,111,209,.16),transparent 60%),var(--st-card);color:var(--st-ink);text-align:start;box-shadow:0 10px 30px rgba(13,24,52,.06)}
@@ -41,10 +40,6 @@ html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account {
   --st-card:#fff;--st-ink:#1b3555;--st-mut:#61758d;--st-line:#dce8f5;
   --st-soft:#eaf5ff;--st-accent:#0878e8;--st-danger:#b4233d;
   max-width:640px;min-height:0;gap:14px;padding:8px 16px 28px;background:none;
-}
-html[data-tech-azure][data-shatra-ui][data-theme=dark] body #view .az-account {
-  --st-card:#14253b;--st-ink:#eaf5ff;--st-mut:#adc1d8;--st-line:#2b435f;
-  --st-soft:#203852;--st-accent:#94ccff;--st-danger:#ff9cab;
 }
 html[data-tech-azure] body #view .az-account > .section-title {margin:0 0 4px}
 html[data-tech-azure] body #view .az-account .section-title h1 {margin:0;color:var(--st-ink);font-size:24px}
@@ -129,9 +124,6 @@ html[data-tech-azure][data-shatra-ui][data-theme] body #view .az-account .az-acc
   border:1px solid var(--st-accent);border-radius:14px;font-size:14px;font-weight:700;
 }
 html[data-tech-azure] body #view .az-account .chat-inbox:empty {display:none}
-@media(max-width:350px) {
-  html[data-tech-azure] body #view .az-account .az-account-appearance {flex-wrap:wrap}
-}
 @media(prefers-reduced-motion:reduce) {.az-theme-choice::before {transition:none}}
 
 html[data-tech-azure] body[data-main-page=profilePage] .app:has(>.azure-nav) .topline .figma-header-brand {

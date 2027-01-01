@@ -53,28 +53,37 @@ function mixedMarket(tab,cat){
  for(const lib of [page.context.window.SouqMarketplace,page.context.window.SouqFigmaUI].filter(Boolean))lib.productCards=shown;
  return page;
 }
-test('the home shows one row of new sections, and the used market keeps its own band and its own kinds',()=>{
+test('the home shows one row of new sections, and the used market keeps its own band without any sections',()=>{
  const {context,view}=mixedMarket();vm.runInContext('market()',context);const home=view.innerHTML,at=mark=>home.indexOf(mark);
  const order=['<h2>الأقسام','sq-used','سوق الجديد</h2>','متاجر الشطرة','لبيتك وعائلتك</span></h2>','id="homeFeed"'].map(at);
  assert.ok(order.every((n,i)=>n>(order[i-1]??-1)),order.join());
  assert.doesNotMatch(home,/أقسام المستعمل|من المستعمل<|usedCategory|used-category-|data-kind="used"/);
  const rows=home.split('<section class="figma-section azure-categories').slice(1).map(x=>x.split('</section>')[0]);
  assert.deepEqual(rows.map(row=>[...row.matchAll(/class="category-card[^"]*" data-a="newCategory"/g)].length),[9,4]);
- // Every kind of used item is still a button on the used page.
- assert.match(code('usedPage'),/USED_KINDS\.slice\(1\),\.\.\.USED_EXTRA_SECTIONS.*customSections\('used'\)/);
+ assert.doesNotMatch(code('usedPage'),/used-kinds|USED_KINDS|USED_EXTRA_SECTIONS|customSections/);
 });
 test('no button asks for an action that is gone',()=>{
  for(const file of ['index.html','azure-storefront.js','marketplace.js','market-drawer.js','figma-ui.js'])assert.doesNotMatch(readFileSync(file,'utf8'),/newMarket|usedCategory\b|matTab/,file);
 });
-test("a shop's used item stays out of «سوق الجديد» and of an opened new section",()=>{
+test("a shop's used item stays out of «سوق الجديد», and in its own section it comes under the new ones",()=>{
  const home=mixedMarket();vm.runInContext('market()',home.context);assert.match(home.view.innerHTML,/\[fresh\]/);assert.doesNotMatch(home.view.innerHTML,/\[worn\]/);
- const section=mixedMarket('catalog','الأزياء والإكسسوارات');vm.runInContext('market()',section.context);
- assert.match(section.view.innerHTML,/\[fresh\]/);assert.doesNotMatch(section.view.innerHTML,/\[worn\]/);assert.match(section.view.innerHTML,/kind-mark" data-kind="new">جديد/);
+ const section=mixedMarket('catalog','الأزياء والإكسسوارات');section.context.filt.condition='all';
+ const shown=()=>{vm.runInContext('market()',section.context);return section.view.innerHTML};
+ assert.match(shown(),/\[fresh\].*مستعمل من المتاجر<\/h2>.*\[worn\]/);assert.match(shown(),/2 مادة/);assert.doesNotMatch(shown(),/kind-mark/);
+ section.context.filt.condition='new';assert.doesNotMatch(shown(),/\[worn\]|مستعمل/);assert.match(shown(),/kind-mark" data-kind="new">جديد/);
+ section.context.filt.condition='all';section.context.D.p=section.context.D.p.filter(p=>p.id==='worn');
+ assert.match(shown(),/\[worn\]/);assert.doesNotMatch(shown(),/rm-empty|لا توجد مواد/);
 });
-test("a shop's used item is found in the used section of its own group",()=>{
- const {context}=mixedMarket();vm.runInContext(html.match(/const usedKindOf=.*/)[0],context);
- const has=(cat,section)=>vm.runInContext('usedMatchesSection('+JSON.stringify({title:'x',store:{cat}})+','+JSON.stringify(section)+')',context);
- for(const [cat,section] of [['أحذية','clothing'],['أثاث','furniture'],['تلفزيونات','electronics'],['مستلزمات أطفال','kids'],['إطارات وبطاريات','parts'],['رياضة','hobbies'],['دراجات كهربائية','cat:دراجات كهربائية']])assert.equal(has(cat,section),true,cat);
+test('the used market holds what people post from home, never a product of a shop',()=>{
+ const context={D:{used:[{id:'old',status:'active',created_at:'2026-12-01'},{id:'gone',status:'sold'},{id:'late',status:'active',created_at:'2026-12-20'}]},publicMarketplace(){throw new Error('shops are not asked')},usedLive:l=>l.status==='active'};
+ vm.createContext(context);vm.runInContext(html.match(/const usedTime=.*/)[0]+code('usedAll'),context);
+ assert.deepEqual([...vm.runInContext('usedAll()',context)].map(l=>l.id),['late','old']);
+ assert.doesNotMatch(html,/usedFromStores|ومتاجرها|\['used','سوق المستعمل'\]/);assert.doesNotMatch(readFileSync('azure-storefront.js','utf8'),/ومتاجرها/);
+});
+test("on the stores page a shop's used item is found in the used section of its own group",()=>{
+ const {context}=mixedMarket();
+ const has=(cat,section)=>vm.runInContext('usedStoreIn('+JSON.stringify(cat)+','+JSON.stringify(section)+')',context);
+ for(const [cat,section] of [['أحذية','clothing'],['أثاث','furniture'],['تلفزيونات','electronics'],['مستلزمات أطفال','kids'],['إطارات وبطاريات','parts'],['رياضة','hobbies']])assert.equal(has(cat,section),true,cat);
  assert.equal(has('أحذية','kids'),false);assert.equal(has('دراجات كهربائية','hobbies'),false);
 });
 // A section a seller typed, and the administration did not add, is named to nobody but the seller and the administration.
@@ -92,7 +101,7 @@ test('customers never read a section name that is not on the list, and its produ
  assert.deepEqual([...context.D.p].map(p=>p.cat),['ملابس','مسابح','أخرى','أخرى','أخرى']);
  vm.runInContext('market()',context);assert.doesNotMatch(view.innerHTML,/دراجات|أقلام/);for(const id of ['shirt','beads','horn','pen'])assert.match(view.innerHTML,new RegExp('\\['+id+'\\]'));
  assert.match(view.innerHTML,/data-v="مسابح"/,'a main section the administration added keeps its own button');
- assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify([customSections('new').map(c=>c.name),customSections('used').map(c=>c.name)])",context)),[['مسابح'],[]]);
+ assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(customSections().map(c=>c.name))",context)),['مسابح']);
 });
 test('an old link with such a name opens the sections page instead',()=>{
  const {context,view}=typedMarket('catalog','للدراجات الكهربائيه');vm.runInContext('market()',context);

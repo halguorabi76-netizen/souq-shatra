@@ -43,7 +43,7 @@ test('the question comes before anything is sent, and only for a published produ
  assert.match(save,/if\(stock===0&&\$\('#factive'\)\.value==='true'\)/);assert.match(save,/answer===null\|\|cur!==draft\)return/);
 });
 test('every new product and every new option starts with one piece; an edit keeps the real number',()=>{
- const editor=read('product-editor.js');assert.match(editor,/s\.rows\.push\(fresh\(1\)\)/);assert.doesNotMatch(editor,/fresh\(0\)/);for(const f of ['index.html','admin-app.js'])assert.match(read(f),/'الكمية الموجودة عندك \*',p\?\.stock\?\?1,/);assert.doesNotMatch(page,/last\.stock/);assert.match(editor,/!v\.archived&&v\.stock===''\)throw Error\('اكتب كمية كل نسخة/);
+ const editor=read('product-editor.js');assert.match(editor,/s\.rows\.push\(fresh\(1\)\)/);assert.doesNotMatch(editor,/fresh\(0\)/);assert.match(page,/'الكمية الموجودة عندك \*',p\?\.stock\?\?1,/);assert.doesNotMatch(page,/last\.stock/);assert.match(editor,/!v\.archived&&v\.stock===''\)throw Error\('اكتب كمية كل نسخة/);
 });
 test('what is read after saving does not promise that customers see it',()=>{
  const c={window:{},setTimeout,clearTimeout};vm.runInNewContext(read('product-help.js'),c);const {saved}=c.window.SouqProductHelp;

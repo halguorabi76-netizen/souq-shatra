@@ -68,15 +68,23 @@ test('generated preview boots the actual buyer, seller and driver interfaces wit
  assert.equal(saved.seller_workspace_settings[0].settings.productCosts[saved.products[0].id],7000);
  await vm.runInContext('refresh()',context);
  assert.equal(vm.runInContext('workspace.productCost(D.p[0].id)',context),7000);
- vm.runInContext("db.preview.selectRole('driver')",context);await settle();assert.match(nodes.get('#view').innerHTML,/مساحة التوصيل/);assert.match(nodes.get('#view').innerHTML,/رصيد مستحق للتطبيق/);
+ vm.runInContext("db.preview.selectRole('driver')",context);await settle();assert.match(nodes.get('#view').innerHTML,/مساحة التوصيل/);assert.doesNotMatch(nodes.get("#view").innerHTML,/رصيد مستحق للتطبيق/,"delivery is free for drivers now");
 });
 
 test('generated embedded preview includes the toolbar stylesheet after production CSS version changes',()=>{const source=readFileSync(new URL('../preview.html',import.meta.url),'utf8');assert.match(source,/<link rel="stylesheet" href="preview-lab\.css\?v=\d+">/);});
 
 
-test('delivery may approve a new order before seller, but pickup waits for seller approval',async()=>{
+test('a driver takes a new order without any store approval, collects it and delivers it',async()=>{
  const {model,ids}=setup(),product=model.snapshot().products[0];model.setRole('buyer');const id=ok(await model.rpc('place_order',{p_store:ids.store,p_lines:[{id:product.id,quantity:1}],p_name:'Buyer',p_phone:'00000000000',p_address:'Private address'}));
  const notices=model.snapshot().account_notifications;for(const recipient of [ids.seller,ids.driver,ids.admin])assert.ok(notices.some(n=>n.order_id===id&&n.recipient_id===recipient));
- model.setRole('driver');assert.ok(ok(await model.rpc('delivery_offer_details')).some(o=>o.order_id===id));ok(await model.rpc('claim_delivery',{p_order:id}));assert.ok((await model.rpc('delivery_step',{p_order:id,p_status:'delivery'})).error);
- model.setRole('seller');ok(await model.rpc('set_order_status',{p_order:id,p_status:'accepted'}));model.setRole('driver');ok(await model.rpc('delivery_step',{p_order:id,p_status:'delivery'}));assert.equal(model.snapshot().products[0].stock,19);
+ model.setRole('driver');assert.ok(ok(await model.rpc('delivery_offer_details')).some(o=>o.order_id===id));ok(await model.rpc('claim_delivery',{p_order:id}));assert.equal(model.snapshot().orders[0].status,'accepted');
+ assert.ok(model.snapshot().account_notifications.some(n=>n.recipient_id===ids.seller&&/قادم إليك/.test(n.title)));
+ ok(await model.rpc('delivery_stage',{p_order:id,p_stage:'TAKEN'}));model.setRole('buyer');const seen=ok(await model.rpc('participant_orders',{}))[0];assert.equal(seen.status,'delivery');assert.ok(seen.driver_name&&seen.eta_at);
+ ok(await model.rpc('customer_delivery_action',{p_order:id,p_action:'received'}));assert.equal(model.snapshot().orders[0].status,'delivery','the customer\'s word ends nothing');
+ model.setRole('driver');ok(await model.rpc('delivery_step',{p_order:id,p_status:'delivered'}));assert.equal(model.snapshot().orders[0].status,'delivered');assert.equal(model.snapshot().products[0].stock,19);
+});
+test('a store that has run out can say so until the driver has collected the order',async()=>{
+ const {model,ids}=setup(),product=model.snapshot().products[0],place=async()=>{model.setRole('buyer');return ok(await model.rpc('place_order',{p_store:ids.store,p_lines:[{id:product.id,quantity:1}],p_name:'Buyer',p_phone:'00000000000',p_address:'Private address'}))};
+ const one=await place();model.setRole('driver');ok(await model.rpc('claim_delivery',{p_order:one}));model.setRole('seller');ok(await model.rpc('set_order_status',{p_order:one,p_status:'cancelled'}));assert.equal(model.snapshot().products[0].stock,20);
+ const two=await place();model.setRole('driver');ok(await model.rpc('claim_delivery',{p_order:two}));ok(await model.rpc('delivery_stage',{p_order:two,p_stage:'TAKEN'}));model.setRole('seller');assert.ok((await model.rpc('set_order_status',{p_order:two,p_status:'cancelled'})).error);
 });

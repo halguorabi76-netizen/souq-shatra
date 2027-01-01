@@ -4,7 +4,7 @@
  * two minutes without a touch. Never while something is open, being typed, being picked or being saved.
  * Shared by the market and the administration. */
 const NUMBER=/souq-shatra-design-v(\d+)/,TRIED='souq-fresh-tried',AGAIN=10*60e3,QUIET=2*60e3,PICKING=3*60e3;
-export const OPEN='#shade:not([hidden]),.confirm-modal,#chatPop,#activityPanel,dialog[open],input:focus,textarea:focus,select:focus';
+export const OPEN='#shade:not([hidden]),.confirm-modal,#chatPop,#activityPanel,dialog[open],.hold-layer,input:focus,textarea:focus,select:focus';
 const number=text=>Number(NUMBER.exec(text||'')?.[1]||0);
 
 export function createFreshVersion({busy=()=>false,save=()=>{},env=globalThis}={}){

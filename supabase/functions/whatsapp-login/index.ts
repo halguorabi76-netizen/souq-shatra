@@ -30,11 +30,11 @@ export const userIdEmail = async (id) => 'wau' + (await sha256(id)).slice(0, 32)
 // The customer account kept beside a seller or driver account with the same number.
 export const customerEmail = (key) => 'wac' + key.replace(/@.*$/, '') + '@phone.souq-shatra.invalid';
 
-// The automatic reply after a code message; the link brings the customer back to finish signing in.
-const SITE = 'https://souq-shatra.halguorabi76.workers.dev/?wa=1';
+// The automatic reply after a code message sends the person back to the app they came from.
+// No link: it opened another browser page, where the waiting sign-in does not exist.
 export const replyText = linked => linked
- ? '✅ تم تأكيد رقمك في سوق الشطرة.\nارجع إلى الموقع ليكتمل دخولك تلقائيًا:\n' + SITE + '\nإن لم تكن أنت من طلب الدخول فراسل الدعم فورًا.'
- : 'لم نجد طلب دخول بهذا الرمز أو انتهت صلاحيته.\nاطلب رمزًا جديدًا من الموقع:\n' + SITE;
+ ? '✅ تم تأكيد رقمك في سوق الشطرة.\nعد الآن إلى التطبيق وحدّثه، وستجد نفسك داخل حسابك.\nإن لم تكن أنت من طلب الدخول فراسل الدعم فورًا.'
+ : 'لم نجد طلب دخول بهذا الرمز أو انتهت صلاحيته.\nعد إلى التطبيق واطلب رمزًا جديدًا.';
 // Number, webhook token, app secret and reply token come from the admin page (database), with optional env fallbacks.
 export function createHandler({ url, anonKey, serviceKey, number: envNumber, verifyToken: envToken, appSecret: envSecret, accessToken: envAccess, fetcher = fetch }) {
  const service = { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' };
@@ -143,7 +143,7 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
   // Incoming WhatsApp messages from Meta, signed with the app secret.
   const signature = req.headers.get('x-hub-signature-256');
   if (signature !== null) {
-   const raw = await req.text(), { appSecret, accessToken } = await config();
+   const [raw, { appSecret, accessToken }] = await Promise.all([req.text(), config()]);
    // A reply inside the 24-hour window the customer opened (free service message).
    const answer = async (phoneId, to, linked) => {
     if (!accessToken || !/^[0-9]{5,30}$/.test(String(phoneId || '')) || !to) return 'no_token';
@@ -151,7 +151,7 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
     return sent ? sent.status : 'network';
    };
    if (!appSecret || !sameText(signature, 'sha256=' + await hmac(appSecret, raw))) return new Response('bad signature', { status: 401 });
-   await seen('webhook');
+   const noted = seen('webhook'); // Saved beside the reply, so the person does not wait for it.
    try {
     for (const entry of JSON.parse(raw).entry || []) for (const change of entry.changes || []) {
      const contacts = change.value?.contacts || [];
@@ -172,6 +172,7 @@ export function createHandler({ url, anonKey, serviceKey, number: envNumber, ver
      }
     }
    } catch { /* Meta retries non-200 replies; a bad message must not cause a retry storm. */ }
+   await noted;
    return new Response('ok');
   }
   // Requests from the site.
