@@ -13,7 +13,7 @@ function client(file){
  return {db,locks:()=>lockCalls};
 }
 test('admin session resolves even when another tab holds the legacy auth lock',async()=>{
- const old=client('vendor/supabase/supabase-2.57.0.js');
+ const old=client('tests/supabase-2.57.0.js');
  assert.equal(await Promise.race([old.db.auth.getSession().then(()=> 'resolved'),new Promise(r=>setTimeout(()=>r('blocked'),50))]),'blocked');assert.ok(old.locks()>0);
  const next=client('vendor/supabase/supabase-2.117.3.js');
  let timer;

@@ -14,8 +14,8 @@ test('Figma cards use real IDs, stored favorites and variant-aware sale prices',
 });
 test('public layer has no React replacement, demo account switcher or data writes',()=>{
  const code=read('figma-ui.js');assert.doesNotMatch(code,/createClient|\.rpc\(|localStorage|setRole|RoleSwitcher|Dashboard|\badmin\b|react-dom/);
- assert.match(read('index.html'),/data-shatra-ui=/);assert.match(read('sw.js'),/figma-ui\.css\?v=164/);assert.match(read('scripts/build.mjs'),/\['figma-ui.css','figma-ui.js','delivery-zones.js'/);
- assert.match(read('figma-ui.css'),/#001a8c/);assert.match(read('figma-ui.css'),/#080d1a/);assert.match(read('figma-ui.css'),/prefers-reduced-motion/);
+ assert.match(read('index.html'),/data-shatra-ui=/);assert.match(read('sw.js'),/figma-ui\.css\?v=165/);assert.match(read('scripts/build.mjs'),/\['figma-ui.css','figma-ui.js','delivery-zones.js'/);
+ assert.match(read('neon-theme.css'),/#0034cc/);assert.match(read('neon-theme.css'),/#0a52e6/);assert.match(read('figma-ui.css'),/prefers-reduced-motion/);
 });
 test('administration styling and existing business/authorization modules remain unchanged',()=>{
  for(const file of ['admin-portal.css','marketplace.js','product-editor.js','product-variants.js','config.js'])assert.equal(read(file),execFileSync('git',['show','HEAD:'+file],{encoding:'utf8'}),file+' must stay unchanged');

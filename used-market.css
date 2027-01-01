@@ -1,6 +1,6 @@
 /* «مستعمل الشطرة»: the used market's own page, ad sheet, sell form and my-ads list.
  * Indigo only, from laser-theme.css tokens. Loaded after it. */
-html[data-shatra-ui]:not([data-portal]) body{--used-accent:var(--laser-2,#3d7bff);--used-ink:var(--ink);--used-card:var(--surface);--used-line:var(--line)}
+html[data-shatra-ui]:not([data-portal]) body{--used-line:var(--line)}
 html[data-shatra-ui][data-theme=light]:not([data-portal]) body{--used-accent:var(--laser,#0034cc)}
 
 /* Page */
@@ -159,28 +159,24 @@ html[data-shatra-ui]:not([data-portal]) body .market-doors small:not(#_){font:50
 /* Ad photos: the gallery scrolls sideways (it was clipped to the first photo) */
 .used-detail.used-v2 .used-gallery{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 /* «قابل للتفاوض»: a quiet tag beside the price */
-.used-nego{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,#5b8cff 18%,transparent);color:#5b8cff;font:700 10.5px/1.6 Tajawal,system-ui,sans-serif;font-style:normal;vertical-align:middle;white-space:nowrap}
+.used-nego{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font:700 10.5px/1.6 Tajawal,system-ui,sans-serif;font-style:normal;vertical-align:middle;white-space:nowrap}
 html[data-theme=light] .used-nego{background:#f1f5ff;color:#0034cc}
 .used-nego-opt{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:14px;cursor:pointer}
 .used-nego-opt input{width:20px;height:20px;accent-color:#0a52e6}
 /* «لقطة»: a full-width tile on the home page and a gold tag on bargain cards */
-.sq-bargain{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 14px;padding:14px 16px;border-radius:22px;border:1px solid rgba(251,191,36,.45);background:linear-gradient(120deg,rgba(251,191,36,.18),rgba(10,82,230,.16) 60%,rgba(20,29,69,.6));color:inherit;font:inherit;text-align:start;cursor:pointer;box-shadow:0 10px 26px -14px rgba(251,191,36,.55)}
-html[data-theme=light] .sq-bargain{background:linear-gradient(120deg,#fff7e0,#f1f5ff 65%);border-color:#f6d27a}
-.sq-bargain-star{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#fbbf24,#f59e0b);box-shadow:0 8px 18px -8px rgba(245,158,11,.8)}
+.sq-bargain{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 14px;padding:14px 16px;border-radius:22px;border:1px solid rgba(251,191,36,.45);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.sq-bargain-star{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:16px}
 .sq-bargain-star svg{width:26px;height:26px;fill:#fff}
 .sq-bargain-text{flex:1;display:grid;gap:2px;min-width:0}
-.sq-bargain-text b{font:400 26px/1.1 "Aref Ruqaa",Tajawal,serif;color:#fbbf24}
-html[data-theme=light] .sq-bargain-text b{color:#b45309}
+.sq-bargain-text b{font:400 26px/1.1 "Aref Ruqaa",Tajawal,serif}
 .sq-bargain-text small{font-size:13px;opacity:.8}
-.sq-bargain-go{flex:none;font-size:22px;color:#fbbf24}
+.sq-bargain-go{flex:none;font-size:22px}
 .sq-bargain:active{transform:scale(.99)}
-.used-bargain{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:999px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300;font:800 11px/1.6 Tajawal,system-ui,sans-serif;font-style:normal;box-shadow:0 4px 10px -4px rgba(245,158,11,.8)}
+.used-bargain{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:999px;font:800 11px/1.6 Tajawal,system-ui,sans-serif;font-style:normal}
 .admin-used-acts{display:flex;gap:8px;flex:none}
 /* «لقطة» in the brand's laser indigo (no gold) */
-.sq-bargain{border-color:rgba(61,123,255,.55)!important;background:linear-gradient(120deg,rgba(10,82,230,.32),rgba(20,29,69,.7) 70%)!important;box-shadow:0 0 26px -8px rgba(10,82,230,.7)!important}
 html[data-theme=light] .sq-bargain{background:linear-gradient(120deg,#e3e5ff,#f6f7ff 70%)!important;border-color:#cfdaf5!important;box-shadow:0 10px 24px -14px rgba(0,52,204,.5)!important}
 .sq-bargain-star{background:linear-gradient(135deg,#3d7bff,#0034cc)!important;box-shadow:0 0 18px -2px rgba(10,82,230,.8)!important}
-.sq-bargain-text b,.sq-bargain-go{color:#5b8cff!important}
 html[data-theme=light] .sq-bargain-text b,html[data-theme=light] .sq-bargain-go{color:#0034cc!important}
 .used-bargain{background:linear-gradient(135deg,#3d7bff,#0034cc)!important;color:#fff!important;box-shadow:0 0 12px -2px rgba(10,82,230,.9)!important}
 
