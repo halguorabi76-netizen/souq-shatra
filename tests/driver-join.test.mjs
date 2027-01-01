@@ -49,7 +49,7 @@ test('free delivery shows no balance or limit; a fee or a debt brings them back'
   const paid=start({...driver(true),fee:500});paid.w.render(view);assert.match(paid.view.innerHTML,/يتوقف قبول طلبات جديدة عند بلوغ 5000/);
   const owing=start(driver(true,5000));owing.w.render(view);assert.match(owing.view.innerHTML,/بلغت حد المستحقات/);
  }
- assert.match(read('index.html'),/fee:deliverySettings\.platform_fee/);
+ assert.match(read('index.html'),/canReset,fee:deliverySettings\.platform_fee\}\),close:/);
 });
 test('the kind of vehicle is asked for, never a description',()=>{
  for(const f of ['index.html','delivery-workspace.js'])assert.doesNotMatch(read(f),/وسيلة التوصيل ووصفها/);

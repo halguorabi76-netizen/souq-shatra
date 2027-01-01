@@ -3,7 +3,7 @@
  * Presentation only; every button keeps the data-a / data-s actions the app already handles. */
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace{
  --se-bg:var(--az-background);--se-card:var(--az-surface);--se-ink:var(--az-text);--se-mid:var(--az-secondary);--se-muted:var(--az-secondary);--se-line:var(--az-border);--se-sand:var(--az-tint);
- --se-primary:var(--az-action);--se-on-primary:var(--az-on-action);--se-accent:var(--az-action);--se-accent-2:var(--az-action);--se-hero:var(--az-hero);
+ --se-primary:var(--az-action);--se-on-primary:var(--az-on-action);--se-accent:var(--az-action);--se-accent-2:var(--az-action);
  --se-page:var(--az-background);--se-bar:var(--az-surface);
  --se-green:var(--az-success);--se-green-bg:var(--az-success-surface);--se-amber:var(--az-warning);--se-amber-bg:var(--az-warning-surface);--se-red:var(--az-danger);--se-red-bg:var(--az-danger-surface);
  --sw-bg:var(--se-bg)!important;--sw-card:var(--se-card)!important;--sw-ink:var(--se-ink)!important;--sw-muted:var(--se-muted)!important;--sw-line:var(--se-line)!important;
@@ -48,31 +48,11 @@
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-toolbar{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;margin-bottom:8px!important}
 
 /* Today's sales */
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-hero{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:26px;background:var(--se-hero);color:#FFFFFF;box-shadow:0 12px 30px rgba(53,71,165,.22)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-hero-top small{font-size:13px;font-weight:500;color:#D5DCF7}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-pill{padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600;color:#FFFFFF}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-hero strong{font-size:34px;font-weight:800;line-height:1.25;color:#FFFFFF;overflow-wrap:anywhere}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-trend{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;font-weight:600;color:#9BE3B8}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-trend.down{color:#F5B3AA}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-trend.down svg{transform:scaleY(-1)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-trend svg{width:16px!important;height:16px!important;stroke:currentColor;fill:none;stroke-width:2}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-mini{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-mini div{display:flex;flex-direction:column;min-width:0}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-mini small{font-size:11px;font-weight:500;color:#B9C3EC}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-mini b{font-size:16px;font-weight:700;color:#FFFFFF;overflow-wrap:anywhere}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-note{margin:8px 4px 20px!important;font-size:12px!important;color:var(--se-muted)!important}
 
 /* Stat cards */
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-stat{display:flex!important;flex-direction:column;align-items:flex-start;gap:6px;padding:14px!important;border-radius:18px!important;background:var(--se-card)!important;border:1px solid var(--se-line)!important;text-align:start;color:var(--se-ink)!important;min-width:0;box-shadow:none!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-chip{display:grid;place-items:center;width:34px;height:34px;border-radius:11px}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-chip svg{width:18px!important;height:18px!important;stroke-width:2!important}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-green .se-chip{background:var(--se-green-bg);color:var(--se-green)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-amber .se-chip{background:var(--se-amber-bg);color:var(--se-amber)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-red .se-chip{background:var(--se-red-bg);color:var(--se-red)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-stat b{font-size:22px;font-weight:700;line-height:1.2}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-stat small{font-size:12px;font-weight:500;color:var(--se-muted);line-height:1.4}
 
 /* Section titles */
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-section{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
@@ -80,17 +60,10 @@
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-section button{background:none!important;border:0!important;padding:4px 0!important;font-size:13px!important;font-weight:600!important;color:var(--se-accent)!important;box-shadow:none!important}
 
 /* Followers (not enabled in the database yet: shown empty, never with invented numbers) */
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-card{background:var(--se-card);border:1px solid var(--se-line);border-radius:20px;padding:16px;margin-bottom:24px}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-dot{width:8px;height:8px;border-radius:50%;background:var(--se-ink)}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-dot.soft{background:var(--se-accent)}
 
 
 /* Order cards (dashboard and orders page) */
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-orders{gap:12px!important}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-new-orders{margin-bottom:24px}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-new-orders .sw-empty{padding:22px 16px!important;background:var(--se-card);border:1px dashed var(--se-line);border-radius:20px}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-new-orders .sw-empty svg{width:28px!important;height:28px!important}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-new-orders .sw-empty p{margin:6px 0 0!important;font-size:13px!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-order{background:var(--se-card)!important;border:1px solid var(--se-line)!important;border-radius:20px!important;padding:16px!important;box-shadow:none!important;color:var(--se-ink)!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-order-head b{font-size:15px;font-weight:700}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-order h3{font-size:15px!important;font-weight:700!important;margin:12px 0 2px!important}
@@ -113,7 +86,7 @@
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-menu-title{color:var(--se-muted)!important;font-weight:700!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-fold,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-card,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-product,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-category-list>button{background:var(--se-card)!important;border:1px solid var(--se-line)!important;border-radius:20px!important;box-shadow:none!important;color:var(--se-ink)!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-fold summary{font-size:15px!important;font-weight:600!important}
-:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-fold-icon,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-metric-icon,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-best-rank{background:var(--se-sand)!important;color:var(--se-mid)!important;border:0!important}
+:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-fold-icon,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-best-rank{background:var(--se-sand)!important;color:var(--se-mid)!important;border:0!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-segment .selected,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-product-tabs .selected{background:var(--se-primary)!important;border-color:var(--se-primary)!important;color:var(--se-on-primary)!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-product-tabs button{border-radius:14px!important;background:var(--se-card)!important;border:1px solid var(--se-line)!important}
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-product-info>b,:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-chart-total{color:var(--se-ink)!important}
@@ -128,10 +101,6 @@
 @media(min-width:800px){:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-nav>button.sw-fab{display:none!important}}
 
 /* Wider screens: same blocks, more room */
-@media(min-width:800px){
- :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-stats{grid-template-columns:repeat(3,minmax(0,220px))}
- :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .se-new-orders{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media(prefers-reduced-motion:no-preference){:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace :is(.se-stat,.sw-fab){transition:transform .15s ease}:is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace :is(.se-stat,.sw-fab):active{transform:scale(.97)}}
 
 :is(html[lang][dir][data-shatra-ui][data-theme],html[lang][dir]) body.seller-workspace.seller-workspace .sw-followers{display:block;margin-top:2px;font:600 13px/1.4 Tajawal,sans-serif;color:var(--ink-soft,#56648f)}

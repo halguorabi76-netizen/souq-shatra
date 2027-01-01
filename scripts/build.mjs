@@ -11,10 +11,10 @@ if(!appModule)throw new Error('Missing application source module');
 // Preserve the independent admin entry and its fast authorization gate.
 const portalMain=main;
 const adminTemplate=withVersion(await readFile('admin.html','utf8'));
-const admin=adminTemplate.replace(/(product-variants\.(?:js|css)|seller-workspace\.js|delivery-workspace\.js)\?v=\d+/g,m=>(m.includes('?v=121')||m.includes('?v=130')||m.includes('?v=139')||m.includes('?v=156')||m.includes('?v=157')||m.includes('?v=158'))?m:m.replace(/\?v=\d+$/,'?v=110'));
-await writeFile('admin.html',withPolicy(admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=237')));
+const admin=adminTemplate;
+await writeFile('admin.html',withPolicy(admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=239')));
 // The hub imports the admin app too: keep its version in step so no browser keeps an old copy.
-await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=237'));
+await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=239'));
 await writeFile('catalog.html',withPolicy(main.replace('<title>سوق الشطرة</title>','<title>أقسام وبحث سوق الشطرة</title>')));
 // Reuse the exact production interfaces, but replace their client at build time.
 // Preview never imports real configuration, Supabase, or live authentication.
@@ -23,7 +23,6 @@ const preview=portalMain
  .replace(/const sellerResumeHint=[^\n]*\n/,'const sellerResumeHint=false;\n')
  .replace('<head>','<head><script>if(window.top===window.self){const route=new URL("preview/",location.href);route.search=location.search;route.hash=location.hash;location.replace(route.href)}else{document.documentElement.setAttribute("data-embedded-preview","true");document.documentElement.setAttribute("data-tech-azure","")}</script><style>.az-account-appearance,.st-group:has(#stLook){display:none!important}</style>')
  .replace('<title>سوق الشطرة</title>','<title>مختبر معاينة واجهات سوق الشطرة</title><meta name="robots" content="noindex,nofollow">')
- .replace('<script src="demo-lab.js?v=51"></script>','')
  .replace(/<script src="vendor\/supabase\/supabase-2\.(?:57\.0|117\.3)\.js"><\/script>/,'').replace('const {createClient}=window.supabase;','import {createPreviewClient} from "./preview-lab.js?v=20261223";')
  .replace('import {SUPABASE_URL,SUPABASE_ANON_KEY} from "./config.js";','')
  .replace('const db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:accountSession?.storage},global:{fetch:apiFetch}});','const db=createPreviewClient();')
@@ -42,28 +41,26 @@ if(preview.includes('SUPABASE_ANON_KEY')||preview.includes('import {createClient
 await writeFile('preview.html',withPolicy(preview,false));
 await mkdir('www', { recursive: true });
 for (const file of ['figma-ui.css','figma-ui.js','delivery-zones.js','delivery-operations.js','delivery-operations.css']) await copyFile(file, `www/${file}`);
-for (const file of ['monochrome.css', 'ui-polish.css', 'laser-theme.css', 'used-market.css', 'brand-unify.css','neon-theme.css', 'tech-azure.css', 'market-frames.css', 'section-rooms.js', 'product-help.js', 'photo-clean.js', 'azure-storefront.js', 'azure-bloom.js', 'seller-dashboard.css', 'checkout-review.css', 'returns.css', 'people.css', 'settings.css', 'admin-indigo.css', 'visual-identity.css', 'market-drawer.js', 'professional-login.js', 'whatsapp-login.js', 'chat.js', 'chat.css', 'push-client.js', 'terms.html', 'privacy.html', 'store-explorer.js', 'used-detail.js', 'store-explorer.css', 'market-refinement.css', 'interaction-motion.js', 'alert-strip.js', 'fresh-version.js', 'account-access.js', 'index.html', 'admin.html', 'catalog.html', 'preview.html', 'preview-lab.js', 'preview-lab.css', 'preview-promotion.js', 'preview-promotion.css', 'preview-all.js', 'admin-portal.css', 'admin-whatsapp.css', 'admin-workspace.js', 'stable-viewport.css', 'buyer-experience.css', 'admin-hub.js', 'admin-session.js', 'admin-network-loading.js', 'admin-app.js', 'demo-lab.js', 'catalog-filter.js', 'marketplace.js', 'marketplace.css', 'activity-center.js', 'delivery-workspace.js', 'operations.css', 'config.js', 'product-variants.js', 'product-editor.js', 'product-options.js', 'product-variants.css', 'category-seeds.js', 'manifest.webmanifest', 'admin-manifest.webmanifest', 'sw.js', 'seller-workspace.js', 'seller-records.js', 'seller-workspace.css', 'site-palette.css', 'aurora-theme.css', 'main-aurora.css', 'main-loading.js', 'page-navigation.js', 'latin-digits.js', 'avatars.js', 'location-picker.js']) await copyFile(file, `www/${file}`);
+for (const file of ['monochrome.css', 'ui-polish.css', 'laser-theme.css', 'used-market.css', 'brand-unify.css','neon-theme.css', 'tech-azure.css', 'market-frames.css', 'order-cards.css', 'order-cards.js', 'section-rooms.js', 'product-help.js', 'photo-clean.js', 'azure-storefront.js', 'azure-bloom.js', 'seller-dashboard.css', 'checkout-review.css', 'returns.css', 'people.css', 'settings.css', 'admin-indigo.css', 'visual-identity.css', 'market-drawer.js', 'professional-login.js', 'whatsapp-login.js', 'chat.js', 'chat.css', 'push-client.js', 'terms.html', 'privacy.html', 'store-explorer.js', 'used-detail.js', 'store-explorer.css', 'market-refinement.css', 'interaction-motion.js', 'alert-strip.js', 'fresh-version.js', 'account-access.js', 'index.html', 'admin.html', 'catalog.html', 'preview.html', 'preview-lab.js', 'preview-lab.css', 'preview-promotion.js', 'preview-promotion.css', 'preview-all.js', 'admin-portal.css', 'admin-whatsapp.css', 'admin-workspace.js', 'stable-viewport.css', 'buyer-experience.css', 'admin-hub.js', 'admin-session.js', 'admin-network-loading.js', 'admin-app.js', 'catalog-filter.js', 'marketplace.js', 'marketplace.css', 'activity-center.js', 'delivery-workspace.js', 'operations.css', 'config.js', 'product-variants.js', 'product-editor.js', 'product-options.js', 'product-variants.css', 'category-seeds.js', 'manifest.webmanifest', 'admin-manifest.webmanifest', 'sw.js', 'seller-workspace.js', 'seller-records.js', 'seller-workspace.css', 'site-palette.css', 'aurora-theme.css', 'main-aurora.css', 'main-loading.js', 'page-navigation.js', 'latin-digits.js', 'avatars.js', 'location-picker.js']) await copyFile(file, `www/${file}`);
 // Include every referenced image, including temporary startup artwork.
 await cp('icons', 'www/icons', { recursive: true });
 await cp('vendor', 'www/vendor', { recursive: true });
 // The phone app (www/) is for customers, sellers and drivers only: the admin portal,
-// the preview lab and the demo tools stay on the private web address and never ship in the store build.
+// and the preview lab stay on the private web address and never ship in the store build.
 import { rm } from 'node:fs/promises';
 // The storefront itself uses azure-storefront.js, azure-bloom.js, tech-azure.css, preview-lab.css and
 // preview-promotion.*, so those stay: only the preview lab's own pages and scripts are left out.
-const APP_EXCLUDED=['admin.html','admin-app.js','admin-hub.js','admin-session.js','admin-network-loading.js','admin-portal.css','admin-indigo.css','admin-whatsapp.css','admin-manifest.webmanifest','preview.html','preview-lab.js','preview-all.js','demo-lab.js'];
+const APP_EXCLUDED=['admin.html','admin-app.js','admin-hub.js','admin-session.js','admin-network-loading.js','admin-portal.css','admin-indigo.css','admin-whatsapp.css','admin-manifest.webmanifest','preview.html','preview-lab.js','preview-all.js'];
 for (const file of APP_EXCLUDED) await rm(`www/${file}`, { force: true });
-// index.html and catalog.html are the same storefront page: both drop the admin and demo code.
+// index.html and catalog.html are the same storefront page.
 for(const page of ['index.html','catalog.html']){
  // The phone app's shell adds its own script to the page, so the page rules stay with the website.
- const appPage=withoutPolicy(await readFile(`www/${page}`,'utf8'))
-  .replace(/<script src="demo-lab\.js\?v=\d+"><\/script>/,'').replace(/<link rel="stylesheet" href="admin-portal\.css\?v=\d+">/,'')
-  .replace(/import \{renderAdminWorkspace\} from "\.\/admin-workspace\.js\?v=\d+";/,'const renderAdminWorkspace=()=>"";');
+ const appPage=withoutPolicy(await readFile(`www/${page}`,'utf8'));
  if(/demo-lab\.js|admin-workspace\.js|admin-portal\.css/.test(appPage))throw new Error(`The app build must not load admin or demo code (${page})`);
  await writeFile(`www/${page}`,appPage);
 }
 await rm('www/admin-workspace.js',{force:true});
-const appWorker=(await readFile('www/sw.js','utf8')).replace(/const CORE = \[[^\]]*\]/,core=>core.replace(/,?\s*'\.\/(?:admin[^']*|preview(?:\.html|-lab\.js|-all\.js)[^']*|demo-lab[^']*)'/g,'').replace('[,','['));
+const appWorker=(await readFile('www/sw.js','utf8')).replace(/const ADMIN_CORE = \[[^\]]*\]/,'const ADMIN_CORE = []');
 await writeFile('www/sw.js',appWorker);
 
 // Every file a page loads must be in the bundle: a missing module stops the whole app at its splash screen.
@@ -101,7 +98,7 @@ for(const file of ['admin.html','admin-app.js','admin-hub.js','admin-session.js'
 for(const file of ['catalog.html','manifest.webmanifest','sw.js'])await rm(`${ADMIN_WWW}/${file}`,{force:true});
 // The app opens on index.html: send it straight to the administration.
 await writeFile(`${ADMIN_WWW}/index.html`,'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>إدارة سوق الشطرة</title><script>location.replace("admin.html")</script></head><body style="background:#fff"></body></html>\n');
-const adminPage=withoutPolicy(await readFile(`${ADMIN_WWW}/admin.html`,'utf8')).replace(/<script src="demo-lab\.js\?v=\d+"><\/script>/,'');
+const adminPage=withoutPolicy(await readFile(`${ADMIN_WWW}/admin.html`,'utf8'));
 await writeFile(`${ADMIN_WWW}/admin.html`,adminPage);
 await checkBundle(ADMIN_WWW,['admin.html','admin-hub.js']);
 

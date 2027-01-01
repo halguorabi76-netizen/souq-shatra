@@ -54,18 +54,18 @@
 /* ---- Sections: round frames ---- */
 #view .azure-categories .category-cards{display:flex!important;gap:12px!important;margin:0!important;padding:4px 24px!important;overflow-x:auto!important;scroll-padding-inline:24px!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important}
 #view .azure-categories .category-card{flex:0 0 80px!important;width:80px!important;min-width:80px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;scroll-snap-align:start!important;color:var(--mf-ink)!important;font-size:13px!important;line-height:1.4!important;font-weight:500!important;text-align:center!important}
-#view .azure-categories .category-card>span[aria-hidden="true"]{position:relative!important;display:block!important;flex:none!important;width:80px!important;height:80px!important;padding:3px!important;overflow:hidden!important;border:3px solid transparent!important;border-radius:50%!important;background:var(--mf-frame)!important;box-shadow:none!important}
-#view .azure-categories .category-card>span[aria-hidden="true"] :is(.azure-category-story,img){position:absolute!important;inset:3px!important;width:auto!important;height:auto!important;border-radius:50%!important}
+#view .azure-categories .category-card>span[aria-hidden="true"]{display:block!important;flex:none!important;width:80px!important;height:80px!important;border-radius:50%!important;box-shadow:none!important}
+#view .azure-categories .category-card>span[aria-hidden="true"] :is(.azure-category-story,img){position:absolute!important;border-radius:50%!important}
 #view .azure-categories .category-card>span[aria-hidden="true"] img{width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;object-fit:cover!important}
 #view .azure-category-progress{margin-top:12px!important}
-.directory-art{width:62px!important;height:62px!important;border:var(--mf-line) solid transparent!important;border-radius:50%!important;background:var(--mf-frame)!important}
+.directory-art{width:62px!important;height:62px!important;border-radius:50%!important}
 .directory-art .azure-category-story{inset:3px!important;border-radius:50%!important}
 .directory-art img{border-radius:50%!important}
 
 /* ---- Product and used-item cards ---- */
 :is(#view,#sheet) :is(.figma-product-card,.used-card){position:relative!important;display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;text-align:start!important}
 :is(.figma-product-frame,.used-frame){position:relative!important;flex:none!important;width:100%!important;aspect-ratio:5/6!important;transition:scale .18s cubic-bezier(.3,.7,.3,1)!important}
-:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb){position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:var(--mf-grad)!important;box-shadow:none!important;outline:none!important;-webkit-mask:var(--mf-cut) 0 0/100% 100% no-repeat!important;mask:var(--mf-cut) 0 0/100% 100% no-repeat!important}
+:is(#view,#sheet) :is(.figma-product-media,.used-card .used-thumb){position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;-webkit-mask:var(--mf-cut) 0 0/100% 100% no-repeat!important;mask:var(--mf-cut) 0 0/100% 100% no-repeat!important}
 :is(#view,#sheet) :is(.figma-product-card,.used-card):active :is(.figma-product-frame,.used-frame){scale:.975!important}
 :is(#view,#sheet) :is(.figma-product-card,.used-card):active :is(.figma-product-media,.used-thumb)>:not(em,.mp-discount,.used-count){inset:4.5px!important;width:calc(100% - 9px)!important;height:calc(100% - 9px)!important}
 :is(.figma-product-frame,.used-frame):has(:is(.figma-product-media,.used-thumb):focus-visible){outline:3px solid #0B4FA3!important;outline-offset:3px!important;border-radius:var(--mf-r2)!important}
@@ -114,7 +114,7 @@
 @media(min-width:1100px){#view:not(.azure-home) :is(.market-materials,.offers-page,.mp-search-store,.sx-body) .figma-product-grid,.used-page .used-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 
 /* Sell strip: framed like the search, with its soft colour and its passing shine */
-.sq-used .sq-sell{width:calc(100% - 32px)!important;min-height:56px!important;margin:20px 16px 0!important;padding:0 14px!important;border:var(--mf-line) solid transparent!important;border-radius:var(--mf-r1)!important;background:linear-gradient(100deg,#DCEBFF,#E3FAFE 55%,#E8E6FF) padding-box,var(--mf-grad) border-box!important;color:#0B3F86!important}
+.sq-used .sq-sell{width:calc(100% - 32px)!important;min-height:56px!important;margin:20px 16px 0!important;border-radius:var(--mf-r1)!important;color:#0B3F86!important}
 
 /* ---- Stores: each card in its own shades of blue, a round picture or letter ----
  * The shades are a strip wider than the card that slides under it, so the phone does not redraw anything. It moves only on screen (data-lit). */

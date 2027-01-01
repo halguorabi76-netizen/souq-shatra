@@ -16,12 +16,8 @@
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .pe-return-options input:focus-visible+span{outline:3px solid #5b6fd1;outline-offset:2px}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .pe-return-options input[value=yes]:checked+span{border-color:#2f9e63;background:#e7f6ee;color:#17663f}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .pe-return-options input[value=no]:checked+span{border-color:#c43a4f;background:#fdecee;color:#9b2335}
-:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .return-badge.is-yes,:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .pe-return-options input[value=yes]:checked+span{background:#123826;color:#8fe0b3;border-color:#21613f}
-:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .return-badge.is-no,:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .pe-return-options input[value=no]:checked+span{background:#3b1820;color:#ffb3bf;border-color:#6e2a37}
-:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .pe-return-options span{background:#101827;border-color:#26324a;color:#f3f6ff}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .sw-return-missing{cursor:pointer;font:inherit;font-size:12px;font-weight:700;background:#fff6e0;color:#8a5a00;border:1px dashed #e0b44c}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .sw-return-request{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:12px;border-radius:14px;background:#fff6e0;border:1px solid #f0d189;color:#5c3d00}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .sw-return-request b{font-size:14px}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .sw-return-request small{font-size:12.5px;line-height:1.7}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .sw-return-request a{margin-top:6px;text-align:center;text-decoration:none;padding:10px;border-radius:12px;font-weight:700}
-:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .sw-return-request,:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .sw-return-missing{background:#33270d;border-color:#6b5420;color:#ffd98a}
