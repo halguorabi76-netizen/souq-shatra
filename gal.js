@@ -1,0 +1,18 @@
+// gal.html?d=now&s=buyer/home,buyer/cart~add,admin/adminTab:orders&inv=1 ; steps joined by ~
+const P=new URLSearchParams(location.search),W=+(P.get('w')||384),H=+(P.get('h')||800),w=ms=>new Promise(r=>setTimeout(r,ms)),out=document.getElementById('out'),log=x=>out.textContent+=x+'\n';
+const act=(d,a,v)=>{const b=d.createElement('button');if(/^[sdo]p?$/.test(a)&&v){b.dataset[a]=v}else{b.dataset.a=a;if(v!==undefined)b.dataset.v=v}b.hidden=true;(d.querySelector('.app')||d.body).append(b);b.click();b.remove()};
+async function open(spec){const [d,as,...rest]=spec.split('/');const steps=rest.join('/').split('~'),admin=as==='admin';const f=document.createElement('iframe');f.width=W;f.height=H;document.getElementById('fr').append(f);if(admin)localStorage.setItem('souq-admin-gate','1');
+ f.src=admin?`${d}/try-admin.html?reset&more&check`:`${d}/try-index.html?reset${as==='guest'?'':'&as='+as}`;const first=admin?'#adminBar':'.figma-product-media,.used-card,.sw-card,.ord,.dw-card,.wa-top';
+ for(let i=0;i<80&&!f.contentDocument?.querySelector(first);i++)await w(150);for(let i=0;i<80&&f.contentDocument.body.classList.contains('starting');i++)await w(150);await w(1300);
+ for(const s of steps){if(s==='home')continue;try{if(s.startsWith('tap='))f.contentDocument.querySelector(s.slice(4)).click();else if(s.startsWith('scroll=')){const y=s.slice(7);if(isNaN(y))f.contentDocument.querySelector(y).scrollIntoView();else{f.contentWindow.scrollTo(0,+y);f.contentDocument.querySelector('#sheet .sheet,.sheet')?.scrollTo(0,+y)}}else{const [k,...v]=s.split(':');act(f.contentDocument,k,v.length?v.join(':'):undefined)}}catch(e){log(spec+' ERR '+s+' '+e.message)}await w(700)}
+ return f}
+const inv={btn:{},card:{},input:{},text:{},bg:{},font:{}},add=(k,v,n)=>{const o=inv[k][v]??={n:0,ex:[]};o.n++;if(o.ex.length<3&&!o.ex.includes(n))o.ex.push(n)};
+function take(f,name){const g=f.contentWindow,d=f.contentDocument;for(const e of d.body.querySelectorAll('*')){const r=e.getBoundingClientRect();if(r.width<6||r.height<6)continue;const c=g.getComputedStyle(e);if(c.visibility==='hidden')continue;const nm=name+':'+(typeof e.className==='string'?e.className.split(' ')[0]:'')||e.tagName;
+ if(e.matches('button,a.buy,[role=button]')&&r.height>=28&&r.width>=60&&e.textContent.trim())add('btn',[c.backgroundImage!=='none'?'grad':c.backgroundColor,c.color,c.borderTopLeftRadius,Math.round(r.height/4)*4+'h',c.fontSize].join(' '),nm);
+ if(e.matches('input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea'))add('input',[c.backgroundColor,c.borderTopWidth+c.borderTopColor,c.borderTopLeftRadius,e.tagName==='TEXTAREA'?'':Math.round(r.height/4)*4+'h'].join(' '),nm);
+ if(!e.matches('button,input,select,textarea,img,svg *')&&r.width>140&&r.height>60&&parseFloat(c.borderTopLeftRadius)>0&&(c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.borderTopWidth!=='0px'))add('card',[c.borderTopLeftRadius,c.borderTopWidth+' '+c.borderTopColor,c.boxShadow==='none'?'flat':'shadow'].join(' '),nm);
+ if([...e.childNodes].some(x=>x.nodeType===3&&x.data.trim())){add('text',c.color,nm);add('font',c.fontSize+' '+c.fontFamily.split(',')[0],nm)}
+ if(c.backgroundColor!=='rgba(0, 0, 0, 0)')add('bg',c.backgroundColor,nm)}}
+(async()=>{const specs=P.get('s').split(',');const keep=!P.get('inv');for(const s of specs){const f=await open(s);if(!keep){take(f,s.slice(s.indexOf('/')+1).slice(0,22));f.remove()}}
+ if(!keep)for(const k in inv){const a=Object.entries(inv[k]).sort((x,y)=>y[1].n-x[1].n);log(`== ${k}: ${a.length}`);a.slice(0,+(P.get('top')||14)).forEach(([v,o])=>log(`${o.n} ${v}  [${o.ex.slice(0,2).join(' ')}]`))}
+ document.title='READY';log('READY')})();
