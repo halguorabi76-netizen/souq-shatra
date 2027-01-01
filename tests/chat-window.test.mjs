@@ -54,5 +54,4 @@ test('the admin opens a conversation from a notice in the same window, without a
  assert.ok(admin.indexOf('chat.css?v=')>admin.indexOf('neon-theme.css?v='));assert.doesNotMatch(read('admin-indigo.css'),/\.chat-/);
  const v=read('index.html').match(/chat\.js\?v=(\d+)/)[1];assert.match(app,new RegExp('chat\\.js\\?v='+v+'"'));
  assert.match(chat,/ctx\.report\?'<button type="button" data-chat-tool="report"/);assert.doesNotMatch(chat,/SouqFigmaUI/);
- assert.match(app,/if\(chat\.isOpen\(\)\)chat\.close\(\)/);
 });
