@@ -6,10 +6,10 @@ import {createAdminSession} from "./admin-session.js?v=154";
 import {createCatalogAdmin,catalogAdmin,categoryDefinitions,specifications,inventoryVariants,selectedProduct,cartKey,variantChoices,chooseVariant} from './product-variants.js?v=111';
 import {showAlert} from "./alert-strip.js?v=1";
 import {createFreshVersion,keepSavedCopies} from "./fresh-version.js?v=1";
-import {createActivityCenter,bellIcon} from "./activity-center.js?v=184";
+import {createActivityCenter,bellIcon} from "./activity-center.js?v=185";
 import {createChat} from "./chat.js?v=8";
-import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=203";
-import {createDriverWorkspace} from "./delivery-workspace.js?v=190";
+import {renderAdminWorkspace,ADMIN_SECTIONS,ADMIN_TABS,adminIcon} from "./admin-workspace.js?v=204";
+import {createDriverWorkspace} from "./delivery-workspace.js?v=191";
 import {usedDetail,usedSafety,photoGallery,showPhoto,mountPhotoGallery} from "./used-detail.js?v=2";
 async function apiFetch(resource,init={}){
   const controller=new AbortController(),source=init.signal||resource?.signal;
@@ -47,10 +47,11 @@ function withTimeout(promise,ms=12000){
   return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('انتهت مهلة الاتصال. تحقق من الإنترنت وأعد المحاولة.'),{name:'TimeoutError'})),ms)})]).finally(()=>clearTimeout(timer));
 }
 function error(e){if(e?.name==='TimeoutError'||e?.name==='TypeError')window.SouqLoading?.failed?.();if(e?.message?.includes('username:')){toast('اسم المستخدم من ٣ إلى ٣٠ حرفًا إنجليزيًا أو رقمًا أو شرطة سفلية، يبدأ بحرف');return;}if(e?.code==='23505'){toast('اسم المستخدم أو رمز النسخة مستخدم بالفعل؛ اختر اسمًا آخر');return;}if(e?.message?.includes('inventory changed')){toast('تغيّر مخزون هذا المنتج أثناء التعديل. أعد فتح المنتج لتحميل الكميات الجديدة ثم احفظ.');return;}if(e?.message?.includes('product unavailable')){toast('المنتج أو الكمية المطلوبة غير متوفرة حاليًا. عدّل الكمية وحاول مجددًا.');return;}if(e?.message?.includes('invalid quantity')){toast('اختر كمية صحيحة من ١ إلى ١٠٠ قطعة للطلب الواحد.');return;}if(e?.message?.includes('customer blocked by store')){toast('هذا الحساب محظور من الطلب في هذا المتجر. تواصل مع البائع.');return;}toast(e?.name==='AbortError'||e?.name==='TimeoutError'?'انتهت مهلة الاتصال. تحقق من الإنترنت وأعد المحاولة.':'تعذّر إكمال العملية: '+(e?.message||e))}
-import {readOrders,createDeliveryOperations} from './delivery-operations.js?v=173';
+import {readOrders,createDeliveryOperations} from './delivery-operations.js?v=174';
+import {orderSteps,orderNow} from './order-cards.js?v=1';
 function orderRead(){return readOrders(db)}
 const STCODE=['new','accepted','delivery','delivered','cancelled'];
-const fromOrder=o=>({id:o.id,mid:o.store_id,tracking:o.tracking||{},can_report_late:!!o.can_report_late,delivery_batch_id:o.delivery_batch_id,route_km:o.route_km,customer_lat:o.customer_lat,customer_lng:o.customer_lng,internal:o.internal,customer_action:Array.isArray(o.order_customer_actions)?o.order_customer_actions[0]:o.order_customer_actions,cancel_reason:o.cancel_reason||'',items:(o.order_items||[]).map(i=>({pid:i.product_id,name:i.product_name,price:i.price,q:i.quantity,vid:i.variant_id,variant_snapshot:i.variant_snapshot||{}})),total:o.total,st:Math.max(0,STCODE.indexOf(o.status)),ts:o.created_at,cust:{name:o.customer_name,phone:o.customer_phone||'',addr:o.address,note:o.note}});
+const fromOrder=o=>({id:o.id,mid:o.store_id,tracking:o.tracking||{},can_report_late:!!o.can_report_late,delivery_batch_id:o.delivery_batch_id,route_km:o.route_km,customer_lat:o.customer_lat,customer_lng:o.customer_lng,internal:o.internal,customer_action:Array.isArray(o.order_customer_actions)?o.order_customer_actions[0]:o.order_customer_actions,cancel_reason:o.cancel_reason||'',eta_at:o.eta_at||null,driver_name:o.driver_name||'',driver_vehicle:o.driver_vehicle||'',items:(o.order_items||[]).map(i=>({img:i.image_path?db.storage.from('products').getPublicUrl(i.image_path).data.publicUrl:'',pid:i.product_id,name:i.product_name,price:i.price,q:i.quantity,vid:i.variant_id,variant_snapshot:i.variant_snapshot||{}})),total:o.total,st:Math.max(0,STCODE.indexOf(o.status)),ts:o.created_at,cust:{name:o.customer_name,phone:o.customer_phone||'',addr:o.address,note:o.note}});
 function unavailableSession(e){
  return ['refresh_token_not_found','refresh_token_already_used','session_not_found','user_not_found'].includes(e?.code);
 }
@@ -484,24 +485,6 @@ function marketSection(section){
 }
 function driverPage(){driverWorkspace.render();}
 
-async function acceptSellerOrder(id,button){
- const order=D.o.find(o=>o.id===id);if(!order||!user)return;
- const identity=user.id,busy=acceptSellerOrder.busy||(acceptSellerOrder.busy=new Set());
- if(busy.has(id))return;
- if(order.st!==0){A.close();render();toast('تم قبول الطلب بالفعل');return;}
- busy.add(id);if(button){button.disabled=true;button.textContent='جارٍ قبول الطلب…';}
- try{
-  check(await withTimeout(db.rpc('set_order_status',{p_order:id,p_status:'accepted'})));
-  if(user?.id!==identity)return;
-  // RPC success confirms acceptance; do not wait for unrelated market requests.
-  D.o=D.o.map(o=>o.id===id?{...o,st:1}:o);A.close();render();toast('تم قبول الطلب وإبلاغ الزبون');
-  activity.poll().catch(()=>{});
-  withTimeout(orderRead().eq('id',id).single()).then(result=>{
-   if(user?.id!==identity)return;const row=check(result);
-   const updated={...fromOrder(row),buyer_id:row.buyer_id,driver_id:row.driver_id,platform_fee:row.platform_fee||0,delivery_fee:row.delivery_fee||0};
-   D.o=D.o.map(o=>o.id===id?updated:o);render();
-  }).catch(()=>{window.SouqLoading?.recovered?.();});
- }finally{busy.delete(id);if(button?.isConnected){button.disabled=false;button.textContent='قبول الطلب';}}
 }
 async function syncNotifiedOrders(ids){
  if(!user||!ids.length)return;const identity=user.id;
@@ -513,22 +496,14 @@ async function syncNotifiedOrders(ids){
  if(['chats','account','orders'].includes(tab)&&$('#shade').hidden)render();
 }
 function orderProgress(o){
- if(o.st===4)return '<section class="order-progress cancelled"><p>تم إلغاء الطلب</p></section>';
- const seller=o.st>0,driver=!!o.driver_id,both=seller&&driver,done=o.st===3;
- const mark=(ok,active=false)=>'<span class="progress-mark" aria-hidden="true">'+(ok?'✓':active?'●':'○')+'</span>';
- return `<section class="order-progress" aria-label="متابعة طلبك"><ol>
- <li class="complete" data-stage="sent">${mark(true)}<b>تم إرسال الطلب</b></li>
- <li class="approval-stage"><div class="order-approvals"><div class="${seller?'approved':'pending'}" data-approval="seller"><span>موافقة البائع</span><strong>${seller?'✓ تمت الموافقة':'بانتظار الموافقة'}</strong></div><div class="${driver?'approved':'pending'}" data-approval="driver"><span>موافقة السائق</span><strong>${driver?'✓ تمت الموافقة':'بانتظار الموافقة'}</strong></div></div></li>
- <li class="${done?'complete':both?'active':'pending'}" data-stage="processing">${mark(done,both&&!done)}<b>جارٍ تجهيز وتوصيل طلبك</b></li>
- <li class="${done?'complete':'pending'}" data-stage="delivered">${mark(done)}<b>تم التسليم</b></li>
- </ol></section>`;
+ return `<section class="order-progress${o.st===4?' cancelled':''}" aria-label="متابعة طلبك">${orderSteps(o)}<p>${esc(orderNow(o)[0])}</p></section>`;
 }
 function ordCard(o,m){
-  return `<div class="ord" data-order-id="${esc(o.id)}"><div class="r"><b>${sid(o)} · ${esc(m?o.cust.name:mname(o.mid))}</b><span class="pill s${o.st}">${ST[o.st]}</span></div>${m&&o.st>0&&o.st<4?'<p class="note">✓ تم قبول الطلب من قبل البائع</p>':''}<small>${when(o.ts)}</small>${!m?orderProgress(o):''}${o.customer_action?.request_kind?'<p class="note">↩ '+(o.customer_action.request_kind==='return'?'طلب إرجاع من الزبون':'طلب إلغاء من الزبون')+' · '+esc(o.customer_action.reason||'بدون سبب')+'</p>':''}
+  return `<div class="ord" data-order-id="${esc(o.id)}"><div class="r"><b>${sid(o)} · ${esc(m?o.cust.name:mname(o.mid))}</b><span class="pill s${o.st}">${ST[o.st]}</span></div><small>${when(o.ts)}</small>${!m?orderProgress(o):''}${o.customer_action?.request_kind?'<p class="note">↩ '+(o.customer_action.request_kind==='return'?'طلب إرجاع من الزبون':'طلب إلغاء من الزبون')+' · '+esc(o.customer_action.reason||'بدون سبب')+'</p>':''}
   ${o.items.map(i=>`<div class="r"><span>${esc(i.name)} × ${i.q}</span><span>${fmt(i.price*i.q)}</span></div>`).join('')}
   <div class="r"><b>الإجمالي</b><b>${fmt(o.total)}</b></div>
   ${m&&o.cust.phone?`<small>📞 <a href="tel:${esc(o.cust.phone)}">${esc(o.cust.phone)}</a> · 📍 ${esc(o.cust.addr)}${o.cust.note?' · '+esc(o.cust.note):''}</small>`:''}
-  ${o.st<3&&m&&!o.driver_id?`<div class="acts">${m&&o.st===0?`<button class="go" data-a="st" data-v="${o.id}">قبول الطلب</button>`:''}${m?`<button data-a="cancel" data-v="${o.id}">إلغاء الطلب</button>`:''}</div>`:''}</div>`;
+  ${o.st<3&&m&&!o.driver_id?`<div class="acts">${m?`<button data-a="cancel" data-v="${o.id}">إلغاء الطلب</button>`:''}</div>`:''}</div>`;
 }
 function orders(){
   const l=D.o.filter(o=>user&&o.buyer_id===user.id);
@@ -576,7 +551,7 @@ function chooseCheckoutLocation(value=geoPoint){
 }
 function csheet(){
  const heading='<div class="buyer-cart-heading"><h1>سلة التسوق</h1><button data-a="tab" data-v="market">العودة إلى السوق ‹</button></div>';
- if(cartReceipt){$('#view').innerHTML=heading+`<section class="buyer-checkout-card done"><div class="ck" aria-hidden="true">✓</div><h2>تم تأكيد طلبك</h2><p>في انتظار موافقة البائع وسائق التوصيل</p><p class="note">رقم الطلب ${cartReceipt.map(esc).join('، ')} · الدفع عند الاستلام.</p><button class="buy" data-a="tab" data-v="orders">متابعة طلباتي</button></section>`;return;}
+ if(cartReceipt){$('#view').innerHTML=heading+`<section class="buyer-checkout-card done"><div class="ck" aria-hidden="true">✓</div><h2>تم تأكيد طلبك</h2><p>وصل طلبك إلى المتجر والمندوبين.</p><p class="note">رقم الطلب ${cartReceipt.map(esc).join('، ')} · الدفع عند الاستلام.</p><button class="buy" data-a="tab" data-v="orders">متابعة طلباتي</button></section>`;return;}
   const it=cartRows(),tot=it.reduce((s,x)=>s+(x.p?.price||0)*x.c.q,0);
   if(!it.length){$('#view').innerHTML=heading+'<section class="buyer-checkout-card empty"><h2>سلتك فارغة</h2><p>اختر مشترياتك من السوق لتظهر هنا.</p><button class="buy" data-a="tab" data-v="market">تصفح المنتجات</button></section>';return}
   const u={name:D.cust.name||profile?.full_name||'',phone:D.cust.phone||profile?.phone||'',addr:D.cust.addr||''},fees=(deliverySettings.platform_fee||0)+(deliverySettings.delivery_fee||0),orderCount=new Set(it.map(x=>x.p?.mid).filter(Boolean)).size;
@@ -854,7 +829,6 @@ const A={
   pdel:(v,source)=>confirmProductDelete(v,source),
   cancelProductDelete:()=>{const panel=document.querySelector('.product-delete-confirm'),card=panel?.closest('.sw-product,.item');panel?.remove();card?.querySelector('[data-a="pdel"]')?.focus();},
   pdel2:v=>act(async()=>{if(!canSell()||!ownStore||!D.p.some(p=>p.id===v&&p.mid===ownStore.id))return;check(await db.rpc('delete_product_safely',{p_product:v}));await refresh();A.close();render()}),
-  st:(v,button)=>act(()=>acceptSellerOrder(v,button)),
   cancel:v=>ask('إلغاء هذا الطلب؟','cancel2',v),
   cancel2:v=>act(async()=>{check(await db.rpc('set_order_status',{p_order:v,p_status:'cancelled'}));await refresh();A.close();render()}),
   mok:v=>act(async()=>{const m=mrec(v);check(await db.rpc('approve_store',{p_store:v,p_approved:!m.ok}));await refresh()}),
@@ -864,8 +838,6 @@ const A={
   storeRemove2:v=>act(async()=>{if(profile?.role!=='admin')return;const m=mrec(v);check(await db.rpc('admin_set_store_removed',{p_store:v,p_removed:!m.removed}));A.close();await refresh();toast('تم تحديث البائع')}),
   productBlockAsk:v=>{if(profile?.role!=='admin')return;const p=prod(v);if(!p)return;ask(p.blocked?'إعادة هذا المنتج للظهور إذا كان متجره معتمدًا؟':'إزالة هذا المنتج من السوق؟ ستبقى تفاصيل الطلبات السابقة محفوظة.','productBlock2',v)},
   productBlock2:v=>act(async()=>{if(profile?.role!=='admin')return;const p=prod(v);check(await db.rpc('admin_set_product_blocked',{p_product:v,p_blocked:!p.blocked}));A.close();await refresh();toast('تم تحديث المنتج')}),
-  adminAcceptAsk:v=>{if(profile?.role==='admin')ask('تحديث حالة هذا الطلب إلى مقبول؟','adminAccept2',v)},
-  adminAccept2:v=>act(async()=>{if(profile?.role!=='admin')return;check(await db.rpc('set_order_status',{p_order:v,p_status:'accepted'}));A.close();await refresh();toast('تم قبول الطلب')}),
   adminCancelAsk:v=>{if(profile?.role==='admin')ask('إلغاء هذا الطلب وإعادة الكمية إلى المخزون؟','adminCancel2',v)},
   adminCancel2:v=>act(async()=>{if(profile?.role!=='admin')return;check(await db.rpc('set_order_status',{p_order:v,p_status:'cancelled'}));A.close();await refresh();toast('تم إلغاء الطلب')}),
   comm:()=>{toast('إعداد العمولة يحتاج تفعيلًا في قاعدة البيانات')}
