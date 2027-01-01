@@ -485,7 +485,6 @@ function marketSection(section){
 }
 function driverPage(){driverWorkspace.render();}
 
-}
 async function syncNotifiedOrders(ids){
  if(!user||!ids.length)return;const identity=user.id;
  const rows=check(await withTimeout(orderRead().in('id',ids)));

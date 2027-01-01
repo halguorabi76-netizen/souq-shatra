@@ -12,9 +12,9 @@ if(!appModule)throw new Error('Missing application source module');
 const portalMain=main;
 const adminTemplate=withVersion(await readFile('admin.html','utf8'));
 const admin=adminTemplate;
-await writeFile('admin.html',withPolicy(admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=238')));
+await writeFile('admin.html',withPolicy(admin.replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=239')));
 // The hub imports the admin app too: keep its version in step so no browser keeps an old copy.
-await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=238'));
+await writeFile('admin-hub.js',(await readFile('admin-hub.js','utf8')).replace(/admin-app\.js\?v=\d+/g,'admin-app.js?v=239'));
 await writeFile('catalog.html',withPolicy(main.replace('<title>سوق الشطرة</title>','<title>أقسام وبحث سوق الشطرة</title>')));
 // Reuse the exact production interfaces, but replace their client at build time.
 // Preview never imports real configuration, Supabase, or live authentication.
