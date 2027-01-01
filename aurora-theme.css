@@ -26,7 +26,7 @@
 #auroraLoading{position:fixed;z-index:300;bottom:105px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 20px;border:1px solid var(--line);border-radius:24px;background:var(--panel-bg);color:var(--ink);box-shadow:0 12px 32px #101a3933;pointer-events:none;direction:rtl;font-size:14px}
 #auroraLoading img{width:72px;height:72px;object-fit:contain;animation:aurora-bob 1s ease-in-out infinite}
 #auroraLoading[data-offline=true] img{animation:none}
-.loading-buddy{background:transparent!important;width:100px;height:100px;background-image:url('icons/basket-mascot-v69.png')!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+.loading-buddy{background:transparent!important;width:100px;height:100px;background-image:url('icons/basket-mascot-v70.webp')!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
 .loading-buddy:before,.loading-buddy:after,.loading-buddy span{display:none!important}
 @keyframes aurora-bob{50%{transform:translateY(-5px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){#startupSplash img,#auroraLoading img,.loading-buddy{animation:none!important}}

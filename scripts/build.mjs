@@ -63,7 +63,7 @@ for(const page of ['index.html','catalog.html']){
  await writeFile(`www/${page}`,appPage);
 }
 await rm('www/admin-workspace.js',{force:true});
-const appWorker=(await readFile('www/sw.js','utf8')).replace(/const CORE = \[[^\]]*\]/,core=>core.replace(/,?\s*'\.\/(?:admin[^']*|preview(?:\.html|-lab\.js|-all\.js)[^']*|demo-lab[^']*)'/g,'').replace('[,','['));
+const appWorker=(await readFile('www/sw.js','utf8')).replace(/const ADMIN_CORE = \[[^\]]*\]/,'const ADMIN_CORE = []').replace(/const CORE = \[[^\]]*\]/,core=>core.replace(/,?\s*'\.\/(?:admin[^']*|demo-lab[^']*)'/g,'').replace('[,','['));
 await writeFile('www/sw.js',appWorker);
 
 // Every file a page loads must be in the bundle: a missing module stops the whole app at its splash screen.

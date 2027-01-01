@@ -28,7 +28,7 @@ const root=path.resolve(__dirname,'..');
    const hidden=await frame.evaluate(()=>['#marketMenuToggle','.topline #accountTrigger','.topline .ac-inline','.topline .header-cart'].map(s=>getComputedStyle(document.querySelector(s)).display));assert.deepEqual(hidden,['none','none','none','none'],'header keeps only the theme toggle');
    assert.ok(geometry.theme.width>0,'theme toggle stays visible');
    assert.equal(await frame.locator('.header-brand-name').evaluate(e=>getComputedStyle(e,'::after').content),'"الشطرة"','calligraphy wordmark');
-   assert.equal(await frame.locator('.header-brand img').getAttribute('src'),'icons/figma-shatra-logo-transparent-v146.png');
+   assert.equal(await frame.locator('.header-brand img').getAttribute('src'),'icons/figma-shatra-logo-transparent-v147.webp');
    await frame.locator('#q').focus();assert.equal(await frame.locator('#buyerSearch .market-filter-trigger').isVisible(),true,'filter appears once search is in use');await frame.locator('#q').blur();
    assert.equal(await frame.locator('#buyerSearch .market-filter-trigger').isVisible(),false,'filter hidden until search is used');
    await frame.locator('.tabs [data-v="market"]').click();await frame.locator('.figma-product-card').first().waitFor();
@@ -65,7 +65,7 @@ const root=path.resolve(__dirname,'..');
     const w=await frame.evaluate(()=>document.documentElement.scrollWidth);assert.ok(w<=width+1,`${role} overflow at ${width}: ${w}`);
     if(role==='seller'){
      await frame.locator('[data-s="openMenu"]').click();await frame.locator('#swDrawer').waitFor();
-     await frame.waitForFunction(()=>document.querySelector('#swDrawer .sw-market-logo img')?.getAttribute('src')==='icons/figma-shatra-logo-transparent-v146.png');
+     await frame.waitForFunction(()=>document.querySelector('#swDrawer .sw-market-logo img')?.getAttribute('src')==='icons/figma-shatra-logo-transparent-v147.webp');
      await frame.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().endTime!==Infinity).map(a=>a.finished.catch(()=>{}))));
      const bounds=await frame.locator('.sw-seller-drawer').boundingBox();assert.ok(bounds.x>=-1&&bounds.x+bounds.width<=width+1);
      await frame.locator('[data-s="menuStock"]').click();await frame.locator('.sw-product-tabs [data-v="stock"].selected').waitFor();
