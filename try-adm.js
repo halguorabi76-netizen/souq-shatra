@@ -1,0 +1,7 @@
+const w=ms=>new Promise(r=>setTimeout(r,ms)),log=x=>out.textContent+=x+"\n";
+(async()=>{f.src='try-admin.html';for(let i=0;i<100&&!f.contentDocument?.querySelector('.admin-report');i++)await w(200);await w(1500);const W=f.contentWindow,D=f.contentDocument,q=s=>D.querySelector(s);
+log('admin open '+!!q('#adminTop')+' reports '+D.querySelectorAll('.admin-report').length+' build '+q('meta[name=site-build]').content);log('first report: '+q('.admin-report')?.innerText.replace(/\n+/g,' | '));
+const ts=[1,2].map(i=>new W.Touch({identifier:i,target:q('#view'),clientX:i*40,clientY:50}));const e=new W.TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:ts});q('#view').dispatchEvent(e);log('zoom refused '+e.defaultPrevented);
+const tabs=[...new Set([...D.querySelectorAll('[data-a=adminTab]')].map(b=>b.dataset.v))];for(const t of tabs){const b=q('[data-a=adminTab][data-v="'+t+'"]');if(!b)continue;b.click();await w(500);log('tab '+t+': '+(q('#view').innerText.trim().length>20?'ok':'EMPTY'))}
+q('[data-a=adminTab][data-v=overview]')?.click();await w(800);const h=[...D.querySelectorAll('.admin-report button')].find(b=>/إخفاء المنتج/.test(b.textContent));h?.click();await w(400);log('ask: '+q('.confirm-modal')?.innerText.replace(/\n+/g,' | '));[...(D.querySelectorAll('.confirm-modal button'))].find(b=>/نعم/.test(b.textContent))?.click();await w(900);log('sent '+JSON.stringify(W.__closed)+' toast '+q('#toast')?.innerText);
+q('.admin-reports')?.scrollIntoView();log('errors '+JSON.stringify(W.__errs));log('DONE')})().catch(e=>log('FAIL '+e.stack))
