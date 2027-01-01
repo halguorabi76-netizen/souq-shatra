@@ -2,7 +2,7 @@ window.__errs=[];addEventListener("error",e=>__errs.push("ERR "+e.message));addE
 (()=>{
 const q=location.search,rf=fetch.bind(window);
 if(/newver/.test(q)){window.fetch=(u,i)=>/sw\.js/.test(String(u?.url||u))&&!localStorage.probeReloaded?Promise.resolve(new Response("const CACHE='souq-shatra-design-v999'")):rf(u,i);
- const log=JSON.parse(localStorage.probeLog||'[]');log.push({at:Date.now(),kind:'page'});localStorage.probeLog=JSON.stringify(log);if(log.filter(x=>x.kind==='page').length>1)localStorage.probeReloaded=1}
+ if(window.name!=='going'){window.name='going';sessionStorage.clear();localStorage.removeItem('probeLog');localStorage.removeItem('probeReloaded')}const log=JSON.parse(localStorage.probeLog||'[]');log.push({at:Date.now(),kind:'page'});addEventListener('pagehide',()=>{const l=JSON.parse(localStorage.probeLog),p=read();l.push({at:Date.now(),kind:'left',splashShown:!!p&&!p.gone,river:p?.river,name:p?.name});localStorage.probeLog=JSON.stringify(l)});localStorage.probeLog=JSON.stringify(log);if(log.filter(x=>x.kind==='page').length>1)localStorage.probeReloaded=1}
 const burn=ms=>{const t=performance.now();while(performance.now()-t<ms);};
 // slow: about one fifth of the processor is left, all the time; freeze: one long stop while the river runs.
 if(/slow/.test(q)){const go=()=>{burn(80);setTimeout(go,20)};go()}
@@ -21,6 +21,6 @@ ch.port1.onmessage=()=>{const r=read(),now=Math.round(performance.now());if(r){S
  prev=r}};
 const raf=()=>{ch.port2.postMessage(0);if(S.gone==null)requestAnimationFrame(raf)};requestAnimationFrame(raf);
 const show=()=>{if(/bare/.test(q))for(const e of [...document.body.children])if(!/SCRIPT|STYLE/.test(e.tagName)&&e.id!=='startupSplash')e.style.display='none';const d=document.createElement('pre');d.id='probe';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999999;background:#000;color:#0f0;font:12px monospace;margin:0;padding:6px;white-space:pre-wrap;direction:ltr;pointer-events:none';d.textContent='PROBE '+JSON.stringify(S)+' errs '+JSON.stringify(__errs)+(/newver/.test(q)?' LOG '+localStorage.probeLog:'');document.body.append(d)};
-if(/newver/.test(q)){setTimeout(()=>{if(!document.getElementById('probe'))show()},6000)}
+if(/newver/.test(q)){setTimeout(()=>{if(!document.getElementById('probe'))show()},7000)}
 if(/tap/.test(q)){const w=setInterval(()=>{const r=read();if(r?.river>.3){clearInterval(w);const sp=document.getElementById('startupSplash');S.tap=Math.round(performance.now());sp.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}},20)}
 })();
