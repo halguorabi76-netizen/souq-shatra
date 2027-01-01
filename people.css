@@ -16,8 +16,6 @@
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .dw-driver-info{display:flex;flex-direction:column;gap:1px;flex:1;min-width:120px}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .dw-driver-info b{font-size:15px}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .dw-driver-info small{font-size:12px;color:var(--mut,#4e5d78)}
-:is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .dw-driver-call{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:14px;background:#001a8c;color:#fff!important;font-weight:800;text-decoration:none;white-space:nowrap}
-:is(html[data-shatra-ui][data-theme=dark][lang],html[data-theme=dark][lang][dir]) body .dw-driver-call{background:#9cacfa;color:#0d1834!important}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .dw-customer{display:flex;align-items:center;gap:8px}
 :is(html[data-shatra-ui][data-theme][lang],html[lang][dir]) body .dw-customer .avatar-circle{--av:34px}
 /* «منتجات مشابهة» under the order history: one swipeable row. */
