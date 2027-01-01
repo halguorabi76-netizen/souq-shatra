@@ -1,0 +1,340 @@
+/* سوق الشطرة — monochrome skin (black, white, warm grey). Loaded last; changes appearance only. */
+html[data-shatra-ui][data-theme=light]{
+ --ink:#111111;--ink-soft:#77716a;--navy:#111111;--paper:#ffffff;--surface:#ffffff;--surface-2:#f3f2ef;--line:#ebe8e3;
+ --bg:#ffffff;--card:#ffffff;--mut:#77716a;--tile:#f3f2ef;--gold:#111111;--accent:#111111;--indigo:#111111;--blue:#111111;--cyan:#77716a;
+ --scene-bg:#ffffff;--panel-bg:#ffffff;--icon-bg:#f3f2ef;--icon-ink:#111111;--action-bg:#111111;--shadow:none;
+ --mono-btn:#111111;--mono-btn-ink:#ffffff;--mono-soft:#f3f2ef;--mono-quiet:#a29c95;color-scheme:light
+}
+html[data-shatra-ui][data-theme=dark]{
+ --ink:#f5f4f1;--ink-soft:#a8a29b;--navy:#f5f4f1;--paper:#0e0e0e;--surface:#171717;--surface-2:#202020;--line:#2b2a28;
+ --bg:#0e0e0e;--card:#171717;--mut:#a8a29b;--tile:#202020;--gold:#f5f4f1;--accent:#f5f4f1;--indigo:#f5f4f1;--blue:#f5f4f1;--cyan:#a8a29b;
+ --scene-bg:#0e0e0e;--panel-bg:#171717;--icon-bg:#202020;--icon-ink:#f5f4f1;--action-bg:#f5f4f1;--shadow:none;
+ --mono-btn:#f5f4f1;--mono-btn-ink:#111111;--mono-soft:#202020;--mono-quiet:#77716a;color-scheme:dark
+}
+html[data-shatra-ui] body,html[data-shatra-ui][data-theme] body .app{background:var(--paper)!important;color:var(--ink)}
+html[data-shatra-ui][data-theme] body :is(h1,h2,h3,b,strong){color:var(--ink)}
+
+/* Header: plain white bar, black logo, bare icons */
+html[data-shatra-ui][data-theme] body .app>.top,html[data-shatra-ui][data-theme] body .top{background:var(--paper)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html[data-shatra-ui][data-theme] body .topline :is(#marketMenuToggle,#accountTrigger,#themeToggle,.ac-inline,.header-cart,.header-icon){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .menu-lines span{background:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .header-logo{filter:brightness(0)!important}
+html[data-shatra-ui][data-theme=dark] body .header-logo{filter:brightness(0) invert(1)!important}
+html[data-shatra-ui][data-theme] body .figma-logo-frame{background:transparent!important;box-shadow:none!important;border:0!important}
+html[data-shatra-ui][data-theme] body .header-brand-name{color:var(--ink)!important;font-weight:800;letter-spacing:0}
+
+/* Search: soft grey pill */
+html[data-shatra-ui][data-theme] body :is(.desktop-search,#buyerSearch){background:var(--mono-soft)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body :is(.desktop-search,#buyerSearch) input{background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body :is(.desktop-search,#buyerSearch) input::placeholder{color:var(--mono-quiet)!important}
+html[data-shatra-ui][data-theme] body :is(.desktop-search,#buyerSearch) button{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:11px!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .desktop-shortcut{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:12px!important}
+
+/* Hero banner: rounded image card, white pill button */
+html[data-shatra-ui][data-theme] body :is(.banner,.figma-hero){border-radius:20px!important;box-shadow:none!important;border:0!important;overflow:hidden}
+html[data-shatra-ui][data-theme] body .figma-button{background:#fff!important;color:#111!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-weight:700}
+html[data-shatra-ui][data-theme] body .figma-eyebrow{background:rgba(255,255,255,.18)!important;color:#fff!important;border:0!important}
+html[data-shatra-ui][data-theme] body .figma-trust{display:none!important}
+
+/* Sections */
+html[data-shatra-ui][data-theme] body .section-title :is(h2,h3,strong){color:var(--ink)!important;font-weight:800}
+html[data-shatra-ui][data-theme] body .section-title :is(a,button,small,span){color:var(--ink-soft)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* Category tiles (like the brand row): white squares, thin border, black icon */
+html[data-shatra-ui][data-theme] body .category-card{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .category-card :is(svg,.icon,i,span){color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .category-card :is(.icon,.category-icon,.mp-cat-icon){background:transparent!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .category-card[aria-pressed=true],html[data-shatra-ui][data-theme] body .category-card.active,html[data-shatra-ui][data-theme] body .category-card.selected{background:var(--mono-btn)!important;color:var(--mono-btn-ink)!important;border-color:var(--mono-btn)!important}
+html[data-shatra-ui][data-theme] body .category-card:is([aria-pressed=true],.active,.selected) *{color:var(--mono-btn-ink)!important}
+
+/* Product cards: grey image tile, no frame, black price, black add button */
+html[data-shatra-ui][data-theme] body .figma-product-card,html[data-shatra-ui][data-theme] body .mp-product{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html[data-shatra-ui][data-theme] body .figma-product-media{background:var(--mono-soft)!important;border:0!important;border-radius:16px!important;box-shadow:none!important;overflow:hidden}
+html[data-shatra-ui][data-theme] body .figma-product-media img{mix-blend-mode:normal}
+html[data-shatra-ui][data-theme] body .figma-product-info{background:transparent!important;padding:10px 2px 0!important}
+html[data-shatra-ui][data-theme] body .figma-product-name{color:var(--ink)!important;font-weight:600!important}
+html[data-shatra-ui][data-theme] body .figma-store-link{color:var(--ink-soft)!important}
+html[data-shatra-ui][data-theme] body :is(.mp-price,.mp-price b,.mp-price strong,#productPrice){color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .mp-price :is(del,s,small){color:var(--mono-quiet)!important}
+html[data-shatra-ui][data-theme] body .figma-add{background:var(--mono-btn)!important;color:var(--mono-btn-ink)!important;border:0!important;border-radius:11px!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .boutique-favorite{background:var(--paper)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .boutique-favorite[aria-pressed=true]{color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .boutique-favorite[aria-pressed=true] svg{fill:currentColor}
+html[data-shatra-ui][data-theme] body .mp-discount{background:var(--mono-btn)!important;color:var(--mono-btn-ink)!important;border:0!important;border-radius:7px!important;box-shadow:none!important}
+
+/* Stores */
+html[data-shatra-ui][data-theme] body :is(.figma-store-card,.mp-store-card){background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .mp-store-avatar{background:var(--mono-soft)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+
+/* Chips, switchers, generic buttons */
+html[data-shatra-ui][data-theme] body :is(.chip,.mp-switcher button,.cart-history .chip){background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body :is(.chip,.mp-switcher button):is([aria-pressed=true],[aria-current],.active,.selected,.on){background:var(--mono-btn)!important;color:var(--mono-btn-ink)!important;border-color:var(--mono-btn)!important}
+html[data-shatra-ui][data-theme] body :is(.buy,button.primary,.btn-primary,.figma-primary){background:var(--mono-btn)!important;color:var(--mono-btn-ink)!important;border:0!important;border-radius:14px!important;box-shadow:none!important;background-image:none!important}
+html[data-shatra-ui][data-theme] body :is(.alt,.secondary,.btn-outline){background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+
+/* Bottom bar: flat white strip, thin icons, active item black */
+html[data-shatra-ui][data-theme] body .app>.tabs,html[data-shatra-ui][data-theme] body .tabs{background:var(--paper)!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;inset-inline:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;transform:none!important}
+html[data-shatra-ui][data-theme] body .tabs button{background:transparent!important;color:var(--mono-quiet)!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html[data-shatra-ui][data-theme] body .tabs button[aria-current=page],html[data-shatra-ui][data-theme=light] body .tabs button[aria-current=page],html[data-shatra-ui][data-theme=dark] body .tabs button[aria-current=page]{background:transparent!important;color:var(--ink)!important;font-weight:700}
+html[data-shatra-ui][data-theme] body .tabs .navicon{background:transparent!important;box-shadow:none!important;color:inherit!important}
+html[data-shatra-ui][data-theme] body .tabs .media-placeholder{background:transparent!important;color:var(--mono-quiet)!important;box-shadow:none!important;transform:none!important;border:0!important}
+html[data-shatra-ui][data-theme] body .tabs .media-placeholder .navicon{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important}
+html[data-shatra-ui][data-theme] body .buyer-floating{background:var(--mono-btn)!important;color:var(--mono-btn-ink)!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
+html[data-shatra-ui][data-theme] body .buyer-floating #cc,html[data-shatra-ui][data-theme] body .buyer-floating i{background:var(--paper)!important;color:var(--ink)!important}
+
+/* Product page */
+html[data-shatra-ui][data-theme] body .sheet{background:var(--paper)!important;color:var(--ink)!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .flow-heading{background:var(--paper)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .flow-heading :is(button,a){background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body #productPhoto,html[data-shatra-ui][data-theme] body .product-detail .tile.big{background:var(--mono-soft)!important;border:0!important;border-radius:20px!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .product-purchase{background:var(--paper)!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .qty{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .qty button{background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .product-seller-card{background:var(--mono-soft)!important;border:0!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .variant-chips :is(button,span){border-radius:10px!important}
+
+/* Cart */
+html[data-shatra-ui][data-theme] body :is(.cart-store,.cart-line){background:var(--paper)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .cart-line{border-bottom:1px solid var(--line)!important;border-radius:0!important}
+html[data-shatra-ui][data-theme] body .figma-cart-image{background:var(--mono-soft)!important;border-radius:14px!important;border:0!important}
+html[data-shatra-ui][data-theme] body .cart-clear{background:transparent!important;color:var(--ink)!important;border:0!important;text-decoration:underline;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .cart-checkout-actions{background:var(--paper)!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .empty :is(.icon,svg){color:var(--ink)!important}
+
+/* Hero copy stays white on the photo */
+html[data-shatra-ui][data-theme] body .figma-hero :is(h1,h2,h3,p,strong,.banner-caption){color:#fff!important}
+/* Active tab: no box, no filled icon — just black */
+html[data-shatra-ui][data-theme] body .tabs button[aria-current=page],html[data-shatra-ui][data-theme] body .tabs [data-v=market][aria-current=page]{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;width:auto!important;height:auto!important;min-height:0!important;border-radius:0!important}
+html[data-shatra-ui][data-theme] body .tabs button[aria-current=page] .navicon{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .tabs button[aria-current=page]::before{display:none!important}
+html[data-shatra-ui][data-theme]:not([data-portal=admin]) body .tabs button[aria-current=page] .navicon,html[data-shatra-ui][data-theme]:not([data-portal=admin]) body .tabs .navicon{background:transparent!important;color:inherit!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .figma-eyebrow{display:inline-block!important;width:auto!important;max-width:max-content!important;padding:4px 10px!important;border-radius:999px!important}
+
+/* ---------- Splash tones in the customer interface ----------
+   The splash gradient (beige #a49389 → taupe #6b6058 → near black #1d1a15) replaces flat black and grey. */
+html[data-shatra-ui][data-theme=light]{
+ --warm-1:#a49389;--warm-2:#6b6058;--warm-3:#1d1a15;
+ --ink:#1d1a15;--ink-soft:#7d7067;--mut:#7d7067;--line:#ebe3dc;--paper:#fbf9f7;--bg:#fbf9f7;--scene-bg:#fbf9f7;
+ --mono-soft:#f1ebe6;--mono-quiet:#a49389;
+ --warm-grad:linear-gradient(180deg,#a49389 0%,#6b6058 45%,#1d1a15 100%);
+ --warm-btn:linear-gradient(135deg,#6b6058 0%,#3a332c 55%,#1d1a15 100%);
+ --warm-tile:linear-gradient(160deg,#f6f1ec 0%,#e9dfd7 100%);
+ --mono-btn:#3a332c
+}
+html[data-shatra-ui][data-theme=dark]{
+ --warm-1:#a49389;--warm-2:#6b6058;--warm-3:#1d1a15;
+ --paper:#120f0c;--bg:#120f0c;--scene-bg:#120f0c;--surface:#1b1714;--card:#1b1714;--surface-2:#25201b;--line:#332c26;--mono-soft:#25201b;--ink-soft:#b3a69b;--mut:#b3a69b;
+ --warm-grad:linear-gradient(180deg,#a49389 0%,#6b6058 45%,#1d1a15 100%);
+ --warm-btn:linear-gradient(135deg,#d9cbbf 0%,#a49389 100%);
+ --warm-tile:linear-gradient(160deg,#2a241f 0%,#1d1a15 100%)
+}
+/* Hero: the splash gradient over the photo */
+html[data-shatra-ui][data-theme] body .figma-hero{background:var(--warm-grad)!important}
+html[data-shatra-ui][data-theme] body .figma-hero::after{background:linear-gradient(180deg,rgba(164,147,137,.35) 0%,rgba(107,96,88,.45) 40%,rgba(29,26,21,.88) 100%)!important}
+/* Main actions use the warm gradient */
+html[data-shatra-ui][data-theme] body :is(.buy,button.primary,.btn-primary,.figma-primary,.figma-add,.buyer-floating){background:var(--warm-btn)!important;color:#fff!important}
+html[data-shatra-ui][data-theme=dark] body :is(.buy,button.primary,.btn-primary,.figma-primary,.figma-add,.buyer-floating){color:#1d1a15!important}
+html[data-shatra-ui][data-theme] body .mp-discount{background:var(--warm-btn)!important;color:#fff!important}
+/* Image tiles and category tiles get the soft warm tone */
+html[data-shatra-ui][data-theme] body :is(.figma-product-media,#productPhoto,.product-detail .tile.big,.figma-cart-image,.mp-store-avatar){background:var(--warm-tile)!important}
+html[data-shatra-ui][data-theme] body .category-card{background:var(--warm-tile)!important;border-color:transparent!important}
+html[data-shatra-ui][data-theme] body .category-card:is([aria-pressed=true],.active,.selected){background:var(--warm-btn)!important}
+html[data-shatra-ui][data-theme] body .product-seller-card{background:var(--warm-tile)!important}
+/* Selected chips and the active tab take the taupe */
+html[data-shatra-ui][data-theme] body :is(.chip,.mp-switcher button):is([aria-pressed=true],[aria-current],.active,.selected,.on){background:var(--warm-btn)!important;border-color:transparent!important;color:#fff!important}
+html[data-shatra-ui][data-theme] body .tabs button[aria-current=page],html[data-shatra-ui][data-theme] body .tabs button[aria-current=page] .navicon{color:var(--warm-2)!important}
+html[data-shatra-ui][data-theme=dark] body .tabs button[aria-current=page],html[data-shatra-ui][data-theme=dark] body .tabs button[aria-current=page] .navicon{color:#d9cbbf!important}
+/* Search field and section links in warm grey */
+html[data-shatra-ui][data-theme] body :is(.desktop-search,#buyerSearch){background:var(--mono-soft)!important}
+html[data-shatra-ui][data-theme] body .section-title :is(a,button,small,span){color:var(--warm-2)!important}
+/* "Added to cart" confirmation uses the warm tone too, a little lighter than the main action */
+html[data-shatra-ui][data-theme] body #sheet .product-purchase .buy.added,html[data-shatra-ui][data-theme] body .product-purchase .added{background:linear-gradient(135deg,#a49389 0%,#6b6058 100%)!important;color:#fff!important}
+
+/* Stronger beige-grey and brown (requested): richer tiles, a beige page and browner actions. */
+html[data-shatra-ui][data-theme=light]{
+ --paper:#f3ece5;--bg:#f3ece5;--scene-bg:#f3ece5;--surface:#fbf7f3;--card:#fbf7f3;
+ --mono-soft:#e6d9cd;--line:#dccbbb;--ink-soft:#6e5a4b;--mut:#6e5a4b;--mono-quiet:#9a8270;--warm-2:#6b4f3c;
+ --warm-btn:linear-gradient(135deg,#8c6f5a 0%,#654b39 50%,#3b2a1f 100%);
+ --warm-tile:linear-gradient(160deg,#eadccf 0%,#d4bfad 100%)
+}
+html[data-shatra-ui][data-theme] body .figma-hero::after{background:linear-gradient(180deg,rgba(164,137,115,.5) 0%,rgba(107,79,60,.6) 45%,rgba(43,30,22,.9) 100%)!important}
+html[data-shatra-ui][data-theme] body .product-purchase .added,html[data-shatra-ui][data-theme] body #sheet .product-purchase .buy.added{background:linear-gradient(135deg,#b39a86 0%,#7a5e49 100%)!important}
+html[data-shatra-ui][data-theme] body :is(.figma-store-card,.mp-store-card,.chip,.mp-switcher button,.qty,.alt,.desktop-shortcut){background:var(--surface)!important;border-color:var(--line)!important}
+html[data-shatra-ui][data-theme] body .tabs{background:var(--surface)!important}
+
+/* ---------- Indigo (requested): the site's earlier indigo replaces the beige/brown tones. Layout unchanged. ---------- */
+html[data-shatra-ui][data-theme=light]{
+ --ink:#0d1834;--ink-soft:#4e5d78;--mut:#4e5d78;--navy:#101f48;--paper:#f7f8fc;--bg:#f7f8fc;--scene-bg:#f7f8fc;--surface:#ffffff;--card:#ffffff;
+ --surface-2:#edf2f8;--line:#dce3ee;--mono-soft:#edf2f8;--mono-quiet:#8a96b0;--mono-btn:#001a8c;--accent:#001a8c;--icon-ink:#001a8c;
+ --warm-2:#001a8c;--warm-btn:linear-gradient(135deg,#001a8c 0%,#24357f 55%,#101f48 100%);--warm-tile:linear-gradient(160deg,#f1f4fb 0%,#e2e8f6 100%)
+}
+html[data-shatra-ui][data-theme=dark]{
+ --ink:#f3f6ff;--ink-soft:#b1bdd2;--mut:#b1bdd2;--paper:#080d1a;--bg:#080d1a;--scene-bg:#080d1a;--surface:#101827;--card:#101827;
+ --surface-2:#172135;--line:#26324a;--mono-soft:#172135;--mono-quiet:#7d8aa6;--accent:#9cacfa;--icon-ink:#9cacfa;
+ --warm-2:#9cacfa;--warm-btn:linear-gradient(135deg,#5b6fd1 0%,#001a8c 100%);--warm-tile:linear-gradient(160deg,#172135 0%,#101827 100%)
+}
+html[data-shatra-ui][data-theme] body .figma-hero{background:#101f48!important}
+html[data-shatra-ui][data-theme] body .figma-hero::after{background:linear-gradient(180deg,rgba(53,71,165,.3) 0%,rgba(36,53,127,.5) 45%,rgba(16,31,72,.9) 100%)!important}
+html[data-shatra-ui][data-theme] body :is(.buy,button.primary,.btn-primary,.figma-primary,.figma-add,.buyer-floating,.mp-discount){color:#fff!important}
+html[data-shatra-ui][data-theme] body .product-purchase .added,html[data-shatra-ui][data-theme] body #sheet .product-purchase .buy.added{background:linear-gradient(135deg,#5b6fd1 0%,#001a8c 100%)!important}
+html[data-shatra-ui][data-theme] body .tabs button[aria-current=page],html[data-shatra-ui][data-theme] body .tabs button[aria-current=page] .navicon{color:var(--warm-2)!important}
+
+/* ---------- Compact header, calligraphy wordmark, compact cards, store squares (requested) ---------- */
+/* Header: lower bar; no menu button; only the theme toggle remains on the left */
+html[data-shatra-ui][data-theme] body .topline{min-height:0!important;height:auto!important;padding-block:6px 2px!important}
+html[data-shatra-ui][data-theme] body #marketMenuToggle,html[data-shatra-ui][data-theme] body .topline :is(.ac-inline,#accountTrigger,.header-cart,.figma-profile-shortcut,.desktop-shortcut){display:none!important}
+html[data-shatra-ui][data-theme] body .desktop-search-row{padding-block:4px 10px!important;margin:0!important;gap:8px!important}
+html[data-shatra-ui][data-theme] body .desktop-search-row>.desktop-shortcut{display:none!important}
+/* Wordmark: small «سوق» above a calligraphic «الشطرة», like the app's calligraphy logo */
+html[data-shatra-ui][data-theme] body .figma-logo-frame{display:none!important}
+html[data-shatra-ui][data-theme] body .header-brand{display:inline-flex!important;align-items:center;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-shatra-ui][data-theme] body .header-brand-name{display:inline-flex!important;align-items:flex-end;gap:5px;font-size:0!important;line-height:1!important;color:var(--ink)!important}
+html[data-shatra-ui][data-theme] body .header-brand-name small{display:none!important}
+html[data-shatra-ui][data-theme] body .header-brand-name::before{content:'سوق';font-family:'Aref Ruqaa',serif;font-weight:700;font-size:15px;line-height:1;color:var(--accent);transform:translateY(-15px)}
+html[data-shatra-ui][data-theme] body .header-brand-name::after{content:'الشطرة';font-family:'Aref Ruqaa',serif;font-weight:700;font-size:34px;line-height:1.25;color:var(--ink)}
+/* Search: the filter button appears under the search icon only once search is in use */
+html[data-shatra-ui][data-theme] body #buyerSearch{position:relative!important;overflow:visible!important}
+html[data-shatra-ui][data-theme] body #buyerSearch .market-filter-trigger{display:none!important}
+html[data-shatra-ui][data-theme] body #buyerSearch:focus-within .market-filter-trigger{display:grid!important;place-items:center;position:absolute!important;top:calc(100% + 6px);inset-inline-end:4px;inset-inline-start:auto;z-index:30;width:44px;height:40px;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:0 6px 18px rgba(16,31,72,.14)!important}
+/* Hero banner: landscape on phones and tablets */
+html[data-shatra-ui][data-theme] body .figma-hero{min-height:0!important;height:auto!important;aspect-ratio:16/9;display:flex;align-items:flex-end}
+html[data-shatra-ui][data-theme] body .figma-hero-copy{padding:16px 18px!important;max-width:100%!important}
+html[data-shatra-ui][data-theme] body .figma-hero h1{font-size:clamp(20px,5.6vw,40px)!important;line-height:1.25!important}
+html[data-shatra-ui][data-theme] body .figma-hero p{margin:6px 0 10px!important;font-size:clamp(12px,3.2vw,16px)!important}
+html[data-shatra-ui][data-theme] body .figma-hero .figma-button{min-height:36px!important;padding:6px 16px!important;font-size:14px!important}
+html[data-shatra-ui][data-theme] body .figma-hero .figma-eyebrow,html[data-shatra-ui][data-theme] body .figma-hero-note{display:none!important}
+@media (min-width:1025px){html[data-shatra-ui][data-theme] body .figma-hero{aspect-ratio:21/8}}
+/* Product cards: compact white card, square grey image, heart on the image corner, tight info */
+html[data-shatra-ui][data-theme] body .figma-product-card,html[data-shatra-ui][data-theme] body .mp-product{background:var(--surface)!important;border-radius:18px!important;padding:6px!important;box-shadow:0 1px 3px rgba(16,31,72,.06)!important;overflow:hidden!important}
+html[data-shatra-ui][data-theme] body .figma-product-media{aspect-ratio:1/1!important;height:auto!important;min-height:0!important;border-radius:14px!important;font-size:42px}
+html[data-shatra-ui][data-theme] body .figma-product-card{container-type:inline-size}
+/* Heart sits on the image's bottom corner: image top (6px padding) + image height (card content width) - heart - gap */
+html[data-shatra-ui][data-theme] body .figma-product-card .boutique-favorite{position:absolute!important;top:calc(6px + 100cqw - 34px - 8px)!important;bottom:auto!important;left:14px!important;right:auto!important;width:34px!important;height:34px!important;padding:7px!important;border-radius:50%!important;background:var(--surface)!important;box-shadow:0 2px 8px rgba(16,31,72,.12)!important;z-index:3!important}
+html[data-shatra-ui][data-theme] body .figma-product-info{padding:8px 6px 6px!important;gap:3px!important}
+html[data-shatra-ui][data-theme] body .figma-product-name{font-size:13.5px!important;font-weight:500!important;color:var(--ink-soft)!important;line-height:1.45!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:start;min-height:0!important}
+html[data-shatra-ui][data-theme] body .figma-store-link{display:none!important}
+html[data-shatra-ui][data-theme] body .figma-product-row{display:flex!important;align-items:center;justify-content:space-between;gap:6px;margin-top:2px!important}
+html[data-shatra-ui][data-theme] body .figma-product-row .mp-price{font-size:15px!important;font-weight:800!important;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+html[data-shatra-ui][data-theme] body .figma-product-row .mp-price :is(del,s){font-size:12px!important;font-weight:500!important}
+html[data-shatra-ui][data-theme] body .figma-add{width:32px!important;height:32px!important;min-height:0!important;border-radius:10px!important;padding:0!important}
+html[data-shatra-ui][data-theme] body .mp-discount{top:8px!important;inset-inline-start:8px!important;padding:2px 8px!important;font-size:11px!important;border-radius:7px!important}
+html[data-shatra-ui][data-theme] body .figma-product-grid{gap:12px!important}
+/* Stores: big squares, two per row on phones — image on top, details below */
+html[data-shatra-ui][data-theme] body .figma-store-grid,html[data-shatra-ui][data-theme] body .mp-stores{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media (min-width:768px){html[data-shatra-ui][data-theme] body .figma-store-grid,html[data-shatra-ui][data-theme] body .mp-stores{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:1100px){html[data-shatra-ui][data-theme] body .figma-store-grid,html[data-shatra-ui][data-theme] body .mp-stores{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+html[data-shatra-ui][data-theme] body .figma-store-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:6px!important;border-radius:18px!important;background:var(--surface)!important;border:0!important;box-shadow:0 1px 3px rgba(16,31,72,.06)!important;text-align:start;min-height:0!important}
+html[data-shatra-ui][data-theme] body .figma-store-card .mp-store-avatar{width:100%!important;height:auto!important;aspect-ratio:1/1;border-radius:14px!important;display:grid!important;place-items:center;overflow:hidden;font-size:40px}
+html[data-shatra-ui][data-theme] body .figma-store-card .mp-store-avatar :is(img){width:100%!important;height:100%!important;object-fit:cover}
+html[data-shatra-ui][data-theme] body .figma-store-card .mp-store-avatar svg{width:38%!important;height:38%!important}
+html[data-shatra-ui][data-theme] body .figma-store-card>div{padding:8px 6px 4px!important;min-width:0}
+html[data-shatra-ui][data-theme] body .figma-store-card h3{font-size:14.5px!important;margin:0 0 3px!important;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-shatra-ui][data-theme] body .figma-store-card p{font-size:12px!important;margin:0 0 3px!important;color:var(--ink-soft)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[data-shatra-ui][data-theme] body .figma-store-card small{font-size:11.5px!important;color:var(--accent)!important;font-weight:700}
+html[data-shatra-ui][data-theme] body .figma-store-card>svg{display:none!important}
+/* Cart button floats just above the bottom bar and reacts to taps */
+html[data-shatra-ui][data-theme] body .buyer-floating{position:fixed!important;bottom:calc(var(--tabs-h,72px) + 14px + env(safe-area-inset-bottom,0px))!important;inset-inline-start:16px!important;inset-inline-end:auto!important;z-index:60!important;width:54px!important;height:54px!important;border-radius:18px!important;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s!important}
+html[data-shatra-ui][data-theme] body .buyer-floating:active{transform:scale(.9)!important}
+html[data-shatra-ui][data-theme] body .buyer-floating:hover{transform:translateY(-2px)!important;box-shadow:0 10px 24px rgba(16,31,72,.3)!important}
+html[data-shatra-ui][data-theme] body .buyer-floating #cc:not([hidden]){animation:cartBadge .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cartBadge{0%{transform:scale(.4)}100%{transform:scale(1)}}
+
+/* ---------- Wordmark and text in indigo, not black (requested) ---------- */
+html[data-shatra-ui][data-theme=light]{--ink:#1e2d6b;--ink-soft:#56648f;--mut:#56648f}
+/* «سوٯ» (dotless qaf) sits above «الشطرة», as in the calligraphy logo */
+html[data-shatra-ui][data-theme] body .header-brand-name{flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+html[data-shatra-ui][data-theme] body .header-brand-name::before{content:'سوق'!important;font-family:'Aref Ruqaa','Amiri',serif!important;font-size:17px!important;line-height:1!important;transform:none!important;margin:0 4px -5px 0;color:#5b6fd1!important}
+html[data-shatra-ui][data-theme] body .header-brand-name::after{color:#001a8c!important;font-family:'Aref Ruqaa','Amiri',serif!important}
+html[data-shatra-ui][data-theme=dark] body .header-brand-name::before{color:#b8c3ff!important}
+html[data-shatra-ui][data-theme=dark] body .header-brand-name::after{color:#9cacfa!important}
+/* Section titles («تسوّق حسب القسم» …) and page headings in indigo */
+html[data-shatra-ui][data-theme=light] body :is(.section-title h2,.section-title h3,.section-title strong,main h1,main h2,.flow-heading h1,.flow-heading h2,.flow-heading strong){color:#001a8c!important}
+html[data-shatra-ui][data-theme=dark] body :is(.section-title h2,.section-title h3,.section-title strong,main h1,main h2,.flow-heading h1,.flow-heading h2,.flow-heading strong){color:#b8c3ff!important}
+html[data-shatra-ui][data-theme] body .figma-hero :is(h1,h2){color:#fff!important}
+
+/* Cart button on the left; «العروض» in the middle of the bottom bar (requested) */
+html[data-shatra-ui][data-theme] body .buyer-floating{inset-inline-start:auto!important;inset-inline-end:auto!important;left:16px!important;right:auto!important}
+html[data-shatra-ui][data-theme] body .tabs .offers-tab{color:var(--accent)!important;font-weight:700;cursor:pointer}
+html[data-shatra-ui][data-theme] body .tabs .offers-tab .navicon{display:grid!important;place-items:center;width:46px!important;height:46px!important;margin:-20px auto 2px!important;border-radius:50%!important;background:linear-gradient(135deg,#5b6fd1 0%,#001a8c 55%,#101f48 100%)!important;color:#fff!important;box-shadow:0 6px 16px rgba(53,71,165,.35)!important;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+html[data-shatra-ui][data-theme] body .tabs .offers-tab:active .navicon{transform:scale(.9)}
+html[data-shatra-ui][data-theme] body .tabs .offers-tab .navicon svg{width:24px;height:24px}
+html[data-shatra-ui][data-theme] body .offers-note{margin:0 0 12px;color:var(--ink-soft);font-size:13px}
+/* Free WhatsApp sign-in */
+html[data-shatra-ui][data-theme] body .auth-provider.whatsapp{width:100%;height:54px;margin:0 0 10px;border:0!important;border-radius:14px!important;background:#1fa855!important;color:#fff!important;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(31,168,85,.28)}
+html[data-shatra-ui][data-theme] body .auth-provider.whatsapp svg,html[data-shatra-ui][data-theme] body .wa-open svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+html[data-shatra-ui][data-theme] body .wa-login{display:grid;gap:12px;padding:4px 0 8px}
+html[data-shatra-ui][data-theme] body .wa-step{display:flex;align-items:center;gap:10px;margin:0;color:var(--ink)}
+html[data-shatra-ui][data-theme] body .wa-step>b:first-child{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px}
+html[data-shatra-ui][data-theme] body .wa-code{margin:6px auto;padding:12px 22px;border-radius:16px;background:var(--surface-2,#eef1fb);color:var(--accent);font:700 34px/1 ui-monospace,monospace;letter-spacing:8px;text-align:center}
+html[data-shatra-ui][data-theme] body #sheet .wa-login a.buy.wa-open{display:flex!important;justify-content:center;align-items:center;gap:10px;height:54px;border-radius:14px!important;background:#1fa855!important;color:#fff!important;font-weight:700;text-decoration:none}
+html[data-shatra-ui][data-theme] body .wa-status{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0 0;color:var(--ink-soft)}
+html[data-shatra-ui][data-theme] body .wa-dot{width:9px;height:9px;border-radius:50%;background:#1fa855;animation:waPulse 1.2s ease-in-out infinite}
+@keyframes waPulse{50%{opacity:.25;transform:scale(.7)}}
+html[data-shatra-ui][data-theme] body .wa-note{margin:0;color:var(--ink-soft);font-size:12.5px;text-align:center}
+/* Messages stay above open sheets (sign-in, cart, product) */
+html[data-shatra-ui] body #toast{z-index:1000!important}
+html[data-shatra-ui][data-theme] body .wa-msg{margin:-2px 0 12px;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#8a4b00;font-size:13.5px;text-align:center}
+html[data-shatra-ui][data-theme=dark] body .wa-msg{background:#3a2a12;color:#ffd59a}
+/* WhatsApp account form */
+html[data-shatra-ui][data-theme] body .wa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 14px;border-radius:14px;background:var(--surface-2,#eef1fb)}
+html[data-shatra-ui][data-theme] body .wa-tabs button{height:40px;border-radius:10px;font-weight:700;color:var(--ink-soft);background:transparent}
+html[data-shatra-ui][data-theme] body .wa-tabs button[aria-selected="true"]{background:var(--paper,#fff);color:var(--accent);box-shadow:0 2px 8px rgba(16,31,72,.08)}
+html[data-shatra-ui][data-theme] body .wa-account{display:grid;gap:6px}
+html[data-shatra-ui][data-theme] body .wa-account input,html[data-shatra-ui][data-theme] body .wa-account select{height:48px}
+html[data-shatra-ui][data-theme] body .wa-intro{margin:0 0 6px;color:var(--ink-soft);font-size:14px}
+html[data-shatra-ui][data-theme] body .wa-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0;padding:0;border:0}
+html[data-shatra-ui][data-theme] body .wa-roles legend{margin-bottom:6px;font-weight:600}
+html[data-shatra-ui][data-theme] body .wa-roles label{position:relative;margin:0}
+html[data-shatra-ui][data-theme] body .wa-roles input{position:absolute;opacity:0;pointer-events:none}
+html[data-shatra-ui][data-theme] body .wa-roles span{display:grid;place-items:center;min-height:44px;padding:6px;border-radius:12px;border:1px solid var(--line);text-align:center;font-size:13px;font-weight:600;cursor:pointer}
+html[data-shatra-ui][data-theme] body .wa-roles input:checked+span{border-color:var(--accent);background:var(--accent);color:#fff}
+html[data-shatra-ui][data-theme] body .wa-roles input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+html[data-shatra-ui][data-theme] body .wa-map{height:48px;font-weight:600}
+html[data-shatra-ui][data-theme] body .wa-map-done{color:#1fa855;text-align:center}
+html[data-shatra-ui][data-theme] body #sheet button.buy.wa-open{display:flex!important;justify-content:center;align-items:center;gap:10px;width:100%;height:54px;margin-top:10px;border-radius:14px!important;background:#1fa855!important;color:#fff!important;font-weight:700}
+html[data-shatra-ui][data-theme] body .wa-summary{margin:0;padding:10px 12px;border-radius:12px;background:var(--surface-2,#eef1fb);font-size:14px}
+html[data-shatra-ui][data-theme] body .wa-summary .link{color:var(--accent);text-decoration:underline;background:none;padding:0 4px}
+html[data-shatra-ui][data-theme] body .wa-pro-note{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px;border-radius:14px;background:var(--surface-2,#eef1fb)}
+html[data-shatra-ui][data-theme] body .wa-pro-note>div{flex:1;display:grid;gap:2px}
+html[data-shatra-ui][data-theme] body .wa-pro-note b{font-size:14px;color:var(--ink)}
+html[data-shatra-ui][data-theme] body .wa-pro-note small{font-size:12.5px;color:var(--ink-soft)}
+html[data-shatra-ui][data-theme] body .wa-support{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:var(--accent);color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+html[data-shatra-ui][data-theme] body .wa-support svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[data-shatra-ui][data-theme] body .wa-pro{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+html[data-shatra-ui][data-theme] body .wa-pro p{margin:0 0 8px;font-weight:700;color:var(--ink)}
+html[data-shatra-ui][data-theme] body .wa-pro div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-shatra-ui][data-theme] body .wa-pro button{height:46px;font-weight:600}
+html[data-shatra-ui][data-theme] body #sheet .wa-login-button{width:100%;height:52px;margin-top:6px;border-radius:14px!important;font-weight:700}
+html[data-shatra-ui][data-theme] body .wa-alt{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--ink-soft)}
+html[data-shatra-ui][data-theme] body .wa-alt .link,html[data-shatra-ui][data-theme] body .wa-alt a{color:var(--accent);text-decoration:underline;background:none;padding:0;font:inherit;font-weight:600}
+/* Signed-out account page */
+html[data-shatra-ui][data-theme] body .guest-auth{display:grid;justify-items:center;gap:10px;text-align:center;padding:28px 20px!important}
+html[data-shatra-ui][data-theme] body .guest-auth-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--surface-2,#eef1fb);color:var(--accent)}
+html[data-shatra-ui][data-theme] body .guest-auth-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[data-shatra-ui][data-theme] body .guest-auth h2{margin:4px 0 0}
+html[data-shatra-ui][data-theme] body .guest-auth p{margin:0 0 6px;color:var(--ink-soft)}
+html[data-shatra-ui][data-theme] body .guest-auth button{width:100%;max-width:340px;height:50px;margin:0;border-radius:14px!important;font-weight:700}
+/* Sign-in sheet: swipe between tabs */
+html[data-shatra-ui][data-theme] body .wa-slide-left{animation:waSlideLeft .26s cubic-bezier(.2,.8,.2,1)}
+html[data-shatra-ui][data-theme] body .wa-slide-right{animation:waSlideRight .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes waSlideLeft{from{opacity:.3;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes waSlideRight{from{opacity:.3;transform:translateX(-100%)}to{opacity:1;transform:none}}
+html[data-shatra-ui][data-theme] body .wa-tabs button{transition:background .2s,color .2s,box-shadow .2s}
+@media (prefers-reduced-motion:reduce){html[data-shatra-ui][data-theme] body .wa-slide-left,html[data-shatra-ui][data-theme] body .wa-slide-right{animation:none}}
+/* Sideways swipes on the sign-in sheet switch tabs instead of navigating back */
+html:has(#sheet .wa-tabs),html:has(#sheet .wa-tabs) body{overscroll-behavior-x:none}
+html[data-shatra-ui][data-theme] body #shade:has(.wa-tabs),html[data-shatra-ui][data-theme] body #sheet:has(.wa-tabs){touch-action:pan-y}
+html[data-shatra-ui][data-theme] body .wa-pane{will-change:transform}
+html[data-shatra-ui][data-theme] body #sheet:has(.wa-pane){overflow-x:hidden}
+/* Swiping between bottom-bar pages */
+html[data-shatra-ui][data-theme] body #view{will-change:transform}
+html[data-shatra-ui][data-theme] body #view.page-in-left{animation:pageInLeft .24s cubic-bezier(.2,.8,.2,1)}
+html[data-shatra-ui][data-theme] body #view.page-in-right{animation:pageInRight .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageInLeft{from{opacity:.3;transform:translateX(60%)}to{opacity:1;transform:none}}
+@keyframes pageInRight{from{opacity:.3;transform:translateX(-60%)}to{opacity:1;transform:none}}
+html,body{overscroll-behavior-x:none}
+html[data-shatra-ui][data-theme] body .app{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html[data-shatra-ui][data-theme] body #view.page-in-left,html[data-shatra-ui][data-theme] body #view.page-in-right{animation:none}}
+html[data-shatra-ui][data-theme] body .offers-page .section-title{margin-top:4px}
+html[data-shatra-ui][data-theme]:not([data-portal="admin"]) body .tabs button.offers-tab.offers-tab[aria-current="page"] .navicon{display:grid!important;background:linear-gradient(135deg,#5b6fd1 0%,#001a8c 55%,#101f48 100%)!important;color:#fff!important;box-shadow:0 6px 16px rgba(53,71,165,.45),0 0 0 3px rgba(91,111,209,.25)!important}
+html[data-shatra-ui][data-theme] body .tabs .offers-tab[aria-current="page"]::before{display:none!important}
