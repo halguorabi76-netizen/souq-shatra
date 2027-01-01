@@ -1,6 +1,6 @@
 /* Store explorer — one store in focus, neighbours peeking, products of the store in focus below.
    Brand indigo from the site; light and dark come from the page tokens. */
-.sx{--sx-accent:#001a8c;--sx-deep:#1e2d6b;--sx-card:var(--card,#fff);--sx-line:var(--line,#e3e7f1);--sx-ink:var(--ink,#1e2d6b);--sx-mut:var(--mut,#5f6e8f);--sx-tile:var(--tile,#eef1fb);--sx-card-w:86cqi;max-width:1240px;margin:0 auto;padding:0 0 28px}
+.sx{--sx-accent:#001a8c;--sx-card:var(--card,#fff);--sx-line:var(--line,#e3e7f1);--sx-ink:var(--ink,#1e2d6b);--sx-mut:var(--mut,#5f6e8f);--sx-tile:var(--tile,#eef1fb);--sx-card-w:86cqi;max-width:1240px;margin:0 auto;padding:0 0 28px}
 .sx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:10px 0 12px}
 .sx-head small{color:var(--sx-mut);font-size:13px;font-weight:700}
 html:root body .sx .sx-head h1{margin:2px 0 0;font-size:24px;line-height:1.3;color:var(--sx-ink)!important}
@@ -12,7 +12,7 @@ html:root body .sx .sx-head h1{margin:2px 0 0;font-size:24px;line-height:1.3;col
 .sx-track::-webkit-scrollbar{display:none}
 .sx-track:focus-visible{box-shadow:inset 0 0 0 2px var(--sx-accent);border-radius:20px}
 .sx.is-single .sx-track{padding-inline:16px;scroll-snap-type:none}
-@media (min-width:700px){.sx.is-single{--sx-card-w:min(100cqi,880px)}.sx.is-single .sx-track{justify-content:center}}
+@media (min-width:700px){.sx.is-single .sx-track{justify-content:center}}
 .sx.is-single{--sx-card-w:calc(100cqi - 32px)}
 
 .sx-card{flex:0 0 var(--sx-card-w);scroll-snap-align:center;scroll-snap-stop:always;position:relative;border-radius:26px;background:var(--sx-card);border:1px solid var(--sx-line);box-shadow:0 10px 30px #1e2d6b14;overflow:hidden;opacity:.55;transform:scale(.95);transition:opacity .28s ease,transform .28s ease;cursor:pointer}
@@ -70,14 +70,6 @@ html:root body .sx .sx-none h2{font-size:18px;margin:8px 0 4px;color:var(--sx-in
 @keyframes sxShimmer{to{background-position:-200% 0}}
 
 /* Sections page and the chips on the stores page */
-html body #view .category-cards.sx-sections{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible!important;flex-wrap:wrap;padding:4px 0 16px;max-width:1240px;margin:0 auto}
-html body #view .sx-sections .category-card{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;min-height:118px;padding:14px 10px}
-html body #view .sx-sections .category-card.is-empty{opacity:.55}
-@media (min-width:700px){html body #view .category-cards.sx-sections{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}}
-.sx-sections .category-card small{display:block;color:var(--sx-mut,var(--mut));font-size:12px;font-weight:600;margin-top:2px}
-.sx-section-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
-.sx-section-chips::-webkit-scrollbar{display:none}
-.sx-section-chips button{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13.5px}
 
 /* Tablet: wider card, side arrows, info laid out more horizontally, three product columns */
 @media (min-width:700px){
@@ -116,6 +108,3 @@ html body #view .sx-sections .category-card.is-empty{opacity:.55}
 @media (prefers-reduced-motion:reduce){.sx-card,.sx-tabs button,.sx-dots button,.sx-arrow{transition:none}.sx-skeleton span{animation:none}}
 
 /* Dark mode: no white panels */
-:root[data-theme="dark"] .sx{--sx-card:#121a2e;--sx-line:#26314d;--sx-tile:#1a2440;--sx-ink:#e8ecff;--sx-mut:#a3aed0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sx{--sx-card:#121a2e;--sx-line:#26314d;--sx-tile:#1a2440;--sx-ink:#e8ecff;--sx-mut:#a3aed0}}
-:root[data-theme="dark"] .sx .sx-visit{color:#c7d0ff!important}

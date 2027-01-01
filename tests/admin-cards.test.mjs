@@ -24,6 +24,6 @@ test('a card leaves its own buttons, a moved finger and selected text alone',()=
  assert.deepEqual(tap(),['order|o1']);assert.deepEqual(tap({button:true}),[]);assert.deepEqual(tap({move:30}),[]);selected='0770';assert.deepEqual(tap(),[]);
 });
 test("the administration's back button and reload keep the place",()=>{
- assert.match(app,/if\(!ADMIN_PORTAL\)window\.addEventListener\('popstate'/);assert.match(app,/fresh\.watch\(\);addEventListener\('pagehide',keepAdminPlace\);backSteps\(\)/);
+ assert.doesNotMatch(app,/window\.addEventListener\('popstate'/);assert.match(app,/fresh\.watch\(\);addEventListener\('pagehide',keepAdminPlace\);backSteps\(\)/);
  assert.ok(ADMIN_SECTIONS.length>10);assert.match(read('admin-indigo.css'),/\.admin-list-filters\{flex-wrap:nowrap/);
 });

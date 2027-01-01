@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const helpers=html.slice(html.indexOf('const PURCHASE_RETURN_KEY='),html.indexOf('function openCatalog()'));
+const helpers=html.slice(html.indexOf('const PURCHASE_RETURN_KEY='),html.indexOf('function toast(t,o)'));
 const pid='11111111-1111-4111-8111-111111111111',vid='22222222-2222-4222-8222-222222222222';
 function setup(){
  const storage=new Map(),events=[];let current={id:pid,mid:'store',name:'قميص',price:9000,stock:12,active:true,has_variants:true,variants:[{id:vid}]};
